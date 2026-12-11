@@ -1,9 +1,13 @@
 # GOLDEN GREENS CROP® — THE GOLDEN THREAD / CONCEPT 03
 
-**Route:** /experimental/concept-03/  
-**Concept:** 03 — The Golden Thread  
-**Status:** isolated research-story prototype  
-**Indexing:** noindex,follow  
+**Route:** /experimental/concept-03/
+
+**Concept:** 03 — The Golden Thread
+
+**Status:** isolated research-story prototype
+
+**Indexing:** noindex,follow
+
 **Published Concept 02:** unchanged
 
 ## The story
