@@ -120,7 +120,7 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn('<g fill="none" stroke="#C7FF72" stroke-opacity=".3" stroke-width="1">', intelligence)
 
     def test_a11y_controls_contrast_and_accessible_names_have_minimum_contract(self):
-        self.assertIn('aria-label="GOLDEN GREENS CROP® ENGINEERING &amp; R&amp;D', self.html)
+        self.assertIn('aria-label="GOLDEN GREENS CROP® ENGINEERING &amp; R&amp;D home"', self.html)
         self.assertIn('aria-label="RU — Switch language to Russian"', self.html)
         self.assertIn("RU — Switch language to Russian", self.js)
         self.assertIn("EN — Переключить язык на английский", self.js)
