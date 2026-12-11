@@ -71,6 +71,10 @@ These illustrations are conceptual visualizations, not measured datasets or phot
 
 The colloidal-gold concept is a research hypothesis, not a validated plant-based recovery process. The page distinguishes root-surface adsorption / mucilage trapping, particle internalisation, and ionic gold uptake followed by possible in-plant nanoparticle formation. No yield, process viability or commercial recovery claim is made.
 
+## Golden Thread integration
+
+The colloidal-gold narrative is integrated into chapter 06 — RESEARCH of this single exhibition. The chapter contains a conceptual material sequence (gold droplet → dispersed particles → root interface), three separately described possible material fates, and four selected research references. The former /experimental/concept-03/ address is retained as a noindex compatibility redirect to /experimental/#research; it is not a second exhibition.
+
 ## Technical implementation
 
 - Static HTML, CSS and vanilla JavaScript; no framework or dependency migration.
