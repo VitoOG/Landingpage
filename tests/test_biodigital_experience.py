@@ -33,6 +33,10 @@ class ExhibitionParser(HTMLParser):
             self.scene_svgs[self.current_scene["id"]] = 0
         elif tag == "svg" and self.current_scene is not None:
             self.scene_svgs[self.current_scene["id"]] += 1
+        elif tag == "img" and self.current_scene is not None:
+            sources = [attrs.get("src", ""), attrs.get("data-en-src", ""), attrs.get("data-ru-src", "")]
+            if any(source.lower().split("?", 1)[0].endswith(".svg") for source in sources):
+                self.scene_svgs[self.current_scene["id"]] += 1
         if tag == "button" and attrs.get("data-diagram"):
             self.diagram_buttons.append(attrs)
 
@@ -115,9 +119,24 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn("--display:var(--bio-font-display)", self.css)
 
 
-    def test_intelligence_network_paths_are_strokes_not_filled_polygons(self):
+    def test_intelligence_diagram_exposes_signal_state_safety_and_feedback_contract(self):
         intelligence = self.html.split('<section class="chapter intelligence"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('<g fill="none" stroke="#C7FF72" stroke-opacity=".3" stroke-width="1">', intelligence)
+        for label in (
+            "01 / SENSOR",
+            "02 / VALIDATE",
+            "03 / STATE",
+            "04 / CONTROLLER",
+            "05 / SAFETY",
+            "06 / ACTUATE",
+            "AI / ADVISORY",
+            "OBSERVED RESPONSE / FEEDBACK",
+        ):
+            with self.subTest(label=label):
+                self.assertIn(label, intelligence)
+        self.assertIn("Deterministic", intelligence)
+        self.assertIn("Proposal only", intelligence)
+        self.assertIn("stroke-dasharray", intelligence)
+        self.assertIn("AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR.", intelligence)
 
     def test_a11y_controls_contrast_and_accessible_names_have_minimum_contract(self):
         self.assertNotIn('aria-label="GOLDEN GREENS CROP', self.html)
