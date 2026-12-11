@@ -10,7 +10,27 @@
 
 The intended user-facing exhibition is one route: /experimental/. The former /experimental/concept-03/ route is retained only as a noindex compatibility redirect to /experimental/#research. The Golden Thread material narrative is part of chapter 06 — RESEARCH; it is not a parallel exhibition or design option.
 
-## 2. Unified Research chapter contract
+## 2. Target design concept adopted
+
+**Target:** BIO-DIGITAL ORGANIC FUTURISM.
+**Conceptual identity:** BIO-DIGITAL SYSTEMS.
+**Methodology:** BIOMIMETIC SYSTEMS ENGINEERING.
+**Canonical source:** `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`.
+
+The existing RC1 implementation was originally framed as Scientific Editorial / Organic Constructivism. That is now a historical implementation descriptor and a set of supporting composition techniques, not the final art direction.
+
+The target visual audit must check whether the actual eight scenes communicate:
+- nature as a system of systems rather than biological decoration;
+- scientific decomposition and meaningful system abstraction;
+- natural morphology, topology, boundaries and physical flows;
+- feedback, adaptation and information relationships;
+- engineering translation from biological principle to CPS / technology;
+- coherent cross-scale composition without false equivalence;
+- evidence status of all conceptual / schematic / measured visuals.
+
+**Design-direction implementation status:** TARGET ADOPTED / VISUAL GAP AUDIT REQUIRED. This does not certify the current artwork as fully aligned.
+
+## 3. Unified Research chapter contract
 
 - A visual material progression: colloidal-gold droplet -> dispersed particles -> branching root interface.
 - Three selectable stage states with keyboard-operable buttons.
@@ -19,28 +39,28 @@ The intended user-facing exhibition is one route: /experimental/. The former /ex
 - Explicit statement that this is a research question, not a validated plant-based recovery process.
 - All important meaning is available as semantic text; the artwork is labelled conceptual, not experimental data.
 
-## 3. Existing browser evidence — PRE-INTEGRATION
+## 4. Existing browser evidence — PRE-INTEGRATION
 
 The pre-integration Chromium audit run 48788036227 captured the previous RC1 branch. It is evidence for the implementation before the Golden Thread consolidation only; it is not acceptance evidence for the new consolidated scene.
 
 That audit covered the seven requested viewports, the four localized homepages, console/runtime checks, WebGL lifecycle, font loading and axe checks. It reported no axe violations, with incomplete checks still requiring manual review. Its screenshots must not be presented as screenshots of the consolidated Research chapter.
 
-## 4. Required new gates
+## 5. Required new gates
 
 | Gate | State | Evidence required |
 |---|---|---|
-| Reference Benchmark | NOT RUN | 2–3 professional references for the intended Origin/Research visual language, with observed techniques and adaptation notes |
+| Reference Benchmark | NOT RUN | 2–3 professional references for Bio-Digital Organic Futurism / biomimetic systems visualisation, with observed techniques and adaptation notes |
 | ORIGIN quality benchmark | HISTORICAL DEVIATION | RC1 implemented all scenes before a separate Origin-first approval; next major visual iteration must run this gate explicitly |
-| Research visual review | PENDING | New browser screenshots at desktop/mobile and written critique of drop, particle, root transitions, hierarchy and text |
+| Whole-exhibition visual gap audit | PENDING | New browser screenshots at desktop/mobile and scene-by-scene critique against Nature as a System of Systems and the Bio-Digital Organic Futurism brief |
 | Design regression | PENDING | Same-browser baseline/candidate comparison at matching route, viewport, scroll position and scale |
 | Keyboard/touch/assistive tech | PENDING | Manual control, focus order, touch and screen-reader review |
 | WCAG 2.2 AA | NOT CERTIFIED | Automated checks plus manual contrast, reflow and assistive-technology evidence |
 | Core Web Vitals / GPU | NOT MEASURED | Representative device measurements and field data where available |
 | Live Pages verification | PENDING | Post-merge deployment and route visual check |
 
-## 5. Release decision
+## 6. Release decision
 
-Keep PR #36 in DRAFT until the updated browser audit, Visual Review, Design Regression and required manual checks have been reviewed. Do not claim WCAG 2.2 AA conformance or field Core Web Vitals from source/CI checks alone. Keep /experimental/ noindex,follow.
+Keep PR #36 in DRAFT until the Bio-Digital Organic Futurism gap audit, updated browser audit, Visual Review, Design Regression and required manual checks have been reviewed. Do not claim WCAG 2.2 AA conformance or field Core Web Vitals from source/CI checks alone. Keep /experimental/ noindex,follow.
 
 **RC1 source implementation:** review candidate.
 **Single-experience consolidation:** implemented in this PR only after the new commit and CI are verified.
