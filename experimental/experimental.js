@@ -21,7 +21,7 @@
    const value=el.getAttribute("data-html-"+next);if(value!==null)el.innerHTML=value;
   });
   languageButton.textContent=next==="en"?"RU":"EN";
-  languageButton.setAttribute("aria-label",next==="en"?"Switch language to Russian":"Переключить язык на английский");
+  languageButton.setAttribute("aria-label",next==="en"?"RU — Switch language to Russian":"EN — Переключить язык на английский");
   document.dispatchEvent(new CustomEvent("bio:language",{detail:{language:next}}));
  }
  languageButton.addEventListener("click",()=>setLanguage(language==="en"?"ru":"en"));
