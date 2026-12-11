@@ -8,15 +8,24 @@
 
 ## 1. Artistic thesis
 
-**BIO-DIGITAL / SCIENTIFIC EDITORIAL / ORGANIC CONSTRUCTIVISM**
+**BIO-DIGITAL SYSTEMS / BIOMIMETIC SYSTEMS ENGINEERING / BIO-DIGITAL ORGANIC FUTURISM**
 
-> Nature is a system. Engineering is a language. Intelligence is the connection.
+> Nature is not a motif. It is a system of systems. Engineering translates its principles into purposeful technology.
 
-BIO-DIGITAL should feel like a digital research museum assembled from a botanical atlas, a technical drawing office and a contemporary editorial publication. It is not a sequence of eight SaaS sections and not a generic 3D portfolio.
+**Primary design authority:** `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`.
 
-Art direction governs composition first. Technology is selected only after the scene's visual and informational purpose is clear.
+The project's three identity levels are distinct:
+- **BIO-DIGITAL SYSTEMS** — conceptual identity.
+- **BIOMIMETIC SYSTEMS ENGINEERING** — decomposition, abstraction, modelling and engineering translation methodology.
+- **BIO-DIGITAL ORGANIC FUTURISM** — visual and interactive language.
 
-The persistent WebGL layer is a visual spine, not the content of every chapter. Each chapter must have its own authored focal object, typographic hierarchy, light condition, composition and interaction model. An animation is justified only when it explains a transformation, relation, state or passage through the narrative.
+The former *Scientific Editorial / Organic Constructivism* label describes supporting composition techniques only. It is not the target identity. Editorial hierarchy, drafting grids, asymmetry and disciplined geometry may be used where they strengthen the Bio-Digital Organic Futurism concept.
+
+The exhibition must make natural systems legible as structures, boundaries, flows, material and energy exchanges, information, feedback and adaptation across scales. Organic shapes must have semantic meaning; a plant silhouette, particle cloud or network graphic is not sufficient by itself.
+
+The narrative translation is: Natural Systems → Scientific Decomposition → System Abstraction → Engineering Translation → Technological Implementation → Applied Systems.
+
+Art direction governs composition first. Technology is selected only after the scene's visual and informational purpose is clear. The persistent WebGL layer is a visual spine, not the content of every chapter. Each chapter must have its own authored focal object, typographic hierarchy, light condition, composition and interaction model. Motion is justified only when it explains a transformation, relation, state or passage through the narrative.
 
 ## 2. Visual grammar
 
@@ -64,7 +73,7 @@ Gold must not become a universal brand highlight. Reserve it for the research ch
 
 ### 2.3 Composition rules
 
-Use the following scene formats deliberately; do not make all scenes use the same grid:
+Use the following scene formats deliberately; do not make all scenes use the same grid. These are execution formats serving the Bio-Digital Organic Futurism concept, not the concept itself:
 
 - Full-screen editorial: chapter 00.
 - Typographic spread: chapter 01.
