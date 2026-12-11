@@ -201,13 +201,13 @@ const browser = await chromium.launch({
 });
 try {
   for (const viewport of viewports) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1, isMobile: viewport.width <= 760, hasTouch: viewport.width <= 760 });
     page.on("pageerror", error => pageErrors.push(viewport.name + ": " + String(error)));
     page.on("console", message => {
       if (message.type() === "error") consoleErrors.push(viewport.name + ": " + message.text());
     });
     await page.goto(baseUrl + "/experimental/", { waitUntil: "domcontentloaded" });
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => { await document.fonts.ready; return true; });
     await page.waitForTimeout(220);
     const metrics = await checkNoOverflow(page, "experimental/" + viewport.name);
     if (metrics.chapterCount !== 8) fail(viewport.name + ": expected 8 scenes, got " + metrics.chapterCount);
@@ -218,6 +218,18 @@ try {
     records.push({ route: "/experimental/", viewport, metrics, fonts });
     if (viewport.name === "desktop-1440" || viewport.name === "mobile-390") {
       await screenshotChapterSet(page, viewport.name);
+    }
+    if (viewport.name === "mobile-390") {
+      const touchTarget = page.locator('button[data-diagram="biology"][data-key="epidermis"]');
+      await touchTarget.scrollIntoViewIfNeeded();
+      const touchBox = await touchTarget.boundingBox();
+      if (!touchBox || touchBox.height < 44 || touchBox.width < 44) {
+        fail("mobile-390: biology hotspot touch target is below 44 CSS px");
+      } else {
+        await page.touchscreen.tap(touchBox.x + touchBox.width / 2, touchBox.y + touchBox.height / 2);
+        const touchSelected = await touchTarget.getAttribute("aria-pressed");
+        if (touchSelected !== "true") fail("mobile-390: touch tap did not activate biology hotspot");
+      }
     }
     if (viewport.name === "desktop-1440") {
       await checkDiagramInteractions(page, "desktop-1440");
