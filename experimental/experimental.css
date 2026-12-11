@@ -379,3 +379,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
 @media(prefers-reduced-motion:reduce){
  .world-fallback,.origin-artwork,.philosophy-visual,.contact-emblem{transition:none!important}
 }
+/* Keep root annotations in document flow: the detail panel must never occlude hotspots. */
+.bio-hotspots{
+  position:relative;
+  z-index:5;
+  inset:auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  margin:14px 0 0;
+}
+.bio-hotspots button{
+  min-width:0;
+  min-height:44px;
+  padding:9px 10px;
+}
+.root-art .diagram-detail{
+  position:relative;
+  z-index:2;
+  margin-top:13px;
+}
+@media(max-width:860px){
+  .bio-hotspots{position:relative;inset:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bio-hotspots button{flex:initial;min-height:44px}
+}
+@media(max-width:620px){
+  .bio-hotspots{position:relative;inset:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bio-hotspots button{flex:initial;min-height:48px}
+}
