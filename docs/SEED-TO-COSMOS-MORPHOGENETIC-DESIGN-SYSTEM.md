@@ -30,6 +30,36 @@ The governing idea:
 
 The result must feel like a living natural world that has been carefully observed, not an abstract software-generated universe with a few botanical references added to it.
 
+ 
+## 2.1 From elemental order to emergent complexity
+
+The visual narrative must show how complexity increases without becoming arbitrary.
+
+1. **Initial order:** a seed, embryo axis, shell, a small number of governing proportions and clear boundaries.
+2. **Local interaction:** gradients, exchange surfaces, molecular interactions and environmental constraints introduce relationships around the initial structure.
+3. **Symmetry breaking and differentiation:** the system develops directional growth, unequal branches, specialised regions and local variation.
+4. **Network formation:** roots, vascular paths, membranes, tissues and distributed connections create nested structures and multiple flows.
+5. **Feedback and adaptation:** local changes influence the wider system; signals, resource availability and constraints alter the resulting state.
+6. **Emergent complexity:** overlapping scales, irregular branching, density changes and nonlinear relationships create a rich field with no single simple outline.
+7. **Open complexity:** the composition reaches ecosystem, planetary and cosmic context, then resolves into a minimal origin trace rather than pretending to depict literal infinity.
+
+This is a narrative of increasing structural complexity. It can draw on the visual language of symmetry breaking, nonlinear dynamics, reaction–diffusion, branching, network formation and stochastic variation when the mechanism is relevant and correctly labelled.
+
+**Chaos is not random decoration.** In the artistic system, it means complexity emerging under constraints: local interactions, boundaries, feedback, nonlinear behaviour and variation. Distinguish deterministic chaotic behaviour, stochastic variation and simple visual noise. Do not depict all three as interchangeable particle motion.
+
+## 2.2 Composition density as a narrative variable
+
+Visual density should evolve through the site:
+- **Seed / origin:** sparse, quiet, highly legible; one dominant structure and a few construction marks.
+- **Matter / chemistry:** more local interactions, labels, boundaries and directional traces.
+- **Biology:** layered anatomy, branching, tissue density and several interacting flows.
+- **Ecology / integration:** larger networks, nested boundaries, exchange paths and overlapping system layers.
+- **Engineering / intelligence:** the visual field becomes more explicitly indexed, measured and diagrammatic without losing the organic morphology.
+- **Cosmic context:** complexity and scale expand, but the composition retains a clear focal hierarchy and spatial orientation.
+- **Contact / return:** density falls again; the narrative resolves into a small origin mark or seed trace.
+
+The progression must be experienced across sections and scroll states, not by filling one screen with every layer. The rhythm is **clarity → interaction → differentiation → complexity → legibility within complexity → resolution**.
+
 ## 2. Refined art direction
 
 The existing project identity remains BIO-DIGITAL ORGANIC FUTURISM. Its visual expression is refined through two complementary disciplines:
