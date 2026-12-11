@@ -676,3 +676,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
 @media(max-width:620px){
   .world-fallback img{width:125vw;height:76vh;opacity:.16}
 }
+
+/* Prevent the dense three-lane diagram from expanding the mobile viewport. */
+@media(max-width:620px){
+  .integration-river{overflow:hidden}
+  .integration-river svg{
+    width:190%;
+    min-width:650px;
+    max-width:none;
+    transform:translateX(-23%);
+  }
+}
