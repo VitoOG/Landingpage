@@ -1,10 +1,10 @@
 # BIO-DIGITAL — PHASE 0 BASELINE INVENTORY
 
-**Date:** 2026-12-11  
-**Repository:** VitoOG/Landingpage  
-**Baseline branch:** main  
-**Baseline commit:** 1c0a9b6c935f242e442b1f07ef74475b590b757b  
-**Inventory status:** COMPLETED / SOURCE-LEVEL  
+**Date:** 2026-12-11
+**Repository:** VitoOG/Landingpage
+**Baseline branch:** main
+**Baseline commit:** 1c0a9b6c935f242e442b1f07ef74475b590b757b
+**Inventory status:** COMPLETED / SOURCE-LEVEL
 **Browser/device verification:** NOT PERFORMED
 
 ## 1. Baseline identity and deployment
