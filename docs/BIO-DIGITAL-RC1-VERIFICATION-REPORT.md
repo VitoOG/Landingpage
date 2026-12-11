@@ -1,10 +1,10 @@
 # BIO-DIGITAL EXPERIENCE — RC1 VERIFICATION REPORT
 
-**Date:** 2026-12-11  
-**Branch:** feat/biodigital-rc1-art-direction  
-**Pull request:** #36 — draft  
-**Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b  
-**Current verified branch commit at report creation:** 62582717503b5a762c415ee630b04c44b011e6a7  
+**Date:** 2026-12-11
+**Branch:** feat/biodigital-rc1-art-direction
+**Pull request:** #36 — draft
+**Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b
+**Current verified branch commit at report creation:** 62582717503b5a762c415ee630b04c44b011e6a7
 **Release status:** NOT RELEASED / REVIEW REQUIRED
 
 ## 1. Scope delivered in the RC1 prototype
@@ -116,8 +116,8 @@ No WCAG 2.2 AA conformance or Core Web Vitals target is claimed as achieved at t
 
 ## 6. Disposition
 
-**RC1 implementation prototype: SOURCE + CI PASS.**  
-**Visual / device acceptance: PENDING.**  
+**RC1 implementation prototype: SOURCE + CI PASS.**
+**Visual / device acceptance: PENDING.**
 **Release: NOT APPROVED / NOT MERGED.**
 
 Keep PR #36 as a review candidate until the unverified browser, device, accessibility and performance checks are completed. Do not remove noindex,follow without a separate decision.
