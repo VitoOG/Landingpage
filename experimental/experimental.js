@@ -38,13 +38,11 @@
  uniform float uMotion;
  uniform float uMobile;
  mat2 rotate2d(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
- float hash31(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
- float noise3(vec3 x){
-   vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);
-   return mix(mix(mix(hash31(i),hash31(i+vec3(1,0,0)),f.x),mix(hash31(i+vec3(0,1,0)),hash31(i+vec3(1,1,0)),f.x),f.y),
-              mix(mix(hash31(i+vec3(0,0,1)),hash31(i+vec3(1,0,1)),f.x),mix(hash31(i+vec3(0,1,1)),hash31(i+vec3(1,1,1)),f.x),f.y),f.z);
+ float organicWave(vec3 p,float t){
+   float a=sin(p.x*3.2+p.z*1.7+t*.18)*cos(p.y*3.7-p.z*2.1);
+   float b=sin(p.y*5.1+p.x*1.4-t*.12)*cos(p.z*4.0+p.x*2.0);
+   return a*.62+b*.38;
  }
- float fbm(vec3 p){float v=0.0,a=.5;for(int i=0;i<4;i++){v+=noise3(p)*a;p*=2.02;a*=.5;}return v;}
  float sdEllipsoid(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.0)/max(k1,.0001);}
  float sdTorus(vec3 p,vec2 t){return length(vec2(length(p.xz)-t.x,p.y))-t.y;}
  float sdCapsule(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);return length(pa-ba*h)-r;}
@@ -53,13 +51,13 @@
    float t=uTime*uMotion;vec3 q=p;
    q.xz=rotate2d(.23*sin(t*.17)+uScene*.12)*q.xz;
    q.xy=rotate2d(.18*sin(t*.13+uScene*.4)+uPointer.x*.18)*q.xy;
-   float n=fbm(q*3.0+vec3(0.0,t*.055,0.0));
+   float n=organicWave(q*1.4,t);
    float pulse=sin(q.x*4.4+q.y*2.7+t*.2)*.035+cos(q.z*5.2-q.y*2.1-t*.16)*.027;
    float d=sdEllipsoid(q,vec3(.54,.91,.43))+(n-.48)*.17+pulse;
    vec3 leafA=q-vec3(-.52,.25,.02);leafA.xy=rotate2d(-.72)*leafA.xy;
    vec3 leafB=q-vec3(.52,.46,-.02);leafB.xy=rotate2d(.78)*leafB.xy;
-   float dlA=sdEllipsoid(leafA,vec3(.55,.16,.27))+(fbm(leafA*5.0)-.5)*.035;
-   float dlB=sdEllipsoid(leafB,vec3(.50,.15,.25))+(fbm(leafB*5.0)-.5)*.035;
+   float dlA=sdEllipsoid(leafA,vec3(.55,.16,.27))+organicWave(leafA*2.0,t)*.018;
+   float dlB=sdEllipsoid(leafB,vec3(.50,.15,.25))+organicWave(leafB*2.0,t+1.0)*.018;
    d=smin(d,dlA,.22);d=smin(d,dlB,.20);
    float root1=sdCapsule(q,vec3(-.10,-.62,.02),vec3(-.36,-1.30,.0),.035);
    float root2=sdCapsule(q,vec3(.10,-.62,.0),vec3(.38,-1.27,.02),.032);
@@ -94,11 +92,11 @@
    float orbitA=abs(length(vec2(uv.x*.84,uv.y))-1.03),orbitB=abs(length(vec2(uv.x*1.1,uv.y*.7))-1.22);
    col+=palette(uScene)*exp(-orbitA*65.0)*.045;col+=vec3(.64,.62,1.0)*exp(-orbitB*75.0)*.025;
    float travel=0.0,material=0.0;bool hit=false;vec3 pos=ro;
-   for(int i=0;i<76;i++){pos=ro+rd*travel;vec2 d=mapWorld(pos);if(d.x<.0018){hit=true;material=d.y;break;}travel+=d.x*.78;if(travel>12.0)break;}
+   for(int i=0;i<62;i++){pos=ro+rd*travel;vec2 d=mapWorld(pos);if(d.x<.0018){hit=true;material=d.y;break;}travel+=d.x*.78;if(travel>12.0)break;}
    if(hit){
      vec3 n=getNormal(pos),lightDir=normalize(vec3(-.52,.77,-.65)),viewDir=normalize(ro-pos),halfDir=normalize(lightDir+viewDir);
      float diff=max(dot(n,lightDir),0.0),spec=pow(max(dot(n,halfDir),0.0),52.0),fres=pow(1.0-max(dot(n,viewDir),0.0),3.0);
-     float grain=fbm(pos*17.0),vein=abs(sin(atan(pos.y,pos.x)*18.0+pos.z*14.0+grain*5.0)),filament=smoothstep(.91,.99,vein);
+     float grain=.5+.5*sin(pos.x*17.0+sin(pos.y*13.0))*cos(pos.z*16.0+pos.y*3.0),vein=abs(sin(atan(pos.y,pos.x)*18.0+pos.z*14.0+grain*5.0)),filament=smoothstep(.91,.99,vein);
      vec3 base=palette(uScene);
      if(material>1.5)base=mix(base,vec3(.64,.62,1.0),.72);else if(material>.5)base=mix(base,vec3(.90,.88,.81),.42);
      if(uScene>5.5&&uScene<6.5)base=mix(base,vec3(.91,.69,.32),.58);
@@ -131,7 +129,7 @@
   }catch(error){console.warn("Living Matrix WebGL unavailable:",error);gl=null;return false;}
  }
  function resize(){
-  const dpr=Math.min(window.devicePixelRatio||1,1.4),w=Math.max(1,Math.floor(window.innerWidth*dpr)),h=Math.max(1,Math.floor(window.innerHeight*dpr));
+  const quality=window.innerWidth<700?.64:.76;const dpr=Math.min(window.devicePixelRatio||1,1.3)*quality,w=Math.max(1,Math.floor(window.innerWidth*dpr)),h=Math.max(1,Math.floor(window.innerHeight*dpr));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   if(gl){gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniforms.uResolution,w,h);gl.uniform1f(uniforms.uMobile,window.innerWidth<700?1:0);}
  }
