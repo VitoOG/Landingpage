@@ -364,9 +364,9 @@
   <div class="research-composition">
     <div class="research-art golden-thread-art" data-golden-stage="material">
       <div class="colloid-halo" aria-hidden="true"></div>
-      <svg class="golden-thread-object" viewBox="0 0 640 760" role="img" aria-labelledby="golden-thread-title golden-thread-desc">
-        <title id="golden-thread-title">The Golden Thread — conceptual material transition</title>
-        <desc id="golden-thread-desc">A conceptual illustration showing a golden colloidal droplet, dispersed particles and a branching root interface. It is not a measured dataset or an experimental result.</desc>
+      <svg class="golden-thread-object" viewBox="0 0 760 780" role="img" aria-labelledby="golden-thread-title golden-thread-desc">
+        <title id="golden-thread-title">Golden Thread — colloid, dispersion and root interface</title>
+        <desc id="golden-thread-desc">A three-state schematic distinguishes a colloidal gold droplet, dispersed metallic nanoparticles in a liquid medium, and a root interface with mucilage, cell wall, plasma membrane and cytoplasm. Material paths are possible fates, not measured behaviour or experimental proof.</desc>
         <defs>
           <radialGradient id="goldenThreadMaterial" cx="33%" cy="24%" r="74%">
             <stop stop-color="#FFF1BD"/><stop offset=".16" stop-color="#E7C77F"/><stop offset=".38" stop-color="#B88B43"/><stop offset=".68" stop-color="#614B2D"/><stop offset=".86" stop-color="#1B211B"/><stop offset="1" stop-color="#0E1211"/>
@@ -377,31 +377,127 @@
           <radialGradient id="goldenThreadParticle">
             <stop stop-color="#FFF1C6"/><stop offset=".38" stop-color="#DBB75E"/><stop offset="1" stop-color="#956D29"/>
           </radialGradient>
+          <linearGradient id="mediumFill" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#A4A0FF" stop-opacity=".12"/><stop offset="1" stop-color="#A4A0FF" stop-opacity=".025"/>
+          </linearGradient>
+          <linearGradient id="mucilageFill" x1="0" x2="1">
+            <stop stop-color="#C7FF72" stop-opacity=".025"/><stop offset=".5" stop-color="#C7FF72" stop-opacity=".14"/><stop offset="1" stop-color="#C7FF72" stop-opacity=".025"/>
+          </linearGradient>
+          <marker id="gold-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0 0L7 4L0 8" fill="none" stroke="#D6B16C" stroke-width="1.2"/>
+          </marker>
+          <marker id="lime-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0 0L7 4L0 8" fill="none" stroke="#C7FF72" stroke-width="1.2"/>
+          </marker>
         </defs>
+        <g class="golden-thread-guides" fill="none" stroke="#E7E1D4" stroke-opacity=".16">
+          <path d="M70 100H690M70 680H690"/>
+          <path d="M88 84V696M672 84V696"/>
+          <path d="M380 82V698" stroke-dasharray="2 8"/>
+          <path d="M170 100C170 250 260 360 380 390S590 520 590 680" stroke="#A4A0FF" stroke-opacity=".12"/>
+        </g>
+
+        <!-- STATE 01 / colloidal material as particles dispersed in a liquid droplet. -->
         <g class="golden-droplet">
-          <path d="M320 45C278 133 119 284 105 424C87 604 197 708 320 708S553 604 535 424C521 284 362 133 320 45Z" fill="url(#goldenThreadMaterial)" stroke="url(#goldenThreadEdge)" stroke-width="2"/>
-          <path d="M322 82C365 180 468 304 479 425" fill="none" stroke="#FFF1C6" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="273" cy="239" rx="74" ry="31" fill="#FFF1C6" opacity=".18" transform="rotate(-48 273 239)"/>
+          <path d="M380 52C330 154 164 299 153 448C140 602 246 697 380 697S620 602 607 448C596 299 430 154 380 52Z"
+                fill="url(#mediumFill)" stroke="#A4A0FF" stroke-opacity=".42" stroke-width="1.5"/>
+          <path d="M380 72C338 170 188 306 179 448C170 584 267 674 380 674S590 584 581 448C572 306 422 170 380 72Z"
+                fill="url(#goldenThreadMaterial)" fill-opacity=".72" stroke="url(#goldenThreadEdge)" stroke-width="2"/>
+          <path d="M381 110C418 202 505 312 512 436" fill="none" stroke="#FFF1C6" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+          <g fill="url(#goldenThreadParticle)" stroke="#F0D69B" stroke-opacity=".48">
+            <circle cx="318" cy="333" r="13"/><circle cx="407" cy="385" r="9"/><circle cx="278" cy="445" r="8"/>
+            <circle cx="462" cy="482" r="12"/><circle cx="367" cy="530" r="6"/><circle cx="500" cy="356" r="5"/>
+            <circle cx="323" cy="584" r="5"/><circle cx="426" cy="250" r="6"/>
+          </g>
+          <g fill="#F0D69B" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.4">
+            <text x="380" y="730" text-anchor="middle">COLLOID / METALLIC PARTICLES / LIQUID MEDIUM</text>
+          </g>
         </g>
-        <g class="golden-particle-field" fill="url(#goldenThreadParticle)">
-          <circle cx="320" cy="380" r="13"/><circle cx="244" cy="326" r="8"/><circle cx="402" cy="295" r="10"/><circle cx="457" cy="402" r="7"/>
-          <circle cx="184" cy="424" r="9"/><circle cx="280" cy="492" r="6"/><circle cx="370" cy="514" r="12"/><circle cx="492" cy="517" r="5"/>
-          <circle cx="146" cy="270" r="6"/><circle cx="505" cy="225" r="8"/><circle cx="225" cy="190" r="5"/><circle cx="382" cy="168" r="7"/>
-          <circle cx="321" cy="112" r="4"/><circle cx="96" cy="531" r="5"/><circle cx="548" cy="350" r="5"/><circle cx="430" cy="612" r="6"/>
-          <circle cx="205" cy="603" r="4"/><circle cx="328" cy="655" r="7"/>
+
+        <!-- STATE 02 / defined dispersion field with a schematic size distribution. -->
+        <g class="golden-particle-field">
+          <rect x="92" y="132" width="576" height="476" rx="3" fill="url(#mediumFill)" stroke="#A4A0FF" stroke-opacity=".65" stroke-width="1.5"/>
+          <path d="M112 182H648M112 540H648" fill="none" stroke="#A4A0FF" stroke-opacity=".22" stroke-dasharray="3 7"/>
+          <g fill="none" stroke="#A4A0FF" stroke-opacity=".38" stroke-width="1">
+            <path d="M142 264C220 214 277 217 356 261S500 315 619 257"/>
+            <path d="M132 354C226 312 293 315 378 356S518 393 627 350"/>
+            <path d="M139 440C231 408 303 407 382 447S514 486 620 435"/>
+          </g>
+          <g fill="url(#goldenThreadParticle)" stroke="#F0D69B" stroke-opacity=".62">
+            <circle cx="177" cy="242" r="5"/><circle cx="246" cy="287" r="8"/><circle cx="327" cy="225" r="6"/>
+            <circle cx="418" cy="280" r="11"/><circle cx="512" cy="233" r="5"/><circle cx="583" cy="292" r="7"/>
+            <circle cx="151" cy="365" r="8"/><circle cx="227" cy="399" r="5"/><circle cx="311" cy="350" r="10"/>
+            <circle cx="390" cy="397" r="6"/><circle cx="480" cy="355" r="8"/><circle cx="567" cy="406" r="5"/>
+            <circle cx="185" cy="476" r="6"/><circle cx="278" cy="490" r="9"/><circle cx="368" cy="457" r="5"/>
+            <circle cx="463" cy="500" r="7"/><circle cx="551" cy="470" r="10"/><circle cx="615" cy="508" r="4"/>
+          </g>
+          <g fill="none" stroke="#D6B16C" stroke-opacity=".62" stroke-width="1.1" stroke-dasharray="3 7" marker-end="url(#gold-arrow)">
+            <path d="M182 257C206 272 220 278 239 284"/>
+            <path d="M420 297C446 312 458 326 474 345"/>
+            <path d="M280 507C309 496 337 484 360 463"/>
+          </g>
+          <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.1">
+            <text x="112" y="160">DISPERSED PHASE / AuNP</text>
+            <text x="648" y="160" text-anchor="end">AQUEOUS MEDIUM</text>
+            <text x="112" y="575">SCHEMATIC DISTRIBUTION</text>
+            <text x="648" y="575" text-anchor="end">NOT A MEASURED SIZE PROFILE</text>
+          </g>
+          <g fill="none" stroke="#D6B16C" stroke-width="1.2">
+            <path d="M112 624H648"/>
+            <path d="M112 617V631M648 617V631"/>
+          </g>
         </g>
-        <g class="golden-root-system" fill="none" stroke="#C7FF72" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M320 118C309 226 325 275 319 364S265 519 207 704" stroke-width="4"/>
-          <path d="M319 365C380 420 423 492 460 682" stroke-width="2.8"/>
-          <path d="M313 425C246 481 167 527 70 578" stroke-width="2.4"/>
-          <path d="M326 462C400 480 474 514 568 541" stroke-width="1.8"/>
-          <path d="M270 514C254 571 248 630 255 724" stroke-width="1.5"/>
-          <path d="M408 490C420 548 417 615 392 703" stroke-width="1.5"/>
-          <path d="M207 704L150 737M207 704L225 746M460 682L515 722M460 682L440 744M70 578L25 590M70 578L59 628M568 541L612 516M568 541L595 592" stroke-width="1.2"/>
-        </g>
-        <g class="golden-thread-guides" fill="none" stroke="#E7E1D4" stroke-opacity=".2">
-          <ellipse cx="320" cy="380" rx="286" ry="112" transform="rotate(-28 320 380)"/>
-          <ellipse cx="320" cy="380" rx="286" ry="112" transform="rotate(42 320 380)"/>
+
+        <!-- STATE 03 / root-cell interface and distinct possible material fates. -->
+        <g class="golden-root-system" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="94" y="118" width="572" height="506" rx="3" fill="url(#mediumFill)" stroke="#A4A0FF" stroke-opacity=".42" stroke-width="1.4"/>
+          <path d="M248 150C214 209 211 272 228 341C244 407 242 482 220 566" stroke="#C7FF72" stroke-opacity=".6" stroke-width="26"/>
+          <path d="M248 150C214 209 211 272 228 341C244 407 242 482 220 566" stroke="#A9BC86" stroke-opacity=".75" stroke-width="1.6"/>
+          <path d="M281 150C248 209 245 272 262 341C278 407 276 482 254 566" stroke="#E7E1D4" stroke-opacity=".75" stroke-width="9"/>
+          <path d="M298 150C265 209 262 272 279 341C295 407 293 482 271 566" stroke="#A4A0FF" stroke-opacity=".78" stroke-width="2.3"/>
+          <path d="M305 150C272 209 269 272 286 341C302 407 300 482 278 566" stroke="#A4A0FF" stroke-opacity=".35" stroke-width="1"/>
+          <path d="M322 150C289 209 286 272 303 341C319 407 317 482 295 566" stroke="#E7E1D4" stroke-opacity=".2" stroke-width="1"/>
+          <path d="M305 150C289 204 294 269 311 341C328 410 324 480 303 566" stroke="#E7E1D4" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="2 7"/>
+          <path d="M340 150C307 209 304 272 321 341C337 407 335 482 313 566" stroke="#E7E1D4" stroke-opacity=".12" stroke-width="1"/>
+          <path d="M350 150C317 209 314 272 331 341C347 407 345 482 323 566" stroke="#E7E1D4" stroke-opacity=".12" stroke-width="1"/>
+          <g stroke="#D6B16C" stroke-width="1.1" stroke-dasharray="3 6" marker-end="url(#gold-arrow)">
+            <path d="M143 255C177 253 197 263 215 281"/>
+            <path d="M144 412C184 409 205 423 224 444"/>
+          </g>
+          <g fill="#D6B16C" stroke="#F0D69B" stroke-width="1.1">
+            <circle cx="185" cy="211" r="9"/><circle cx="207" cy="320" r="7"/><circle cx="198" cy="472" r="8"/>
+          </g>
+          <g fill="#D6B16C" stroke="#F0D69B" stroke-width="1">
+            <circle cx="345" cy="290" r="5"/><circle cx="380" cy="385" r="5"/>
+          </g>
+          <g fill="#D6B16C" font-family="IBM Plex Mono,monospace" font-size="11">
+            <text x="137" y="184">AuNP</text>
+            <text x="364" y="278">Au⁺ / ion</text>
+          </g>
+          <g stroke="#C7FF72" stroke-width="1.2" stroke-dasharray="3 5" marker-end="url(#lime-arrow)">
+            <path d="M216 535C261 526 290 504 329 477"/>
+          </g>
+          <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">
+            <text x="112" y="144">RHIZOSPHERE / EXTERNAL MEDIUM</text>
+            <text x="376" y="183">MUCILAGE</text>
+            <text x="376" y="224">CELL WALL</text>
+            <text x="376" y="261">PLASMA MEMBRANE</text>
+            <text x="376" y="343">CYTOPLASM</text>
+            <text x="112" y="590">ROOT-CELL INTERFACE / SCHEMATIC</text>
+          </g>
+          <g stroke="#9BA39E" stroke-width="1" stroke-opacity=".6">
+            <path d="M280 179H358"/><path d="M291 219H358"/><path d="M299 256H358"/><path d="M313 339H358"/>
+          </g>
+          <g fill="#C7FF72" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing=".8">
+            <text x="392" y="460">SURFACE ASSOCIATION</text>
+            <text x="392" y="479">PARTICLE TRANSPORT?</text>
+            <text x="392" y="498">IONIC UPTAKE?</text>
+          </g>
+          <g fill="#9BA39E" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing=".5">
+            <text x="392" y="520">SEPARATE FATES / REQUIRE SEPARATE EVIDENCE</text>
+            <text x="392" y="537">CONCEPTUAL PATHS · NOT OBSERVED DATA</text>
+          </g>
+          <path d="M376 444H645" stroke="#E7E1D4" stroke-opacity=".26" stroke-width="1"/>
         </g>
       </svg>
       <span class="research-orbit-label">Au / 79</span>
