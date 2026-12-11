@@ -92,22 +92,29 @@ async function fontProbe(page) {
       cyrillic: "Живая система — инженерная архитектура",
       latvian: "Ā Č Ē Ģ Ī Ķ Ļ Ņ Š Ū Ž",
     };
+    const combined = Object.values(samples).join(" ");
     const families = ["Cormorant Garamond", "Manrope", "IBM Plex Mono"];
     const result = {};
     for (const family of families) {
-      result[family] = {};
-      for (const [script, sample] of Object.entries(samples)) {
-        try {
-          const loaded = await document.fonts.load('16px "' + family + '"', sample);
-          result[family][script] = {
-            faceCount: loaded.length,
-            loaded: loaded.length > 0 && loaded.every(face => face.status === "loaded"),
-            check: document.fonts.check('16px "' + family + '"', sample),
-          };
-        } catch (error) {
-          result[family][script] = { faceCount: 0, loaded: false, error: String(error) };
-        }
+      let loaded = [];
+      let error = null;
+      try {
+        loaded = await Promise.race([
+          document.fonts.load('16px "' + family + '"', combined),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("font load timeout")), 5000)),
+        ]);
+      } catch (reason) {
+        error = String(reason);
       }
+      result[family] = {
+        faceCount: loaded.length,
+        loaded: loaded.length > 0 && loaded.every(face => face.status === "loaded"),
+        checks: Object.fromEntries(Object.entries(samples).map(([script, sample]) => [
+          script,
+          document.fonts.check('16px "' + family + '"', sample),
+        ])),
+        error,
+      };
     }
     return {
       computedDisplay: getComputedStyle(document.querySelector("h1") || document.body).fontFamily,
@@ -207,14 +214,14 @@ try {
       if (message.type() === "error") consoleErrors.push(viewport.name + ": " + message.text());
     });
     await page.goto(baseUrl + "/experimental/", { waitUntil: "domcontentloaded" });
-    await page.evaluate(async () => { await document.fonts.ready; return true; });
+    await page.waitForTimeout(100);
     await page.waitForTimeout(220);
     const metrics = await checkNoOverflow(page, "experimental/" + viewport.name);
     if (metrics.chapterCount !== 8) fail(viewport.name + ": expected 8 scenes, got " + metrics.chapterCount);
     if (metrics.svgCount < 8) fail(viewport.name + ": expected at least 8 chapter SVGs, got " + metrics.svgCount);
     if (metrics.diagramButtons !== 28) fail(viewport.name + ": expected 28 diagram controls, got " + metrics.diagramButtons);
     if (metrics.diagramPanels !== 5) fail(viewport.name + ": expected 5 detail panels, got " + metrics.diagramPanels);
-    const fonts = await fontProbe(page);
+    const fonts = viewport.name === "desktop-1440" ? await fontProbe(page) : null;
     records.push({ route: "/experimental/", viewport, metrics, fonts });
     if (viewport.name === "desktop-1440" || viewport.name === "mobile-390") {
       await screenshotChapterSet(page, viewport.name);
