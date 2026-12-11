@@ -1,6 +1,6 @@
 # GOLDEN GREENS CROP® — BIO-DIGITAL / A Living Systems Architecture
 
-**Art direction:** PROPOSED / RC1 DRAFT
+**Art direction:** REFINED TARGET / NOT YET IMPLEMENTED
 **Concept:** BIO-DIGITAL SYSTEMS / BIOMIMETIC SYSTEMS ENGINEERING / BIO-DIGITAL ORGANIC FUTURISM
 **Date:** December 2026
 **Route:** /experimental/
@@ -17,7 +17,9 @@
 
 > Nature is not a motif. It is a system of systems. Engineering translates its principles into purposeful technology.
 
-This is an authored digital artwork, not a conventional AgTech landing page. It presents nature as interconnected systems of matter, energy, information, boundaries, feedback and adaptation. Biological structures are scientifically decomposed, abstracted into functions and relationships, and translated into engineering concepts. The exhibition moves through natural systems, scientific decomposition, system abstraction, engineering translation, technological implementation and applied systems.
+This is an authored digital artwork, not a conventional AgTech landing page. Its visual narrative is SEED TO COSMOS: an ordered biological potential opens through physical and biochemical interactions, matter organises, biological forms emerge, organisms exchange with their environment, and natural principles are translated into engineering systems. The exhibition moves across scales without claiming that biological, ecological, engineered and cosmic structures are physically equivalent.
+
+The refined art direction is MORPHOGENETIC NATURALISM × WILD SYSTEMS MINIMALISM. Organic forms must be grounded in recognisable anatomy or an identified physical / biochemical mechanism. Hand-drawn field marks, irregular contours and working annotations are combined with engineering notation, proportion, line hierarchy and purposeful negative space. See `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md` for the whole-site visual contract.
 
 The canonical design authority is `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`. The previous Scientific Editorial / Organic Constructivism label describes supporting layout and composition techniques only; it is not the overarching target identity.
 
@@ -105,3 +107,12 @@ The colloidal-gold narrative is integrated into chapter 06 — RESEARCH of this 
 - Scene-by-scene visual gap audit against Bio-Digital Organic Futurism, Reference Benchmark and new ORIGIN quality approval.
 
 Do not describe these as implemented until verified.
+
+
+## Refined visual target — SEED TO COSMOS
+
+The eight scenes remain one exhibition, but their art direction is being reconsidered against the refined site-wide narrative. ORIGIN starts from a seed / embryo study rather than a generic abstract matrix. Later scenes reveal physical fields, biochemical organisation, cell and tissue morphology, organism–environment exchanges, engineering translation, information / feedback and research evidence.
+
+Visual layers are semantic: spatial field, physical field, matter / chemistry, biological morphology, ecological network, engineering notation and information / control. Use only the layers that support the scene. The golden ratio is a selective compositional guide, not a universal natural law.
+
+**Current status:** the refined target is documented; existing artwork has not yet been reworked or visually accepted against it.
