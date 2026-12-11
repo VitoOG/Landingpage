@@ -62,6 +62,21 @@ class MultilingualPageParityTests(unittest.TestCase):
                 self.assertIn("IBM+Plex+Mono", html)
                 self.assertNotIn("Bad+Script", html)
 
+
+    def test_shared_typography_is_loaded_on_all_localized_catalogues(self):
+        catalogue_pages = (
+            "services/index.html",
+            "ru/services/index.html",
+            "es/services/index.html",
+            "fr/services/index.html",
+        )
+        for route in catalogue_pages:
+            html = (ROOT / route).read_text(encoding="utf-8")
+            with self.subTest(route=route):
+                self.assertIn("Cormorant+Garamond", html)
+                self.assertIn("Manrope", html)
+                self.assertIn("IBM+Plex+Mono", html)
+
     def test_spatial_configurator_links_to_the_matching_locale(self):
         expected_urls = {
             "index.html": "https://vitoog.github.io/golden-greens-spatial-system/",
