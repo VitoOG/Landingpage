@@ -1,6 +1,6 @@
 # GOLDEN GREENS CROP® — BIO-DIGITAL / A Living Systems Architecture
 
-**Art direction:** APPROVED
+**Art direction:** PROPOSED / RC1 DRAFT
 **Concept:** BIO-DIGITAL RC1 — scientific editorial / organic constructivism
 **Date:** December 2026
 **Route:** /experimental/
@@ -41,8 +41,9 @@ The scenes deliberately alternate in composition and tonal treatment. They are n
 
 ## Living Matrix
 
-- Custom WebGL fragment shader with a ray-marched organic sculpture.
-- Form and palette shift according to active exhibition scene.
+- Existing custom WebGL fragment shader and ray marcher retained; no rendering engine migration.
+- Chapter-specific SDF forms now distinguish origin, philosophy, biology, engineering, intelligence, integration, research and contact.
+- Scene-specific material palette remains keyed to the active exhibition scene.
 - Pointer input influences the visual field.
 - Scroll-driven active-scene state and progress indicator.
 - Motion pause control and prefers-reduced-motion support.
@@ -59,6 +60,9 @@ This is a custom WebGL proof of concept, not a Three.js scene.
 - Computational neural field illustration.
 - Physical-to-digital integration river.
 - Colloidal gold and root interface artwork.
+- Origin matrix, philosophy structural linework and contact emblem.
+- Dedicated static Living Matrix poster SVG used when WebGL is unavailable.
+- Five interactive diagram sets: root interface, CPS architecture, AI authority, integration flow and research atlas.
 
 These illustrations are conceptual visualizations, not measured datasets or photographs of deployed systems.
 
@@ -82,10 +86,8 @@ The colloidal-gold concept is a research hypothesis, not a validated plant-based
 
 - True 3D CAD and digital-twin model viewers.
 - Real sensor telemetry or live data; diagrams are reference architecture, not live system state.
-- Browser screenshot QA across representative desktop and mobile devices.
+- Browser screenshot QA across representative desktop and mobile devices (a Playwright workflow has been added; results are pending).
 - Cross-device GPU profiling and measured Core Web Vitals.
 - Manual WCAG 2.2 AA verification with keyboard and assistive technology.
-
-Do not describe these as implemented until verified.
 
 Do not describe these as implemented until verified.
