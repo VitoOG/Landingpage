@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOME_PAGES = ("index.html", "ru/index.html", "es/index.html", "fr/index.html")
 EXPECTED_SECTIONS = [
-    "top", "profile", "scope", "services", "method", "work", "principles", "contact"
+    "top", "profile", "scope", "services", "method", "work", "bio-digital", "principles", "contact"
 ]
 
 
@@ -30,6 +30,23 @@ class MultilingualPageParityTests(unittest.TestCase):
                 self.assertEqual(principles_html.count("<h3>"), 6)
                 self.assertIn('id="profile"', html)
                 self.assertIn('id="principles"', html)
+
+
+    def test_bio_digital_bridge_is_localized_and_preserves_primary_cta(self):
+        expected = {
+            "index.html": ("experimental/", "ENTER BIO-DIGITAL", "#contact"),
+            "ru/index.html": ("../experimental/", "ОТКРЫТЬ BIO-DIGITAL", "#contact"),
+            "es/index.html": ("../experimental/", "ENTRAR EN BIO-DIGITAL", "#work"),
+            "fr/index.html": ("../experimental/", "ENTRER DANS BIO-DIGITAL", "#work"),
+        }
+        for route, (href, label, primary_href) in expected.items():
+            html = (ROOT / route).read_text(encoding="utf-8")
+            with self.subTest(route=route):
+                self.assertEqual(html.count('id="bio-digital"'), 1)
+                self.assertIn(f'href="{href}"><span>{label}</span>', html)
+                self.assertIn('class="bio-bridge-art"', html)
+                self.assertIn('class="button button-primary" href="' + primary_href + '"', html)
+                self.assertIn('id="contact"', html)
 
     def test_spatial_configurator_links_to_the_matching_locale(self):
         expected_urls = {
