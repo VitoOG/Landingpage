@@ -7,8 +7,10 @@
  const progressBar=document.getElementById("scroll-progress-bar");
  const sceneLabel=document.getElementById("world-scene");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null;
- let uniforms={},startTime=performance.now(),lastPointer=[.5,.5];
+ let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null,contextLost=false;
+ let uniforms={},startTime=performance.now(),lastPointer=[.5,.5],lastFrameTime=0;
+ const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+ const fallback=document.getElementById("world-fallback");
  const sceneNames=["ORIGIN","PHILOSOPHY","BIOLOGY","ENGINEERING","INTELLIGENCE","INTEGRATION","RESEARCH","CONTACT"];
  function setLanguage(next){
   language=next;root.lang=next;root.dataset.language=next;
@@ -20,6 +22,7 @@
   });
   languageButton.textContent=next==="en"?"RU":"EN";
   languageButton.setAttribute("aria-label",next==="en"?"Switch language to Russian":"Переключить язык на английский");
+  document.dispatchEvent(new CustomEvent("bio:language",{detail:{language:next}}));
  }
  languageButton.addEventListener("click",()=>setLanguage(language==="en"?"ru":"en"));
 
@@ -114,6 +117,7 @@
   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const error=gl.getShaderInfoLog(shader)||"Unknown GLSL compile error";gl.deleteShader(shader);throw new Error(error);}
   return shader;
  }
+ function setFallback(active){body.classList.toggle("webgl-fallback-active",active);if(fallback)fallback.setAttribute("aria-hidden",String(!active));}
  function initWebGL(){
   try{
    gl=canvas.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power",depth:false,stencil:false});
@@ -129,21 +133,26 @@
   }catch(error){console.warn("Living Matrix WebGL unavailable:",error);gl=null;return false;}
  }
  function resize(){
-  const quality=window.innerWidth<700?.64:.76;const dpr=Math.min(window.devicePixelRatio||1,1.3)*quality,w=Math.max(1,Math.floor(window.innerWidth*dpr)),h=Math.max(1,Math.floor(window.innerHeight*dpr));
+  const quality=window.innerWidth<700?.56:.72;const dpr=Math.min(window.devicePixelRatio||1,1.25)*quality,w=Math.max(1,Math.floor(window.innerWidth*dpr)),h=Math.max(1,Math.floor(window.innerHeight*dpr));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-  if(gl){gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniforms.uResolution,w,h);gl.uniform1f(uniforms.uMobile,window.innerWidth<700?1:0);}
+  if(gl&&!contextLost){gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniforms.uResolution,w,h);gl.uniform1f(uniforms.uMobile,window.innerWidth<700?1:0);}
  }
  function draw(now){
-  if(!gl||!program)return;
+  if(!gl||!program||contextLost)return;
+  const frameInterval=1000/(window.innerWidth<700?30:45);
+  if(now-lastFrameTime<frameInterval){raf=requestAnimationFrame(draw);return;}
+  lastFrameTime=now;
   gl.useProgram(program);gl.uniform1f(uniforms.uTime,(now-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);
   gl.uniform1f(uniforms.uMotion,paused||reduced||document.hidden?0:1);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  if(!paused&&!reduced&&!document.hidden)raf=requestAnimationFrame(draw);
+  if(!paused&&!reduced&&!document.hidden&&!contextLost)raf=requestAnimationFrame(draw);
  }
- function renderStatic(){if(!gl)return;gl.useProgram(program);gl.uniform1f(uniforms.uTime,(performance.now()-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);gl.uniform1f(uniforms.uMotion,0);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
- function start(){if(!gl||paused||reduced)return;if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}
+ function renderStatic(){if(!gl||!program||contextLost)return;gl.useProgram(program);gl.uniform1f(uniforms.uTime,(performance.now()-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);gl.uniform1f(uniforms.uMotion,0);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+ function start(){if(!gl||paused||reduced||contextLost||document.hidden)return;if(raf)cancelAnimationFrame(raf);lastFrameTime=0;raf=requestAnimationFrame(draw);}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}renderStatic();}
- const webglReady=initWebGL();if(!webglReady)canvas.style.display="none";
+ canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();contextLost=true;if(raf){cancelAnimationFrame(raf);raf=0;}gl=null;program=null;setFallback(true);});
+ canvas.addEventListener("webglcontextrestored",()=>{contextLost=false;if(initWebGL()){resize();setFallback(false);if(paused||reduced)renderStatic();else start();}else setFallback(true);});
+ const webglReady=initWebGL();if(!webglReady){canvas.style.display="none";setFallback(true);}else{setFallback(false);}
  function activateScene(scene){
   activeScene=Number(scene)||0;sceneLabel.textContent=String(activeScene).padStart(2,"0")+" / "+sceneNames[activeScene];
   const targetId=document.querySelector('[data-scene="'+activeScene+'"]')?.id;
@@ -156,7 +165,7 @@
  document.querySelectorAll(".chapter-heading,.origin-content,.origin-art-caption,.origin-side-note,.philosophy-stage,.principle-strip,.biology-copy,.root-art,.biology-foot,.engineering-head,.blueprint,.engineering-foot,.intelligence-copy,.neural-art,.authority-line,.integration-title,.integration-river,.integration-footer,.research-art,.research-copy,.research-bottom,.contact-composition,.final-equation").forEach(el=>{el.setAttribute("data-reveal","");revealObserver.observe(el);});
  function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=((max>0?window.scrollY/max:0)*100).toFixed(2)+"%";}
  window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
- window.addEventListener("pointermove",e=>{lastPointer=[e.clientX/window.innerWidth,1-e.clientY/window.innerHeight];});
+ if(finePointer)window.addEventListener("pointermove",e=>{lastPointer=[e.clientX/window.innerWidth,1-e.clientY/window.innerHeight];});
  window.addEventListener("resize",()=>{resize();if(gl&&(paused||reduced))renderStatic();});
  motionButton.addEventListener("click",()=>{paused=!paused;body.classList.toggle("motion-paused",paused);motionButton.textContent=paused?"▶":"Ⅱ";motionButton.setAttribute("aria-pressed",String(paused));motionButton.setAttribute("aria-label",paused?"Resume motion":"Pause motion");if(paused)stop();else start();});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(!paused&&!reduced)start();else renderStatic();});
