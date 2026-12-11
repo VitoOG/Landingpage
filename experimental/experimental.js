@@ -29,6 +29,12 @@
   document.querySelectorAll("[data-html-en][data-html-ru]").forEach(el=>{
    const value=el.getAttribute("data-html-"+next);if(value!==null)el.innerHTML=value;
   });
+  document.querySelectorAll("img[data-en-src][data-ru-src]").forEach(img=>{
+   const src=img.getAttribute("data-"+next+"-src");
+   const alt=img.getAttribute("data-"+next+"-alt");
+   if(src)img.setAttribute("src",src);
+   if(alt!==null)img.setAttribute("alt",alt);
+  });
   languageButton.textContent=next==="en"?"RU":"EN";
   languageButton.setAttribute("aria-label",next==="en"?"RU — Switch language to Russian":"EN — Переключить язык на английский");
   document.dispatchEvent(new CustomEvent("bio:language",{detail:{language:next}}));
