@@ -1,0 +1,47 @@
+# BIO-DIGITAL RC1 — VISUAL REVIEW & DESIGN GATE REGISTER
+
+**Date:** 2026-12-11
+**Branch:** feat/biodigital-rc1-art-direction
+**Pull request:** #36 — DRAFT
+**Pre-integration browser audit:** 48788036227
+**Status:** REVIEW RECORD UPDATED FOR SINGLE-EXPERIENCE CONSOLIDATION
+
+## 1. Single experience decision
+
+The intended user-facing exhibition is one route: /experimental/. The former /experimental/concept-03/ route is retained only as a noindex compatibility redirect to /experimental/#research. The Golden Thread material narrative is part of chapter 06 — RESEARCH; it is not a parallel exhibition or design option.
+
+## 2. Unified Research chapter contract
+
+- A visual material progression: colloidal-gold droplet -> dispersed particles -> branching root interface.
+- Three selectable stage states with keyboard-operable buttons.
+- Three scientifically distinct material fates: surface association, intact-particle uptake/transport, and ionic uptake followed by in-plant nanoparticle formation.
+- Four selected references: Zhu et al. (2012), Taylor et al. (2014), Zhai et al. (2014), Malejko et al. (2021).
+- Explicit statement that this is a research question, not a validated plant-based recovery process.
+- All important meaning is available as semantic text; the artwork is labelled conceptual, not experimental data.
+
+## 3. Existing browser evidence — PRE-INTEGRATION
+
+The pre-integration Chromium audit run 48788036227 captured the previous RC1 branch. It is evidence for the implementation before the Golden Thread consolidation only; it is not acceptance evidence for the new consolidated scene.
+
+That audit covered the seven requested viewports, the four localized homepages, console/runtime checks, WebGL lifecycle, font loading and axe checks. It reported no axe violations, with incomplete checks still requiring manual review. Its screenshots must not be presented as screenshots of the consolidated Research chapter.
+
+## 4. Required new gates
+
+| Gate | State | Evidence required |
+|---|---|---|
+| Reference Benchmark | NOT RUN | 2–3 professional references for the intended Origin/Research visual language, with observed techniques and adaptation notes |
+| ORIGIN quality benchmark | HISTORICAL DEVIATION | RC1 implemented all scenes before a separate Origin-first approval; next major visual iteration must run this gate explicitly |
+| Research visual review | PENDING | New browser screenshots at desktop/mobile and written critique of drop, particle, root transitions, hierarchy and text |
+| Design regression | PENDING | Same-browser baseline/candidate comparison at matching route, viewport, scroll position and scale |
+| Keyboard/touch/assistive tech | PENDING | Manual control, focus order, touch and screen-reader review |
+| WCAG 2.2 AA | NOT CERTIFIED | Automated checks plus manual contrast, reflow and assistive-technology evidence |
+| Core Web Vitals / GPU | NOT MEASURED | Representative device measurements and field data where available |
+| Live Pages verification | PENDING | Post-merge deployment and route visual check |
+
+## 5. Release decision
+
+Keep PR #36 in DRAFT until the updated browser audit, Visual Review, Design Regression and required manual checks have been reviewed. Do not claim WCAG 2.2 AA conformance or field Core Web Vitals from source/CI checks alone. Keep /experimental/ noindex,follow.
+
+**RC1 source implementation:** review candidate.
+**Single-experience consolidation:** implemented in this PR only after the new commit and CI are verified.
+**Release:** NOT APPROVED / NOT MERGED.
