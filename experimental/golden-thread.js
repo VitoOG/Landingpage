@@ -3,7 +3,7 @@
   const art = document.querySelector(".golden-thread-art");
   if (!art) return;
   const stageButtons = Array.from(document.querySelectorAll("button[data-golden-stage]"));
-  const fateButtons = Array.from(document.querySelectorAll("[data-golden-fate]"));
+  const fateButtons = Array.from(document.querySelectorAll("button[data-golden-fate]"));
   const fateDetail = document.getElementById("research-fate-detail");
   const stageCaption = document.getElementById("golden-stage-caption");
   const fateCopy = {
