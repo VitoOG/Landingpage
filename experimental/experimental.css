@@ -662,3 +662,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
 @media(prefers-reduced-motion:reduce){
   .neural-art svg,.integration-river svg,.contact-emblem img{transition:none!important;animation:none!important}
 }
+
+
+/* Static fallback shares the same authored seed anatomy as ORIGIN. */
+.world-fallback img{
+  display:block;
+  width:min(92vw,1040px);
+  height:min(94vh,1080px);
+  object-fit:contain;
+  opacity:.22;
+  filter:grayscale(.25);
+}
+@media(max-width:620px){
+  .world-fallback img{width:125vw;height:76vh;opacity:.16}
+}
