@@ -263,9 +263,10 @@ main{position:relative;z-index:2}
 .diagram-detail>span{padding-top:4px;font:7px var(--mono);letter-spacing:.13em;opacity:.56}
 .diagram-detail h3{margin:0;font:500 clamp(20px,2.1vw,30px)/1 var(--display)}
 .diagram-detail p{max-width:620px;margin:0;color:currentColor;font:11px/1.72 var(--sans);opacity:.74}
-.bio-hotspots{position:absolute;z-index:4;left:8%;right:8%;bottom:10%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bio-hotspots{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 0}
 .bio-hotspots button,.architecture-path button,.authority-chain button,.integration-stage-list button,.atlas-entries button{display:grid;gap:5px;min-width:0;padding:10px 12px;border:0;border-bottom:1px solid currentColor;background:rgba(17,22,25,.68);color:var(--mineral);text-align:left;cursor:pointer;transition:color var(--bio-duration-fast),border-color var(--bio-duration-fast),background var(--bio-duration-fast)}
 .bio-hotspots button{min-width:112px}
+.bio-hotspots button,.architecture-path button,.authority-chain button,.integration-stage-list button,.atlas-entries button{min-height:44px}
 .bio-hotspots button span,.architecture-path button span,.authority-chain button span,.integration-stage-list button span,.atlas-entries .atlas-no{font:7px var(--mono);color:var(--lime)}
 .bio-hotspots button b,.architecture-path button b,.authority-chain button b,.integration-stage-list button b,.atlas-entries button b{font:500 10px var(--sans)}
 .bio-hotspots button:hover,.bio-hotspots button[aria-pressed="true"],.bio-hotspots button:focus-visible,
