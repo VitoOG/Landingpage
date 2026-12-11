@@ -39,11 +39,26 @@ The target visual audit must check whether the actual eight scenes communicate:
 - Explicit statement that this is a research question, not a validated plant-based recovery process.
 - All important meaning is available as semantic text; the artwork is labelled conceptual, not experimental data.
 
-## 4. Existing browser evidence — PRE-INTEGRATION
+## 4. Browser evidence — IMPLEMENTATION BASELINE
 
-The pre-integration Chromium audit run 48788036227 captured the previous RC1 branch. It is evidence for the implementation before the Golden Thread consolidation only; it is not acceptance evidence for the new consolidated scene.
+**Latest completed full browser audit:** run 48794889161, artifact `biodigital-rc1-browser-audit`, application commit `f44235c808aab0c0523d9e8a1d860683fd4132af`.
 
-That audit covered the seven requested viewports, the four localized homepages, console/runtime checks, WebGL lifecycle, font loading and axe checks. It reported no axe violations, with incomplete checks still requiring manual review. Its screenshots must not be presented as screenshots of the consolidated Research chapter.
+The audit completed **PASS**:
+- 24 screenshots: eight scenes at desktop 1440 and mobile 390, plus the four localized home pages at desktop/mobile.
+- Seven exhibition viewport configurations were exercised by the browser workflow.
+- Zero uncaught page errors, zero console errors and zero automated audit failures.
+- axe: zero violations on the exhibition and all four home routes. Three exhibition checks and two checks per home page remained `incomplete`; these require manual judgement and are not automated passes.
+- WebGL context-loss handling and restoration both passed in the Chromium SwiftShader test environment.
+- Cormorant Garamond, Manrope and IBM Plex Mono loaded; browser font checks passed for Latin, Cyrillic and Latvian sample strings.
+- The extended Golden Thread interaction checks passed: stage selection, fate selection, Russian detail update, keyboard activation and 44×44 CSS-pixel minimum touch target checks.
+
+This run verifies the consolidated implementation and its tested interactions. It does **not** verify the new Bio-Digital Organic Futurism art-direction target, because that target was formally adopted after the audited application commit. The current code still requires a scene-by-scene visual gap review against the new design brief.
+
+**Current governance / source regression:** run 48796160576 — PASS after adoption of the canonical design brief and governance test.
+
+**Current browser audit:** run 48796160593 — launched for the updated PR head; its final status must be read from GitHub Actions before release review.
+
+The browser artifact is an implementation baseline, not a declaration of visual acceptance for the newly adopted art direction.
 
 ## 5. Required new gates
 
