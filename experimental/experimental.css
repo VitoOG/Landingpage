@@ -471,3 +471,256 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
     padding-bottom:11px;
   }
 }
+
+
+/* SEED TO COSMOS — mechanism-first visual refinement. */
+.world{
+  background:
+    radial-gradient(ellipse at 68% 42%,rgba(199,255,114,.035),transparent 40%),
+    radial-gradient(ellipse at 76% 74%,rgba(164,160,255,.025),transparent 38%),
+    #111619;
+}
+.world-grain{opacity:.065}
+#world-canvas{opacity:.18;mix-blend-mode:screen}
+.origin-artwork{
+  right:1vw;
+  top:7%;
+  width:min(57vw,850px);
+  height:87%;
+  opacity:.98;
+}
+.origin-artwork img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  overflow:visible;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.24));
+}
+.origin-artwork figcaption{
+  right:7%;
+  bottom:2%;
+  color:rgba(231,225,212,.52);
+  font-size:7px;
+  letter-spacing:.14em;
+}
+.origin:after{
+  width:62%;
+  background:linear-gradient(90deg,transparent 0%,rgba(17,22,25,.12) 48%,rgba(17,22,25,.52) 100%);
+}
+.origin-content{width:min(720px,66vw)}
+.origin-side-note{color:rgba(231,225,212,.48)}
+.philosophy-visual{
+  width:min(46vw,680px);
+  opacity:.88;
+}
+.philosophy-visual svg{overflow:visible}
+.philosophy-visual figcaption{
+  color:rgba(21,26,25,.56);
+  font-size:7px;
+}
+.root-art .root-interface-image{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:680px;
+  object-fit:contain;
+  overflow:visible;
+  filter:drop-shadow(0 14px 28px rgba(0,0,0,.18));
+}
+.root-art figcaption{
+  margin-top:8px;
+  line-height:1.55;
+}
+@media(max-width:1100px){
+  .origin-artwork{right:-5vw;width:62vw;opacity:.84}
+  .origin-content{width:min(720px,70vw)}
+}
+@media(max-width:860px){
+  .origin-artwork{right:-8vw;top:14%;width:73vw;height:70%;opacity:.64}
+  .origin-content{width:min(720px,78vw)}
+  .philosophy-visual{width:min(100%,620px)}
+}
+@media(max-width:620px){
+  .origin-artwork{right:-23vw;top:10%;width:108vw;height:58%;opacity:.46}
+  .origin:after{
+    width:100%;
+    background:linear-gradient(180deg,rgba(17,22,25,.04),rgba(17,22,25,.38) 46%,rgba(17,22,25,.95) 100%);
+  }
+  .origin-content{width:min(100%,620px);margin-top:13vh}
+  .origin-artwork figcaption{right:12%;bottom:1%;font-size:6px}
+  .root-art figcaption{flex-wrap:wrap;font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  #world-canvas{opacity:.1}
+}
+
+
+/* SEED TO COSMOS — functional diagrams, coupled flows and return-to-origin. */
+.translation-ribbon{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 16px;
+  margin-top:28px;
+  padding:13px 0 15px;
+  border-top:1px solid rgba(21,26,25,.22);
+  border-bottom:1px solid rgba(21,26,25,.22);
+  color:rgba(21,26,25,.72);
+  font:8px/1.5 var(--mono);
+  letter-spacing:.11em;
+}
+.translation-ribbon span:first-child{color:#607448}
+.translation-ribbon span:last-child{color:#6b6d9d}
+.translation-ribbon i{font-style:normal;color:rgba(21,26,25,.38)}
+.neural-art{
+  padding:16px 0 10px;
+  border-top:1px solid rgba(164,160,255,.22);
+  border-bottom:1px solid rgba(164,160,255,.18);
+  background:linear-gradient(135deg,rgba(164,160,255,.025),transparent 58%);
+}
+.neural-art svg{max-height:560px;filter:none}
+.neural-art figcaption{
+  gap:8px 18px;
+  flex-wrap:wrap;
+  padding:9px 5px 0;
+  border-top:1px solid rgba(231,225,212,.13);
+  line-height:1.55;
+}
+.integration-river{
+  margin-top:5vh;
+  padding:18px 0 58px;
+  border-block:1px solid rgba(231,225,212,.15);
+  background:linear-gradient(180deg,rgba(231,225,212,.018),transparent);
+}
+.integration-river svg{
+  max-height:430px;
+  overflow:visible;
+}
+.integration-river .river-ai{
+  max-width:min(100%,760px);
+  bottom:7px;
+  justify-content:center;
+  white-space:normal;
+}
+.integration-river .river-ai span{
+  flex:0 0 auto;
+}
+.integration-river .river-ai i{
+  flex:0 1 36px;
+}
+.integration-river .river-ai small{
+  line-height:1.55;
+}
+.contact-emblem{
+  right:4vw;
+  top:5vh;
+  width:min(48vw,680px);
+  opacity:.17;
+  mix-blend-mode:screen;
+}
+.contact-emblem img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:75vh;
+  object-fit:contain;
+  filter:grayscale(.45) drop-shadow(0 20px 34px rgba(0,0,0,.2));
+}
+.final-equation{
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  gap:12px 20px;
+  letter-spacing:.15em;
+}
+.final-equation span:first-child{color:#687c46}
+.final-equation span:last-child{color:#687c46}
+@media(max-width:860px){
+  .translation-ribbon{gap:7px 10px;font-size:7px}
+  .integration-river .river-ai{left:0;right:0;transform:none;padding-inline:8px}
+  .integration-river .river-ai small{max-width:70%}
+  .contact-emblem{right:-8vw;top:8vh;width:66vw;opacity:.11}
+}
+@media(max-width:620px){
+  .translation-ribbon{gap:6px 8px;line-height:1.4}
+  .translation-ribbon span{font-size:7px}
+  .integration-river{padding:10px 0 86px}
+  .integration-river svg{min-width:680px;width:150%;max-width:none;transform:translateX(-16%)}
+  .integration-river .river-ai{
+    bottom:8px;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+  .integration-river .river-ai small{
+    flex:1 1 100%;
+    max-width:100%;
+    text-align:center;
+  }
+  .contact-emblem{right:-30vw;top:18vh;width:100vw;opacity:.085}
+  .final-equation{gap:8px 10px;font-size:7px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .neural-art svg,.integration-river svg,.contact-emblem img{transition:none!important;animation:none!important}
+}
+
+
+/* Static fallback shares the same authored seed anatomy as ORIGIN. */
+.world-fallback img{
+  display:block;
+  width:min(92vw,1040px);
+  height:min(94vh,1080px);
+  object-fit:contain;
+  opacity:.22;
+  filter:grayscale(.25);
+}
+@media(max-width:620px){
+  .world-fallback img{width:125vw;height:76vh;opacity:.16}
+}
+
+/* Prevent the dense three-lane diagram from expanding the mobile viewport. */
+@media(max-width:620px){
+  .integration-river{overflow:hidden}
+  .integration-river svg{
+    width:190%;
+    min-width:650px;
+    max-width:none;
+    transform:translateX(-23%);
+  }
+}
+
+
+/* The final scale transition: large-scale structure behind the return-to-seed mark. */
+.contact{overflow:hidden}
+.cosmic-context{
+  position:absolute;
+  z-index:0;
+  top:4%;
+  right:-4%;
+  width:min(80vw,1050px);
+  height:92%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:.22;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse at 58% 50%,#000 26%,rgba(0,0,0,.8) 52%,transparent 78%);
+}
+.cosmic-context img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  filter:grayscale(.25);
+}
+.contact-composition,.contact .chapter-heading,.contact .exhibition-footer{position:relative;z-index:2}
+.contact-emblem{z-index:1;opacity:.12}
+@media(max-width:860px){
+  .cosmic-context{right:-16%;width:105vw;height:75%;top:10%;opacity:.16}
+}
+@media(max-width:620px){
+  .cosmic-context{right:-43%;top:11%;width:150vw;height:68%;opacity:.105}
+  .contact-emblem{right:-30vw;top:18vh;width:92vw;opacity:.07}
+}
+@media(prefers-reduced-motion:reduce){
+  .cosmic-context img{animation:none!important;transition:none!important}
+}

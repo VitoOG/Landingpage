@@ -233,3 +233,324 @@
 .support-card .button > span[aria-hidden="true"] {
   flex: 0 0 auto;
 }
+
+
+/* Main landing: the seed becomes a quiet origin trace behind the engineering model. */
+.hero-visual{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:4px;
+  border-color:rgba(231,225,212,.2);
+  background:linear-gradient(145deg,rgba(26,35,29,.92),rgba(17,22,25,.97));
+  box-shadow:0 24px 58px rgba(0,0,0,.18);
+}
+.hero-visual::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:4%;
+  right:-2%;
+  width:36%;
+  height:92%;
+  background:url("../assets/images/seed-origin-study.svg") center/contain no-repeat;
+  opacity:.075;
+  pointer-events:none;
+  filter:grayscale(.4);
+}
+.hero-visual > *{position:relative;z-index:1}
+.hero-visual .visual-topline{
+  padding-bottom:14px;
+  border-bottom-color:rgba(231,225,212,.16);
+}
+.hero-visual .visual-index{color:#A4A0FF}
+.hero-visual .system-node{
+  min-height:51px;
+  padding:8px 10px;
+  border:0;
+  border-left:1px solid rgba(169,188,134,.42);
+  border-bottom:1px solid rgba(231,225,212,.1);
+  border-radius:0;
+  background:rgba(12,17,14,.32);
+}
+.hero-visual .system-node.node-physical{border-left-color:#A9BC86}
+.hero-visual .system-node.node-control{
+  border-left:2px solid #A4A0FF;
+  background:rgba(164,160,255,.055);
+}
+.hero-visual .diagram-link{height:7px;background:rgba(169,188,134,.42)}
+.hero-visual .advisory-node{
+  border-radius:2px;
+  background:rgba(164,160,255,.045);
+}
+.hero-visual .visual-caption{
+  border-top-color:rgba(231,225,212,.15);
+}
+@media(max-width:760px){
+  .hero-visual::before{right:-7%;width:48%;opacity:.045}
+  .hero-visual .system-node{background:rgba(12,17,14,.6)}
+}
+
+
+/* SEED TO COSMOS — site-wide narrative spine and naturalist / engineering composition. */
+.seed-growth-strip{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(54px,7vw,92px) 0 clamp(42px,5vw,68px);
+  border-block:1px solid rgba(231,225,212,.13);
+  background:
+    linear-gradient(90deg,rgba(17,22,25,.96),rgba(22,31,24,.92) 58%,rgba(17,22,25,.97));
+}
+.seed-growth-strip::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:
+    url("../assets/images/seed-origin-study.svg") 103% 50% / auto 130% no-repeat,
+    repeating-linear-gradient(90deg,transparent 0 79px,rgba(231,225,212,.018) 80px);
+  opacity:.22;
+  pointer-events:none;
+}
+.seed-growth-inner{position:relative}
+.seed-growth-intro{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px 34px;
+  margin-bottom:34px;
+}
+.seed-growth-intro .eyebrow{color:#A9BC86}
+.seed-growth-intro h2{
+  max-width:620px;
+  margin:0;
+  color:#E7E1D4;
+  font-family:var(--font-display);
+  font-size:clamp(30px,4vw,48px);
+  font-weight:400;
+  line-height:.97;
+  letter-spacing:-.03em;
+}
+.seed-growth-intro h2 em{color:#C7FF72;font-weight:400}
+.seed-growth-stages{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.seed-growth-stages::before{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:5px;
+  right:5px;
+  height:1px;
+  background:linear-gradient(90deg,#A9BC86 0%,rgba(169,188,134,.5) 45%,rgba(164,160,255,.55) 78%,rgba(231,225,212,.24) 100%);
+}
+.seed-growth-stages li{
+  position:relative;
+  display:grid;
+  align-content:start;
+  justify-items:start;
+  min-width:0;
+  gap:7px;
+  padding:0 12px 0 0;
+}
+.seed-growth-stages li::before{
+  content:"";
+  position:relative;
+  z-index:1;
+  width:7px;
+  height:7px;
+  margin:9px 0 13px 2px;
+  border:1px solid #A9BC86;
+  border-radius:50%;
+  background:#111619;
+  box-shadow:0 0 0 4px rgba(169,188,134,.08);
+}
+.seed-growth-stages li:nth-child(n+5)::before{
+  border-color:#A4A0FF;
+  box-shadow:0 0 0 4px rgba(164,160,255,.08);
+}
+.seed-growth-stages .growth-index{
+  color:rgba(231,225,212,.44);
+  font-family:var(--font-mono);
+  font-size:8px;
+  letter-spacing:.12em;
+}
+.seed-growth-stages strong{
+  color:#E7E1D4;
+  font-family:var(--font-mono);
+  font-size:clamp(8px,.82vw,10px);
+  font-weight:500;
+  letter-spacing:.1em;
+  line-height:1.5;
+}
+.seed-growth-stages small{
+  color:rgba(231,225,212,.5);
+  font-size:10px;
+  line-height:1.5;
+}
+.seed-growth-caption{
+  margin:28px 0 0;
+  padding-top:11px;
+  border-top:1px solid rgba(231,225,212,.13);
+  color:rgba(231,225,212,.38);
+  font-family:var(--font-mono);
+  font-size:7px;
+  letter-spacing:.16em;
+}
+.scope-grid{
+  position:relative;
+  gap:0 34px;
+  border-top-color:rgba(169,188,134,.36);
+}
+.scope-item{
+  position:relative;
+  padding:26px 12px 32px 0;
+  border-bottom-color:rgba(231,225,212,.13);
+}
+.scope-item::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:34px;
+  height:1px;
+  background:#A9BC86;
+}
+.scope-item:nth-child(3n+2)::before{width:53px;opacity:.65}
+.scope-item:nth-child(3n)::before{width:22px;opacity:.48}
+.scope-item h3{max-width:320px}
+.services-section,.work-section{
+  background:
+    linear-gradient(90deg,rgba(169,188,134,.035),transparent 40%),
+    linear-gradient(180deg,rgba(255,255,255,.012),transparent);
+}
+.service-list{gap:0;border-top:1px solid rgba(169,188,134,.34)}
+.service-card{
+  position:relative;
+  padding:28px 26px 30px;
+  border:0;
+  border-bottom:1px solid rgba(231,225,212,.16);
+  border-left:1px solid rgba(169,188,134,.48);
+  border-radius:0;
+  background:linear-gradient(90deg,rgba(169,188,134,.035),transparent 50%);
+}
+.service-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-1px;
+  width:31px;
+  height:1px;
+  background:#C7FF72;
+}
+.service-featured{
+  border-left:2px solid #A9BC86;
+  background:linear-gradient(90deg,rgba(169,188,134,.09),transparent 68%);
+}
+.service-featured::before{background:#C7FF72}
+.service-content{padding-block:26px 14px}
+.diagnostic-strip{
+  border:0;
+  border-left:1px solid rgba(199,255,114,.5);
+  border-top:1px solid rgba(199,255,114,.2);
+  border-radius:0;
+  background:rgba(10,14,9,.2);
+}
+.work-grid{
+  gap:0;
+  border-top:1px solid rgba(169,188,134,.34);
+}
+.work-card{
+  position:relative;
+  min-height:390px;
+  padding:28px 28px 30px 0;
+  border:0;
+  border-bottom:1px solid rgba(231,225,212,.14);
+  border-radius:0;
+  background:transparent;
+}
+.work-card:nth-child(odd){padding-right:34px}
+.work-card:nth-child(even){
+  padding-left:34px;
+  border-left:1px solid rgba(231,225,212,.14);
+}
+.work-card::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:30px;
+  height:1px;
+  background:#A9BC86;
+}
+.work-card:nth-child(even)::before{left:34px;width:50px;background:#A4A0FF}
+.work-card h3{margin-top:24px}
+.maturity{border-radius:0;background:transparent}
+.method-steps{
+  position:relative;
+  gap:0;
+  border-top:1px solid rgba(169,188,134,.4);
+  border-bottom:1px solid rgba(231,225,212,.13);
+}
+.method-steps li{
+  position:relative;
+  min-height:220px;
+  padding:20px 18px 22px 0;
+  border-top:0;
+  border-right:1px solid rgba(231,225,212,.1);
+  background:none;
+}
+.method-steps li+li{padding-left:18px}
+.method-steps li:last-child{border-right:0}
+.method-steps li::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:25px;
+  height:1px;
+  background:#C7FF72;
+}
+.method-steps li+li::before{left:18px;background:#A4A0FF}
+.method-steps h3{margin-top:28px}
+.principle-line{border-block-color:rgba(169,188,134,.3)}
+@media(max-width:900px){
+  .seed-growth-stages{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+  .seed-growth-stages::before{display:none}
+  .seed-growth-stages li{padding-left:0}
+  .seed-growth-stages li::before{margin-bottom:5px}
+}
+@media(max-width:760px){
+  .seed-growth-strip{padding-block:52px 44px}
+  .seed-growth-intro{display:block}
+  .seed-growth-intro h2{margin-top:16px}
+  .seed-growth-stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+  .seed-growth-stages li{
+    padding:0 0 12px 12px;
+    border-left:1px solid rgba(169,188,134,.34);
+  }
+  .seed-growth-stages li::before{
+    position:absolute;
+    top:0;
+    left:-4px;
+    margin:2px 0 0;
+  }
+  .service-card{padding:24px 16px}
+  .work-card,.work-card:nth-child(odd),.work-card:nth-child(even){
+    min-height:0;
+    padding:25px 0 28px;
+    border-left:0;
+  }
+  .work-card:nth-child(even)::before{left:0}
+  .method-steps li,.method-steps li+li{min-height:0;padding:20px 12px 22px 0}
+  .method-steps li+li{padding-left:12px}
+  .method-steps li+li::before{left:12px}
+}
