@@ -56,21 +56,8 @@
    float t=uTime*uMotion;vec3 q=p;
    q.xz=rotate2d(.23*sin(t*.17)+uScene*.12)*q.xz;
    q.xy=rotate2d(.18*sin(t*.13+uScene*.4)+uPointer.x*.18)*q.xy;
-   float n=organicWave(q*1.4,t);
-   float pulse=sin(q.x*4.4+q.y*2.7+t*.2)*.035+cos(q.z*5.2-q.y*2.1-t*.16)*.027;
+   float d=10.0,material=0.0;
 
-   float plant=sdEllipsoid(q,vec3(.54,.91,.43))+(n-.48)*.17+pulse;
-   vec3 leafA=q-vec3(-.52,.25,.02);leafA.xy=rotate2d(-.72)*leafA.xy;
-   vec3 leafB=q-vec3(.52,.46,-.02);leafB.xy=rotate2d(.78)*leafB.xy;
-   float dlA=sdEllipsoid(leafA,vec3(.55,.16,.27))+organicWave(leafA*2.0,t)*.018;
-   float dlB=sdEllipsoid(leafB,vec3(.50,.15,.25))+organicWave(leafB*2.0,t+1.0)*.018;
-   plant=smin(plant,dlA,.22);plant=smin(plant,dlB,.20);
-   float root1=sdCapsule(q,vec3(-.10,-.62,.02),vec3(-.36,-1.30,.0),.035);
-   float root2=sdCapsule(q,vec3(.10,-.62,.0),vec3(.38,-1.27,.02),.032);
-   float root3=sdCapsule(q,vec3(-.27,-1.11,.0),vec3(-.57,-1.36,.0),.018);
-   plant=smin(plant,min(root1,min(root2,root3)),.065);
-
-   float d=plant,material=0.0;
    if(uScene<.5){
      vec3 seed=q;seed.y+=.08*sin(t*.3);
      d=sdEllipsoid(seed,vec3(.56,.82,.42))+organicWave(seed*1.8,t)*.035;
@@ -85,7 +72,18 @@
      if(orbitB<d){d=orbitB;material=2.0;}
      if(orbitC<d){d=orbitC;material=2.0;}
    }else if(uScene<2.5){
-     d=plant;
+     float n=organicWave(q*1.4,t);
+     float pulse=sin(q.x*4.4+q.y*2.7+t*.2)*.035+cos(q.z*5.2-q.y*2.1-t*.16)*.027;
+     d=sdEllipsoid(q,vec3(.54,.91,.43))+(n-.48)*.17+pulse;
+     vec3 leafA=q-vec3(-.52,.25,.02);leafA.xy=rotate2d(-.72)*leafA.xy;
+     vec3 leafB=q-vec3(.52,.46,-.02);leafB.xy=rotate2d(.78)*leafB.xy;
+     float dlA=sdEllipsoid(leafA,vec3(.55,.16,.27))+organicWave(leafA*2.0,t)*.018;
+     float dlB=sdEllipsoid(leafB,vec3(.50,.15,.25))+organicWave(leafB*2.0,t+1.0)*.018;
+     d=smin(d,dlA,.22);d=smin(d,dlB,.20);
+     float root1=sdCapsule(q,vec3(-.10,-.62,.02),vec3(-.36,-1.30,.0),.035);
+     float root2=sdCapsule(q,vec3(.10,-.62,.0),vec3(.38,-1.27,.02),.032);
+     float root3=sdCapsule(q,vec3(-.27,-1.11,.0),vec3(-.57,-1.36,.0),.018);
+     d=smin(d,min(root1,min(root2,root3)),.065);
    }else if(uScene<3.5){
      vec3 frame=q;frame.xz=rotate2d(.35)*frame.xz;
      float outer=abs(sdBox(frame,vec3(.67,.69,.43)))-.019;
@@ -123,11 +121,6 @@
      float halo=sdTorus(q.xzy,vec2(.94,.009));
      if(halo<d){d=halo;material=2.0;}
    }
-
-   float ring=sdTorus(q,vec2(1.34,.008));
-   float ring2=sdTorus(q.xzy,vec2(1.19,.006));
-   if(ring<d)return vec2(ring,1.0);
-   if(ring2<d)return vec2(ring2,2.0);
    return vec2(d,material);
  }
  vec3 getNormal(vec3 p){
