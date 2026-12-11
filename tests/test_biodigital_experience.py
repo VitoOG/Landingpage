@@ -114,6 +114,16 @@ class BioDigitalRC1Tests(unittest.TestCase):
             self.assertIn(token, self.tokens)
         self.assertIn("--display:var(--bio-font-display)", self.css)
 
+
+    def test_a11y_controls_contrast_and_accessible_names_have_minimum_contract(self):
+        self.assertIn('aria-label="GOLDEN GREENS CROP ENGINEERING &amp; R&amp;D"', self.html)
+        self.assertIn('aria-label="RU — Switch language to Russian"', self.html)
+        self.assertIn("RU — Switch language to Russian", self.js)
+        self.assertIn("EN — Переключить язык на английский", self.js)
+        self.assertIn("color:#9BA39E", self.css)
+        self.assertIn("min-width:28px;min-height:28px", self.css)
+        self.assertIn("AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR.", self.html)
+
     def test_exhibition_is_noindex_and_ids_are_unique(self):
         self.assertIn('name="robots" content="noindex,follow"', self.html)
         self.assertEqual(len(self.parser.ids), len(set(self.parser.ids)))
