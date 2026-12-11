@@ -202,3 +202,25 @@ main{position:relative;z-index:2}
 .research-composition{grid-template-columns:1fr;gap:15px}.research-art{min-height:330px}.colloid-sphere{width:min(60vw,250px)}.research-root{width:90%;left:-3%;height:64%}.research-orbit{left:10%;top:6%;font-size:26px}.research-copy h2{font-size:clamp(62px,15vw,90px)}.research-copy .lead{font-size:14px}.research-distinction{margin-top:23px}.research-bottom{font-size:5px;letter-spacing:.07em}
 .contact-composition{grid-template-columns:1fr;gap:28px}.contact-composition h2{font-size:clamp(78px,18vw,112px)}.contact-composition .lead{font-size:14px}.contact-panel{padding:25px 0}.final-equation{gap:7px;font-size:6px;letter-spacing:.08em}.exhibition-footer{padding:15px var(--gutter);flex-wrap:wrap;font-size:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}#world-canvas{opacity:.35}}
+
+/* Slow, restrained motion in the authored scene illustrations. */
+@keyframes root-trace{to{stroke-dashoffset:0}}
+@keyframes neural-orbit{to{transform:rotate(360deg)}}
+@keyframes colloid-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@keyframes particle-drift-a{0%,100%{transform:translate(0,0)}50%{transform:translate(9px,-12px)}}
+@keyframes particle-drift-b{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,11px)}}
+.root-art svg g:nth-of-type(2) path{stroke-dasharray:1100;stroke-dashoffset:1100}
+.root-art.is-visible svg g:nth-of-type(2) path{animation:root-trace 4.8s cubic-bezier(.45,0,.2,1) forwards}
+.root-art.is-visible svg g:nth-of-type(2) path:nth-of-type(2n){animation-delay:.32s}
+.root-art.is-visible svg g:nth-of-type(2) path:nth-of-type(3n){animation-delay:.62s}
+.neural-art svg g:first-of-type{transform-box:fill-box;transform-origin:center;animation:neural-orbit 48s linear infinite}
+.neural-art svg g:nth-of-type(2) path{stroke-dasharray:5 10;animation:river-flow 24s linear infinite}
+.colloid-sphere{animation:colloid-float 13s ease-in-out infinite}
+.particle:nth-of-type(2n){animation:particle-drift-a 7s ease-in-out infinite}
+.particle:nth-of-type(2n+1){animation:particle-drift-b 9s ease-in-out infinite}
+.exhibition-header:focus-within{border-bottom-color:rgba(199,255,114,.35)}
+.chapter-nav a:focus-visible,.chapter-rail a:focus-visible,.return-link:focus-visible,.enter-link:focus-visible,.chapter-link:focus-visible,.contact-email:focus-visible{outline:1px solid var(--lime);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){
+ .root-art.is-visible svg g:nth-of-type(2) path{stroke-dashoffset:0;animation:none}
+ .neural-art svg g:first-of-type,.neural-art svg g:nth-of-type(2) path,.colloid-sphere,.particle{animation:none}
+}
