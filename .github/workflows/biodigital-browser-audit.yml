@@ -12,9 +12,6 @@ concurrency:
 permissions:
   contents: read
 
-concurrency:
-  group: biodigital-browser-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   browser-audit:
