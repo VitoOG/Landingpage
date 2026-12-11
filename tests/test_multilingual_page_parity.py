@@ -48,6 +48,20 @@ class MultilingualPageParityTests(unittest.TestCase):
                 self.assertIn('class="button button-primary" href="' + primary_href + '"', html)
                 self.assertIn('id="contact"', html)
 
+
+    def test_shared_display_body_and_mono_fonts_are_loaded_on_every_homepage(self):
+        tokens = (ROOT / "css/tokens.css").read_text(encoding="utf-8")
+        self.assertIn('--font-display: "Cormorant Garamond"', tokens)
+        self.assertIn('--font-sans: "Manrope"', tokens)
+        self.assertIn('--font-mono: "IBM Plex Mono"', tokens)
+        for route in HOME_PAGES:
+            html = (ROOT / route).read_text(encoding="utf-8")
+            with self.subTest(route=route):
+                self.assertIn("Cormorant+Garamond", html)
+                self.assertIn("Manrope", html)
+                self.assertIn("IBM+Plex+Mono", html)
+                self.assertNotIn("Bad+Script", html)
+
     def test_spatial_configurator_links_to_the_matching_locale(self):
         expected_urls = {
             "index.html": "https://vitoog.github.io/golden-greens-spatial-system/",
