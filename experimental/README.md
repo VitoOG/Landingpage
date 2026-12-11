@@ -50,6 +50,7 @@ The scenes deliberately alternate in composition and tonal treatment. They are n
 - Rendering resolution is scaled down for mobile / GPU load.
 - If WebGL is unavailable or the context is lost, a dedicated static matrix SVG, CSS atmosphere, semantic chapter content and authored SVG scene artwork remain visible.
 - WebGL context loss/restoration is handled; the render loop is capped to 45 fps desktop / 30 fps mobile.
+- Biology hotspots are laid out in document flow so the explanation panel cannot overlap or block their controls.
 
 This is a custom WebGL proof of concept, not a Three.js scene.
 
