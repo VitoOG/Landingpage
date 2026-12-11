@@ -16,6 +16,7 @@ The intended user-facing exhibition is one route: /experimental/. The former /ex
 **Conceptual identity:** BIO-DIGITAL SYSTEMS.
 **Methodology:** BIOMIMETIC SYSTEMS ENGINEERING.
 **Canonical source:** `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`.
+**Refined whole-site target:** `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`.
 
 The existing RC1 implementation was originally framed as Scientific Editorial / Organic Constructivism. That is now a historical implementation descriptor and a set of supporting composition techniques, not the final art direction.
 
@@ -28,7 +29,23 @@ The target visual audit must check whether the actual eight scenes communicate:
 - coherent cross-scale composition without false equivalence;
 - evidence status of all conceptual / schematic / measured visuals.
 
-**Design-direction implementation status:** TARGET ADOPTED / VISUAL GAP AUDIT REQUIRED. This does not certify the current artwork as fully aligned.
+**Design-direction implementation status:** TARGET REFINED / VISUAL GAP AUDIT RESET REQUIRED. The new target is MORPHOGENETIC NATURALISM × WILD SYSTEMS MINIMALISM and the whole-site SEED TO COSMOS narrative. Existing artwork remains abstract in places and has not been reworked or accepted against this target.
+
+## 3.1 Seed-to-cosmos gap register
+
+The next visual review must inspect both the main landing page and the single Experimental route. The current abstract visual language is not accepted as the final target.
+
+Required checks:
+- ORIGIN uses an identifiable seed / embryo composition as its first focal object.
+- The main landing page carries the same growth narrative from Hero through Profile, Scope, Services, Work, Method, Experimental bridge and Contact.
+- Biophysical and biochemical graphics use correct, mechanism-specific relationships rather than arbitrary particles or geometry.
+- Biological forms are recognisable or explicitly schematic.
+- Wild linework is controlled by engineering hierarchy and remains legible.
+- Golden-section construction is used selectively without distorting natural anatomy.
+- Cross-scale transitions reach physical / cosmic context without implying false equivalence.
+- Each visual layer has a defined semantic role and evidence status.
+
+The refined specification is `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`. No visual-conformity claim is authorised until browser evidence covers these checks.
 
 ## 3. Unified Research chapter contract
 
@@ -66,7 +83,7 @@ The browser artifact is an implementation baseline, not a declaration of visual 
 |---|---|---|
 | Reference Benchmark | NOT RUN | 2–3 professional references for Bio-Digital Organic Futurism / biomimetic systems visualisation, with observed techniques and adaptation notes |
 | ORIGIN quality benchmark | HISTORICAL DEVIATION | RC1 implemented all scenes before a separate Origin-first approval; next major visual iteration must run this gate explicitly |
-| Whole-exhibition visual gap audit | PENDING | New browser screenshots at desktop/mobile and scene-by-scene critique against Nature as a System of Systems and the Bio-Digital Organic Futurism brief |
+| Whole-site / exhibition visual gap audit | RESET / PENDING | New desktop/mobile screenshots and critique against the Seed-to-Cosmos narrative, mechanism-grounded graphics and Wild Systems Minimalism |
 | Design regression | PENDING | Same-browser baseline/candidate comparison at matching route, viewport, scroll position and scale |
 | Keyboard/touch/assistive tech | PENDING | Manual control, focus order, touch and screen-reader review |
 | WCAG 2.2 AA | NOT CERTIFIED | Automated checks plus manual contrast, reflow and assistive-technology evidence |
