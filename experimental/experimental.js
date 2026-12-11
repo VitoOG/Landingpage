@@ -7,8 +7,10 @@
  const progressBar=document.getElementById("scroll-progress-bar");
  const sceneLabel=document.getElementById("world-scene");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null;
- let uniforms={},startTime=performance.now(),lastPointer=[.5,.5];
+ let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null,contextLost=false;
+ let uniforms={},startTime=performance.now(),lastPointer=[.5,.5],lastFrameTime=0;
+ const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+ const fallback=document.getElementById("world-fallback");
  const sceneNames=["ORIGIN","PHILOSOPHY","BIOLOGY","ENGINEERING","INTELLIGENCE","INTEGRATION","RESEARCH","CONTACT"];
  function setLanguage(next){
   language=next;root.lang=next;root.dataset.language=next;
@@ -19,7 +21,8 @@
    const value=el.getAttribute("data-html-"+next);if(value!==null)el.innerHTML=value;
   });
   languageButton.textContent=next==="en"?"RU":"EN";
-  languageButton.setAttribute("aria-label",next==="en"?"Switch language to Russian":"Переключить язык на английский");
+  languageButton.setAttribute("aria-label",next==="en"?"RU — Switch language to Russian":"EN — Переключить язык на английский");
+  document.dispatchEvent(new CustomEvent("bio:language",{detail:{language:next}}));
  }
  languageButton.addEventListener("click",()=>setLanguage(language==="en"?"ru":"en"));
 
@@ -44,6 +47,8 @@
    return a*.62+b*.38;
  }
  float sdEllipsoid(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.0)/max(k1,.0001);}
+ float sdSphere(vec3 p,float r){return length(p)-r;}
+ float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0);}
  float sdTorus(vec3 p,vec2 t){return length(vec2(length(p.xz)-t.x,p.y))-t.y;}
  float sdCapsule(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);return length(pa-ba*h)-r;}
  float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.0,1.0);return mix(b,a,h)-k*h*(1.0-h);}
@@ -51,23 +56,72 @@
    float t=uTime*uMotion;vec3 q=p;
    q.xz=rotate2d(.23*sin(t*.17)+uScene*.12)*q.xz;
    q.xy=rotate2d(.18*sin(t*.13+uScene*.4)+uPointer.x*.18)*q.xy;
-   float n=organicWave(q*1.4,t);
-   float pulse=sin(q.x*4.4+q.y*2.7+t*.2)*.035+cos(q.z*5.2-q.y*2.1-t*.16)*.027;
-   float d=sdEllipsoid(q,vec3(.54,.91,.43))+(n-.48)*.17+pulse;
-   vec3 leafA=q-vec3(-.52,.25,.02);leafA.xy=rotate2d(-.72)*leafA.xy;
-   vec3 leafB=q-vec3(.52,.46,-.02);leafB.xy=rotate2d(.78)*leafB.xy;
-   float dlA=sdEllipsoid(leafA,vec3(.55,.16,.27))+organicWave(leafA*2.0,t)*.018;
-   float dlB=sdEllipsoid(leafB,vec3(.50,.15,.25))+organicWave(leafB*2.0,t+1.0)*.018;
-   d=smin(d,dlA,.22);d=smin(d,dlB,.20);
-   float root1=sdCapsule(q,vec3(-.10,-.62,.02),vec3(-.36,-1.30,.0),.035);
-   float root2=sdCapsule(q,vec3(.10,-.62,.0),vec3(.38,-1.27,.02),.032);
-   float root3=sdCapsule(q,vec3(-.27,-1.11,.0),vec3(-.57,-1.36,.0),.018);
-   d=smin(d,min(root1,min(root2,root3)),.065);
-   float ring=sdTorus(q,vec2(1.34,.008));
-   float ring2=sdTorus(q.xzy,vec2(1.19,.006));
-   if(ring<d)return vec2(ring,1.0);
-   if(ring2<d)return vec2(ring2,2.0);
-   return vec2(d,0.0);
+   float d=10.0,material=0.0;
+
+   if(uScene<.5){
+     vec3 seed=q;seed.y+=.08*sin(t*.3);
+     d=sdEllipsoid(seed,vec3(.56,.82,.42))+organicWave(seed*1.8,t)*.035;
+     float equator=sdTorus(seed,vec2(.76,.018));
+     if(equator<d){d=equator;material=1.0;}
+   }else if(uScene<1.5){
+     d=sdEllipsoid(q,vec3(.42,.70,.38));
+     float orbitA=sdTorus(q,vec2(.96,.016));
+     float orbitB=sdTorus(q.xzy,vec2(.86,.012));
+     float orbitC=sdTorus(q.yxz,vec2(.74,.01));
+     if(orbitA<d){d=orbitA;material=1.0;}
+     if(orbitB<d){d=orbitB;material=2.0;}
+     if(orbitC<d){d=orbitC;material=2.0;}
+   }else if(uScene<2.5){
+     float n=organicWave(q*1.4,t);
+     float pulse=sin(q.x*4.4+q.y*2.7+t*.2)*.035+cos(q.z*5.2-q.y*2.1-t*.16)*.027;
+     d=sdEllipsoid(q,vec3(.54,.91,.43))+(n-.48)*.17+pulse;
+     vec3 leafA=q-vec3(-.52,.25,.02);leafA.xy=rotate2d(-.72)*leafA.xy;
+     vec3 leafB=q-vec3(.52,.46,-.02);leafB.xy=rotate2d(.78)*leafB.xy;
+     float dlA=sdEllipsoid(leafA,vec3(.55,.16,.27))+organicWave(leafA*2.0,t)*.018;
+     float dlB=sdEllipsoid(leafB,vec3(.50,.15,.25))+organicWave(leafB*2.0,t+1.0)*.018;
+     d=smin(d,dlA,.22);d=smin(d,dlB,.20);
+     float root1=sdCapsule(q,vec3(-.10,-.62,.02),vec3(-.36,-1.30,.0),.035);
+     float root2=sdCapsule(q,vec3(.10,-.62,.0),vec3(.38,-1.27,.02),.032);
+     float root3=sdCapsule(q,vec3(-.27,-1.11,.0),vec3(-.57,-1.36,.0),.018);
+     d=smin(d,min(root1,min(root2,root3)),.065);
+   }else if(uScene<3.5){
+     vec3 frame=q;frame.xz=rotate2d(.35)*frame.xz;
+     float boxShell=abs(sdBox(frame,vec3(.67,.69,.43)))-.019;
+     float innerShell=abs(sdBox(frame-vec3(.0,.0,.04),vec3(.35,.38,.26)))-.014;
+     float spine=sdCapsule(q,vec3(-.62,0.0,0.0),vec3(.62,0.0,0.0),.022);
+     d=min(min(boxShell,innerShell),spine);material=2.0;
+   }else if(uScene<4.5){
+     d=sdSphere(q,.43);
+     float orbitA=sdTorus(q,vec2(.82,.015));
+     vec3 orbitQ=q;orbitQ.xy=rotate2d(.9)*orbitQ.xy;
+     float orbitB=sdTorus(orbitQ.xzy,vec2(.91,.012));
+     float nodeA=sdSphere(q-vec3(.0,.86,0.0),.065);
+     float nodeB=sdSphere(q-vec3(-.78,-.22,.0),.055);
+     float nodeC=sdSphere(q-vec3(.72,-.29,.0),.055);
+     d=min(d,min(orbitA,min(orbitB,min(nodeA,min(nodeB,nodeC)))));
+     material=2.0;
+   }else if(uScene<5.5){
+     float pathA=sdCapsule(q,vec3(-.82,.33,.0),vec3(-.28,.05,.0),.035);
+     float pathB=sdCapsule(q,vec3(-.28,.05,.0),vec3(.22,-.20,.0),.035);
+     float pathC=sdCapsule(q,vec3(.22,-.20,.0),vec3(.78,.28,.0),.035);
+     float hubA=sdSphere(q-vec3(-.28,.05,0.0),.09);
+     float hubB=sdSphere(q-vec3(.22,-.20,0.0),.09);
+     d=min(min(pathA,min(pathB,pathC)),min(hubA,hubB));
+     material=1.0;
+   }else if(uScene<6.5){
+     vec3 droplet=q;droplet.y+=.10;
+     d=sdEllipsoid(droplet,vec3(.47,.72,.40))+organicWave(droplet*1.9,t)*.022;
+     float particleA=sdSphere(q-vec3(-.58,.44,.02),.085);
+     float particleB=sdSphere(q-vec3(.48,-.31,.10),.065);
+     float particleC=sdSphere(q-vec3(.12,.76,-.07),.05);
+     d=min(d,min(particleA,min(particleB,particleC)));
+     material=1.0;
+   }else{
+     d=sdEllipsoid(q,vec3(.46,.68,.39));
+     float halo=sdTorus(q.xzy,vec2(.94,.009));
+     if(halo<d){d=halo;material=2.0;}
+   }
+   return vec2(d,material);
  }
  vec3 getNormal(vec3 p){
    vec2 e=vec2(.0015,0.0);
@@ -114,6 +168,7 @@
   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const error=gl.getShaderInfoLog(shader)||"Unknown GLSL compile error";gl.deleteShader(shader);throw new Error(error);}
   return shader;
  }
+ function setFallback(active){body.classList.toggle("webgl-fallback-active",active);if(fallback)fallback.setAttribute("aria-hidden",String(!active));}
  function initWebGL(){
   try{
    gl=canvas.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power",depth:false,stencil:false});
@@ -129,21 +184,26 @@
   }catch(error){console.warn("Living Matrix WebGL unavailable:",error);gl=null;return false;}
  }
  function resize(){
-  const quality=window.innerWidth<700?.64:.76;const dpr=Math.min(window.devicePixelRatio||1,1.3)*quality,w=Math.max(1,Math.floor(window.innerWidth*dpr)),h=Math.max(1,Math.floor(window.innerHeight*dpr));
+  const quality=window.innerWidth<700?.56:.72;const dpr=Math.min(window.devicePixelRatio||1,1.25)*quality,w=Math.max(1,Math.floor(window.innerWidth*dpr)),h=Math.max(1,Math.floor(window.innerHeight*dpr));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-  if(gl){gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniforms.uResolution,w,h);gl.uniform1f(uniforms.uMobile,window.innerWidth<700?1:0);}
+  if(gl&&!contextLost){gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniforms.uResolution,w,h);gl.uniform1f(uniforms.uMobile,window.innerWidth<700?1:0);}
  }
  function draw(now){
-  if(!gl||!program)return;
+  if(!gl||!program||contextLost)return;
+  const frameInterval=1000/(window.innerWidth<700?30:45);
+  if(now-lastFrameTime<frameInterval){raf=requestAnimationFrame(draw);return;}
+  lastFrameTime=now;
   gl.useProgram(program);gl.uniform1f(uniforms.uTime,(now-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);
   gl.uniform1f(uniforms.uMotion,paused||reduced||document.hidden?0:1);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  if(!paused&&!reduced&&!document.hidden)raf=requestAnimationFrame(draw);
+  if(!paused&&!reduced&&!document.hidden&&!contextLost)raf=requestAnimationFrame(draw);
  }
- function renderStatic(){if(!gl)return;gl.useProgram(program);gl.uniform1f(uniforms.uTime,(performance.now()-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);gl.uniform1f(uniforms.uMotion,0);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
- function start(){if(!gl||paused||reduced)return;if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}
+ function renderStatic(){if(!gl||!program||contextLost)return;gl.useProgram(program);gl.uniform1f(uniforms.uTime,(performance.now()-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);gl.uniform1f(uniforms.uMotion,0);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+ function start(){if(!gl||paused||reduced||contextLost||document.hidden)return;if(raf)cancelAnimationFrame(raf);lastFrameTime=0;raf=requestAnimationFrame(draw);}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}renderStatic();}
- const webglReady=initWebGL();if(!webglReady)canvas.style.display="none";
+ canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();contextLost=true;if(raf){cancelAnimationFrame(raf);raf=0;}gl=null;program=null;setFallback(true);});
+ canvas.addEventListener("webglcontextrestored",()=>{contextLost=false;if(initWebGL()){resize();setFallback(false);if(paused||reduced)renderStatic();else start();}else setFallback(true);});
+ const webglReady=initWebGL();if(!webglReady){canvas.style.display="none";setFallback(true);}else{setFallback(false);}
  function activateScene(scene){
   activeScene=Number(scene)||0;sceneLabel.textContent=String(activeScene).padStart(2,"0")+" / "+sceneNames[activeScene];
   const targetId=document.querySelector('[data-scene="'+activeScene+'"]')?.id;
@@ -156,7 +216,7 @@
  document.querySelectorAll(".chapter-heading,.origin-content,.origin-art-caption,.origin-side-note,.philosophy-stage,.principle-strip,.biology-copy,.root-art,.biology-foot,.engineering-head,.blueprint,.engineering-foot,.intelligence-copy,.neural-art,.authority-line,.integration-title,.integration-river,.integration-footer,.research-art,.research-copy,.research-bottom,.contact-composition,.final-equation").forEach(el=>{el.setAttribute("data-reveal","");revealObserver.observe(el);});
  function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=((max>0?window.scrollY/max:0)*100).toFixed(2)+"%";}
  window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
- window.addEventListener("pointermove",e=>{lastPointer=[e.clientX/window.innerWidth,1-e.clientY/window.innerHeight];});
+ if(finePointer)window.addEventListener("pointermove",e=>{lastPointer=[e.clientX/window.innerWidth,1-e.clientY/window.innerHeight];});
  window.addEventListener("resize",()=>{resize();if(gl&&(paused||reduced))renderStatic();});
  motionButton.addEventListener("click",()=>{paused=!paused;body.classList.toggle("motion-paused",paused);motionButton.textContent=paused?"▶":"Ⅱ";motionButton.setAttribute("aria-pressed",String(paused));motionButton.setAttribute("aria-label",paused?"Resume motion":"Pause motion");if(paused)stop();else start();});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(!paused&&!reduced)start();else renderStatic();});
