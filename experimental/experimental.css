@@ -20,7 +20,6 @@ a{color:inherit}button{font:inherit}
 .brand-lockup img{width:37px;height:37px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(199,255,114,.16))}
 .brand-lockup>span{display:grid;gap:5px}
 .brand-lockup .wordmark-name{font:600 10px/1 var(--sans);letter-spacing:.13em;white-space:nowrap;color:var(--mineral)}
-.brand-lockup .wordmark-name:after{content:"®";margin-left:3px;color:var(--lime);font:8px var(--mono);vertical-align:top}
 .brand-lockup .wordmark-subtitle{font:7px/1 var(--mono);letter-spacing:.14em;color:rgba(231,225,212,.48);white-space:nowrap}
 .chapter-nav{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.15vw,18px);white-space:nowrap}
 .chapter-nav a{display:flex;align-items:baseline;gap:5px;color:rgba(231,225,212,.53);font:8px var(--mono);text-decoration:none;transition:color .25s}
