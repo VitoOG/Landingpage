@@ -233,3 +233,60 @@
 .support-card .button > span[aria-hidden="true"] {
   flex: 0 0 auto;
 }
+
+
+/* Main landing: the seed becomes a quiet origin trace behind the engineering model. */
+.hero-visual{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:4px;
+  border-color:rgba(231,225,212,.2);
+  background:linear-gradient(145deg,rgba(26,35,29,.92),rgba(17,22,25,.97));
+  box-shadow:0 24px 58px rgba(0,0,0,.18);
+}
+.hero-visual::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:4%;
+  right:-2%;
+  width:36%;
+  height:92%;
+  background:url("../assets/images/seed-origin-study.svg") center/contain no-repeat;
+  opacity:.075;
+  pointer-events:none;
+  filter:grayscale(.4);
+}
+.hero-visual > *{position:relative;z-index:1}
+.hero-visual .visual-topline{
+  padding-bottom:14px;
+  border-bottom-color:rgba(231,225,212,.16);
+}
+.hero-visual .visual-index{color:#A4A0FF}
+.hero-visual .system-node{
+  min-height:51px;
+  padding:8px 10px;
+  border:0;
+  border-left:1px solid rgba(169,188,134,.42);
+  border-bottom:1px solid rgba(231,225,212,.1);
+  border-radius:0;
+  background:rgba(12,17,14,.32);
+}
+.hero-visual .system-node.node-physical{border-left-color:#A9BC86}
+.hero-visual .system-node.node-control{
+  border-left:2px solid #A4A0FF;
+  background:rgba(164,160,255,.055);
+}
+.hero-visual .diagram-link{height:7px;background:rgba(169,188,134,.42)}
+.hero-visual .advisory-node{
+  border-radius:2px;
+  background:rgba(164,160,255,.045);
+}
+.hero-visual .visual-caption{
+  border-top-color:rgba(231,225,212,.15);
+}
+@media(max-width:760px){
+  .hero-visual::before{right:-7%;width:48%;opacity:.045}
+  .hero-visual .system-node{background:rgba(12,17,14,.6)}
+}
