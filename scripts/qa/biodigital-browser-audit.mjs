@@ -269,6 +269,36 @@ try {
           fail("mobile-390: diagram button " + index + " is below 44 CSS px");
         }
       }
+      const goldenButtons = page.locator(".golden-stage-controls button, .research-fates button");
+      for (let index = 0; index < await goldenButtons.count(); index += 1) {
+        const box = await goldenButtons.nth(index).boundingBox();
+        if (!box || box.width < 44 || box.height < 44) {
+          fail("mobile-390: Golden Thread control " + index + " is below 44 CSS px");
+        }
+      }
+      const dispersionTouch = page.locator('button[data-golden-stage="dispersion"]');
+      await dispersionTouch.scrollIntoViewIfNeeded();
+      const dispersionBox = await dispersionTouch.boundingBox();
+      if (!dispersionBox || dispersionBox.width < 44 || dispersionBox.height < 44) {
+        fail("mobile-390: Golden Thread stage target is below 44 CSS px");
+      } else {
+        await page.touchscreen.tap(dispersionBox.x + dispersionBox.width / 2, dispersionBox.y + dispersionBox.height / 2);
+        const stage = await page.locator(".golden-thread-art").getAttribute("data-golden-stage");
+        if (stage !== "dispersion") fail("mobile-390: touch did not activate Golden Thread dispersion state");
+      }
+      const ionicTouch = page.locator('button[data-golden-fate="ionic"]');
+      await ionicTouch.scrollIntoViewIfNeeded();
+      const ionicBox = await ionicTouch.boundingBox();
+      if (!ionicBox || ionicBox.width < 44 || ionicBox.height < 44) {
+        fail("mobile-390: Golden Thread fate target is below 44 CSS px");
+      } else {
+        await page.touchscreen.tap(ionicBox.x + ionicBox.width / 2, ionicBox.y + ionicBox.height / 2);
+        const selected = await ionicTouch.getAttribute("aria-pressed");
+        const detail = await page.locator("#research-fate-detail").textContent();
+        if (selected !== "true" || !detail.includes("ionic gold")) {
+          fail("mobile-390: touch did not activate the ionic fate explanation");
+        }
+      }
       const touchTarget = page.locator('button[data-diagram="biology"][data-key="epidermis"]');
       await touchTarget.scrollIntoViewIfNeeded();
       const touchBox = await touchTarget.boundingBox();
@@ -282,6 +312,28 @@ try {
     }
     if (viewport.name === "desktop-1440") {
       await checkDiagramInteractions(page, "desktop-1440");
+      const dispersionControl = page.locator('button[data-golden-stage="dispersion"]');
+      await dispersionControl.focus();
+      const goldenFocus = await page.evaluate(() => document.activeElement?.dataset?.goldenStage);
+      if (goldenFocus !== "dispersion") fail("Keyboard focus did not reach Golden Thread stage control");
+      await page.keyboard.press("Enter");
+      let goldenStage = await page.locator(".golden-thread-art").getAttribute("data-golden-stage");
+      if (goldenStage !== "dispersion") fail("Keyboard activation did not select dispersion stage");
+      await page.locator('button[data-golden-stage="interface"]').click();
+      goldenStage = await page.locator(".golden-thread-art").getAttribute("data-golden-stage");
+      if (goldenStage !== "interface") fail("Pointer activation did not select root-interface stage");
+      const ionicControl = page.locator('button[data-golden-fate="ionic"]');
+      await ionicControl.click();
+      let ionicDetail = await page.locator("#research-fate-detail").textContent();
+      if (await ionicControl.getAttribute("aria-pressed") !== "true" || !ionicDetail.includes("ionic gold")) {
+        fail("Ionic material-fate selector did not update its detail text");
+      }
+      await page.locator("#language-toggle").click();
+      ionicDetail = await page.locator("#research-fate-detail").textContent();
+      if (!ionicDetail.includes("ионное золото")) fail("Golden Thread fate detail did not switch to Russian");
+      await page.locator("#language-toggle").click();
+      await page.locator('button[data-golden-stage="material"]').click();
+      await page.locator('button[data-golden-fate="surface"]').click();
       const keyboardTarget = page.locator('button[data-diagram="biology"][data-key="epidermis"]');
       await keyboardTarget.focus();
       const focused = await page.evaluate(() => document.activeElement?.dataset?.key);
