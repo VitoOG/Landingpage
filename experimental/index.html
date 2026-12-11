@@ -7,12 +7,19 @@
 <meta name="description" content="An experimental digital exhibition by Golden Greens Crop: biology, engineering, computation and integrated living systems.">
 <link rel="icon" type="image/svg+xml" href="../assets/brand/golden-greens-crop-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="experimental.css"><script src="experimental.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="experimental.css"><script src="experimental.js" defer></script><script src="diagrams.js" defer></script>
 </head>
 <body data-art-direction="BIO-DIGITAL" data-concept="02">
 <a class="skip-link" href="#main" data-en="Skip to exhibition" data-ru="Перейти к экспозиции">Skip to exhibition</a>
-<div class="world"><canvas id="world-canvas" aria-hidden="true"></canvas><div class="world-grain" aria-hidden="true"></div></div>
+<div class="world"><canvas id="world-canvas" aria-hidden="true"></canvas>
+  <div class="world-fallback" id="world-fallback" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" role="presentation"><defs><radialGradient id="fallback-core"><stop stop-color="#C7FF72" stop-opacity=".18"/><stop offset="1" stop-color="#C7FF72" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="850" cy="390" r="290" fill="url(#fallback-core)"/>
+    <g fill="none" stroke="#C7FF72" stroke-opacity=".22" stroke-width="1"><path d="M845 90C770 230 910 280 840 390S850 590 720 710"/><path d="M845 390C730 455 660 570 600 700M845 390C955 480 1060 535 1140 650M845 390C710 340 590 300 490 170M845 390C980 320 1070 240 1120 120"/></g>
+    <g fill="#A4A0FF"><circle cx="845" cy="390" r="4"/><circle cx="600" cy="700" r="3"/><circle cx="1140" cy="650" r="3"/><circle cx="490" cy="170" r="3"/><circle cx="1120" cy="120" r="3"/></g>
+  </svg>
+  </div><div class="world-grain" aria-hidden="true"></div></div>
 <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 <div class="world-label" aria-hidden="true"><span id="world-scene">00 / ORIGIN</span><span id="world-coordinate">57° N / 24° E</span></div>
 
@@ -44,7 +51,34 @@
 
 <main id="main">
 <section class="chapter origin" id="origin" data-scene="0">
-  <div class="origin-meta"><span>EXPERIMENTAL DIGITAL IDENTITY</span><span>CONCEPT 01 / DECEMBER 2026</span></div>
+  <div class="origin-meta"><span>EXPERIMENTAL DIGITAL IDENTITY</span><span>CONCEPT 03 / DECEMBER 2026</span></div>
+  <figure class="origin-artwork" aria-labelledby="origin-visual-title origin-visual-desc">
+    <svg viewBox="0 0 760 820" role="img" aria-labelledby="origin-visual-title origin-visual-desc">
+      <title id="origin-visual-title">Living systems matrix</title><desc id="origin-visual-desc">A central organic form links concentric physical, biological and computational fields. A conceptual illustration, not measured data.</desc>
+      <defs>
+        <radialGradient id="originCore" cx="35%" cy="28%" r="70%"><stop stop-color="#F0D8A0"/><stop offset=".22" stop-color="#D6B16C"/><stop offset=".6" stop-color="#385441"/><stop offset="1" stop-color="#111619"/></radialGradient>
+        <radialGradient id="originGlow"><stop stop-color="#C7FF72" stop-opacity=".24"/><stop offset="1" stop-color="#C7FF72" stop-opacity="0"/></radialGradient>
+        <filter id="originBlur"><feGaussianBlur stdDeviation="26"/></filter>
+      </defs>
+      <circle cx="392" cy="390" r="286" fill="url(#originGlow)" filter="url(#originBlur)"/>
+      <g fill="none" stroke="#E7E1D4" stroke-opacity=".23">
+        <ellipse cx="392" cy="390" rx="300" ry="116" transform="rotate(-32 392 390)"/>
+        <ellipse cx="392" cy="390" rx="300" ry="116" transform="rotate(42 392 390)"/>
+        <ellipse cx="392" cy="390" rx="236" ry="300" transform="rotate(18 392 390)"/>
+      </g>
+      <path d="M392 124C357 211 242 304 242 412C242 545 307 647 392 672C477 647 542 545 542 412C542 304 427 211 392 124Z" fill="url(#originCore)" stroke="#F0D8A0" stroke-opacity=".62" stroke-width="1.5"/>
+      <g fill="none" stroke="#C7FF72" stroke-opacity=".7" stroke-width="2" stroke-linecap="round">
+        <path d="M392 500C355 548 342 609 310 714M392 500C430 556 456 612 480 716M392 535C390 626 390 677 392 754"/>
+        <path d="M392 565C328 575 268 606 222 662M392 565C456 580 514 606 566 658"/>
+        <path d="M392 450C315 424 244 403 172 410M392 450C475 421 549 405 624 410"/>
+      </g>
+      <g fill="#A4A0FF" stroke="#111619" stroke-width="4">
+        <circle cx="174" cy="410" r="8"/><circle cx="623" cy="410" r="8"/><circle cx="310" cy="714" r="8"/><circle cx="480" cy="716" r="8"/><circle cx="392" cy="754" r="8"/>
+      </g>
+      <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2"><text x="92" y="188">MATTER</text><text x="570" y="194">ENERGY</text><text x="575" y="612">INFORMATION</text></g>
+    </svg>
+    <figcaption>FIG. 00 / CONCEPTUAL LIVING MATRIX · NOT A MEASURED DATASET</figcaption>
+  </figure>
   <div class="origin-content">
     <p class="pretitle"><span class="live-pulse"></span><span data-en="A STUDY IN LIVING SYSTEMS" data-ru="ИССЛЕДОВАНИЕ ЖИВЫХ СИСТЕМ">A STUDY IN LIVING SYSTEMS</span></p>
     <h1 class="origin-title"><span>GOLDEN</span><span class="lime">GREENS</span><span class="outline">CROP<sup>®</sup></span></h1>
@@ -65,6 +99,16 @@
     <div class="philosophy-aside"><span class="aside-index">01 / PRINCIPLE</span><p class="lead" data-en="We do not place technology next to nature. We study the structures, flows and feedback loops that already connect them — then design systems that respect those realities." data-ru="Мы не ставим технологии рядом с природой. Мы исследуем структуры, потоки и обратные связи, которые уже соединяют их, — и проектируем системы, учитывающие эту реальность.">We do not place technology next to nature. We study the structures, flows and feedback loops that already connect them — then design systems that respect those realities.</p><span class="aside-coordinate">PHYSICAL REALITY / FIRST</span></div>
   </div>
   <div class="principle-strip"><div><span>01</span><b data-en="OBSERVE" data-ru="НАБЛЮДАТЬ">OBSERVE</b><small data-en="The real system" data-ru="Реальную систему">The real system</small></div><div><span>02</span><b data-en="UNDERSTAND" data-ru="ПОНИМАТЬ">UNDERSTAND</b><small data-en="Its interfaces" data-ru="Её интерфейсы">Its interfaces</small></div><div><span>03</span><b data-en="INTEGRATE" data-ru="ИНТЕГРИРОВАТЬ">INTEGRATE</b><small data-en="With evidence" data-ru="На основе доказательств">With evidence</small></div></div>
+  <figure class="philosophy-visual" aria-labelledby="philosophy-visual-title philosophy-visual-desc">
+    <svg viewBox="0 0 520 230" role="img" aria-labelledby="philosophy-visual-title philosophy-visual-desc">
+      <title id="philosophy-visual-title">Three principles of systems thinking</title><desc id="philosophy-visual-desc">Matter, exchange and feedback form a continuous relationship.</desc>
+      <g fill="none" stroke="#78845A" stroke-width="1.4"><path d="M84 114C146 18 204 18 260 114S374 210 436 114"/><path d="M84 114C146 210 204 210 260 114S374 18 436 114" stroke-dasharray="3 7"/></g>
+      <g fill="#E7E1D4" stroke="#78845A" stroke-width="2"><circle cx="84" cy="114" r="29"/><circle cx="260" cy="114" r="29"/><circle cx="436" cy="114" r="29"/></g>
+      <g fill="#151A19" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle"><text x="84" y="119">01</text><text x="260" y="119">02</text><text x="436" y="119">03</text></g>
+      <g fill="#151A19" font-family="IBM Plex Mono,monospace" font-size="10" text-anchor="middle" letter-spacing="1"><text x="84" y="174">MATTER</text><text x="260" y="174">EXCHANGE</text><text x="436" y="174">FEEDBACK</text></g>
+    </svg>
+    <figcaption>THREE INTERDEPENDENT PRINCIPLES / CONCEPTUAL MODEL</figcaption>
+  </figure>
 </section>
 
 <section class="chapter biology" id="biology" data-scene="2">
@@ -84,6 +128,13 @@
       <g fill="#C7FF72"><circle cx="78" cy="260" r="3"/><circle cx="698" cy="300" r="3"/><circle cx="95" cy="430" r="3"/><circle cx="699" cy="460" r="3"/></g>
       </svg>
       <figcaption><span>FIG. 02.1 / ROOT-ZONE INTERFACES</span><span>ORGANISM ↔ ENVIRONMENT ↔ TIME</span></figcaption>
+      <div class="bio-hotspots" role="group" aria-label="Explore the root system">
+        <button type="button" data-diagram="biology" data-key="root-cap" aria-pressed="true"><span>01</span><b data-en="Root cap" data-ru="Корневой чехлик">Root cap</b></button>
+        <button type="button" data-diagram="biology" data-key="epidermis" aria-pressed="false"><span>02</span><b data-en="Epidermis" data-ru="Эпидермис">Epidermis</b></button>
+        <button type="button" data-diagram="biology" data-key="exudates" aria-pressed="false"><span>03</span><b data-en="Exudates" data-ru="Экссудаты">Exudates</b></button>
+        <button type="button" data-diagram="biology" data-key="rhizosphere" aria-pressed="false"><span>04</span><b data-en="Rhizosphere" data-ru="Ризосфера">Rhizosphere</b></button>
+      </div>
+      <aside class="diagram-detail" data-detail-panel="biology" aria-live="polite"><span>01 / ANATOMY</span><h3 data-detail-title>Root cap</h3><p data-detail-text>The root cap protects the growing root tip and helps the root interact with its immediate surroundings. This drawing is schematic and not to scale.</p></aside>
     </figure>
   </div>
   <div class="biology-foot"><span>PLANT PHYSIOLOGY</span><span>RHIZOSPHERE ECOLOGY</span><span>CEA / CONTROLLED ENVIRONMENTS</span></div>
@@ -109,6 +160,18 @@
     </svg>
     <div class="blueprint-footer"><span>SCADA / PLC / CAD / EMBEDDED / LINUX / NETWORKS</span><span>DESIGN → INTEGRATE → VERIFY</span></div>
   </div>
+  <div class="engineering-contract">
+    <div class="architecture-heading"><span>REFERENCE ARCHITECTURE / DESIGN MODEL</span><span>INTERFACE EXPLORER</span></div>
+    <div class="architecture-path" role="group" aria-label="Explore the reference CPS architecture">
+      <button type="button" data-diagram="engineering" data-key="physical" aria-pressed="true"><span>01</span><b data-en="Physical" data-ru="Физический процесс">Physical</b></button>
+      <button type="button" data-diagram="engineering" data-key="sensors" aria-pressed="false"><span>02</span><b data-en="Sensors" data-ru="Датчики">Sensors</b></button>
+      <button type="button" data-diagram="engineering" data-key="validation" aria-pressed="false"><span>03</span><b data-en="Validation" data-ru="Валидация">Validation</b></button>
+      <button type="button" data-diagram="engineering" data-key="controller" aria-pressed="false"><span>04</span><b data-en="Controller" data-ru="Контроллер">Controller</b></button>
+      <button type="button" data-diagram="engineering" data-key="safety" aria-pressed="false"><span>05</span><b data-en="Safety" data-ru="Безопасность">Safety</b></button>
+      <button type="button" data-diagram="engineering" data-key="actuator" aria-pressed="false"><span>06</span><b data-en="Actuator" data-ru="Исполнительный механизм">Actuator</b></button>
+    </div>
+    <aside class="diagram-detail" data-detail-panel="engineering" aria-live="polite"><span>01 / SYSTEM BOUNDARY</span><h3 data-detail-title>Physical process</h3><p data-detail-text>The physical domain contains the process being observed or influenced. Its limits, energy flows and safe operating envelope must be defined before automation is designed.</p></aside>
+  </div>
   <div class="engineering-foot"><span>CYBER-PHYSICAL SYSTEMS</span><span>INDUSTRIAL IoT / OT</span><span>COMPUTATIONAL DESIGN</span><span>EDGE INFRASTRUCTURE</span></div>
 </section>
 
@@ -117,12 +180,41 @@
   <div class="intelligence-layout"><div class="intelligence-copy"><p class="section-overline iris-text">LOCAL-FIRST / ERICA OS</p><h2 data-html-en="Intelligence<br>without illusion." data-html-ru="Интеллект<br>без иллюзий.">Intelligence<br>without illusion.</h2><p class="lead" data-en="Computation can reveal patterns, test scenarios and help us reason about complex systems. Intelligence is useful when its authority, inputs and limitations are explicit." data-ru="Вычисления помогают выявлять закономерности, проверять сценарии и анализировать сложные системы. Интеллект полезен, когда его полномочия, входные данные и ограничения определены явно.">Computation can reveal patterns, test scenarios and help us reason about complex systems. Intelligence is useful when its authority, inputs and limitations are explicit.</p><p class="intelligence-note" data-en="AI advises. Evidence validates. Deterministic systems decide." data-ru="ИИ советует. Доказательства подтверждают. Детерминированные системы принимают решения.">AI advises. Evidence validates. Deterministic systems decide.</p></div>
   <figure class="neural-art"><svg viewBox="0 0 700 620" role="img" aria-label="Abstract computational network around a central intelligence core"><defs><radialGradient id="irisAura"><stop stop-color="#A4A0FF" stop-opacity=".34"/><stop offset="1" stop-color="#A4A0FF" stop-opacity="0"/></radialGradient><filter id="irisGlow"><feGaussianBlur stdDeviation="8"/></filter></defs><circle cx="350" cy="310" r="220" fill="url(#irisAura)"/><g fill="none" stroke="#A4A0FF" stroke-opacity=".52"><ellipse cx="350" cy="310" rx="260" ry="106" transform="rotate(-28 350 310)"/><ellipse cx="350" cy="310" rx="260" ry="106" transform="rotate(32 350 310)"/><ellipse cx="350" cy="310" rx="190" ry="250" transform="rotate(68 350 310)"/><ellipse cx="350" cy="310" rx="190" ry="250" transform="rotate(-68 350 310)"/></g><g stroke="#C7FF72" stroke-opacity=".3" stroke-width="1"><path d="M98 188L235 257 350 310 492 167 610 286"/><path d="M110 444L245 358 350 310 477 434 590 366"/><path d="M235 257L245 358M492 167L477 434M98 188L110 444M610 286L590 366"/></g><g fill="#A4A0FF"><circle cx="98" cy="188" r="7"/><circle cx="235" cy="257" r="5"/><circle cx="492" cy="167" r="8"/><circle cx="610" cy="286" r="5"/><circle cx="110" cy="444" r="6"/><circle cx="245" cy="358" r="7"/><circle cx="477" cy="434" r="5"/><circle cx="590" cy="366" r="8"/></g><g fill="#C7FF72"><circle cx="350" cy="310" r="48" opacity=".12" filter="url(#irisGlow)"/><circle cx="350" cy="310" r="27" opacity=".25"/><circle cx="350" cy="310" r="5"/></g><g fill="#E7E1D4" font-family="monospace" font-size="11" letter-spacing="2"><text x="68" y="158">MEMORY</text><text x="540" y="138">MODELS</text><text x="50" y="482">DATA</text><text x="540" y="410">TOOLS</text><text x="314" y="375">ERICA</text></g></svg><figcaption><span>FIG. 04.1 / COMPUTATIONAL FIELD</span><span>LOCAL / TRACEABLE / ADVISORY</span></figcaption></figure></div>
   <div class="authority-line"><span class="authority-ai">AI / ANALYSE · ADVISE · PROPOSE</span><i></i><span class="authority-control">VALIDATION / DETERMINISTIC CONTROL</span><i></i><span class="authority-safety">SAFETY / ACTUATION</span></div>
+  <div class="authority-contract">
+    <p class="authority-contract-label">AUTHORITY CONTRACT / AI IS ADVISORY</p>
+    <div class="authority-chain" role="group" aria-label="Explore the AI authority boundary">
+      <button type="button" data-diagram="intelligence" data-key="ai" aria-pressed="true"><span>01</span><b>AI</b><small data-en="Advisory" data-ru="Рекомендации">Advisory</small></button>
+      <i aria-hidden="true">→</i>
+      <button type="button" data-diagram="intelligence" data-key="validation" aria-pressed="false"><span>02</span><b data-en="Validation" data-ru="Валидация">Validation</b><small data-en="Evidence gate" data-ru="Проверка доказательств">Evidence gate</small></button>
+      <i aria-hidden="true">→</i>
+      <button type="button" data-diagram="intelligence" data-key="deterministic" aria-pressed="false"><span>03</span><b data-en="Deterministic controller" data-ru="Детерминированный контроллер">Deterministic controller</b><small data-en="Explicit state" data-ru="Явное состояние">Explicit state</small></button>
+      <i aria-hidden="true">→</i>
+      <button type="button" data-diagram="intelligence" data-key="safety" aria-pressed="false"><span>04</span><b data-en="Safety" data-ru="Безопасность">Safety</b><small data-en="Independent boundary" data-ru="Независимая граница">Independent boundary</small></button>
+      <i aria-hidden="true">→</i>
+      <button type="button" data-diagram="intelligence" data-key="actuator" aria-pressed="false"><span>05</span><b data-en="Actuator" data-ru="Исполнительный механизм">Actuator</b><small data-en="Physical output" data-ru="Физическое воздействие">Physical output</small></button>
+    </div>
+    <aside class="diagram-detail" data-detail-panel="intelligence" aria-live="polite"><span>01 / AUTHORITY</span><h3 data-detail-title>AI / Advisory</h3><p data-detail-text>AI may analyse, classify, compare scenarios and propose a candidate action. It has no direct authority to command a safety-critical actuator.</p></aside>
+    <p class="authority-prohibition" data-en="AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR." data-ru="ВЫХОД ИИ НЕ УПРАВЛЯЕТ НАПРЯМУЮ КРИТИЧЕСКИМ ИСПОЛНИТЕЛЬНЫМ МЕХАНИЗМОМ.">AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR.</p>
+  </div>
 </section>
 
 <section class="chapter integration" id="integration" data-scene="5">
   <div class="chapter-heading"><span class="chapter-number">05</span><span class="chapter-label">THE CONNECTIVE LAYER</span><span class="chapter-rule"></span><span class="chapter-name">INTEGRATION</span></div>
   <div class="integration-title"><p class="section-overline">ARCHITECTURE OF INTERFACES</p><h2 data-html-en="Connection is<br><em>an engineered act.</em>" data-html-ru="Связь — это<br><em>инженерное действие.</em>">Connection is<br><em>an engineered act.</em></h2><p class="lead" data-en="A system is only as reliable as the boundaries between its parts. Integration makes those boundaries explicit, observable and recoverable." data-ru="Надёжность системы определяется не только её компонентами, но и границами между ними. Интеграция делает эти границы явными, наблюдаемыми и восстанавливаемыми.">A system is only as reliable as the boundaries between its parts. Integration makes those boundaries explicit, observable and recoverable.</p></div>
   <div class="integration-river"><svg viewBox="0 0 1400 330" role="img" aria-label="Physical-to-digital system flow from sensors to actuators"><defs><filter id="riverBlur"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="riverLine"><stop stop-color="#C7FF72"/><stop offset=".48" stop-color="#A4A0FF"/><stop offset="1" stop-color="#C7FF72"/></linearGradient></defs><path class="river-path" d="M60 160 C170 160 170 80 280 80 S390 240 510 240 620 80 740 80 850 240 970 240 1080 80 1200 80 1290 160 1340 160" fill="none" stroke="url(#riverLine)" stroke-width="2"/><path d="M60 160 C170 160 170 80 280 80 S390 240 510 240 620 80 740 80 850 240 970 240 1080 80 1200 80 1290 160 1340 160" fill="none" stroke="#E7E1D4" stroke-opacity=".12" stroke-width="18" filter="url(#riverBlur)"/><g fill="#111619" stroke="#C7FF72" stroke-width="2"><circle cx="60" cy="160" r="9"/><circle cx="280" cy="80" r="9"/><circle cx="510" cy="240" r="9"/><circle cx="740" cy="80" r="9"/><circle cx="970" cy="240" r="9"/><circle cx="1200" cy="80" r="9"/><circle cx="1340" cy="160" r="9"/></g><g fill="#E7E1D4" font-family="monospace" font-size="11" letter-spacing="1.5"><text x="60" y="204">01 / PHYSICAL</text><text x="280" y="48" text-anchor="middle">02 / SENSORS</text><text x="510" y="280" text-anchor="middle">03 / VALIDATION</text><text x="740" y="48" text-anchor="middle">04 / CONTROL</text><text x="970" y="280" text-anchor="middle">05 / SAFETY</text><text x="1200" y="48" text-anchor="middle">06 / ACTUATION</text><text x="1340" y="204" text-anchor="end">07 / FEEDBACK</text></g><g fill="#A4A0FF"><circle cx="395" cy="147" r="4"/><circle cx="860" cy="147" r="4"/><circle cx="1100" cy="145" r="4"/></g></svg><div class="river-ai"><span>AI / ERICA</span><i></i><small data-en="ADVISORY INPUT · VALIDATED BEFORE USE" data-ru="СОВЕТУЮЩИЙ СИГНАЛ · ПРОВЕРЯЕТСЯ ДО ПРИМЕНЕНИЯ">ADVISORY INPUT · VALIDATED BEFORE USE</small></div></div>
+  <div class="integration-stage-explorer">
+    <div class="integration-stage-list" role="group" aria-label="Explore the system integration path">
+      <button type="button" data-diagram="integration" data-key="physical" aria-pressed="true"><span>01</span><b data-en="Physical" data-ru="Физика">Physical</b></button>
+      <button type="button" data-diagram="integration" data-key="sensors" aria-pressed="false"><span>02</span><b data-en="Sensors" data-ru="Датчики">Sensors</b></button>
+      <button type="button" data-diagram="integration" data-key="validation" aria-pressed="false"><span>03</span><b data-en="Validation" data-ru="Валидация">Validation</b></button>
+      <button type="button" data-diagram="integration" data-key="state" aria-pressed="false"><span>04</span><b data-en="State" data-ru="Состояние">State</b></button>
+      <button type="button" data-diagram="integration" data-key="control" aria-pressed="false"><span>05</span><b data-en="Control" data-ru="Управление">Control</b></button>
+      <button type="button" data-diagram="integration" data-key="safety" aria-pressed="false"><span>06</span><b data-en="Safety" data-ru="Безопасность">Safety</b></button>
+      <button type="button" data-diagram="integration" data-key="actuation" aria-pressed="false"><span>07</span><b data-en="Actuation" data-ru="Исполнение">Actuation</b></button>
+      <button type="button" data-diagram="integration" data-key="feedback" aria-pressed="false"><span>08</span><b data-en="Feedback" data-ru="Обратная связь">Feedback</b></button>
+    </div>
+    <aside class="diagram-detail" data-detail-panel="integration" aria-live="polite"><span>01 / PHYSICAL DOMAIN</span><h3 data-detail-title>Physical process</h3><p data-detail-text>The process exists independently of its digital representation. Sensors measure selected properties; they do not replace the physical system.</p></aside>
+  </div>
   <div class="integration-footer"><span>DETECT</span><i>→</i><span>ISOLATE</span><i>→</i><span>DEGRADE</span><i>→</i><span>RECOVER</span><i>→</i><span>VERIFY</span></div>
 </section>
 
@@ -136,11 +228,23 @@
     <a class="chapter-link" href="https://pubmed.ncbi.nlm.nih.gov/28686423/" target="_blank" rel="noopener noreferrer"><span data-en="EXPLORE THE RESEARCH LITERATURE" data-ru="ИЗУЧИТЬ НАУЧНУЮ ЛИТЕРАТУРУ">EXPLORE THE RESEARCH LITERATURE</span><i>↗</i></a>
     </div>
   </div>
+  <div class="research-atlas">
+    <div class="atlas-heading"><span>RESEARCH ATLAS / CURRENT MATURITY</span><span>STATUS IS EVIDENCE-BOUND</span></div>
+    <div class="atlas-entries" role="group" aria-label="Explore research project maturity">
+      <button type="button" data-diagram="research" data-key="cea" aria-pressed="true"><span class="atlas-no">01</span><b>CEA / CPS</b><small data-en="DESIGN / DEVELOPMENT" data-ru="ПРОЕКТИРОВАНИЕ / РАЗРАБОТКА">DESIGN / DEVELOPMENT</small></button>
+      <button type="button" data-diagram="research" data-key="erica" aria-pressed="false"><span class="atlas-no">02</span><b>ERICA OS</b><small data-en="ARCHITECTURE / DEVELOPMENT" data-ru="АРХИТЕКТУРА / РАЗРАБОТКА">ARCHITECTURE / DEVELOPMENT</small></button>
+      <button type="button" data-diagram="research" data-key="spatial" aria-pressed="false"><span class="atlas-no">03</span><b>SPATIAL SYSTEM</b><small data-en="BROWSER DEMO" data-ru="БРАУЗЕРНАЯ ДЕМОНСТРАЦИЯ">BROWSER DEMO</small></button>
+      <button type="button" data-diagram="research" data-key="sep" aria-pressed="false"><span class="atlas-no">04</span><b>SEP</b><small data-en="CONCEPT / DESIGN" data-ru="КОНЦЕПЦИЯ / ПРОЕКТИРОВАНИЕ">CONCEPT / DESIGN</small></button>
+      <button type="button" data-diagram="research" data-key="colloid" aria-pressed="false"><span class="atlas-no">05</span><b>Au / PLANT INTERFACE</b><small data-en="RESEARCH HYPOTHESIS" data-ru="ИССЛЕДОВАТЕЛЬСКАЯ ГИПОТЕЗА">RESEARCH HYPOTHESIS</small></button>
+    </div>
+    <aside class="diagram-detail" data-detail-panel="research" aria-live="polite"><span>01 / STATUS</span><h3 data-detail-title>CEA / CPS</h3><p data-detail-text>System architecture and subsystem development. No greenhouse ownership, complete operating grow cycle or industrial deployment is claimed here.</p></aside>
+  </div>
   <div class="research-bottom"><span>HYPOTHESIS → METHOD → MEASUREMENT → EVIDENCE</span><span>NO CLAIMS BEFORE VALIDATION</span></div>
 </section>
 
 <section class="chapter contact" id="contact" data-scene="7">
   <div class="chapter-heading"><span class="chapter-number">07</span><span class="chapter-label">THE NEXT CONNECTION</span><span class="chapter-rule"></span><span class="chapter-name">CONTACT</span></div>
+  <div class="contact-emblem" aria-hidden="true"><svg viewBox="0 0 600 600"><g fill="none" stroke="#78845A" stroke-width="1"><circle cx="300" cy="300" r="240"/><circle cx="300" cy="300" r="186"/><circle cx="300" cy="300" r="126"/><path d="M300 50V550M50 300H550M123 123L477 477M477 123L123 477"/></g><g fill="#D6B16C"><circle cx="300" cy="60" r="4"/><circle cx="540" cy="300" r="4"/><circle cx="300" cy="540" r="4"/><circle cx="60" cy="300" r="4"/></g><text x="300" y="316" text-anchor="middle" fill="#151A19" font-family="Cormorant Garamond,serif" font-size="78">GGC</text></svg></div>
   <div class="contact-composition"><div><p class="section-overline dark-overline">END OF EXPOSITION / BEGINNING OF WORK</p><h2 data-html-en="Keep the<br>system <em>alive.</em>" data-html-ru="Пусть система<br><em>живёт.</em>">Keep the<br>system <em>alive.</em></h2><p class="lead" data-en="A physical process. An engineering problem. A research question. Start with the system — and discover what connects it." data-ru="Физический процесс. Инженерная задача. Исследовательский вопрос. Начните с системы — и найдите то, что её объединяет.">A physical process. An engineering problem. A research question. Start with the system — and discover what connects it.</p></div>
   <div class="contact-panel"><img src="../assets/brand/golden-greens-crop-mark.svg" alt="" width="68" height="68"><p class="contact-brand">SIA GOLDEN GREENS CROP®</p><p class="contact-location">LATVIA / EUROPEAN UNION</p><a class="contact-email" href="mailto:viksim1221@gmail.com?subject=Golden%20Greens%20Crop%20-%20Project%20Inquiry">START A CONVERSATION <span>↗</span></a><div class="contact-social"><a href="https://www.linkedin.com/in/viktors-simonenko" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/VitoOG" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="../services/">SERVICE CATALOGUE ↗</a></div></div></div>
   <div class="final-equation"><span>NATURE</span><i>×</i><span>ENGINEERING</span><i>×</i><span>INTELLIGENCE</span></div>
