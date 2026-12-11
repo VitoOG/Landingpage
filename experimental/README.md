@@ -1,7 +1,7 @@
 # GOLDEN GREENS CROP® — BIO-DIGITAL / A Living Systems Architecture
 
 **Art direction:** APPROVED
-**Concept:** 02 — Immersive editorial / generative WebGL
+**Concept:** BIO-DIGITAL RC1 — scientific editorial / organic constructivism
 **Date:** December 2026
 **Route:** /experimental/
 **Status:** experimental digital exhibition / visual prototype
@@ -22,7 +22,7 @@ This is an authored digital exhibition, not a conventional AgTech landing page. 
 
 Colour is intentionally non-uniform. Obsidian dominates; Mineral provides a contrasting editorial plane; Lime marks living systems; Iris marks computational structures.
 
-Typography uses Instrument Serif for expressive display, Manrope for reading and DM Mono for technical annotations.
+Typography uses Cormorant Garamond for display, Manrope for reading and IBM Plex Mono for technical annotations. The shared display face is selected for Latin and Cyrillic coverage.
 
 ## Eight-scene narrative
 
@@ -47,7 +47,8 @@ The scenes deliberately alternate in composition and tonal treatment. They are n
 - Scroll-driven active-scene state and progress indicator.
 - Motion pause control and prefers-reduced-motion support.
 - Rendering resolution is scaled down for mobile / GPU load.
-- If WebGL is unavailable, the page retains its CSS atmosphere and authored SVG scene artwork.
+- If WebGL is unavailable or the context is lost, a dedicated static matrix SVG, CSS atmosphere, semantic chapter content and authored SVG scene artwork remain visible.
+- WebGL context loss/restoration is handled; the render loop is capped to 45 fps desktop / 30 fps mobile.
 
 This is a custom WebGL proof of concept, not a Three.js scene.
 
@@ -72,16 +73,19 @@ The colloidal-gold concept is a research hypothesis, not a validated plant-based
 - Reuses the canonical brand mark and shared site assets.
 - Independent /experimental/ route.
 - EN / RU language switch.
-- Responsive desktop and mobile layouts.
+- Responsive desktop and mobile layouts with distinct chapter compositions.
+- Keyboard-operable diagram controls with bilingual details for biology, engineering, intelligence, integration and research.
+- Explicit AI authority chain: AI → Validation → Deterministic Controller → Safety → Actuator.
 - Accessible navigation labels, pause control and reduced-motion handling.
 
 ## Not yet implemented / not yet verified
 
-- Three.js or React Three Fiber scene graph.
-- GSAP-driven pinned scroll choreography / scene morphing.
 - True 3D CAD and digital-twin model viewers.
-- Real sensor telemetry or live data.
+- Real sensor telemetry or live data; diagrams are reference architecture, not live system state.
 - Browser screenshot QA across representative desktop and mobile devices.
-- Cross-device performance profiling on actual low-end mobile hardware.
+- Cross-device GPU profiling and measured Core Web Vitals.
+- Manual WCAG 2.2 AA verification with keyboard and assistive technology.
+
+Do not describe these as implemented until verified.
 
 Do not describe these as implemented until verified.
