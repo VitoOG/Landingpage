@@ -23,7 +23,7 @@
   const stageLabels = {
     material: ["01 / MATERIAL — COLLOIDAL GOLD", "01 / МАТЕРИАЛ — КОЛЛОИДНОЕ ЗОЛОТО"],
     dispersion: ["02 / DISPERSION — PARTICLE FIELD", "02 / ДИСПЕРСИЯ — ПОЛЕ ЧАСТИЦ"],
-    interface: ["03 / ROOT INTERFACE — LIVING NETWORK", "03 / КОРНЕВОЙ ИНТЕРФЕЙС — ЖИВАЯ СЕТЬ"]
+    interface: ["03 / ROOT-CELL INTERFACE — POSSIBLE FATES", "03 / ИНТЕРФЕЙС КОРЕНЬ–КЛЕТКА — ВОЗМОЖНЫЕ ПУТИ"]
   };
   let language = document.documentElement.lang.startsWith("ru") ? "ru" : "en";
   function setStage(name) {
