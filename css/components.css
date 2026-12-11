@@ -3,6 +3,9 @@
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 13px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--radius-sm); font-size: 12px; font-weight: 650; text-decoration: none; transition: background 160ms ease, border-color 160ms ease, transform 160ms ease; }
 .button-primary { background: var(--color-accent); color: #182015; }
 .button-primary:hover { transform: translateY(-2px); background: var(--color-accent-strong); }
+.button-experimental { background: linear-gradient(120deg, rgb(164 160 255 / 13%), rgb(199 255 114 / 8%)); border-color: #A4A0FF; color: #E7E1D4; box-shadow: inset 0 0 0 1px rgb(164 160 255 / 8%); }
+.button-experimental:hover { transform: translateY(-2px); background: linear-gradient(120deg, rgb(164 160 255 / 22%), rgb(199 255 114 / 14%)); border-color: #C7FF72; color: #C7FF72; }
+.button-experimental:focus-visible { outline: 2px solid #C7FF72; outline-offset: 3px; }
 .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--color-text-soft); font-size: 12px; text-decoration: none; }
 .text-link:hover { color: var(--color-accent); }
 .hero-tags span { padding: 7px 10px; border: 1px solid var(--color-border); border-radius: 4px; color: var(--color-muted); font-family: var(--font-mono); font-size: 9px; }
