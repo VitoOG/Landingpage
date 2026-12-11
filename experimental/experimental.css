@@ -687,3 +687,40 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
     transform:translateX(-23%);
   }
 }
+
+
+/* The final scale transition: large-scale structure behind the return-to-seed mark. */
+.contact{overflow:hidden}
+.cosmic-context{
+  position:absolute;
+  z-index:0;
+  top:4%;
+  right:-4%;
+  width:min(80vw,1050px);
+  height:92%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:.22;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse at 58% 50%,#000 26%,rgba(0,0,0,.8) 52%,transparent 78%);
+}
+.cosmic-context img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  filter:grayscale(.25);
+}
+.contact-composition,.contact .chapter-heading,.contact .exhibition-footer{position:relative;z-index:2}
+.contact-emblem{z-index:1;opacity:.12}
+@media(max-width:860px){
+  .cosmic-context{right:-16%;width:105vw;height:75%;top:10%;opacity:.16}
+}
+@media(max-width:620px){
+  .cosmic-context{right:-43%;top:11%;width:150vw;height:68%;opacity:.105}
+  .contact-emblem{right:-30vw;top:18vh;width:92vw;opacity:.07}
+}
+@media(prefers-reduced-motion:reduce){
+  .cosmic-context img{animation:none!important;transition:none!important}
+}
