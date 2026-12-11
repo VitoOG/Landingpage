@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+<title id="title">Large-scale cosmic structure study</title>
+<desc id="desc">A conceptual schematic of clustered nodes, connecting filaments and low-density void regions in the cosmic web. It is not a simulation, observational map or measured dataset.</desc>
+<defs>
+ <pattern id="cosmic-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#E7E1D4" stroke-opacity=".025" stroke-width=".7"/></pattern>
+ <linearGradient id="filament" x1="0" x2="1"><stop stop-color="#A9BC86" stop-opacity=".08"/><stop offset=".5" stop-color="#E7E1D4" stop-opacity=".65"/><stop offset="1" stop-color="#A4A0FF" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="node"><stop stop-color="#E7E1D4" stop-opacity=".7"/><stop offset=".28" stop-color="#A4A0FF" stop-opacity=".22"/><stop offset="1" stop-color="#A4A0FF" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<style>
+ .filament{fill:none;stroke:url(#filament);stroke-linecap:round;stroke-linejoin:round}
+ .fine{stroke-width:1;stroke-opacity:.42}
+ .mid{stroke-width:2;stroke-opacity:.6}
+ .major{stroke-width:3;stroke-opacity:.72}
+ .annotation{fill:#E7E1D4;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.35px}
+ .minor{fill:#9BA39E;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.2px}
+ .leader{fill:none;stroke:#9BA39E;stroke-opacity:.52;stroke-width:1}
+</style>
+<rect width="900" height="700" fill="url(#cosmic-grid)"/>
+
+<!-- Density contours define voids and gradients, rather than a decorative star field. -->
+<g fill="none" stroke="#A4A0FF" stroke-opacity=".13" stroke-width="1">
+ <path d="M95 116C174 54 300 67 362 126S476 215 574 174 760 75 822 145"/>
+ <path d="M72 143C160 79 296 95 352 151S467 246 579 203 752 107 846 169"/>
+ <path d="M72 510C163 442 255 451 342 501S503 598 620 539 754 451 842 503"/>
+ <path d="M95 541C180 479 270 481 350 532S507 627 620 572 757 480 824 527"/>
+ <ellipse cx="433" cy="342" rx="150" ry="92" transform="rotate(-24 433 342)"/>
+ <ellipse cx="433" cy="342" rx="188" ry="118" transform="rotate(-24 433 342)"/>
+</g>
+
+<!-- Major filaments connect dense nodes; empty regions remain visibly open. -->
+<g class="filament major">
+ <path d="M118 165C210 187 243 257 325 274S455 255 525 192 658 119 782 169"/>
+ <path d="M118 165C203 269 251 346 327 391S464 435 542 503 676 588 790 544"/>
+ <path d="M325 274C346 188 383 132 468 104S630 104 782 169"/>
+ <path d="M327 391C300 474 253 553 171 597S84 619 58 656"/>
+ <path d="M525 192C542 280 603 330 690 350S795 417 850 470"/>
+ <path d="M542 503C542 419 588 367 690 350S798 276 849 245"/>
+</g>
+<g class="filament mid">
+ <path d="M118 165C191 134 245 116 325 126S421 100 468 104"/>
+ <path d="M118 165C149 259 176 343 258 363S333 391 327 391"/>
+ <path d="M325 274C392 325 454 348 525 342S622 313 690 350"/>
+ <path d="M327 391C410 466 458 490 542 503"/>
+ <path d="M468 104C493 171 529 222 596 243S665 284 690 350"/>
+ <path d="M525 192C449 211 398 228 325 274"/>
+ <path d="M542 503C628 472 711 472 790 544"/>
+ <path d="M690 350C693 429 721 490 790 544"/>
+</g>
+<g class="filament fine" stroke-dasharray="2 7">
+ <path d="M118 165C231 222 282 228 325 274"/>
+ <path d="M325 274C407 251 450 250 525 192"/>
+ <path d="M327 391C418 390 486 419 542 503"/>
+ <path d="M525 192C616 157 688 154 782 169"/>
+ <path d="M690 350C754 323 812 282 849 245"/>
+</g>
+
+<!-- Dense nodes: concentrations, not planets or biological cells. -->
+<g>
+ <circle cx="118" cy="165" r="52" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="325" cy="274" r="68" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="327" cy="391" r="60" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="525" cy="192" r="58" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="542" cy="503" r="58" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="690" cy="350" r="76" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="782" cy="169" r="42" fill="url(#node)" filter="url(#soft)"/>
+ <circle cx="790" cy="544" r="42" fill="url(#node)" filter="url(#soft)"/>
+ <g fill="#E7E1D4">
+  <circle cx="118" cy="165" r="3"/><circle cx="325" cy="274" r="4"/><circle cx="327" cy="391" r="3"/>
+  <circle cx="525" cy="192" r="3.5"/><circle cx="542" cy="503" r="3"/><circle cx="690" cy="350" r="5"/>
+  <circle cx="782" cy="169" r="3"/><circle cx="790" cy="544" r="3"/>
+ </g>
+</g>
+
+<!-- Labels distinguish nodes, filaments and voids. -->
+<g class="leader">
+ <path d="M118 165L93 96H52"/><path d="M432 156L461 70H539"/>
+ <path d="M690 350L762 318H846"/><path d="M430 340L423 454H337"/>
+</g>
+<g class="annotation">
+ <text x="50" y="82">DENSE NODE</text>
+ <text x="470" y="55">FILAMENT / LARGE-SCALE STRUCTURE</text>
+ <text x="704" y="303">NODE</text>
+ <text x="337" y="475">LOW-DENSITY VOID</text>
+</g>
+<g class="minor">
+ <text x="50" y="650">COSMIC WEB / CONCEPTUAL TOPOLOGY</text>
+ <text x="612" y="650">NOT A SIMULATION OR OBSERVATIONAL MAP</text>
+</g>
+<g class="leader">
+ <path d="M50 665H177M722 665H850"/>
+ <path d="M50 658V672M177 658V672M722 658V672M850 658V672"/>
+</g>
+</svg>
