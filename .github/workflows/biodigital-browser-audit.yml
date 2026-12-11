@@ -1,0 +1,58 @@
+name: BIO-DIGITAL browser audit
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser test dependencies
+        run: |
+          npm init -y
+          npm install --no-audit --no-fund playwright axe-core
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start local static server
+        run: |
+          python3 -m http.server 8081 --bind 127.0.0.1 > /tmp/biodigital-http.log 2>&1 &
+          echo $! > /tmp/biodigital-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8081/experimental/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/biodigital-http.log
+          exit 1
+
+      - name: Audit viewports, typography, interactions, WebGL and WCAG
+        env:
+          BIO_DIGITAL_BASE_URL: http://127.0.0.1:8081
+          BIO_DIGITAL_AUDIT_DIR: artifacts/biodigital-rc1
+        run: node scripts/qa/biodigital-browser-audit.mjs
+
+      - name: Upload screenshots and browser audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biodigital-rc1-browser-audit
+          path: artifacts/biodigital-rc1/
+          if-no-files-found: warn
+          retention-days: 14
