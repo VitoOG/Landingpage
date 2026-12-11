@@ -1,10 +1,10 @@
 # GOLDEN GREENS CROP® — BIO-DIGITAL / A Living Systems Architecture
 
-**Art direction:** APPROVED  
-**Concept:** 01  
-**Date:** December 2026  
-**Route:** /experimental/  
-**Status:** experimental digital exhibition / proof of concept  
+**Art direction:** APPROVED
+**Concept:** 01
+**Date:** December 2026
+**Route:** /experimental/
+**Status:** experimental digital exhibition / proof of concept
 **Indexing:** noindex,follow until visual and content review is complete
 
 ## Core thesis
