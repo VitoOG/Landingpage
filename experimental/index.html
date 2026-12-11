@@ -277,7 +277,70 @@
 <section class="chapter integration" id="integration" data-scene="5">
   <div class="chapter-heading"><span class="chapter-number">05</span><span class="chapter-label">THE CONNECTIVE LAYER</span><span class="chapter-rule"></span><span class="chapter-name">INTEGRATION</span></div>
   <div class="integration-title"><p class="section-overline">ARCHITECTURE OF INTERFACES</p><h2 data-html-en="Connection is<br><em>an engineered act.</em>" data-html-ru="Связь — это<br><em>инженерное действие.</em>">Connection is<br><em>an engineered act.</em></h2><p class="lead" data-en="A system is only as reliable as the boundaries between its parts. Integration makes those boundaries explicit, observable and recoverable." data-ru="Надёжность системы определяется не только её компонентами, но и границами между ними. Интеграция делает эти границы явными, наблюдаемыми и восстанавливаемыми.">A system is only as reliable as the boundaries between its parts. Integration makes those boundaries explicit, observable and recoverable.</p></div>
-  <div class="integration-river"><svg viewBox="0 0 1400 330" role="img" aria-label="Physical-to-digital system flow from sensors to actuators"><defs><filter id="riverBlur"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="riverLine"><stop stop-color="#C7FF72"/><stop offset=".48" stop-color="#A4A0FF"/><stop offset="1" stop-color="#C7FF72"/></linearGradient></defs><path class="river-path" d="M60 160 C170 160 170 80 280 80 S390 240 510 240 620 80 740 80 850 240 970 240 1080 80 1200 80 1290 160 1340 160" fill="none" stroke="url(#riverLine)" stroke-width="2"/><path d="M60 160 C170 160 170 80 280 80 S390 240 510 240 620 80 740 80 850 240 970 240 1080 80 1200 80 1290 160 1340 160" fill="none" stroke="#E7E1D4" stroke-opacity=".12" stroke-width="18" filter="url(#riverBlur)"/><g fill="#111619" stroke="#C7FF72" stroke-width="2"><circle cx="60" cy="160" r="9"/><circle cx="280" cy="80" r="9"/><circle cx="510" cy="240" r="9"/><circle cx="740" cy="80" r="9"/><circle cx="970" cy="240" r="9"/><circle cx="1200" cy="80" r="9"/><circle cx="1340" cy="160" r="9"/></g><g fill="#E7E1D4" font-family="monospace" font-size="11" letter-spacing="1.5"><text x="60" y="204">01 / PHYSICAL</text><text x="280" y="48" text-anchor="middle">02 / SENSORS</text><text x="510" y="280" text-anchor="middle">03 / VALIDATION</text><text x="740" y="48" text-anchor="middle">04 / CONTROL</text><text x="970" y="280" text-anchor="middle">05 / SAFETY</text><text x="1200" y="48" text-anchor="middle">06 / ACTUATION</text><text x="1340" y="204" text-anchor="end">07 / FEEDBACK</text></g><g fill="#A4A0FF"><circle cx="395" cy="147" r="4"/><circle cx="860" cy="147" r="4"/><circle cx="1100" cy="145" r="4"/></g></svg><div class="river-ai"><span>AI / ERICA</span><i></i><small data-en="ADVISORY INPUT · VALIDATED BEFORE USE" data-ru="СОВЕТУЮЩИЙ СИГНАЛ · ПРОВЕРЯЕТСЯ ДО ПРИМЕНЕНИЯ">ADVISORY INPUT · VALIDATED BEFORE USE</small></div></div>
+  <div class="integration-river">
+      <svg viewBox="0 0 1400 430" role="img" aria-labelledby="integration-flow-title integration-flow-desc">
+        <title id="integration-flow-title">Three coupled system flows</title>
+        <desc id="integration-flow-desc">Separate but coupled channels show matter transport, energy exchange and information flow across a physical process, living interface, validation boundary and engineered response. The information path includes feedback.</desc>
+        <defs>
+          <pattern id="integration-grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#E7E1D4" stroke-opacity=".04"/></pattern>
+          <marker id="matter-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#C7FF72" stroke-width="1.2"/></marker>
+          <marker id="energy-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#E7E1D4" stroke-width="1.2"/></marker>
+          <marker id="information-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#A4A0FF" stroke-width="1.2"/></marker>
+        </defs>
+        <rect x="18" y="12" width="1364" height="392" fill="url(#integration-grid)"/>
+        <g fill="none" stroke="#E7E1D4" stroke-opacity=".18" stroke-width="1">
+          <path d="M60 92H1340M60 214H1340M60 338H1340"/>
+          <path d="M60 82V102M1340 82V102M60 204V224M1340 204V224M60 328V348M1340 328V348"/>
+          <path d="M355 57V372M690 57V372M1025 57V372" stroke-dasharray="2 7"/>
+        </g>
+
+        <g fill="none" stroke-width="2.2">
+          <path d="M92 124C195 124 250 124 355 124S570 124 690 124S910 124 1025 124S1224 124 1310 124" stroke="#C7FF72" marker-end="url(#matter-arrow)"/>
+          <path d="M92 244C200 244 250 244 355 244S570 244 690 244S910 244 1025 244S1224 244 1310 244" stroke="#E7E1D4" stroke-opacity=".75" marker-end="url(#energy-arrow)"/>
+          <path d="M92 368C200 368 250 368 355 368S570 368 690 368S910 368 1025 368S1224 368 1310 368" stroke="#A4A0FF" marker-end="url(#information-arrow)"/>
+        </g>
+
+        <g fill="#111619" stroke-width="2">
+          <g stroke="#C7FF72"><circle cx="92" cy="124" r="8"/><circle cx="355" cy="124" r="8"/><circle cx="690" cy="124" r="8"/><circle cx="1025" cy="124" r="8"/><circle cx="1310" cy="124" r="8"/></g>
+          <g stroke="#E7E1D4"><circle cx="92" cy="244" r="8"/><circle cx="355" cy="244" r="8"/><circle cx="690" cy="244" r="8"/><circle cx="1025" cy="244" r="8"/><circle cx="1310" cy="244" r="8"/></g>
+          <g stroke="#A4A0FF"><circle cx="92" cy="368" r="8"/><circle cx="355" cy="368" r="8"/><circle cx="690" cy="368" r="8"/><circle cx="1025" cy="368" r="8"/><circle cx="1310" cy="368" r="8"/></g>
+        </g>
+
+        <g fill="#C7FF72" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.2">
+          <text x="72" y="95" data-en="01 / MATTER" data-ru="01 / МАТЕРИЯ">01 / MATTER</text>
+          <text x="72" y="215" data-en="02 / ENERGY" data-ru="02 / ЭНЕРГИЯ">02 / ENERGY</text>
+          <text x="72" y="339" data-en="03 / INFORMATION" data-ru="03 / ИНФОРМАЦИЯ">03 / INFORMATION</text>
+        </g>
+        <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">
+          <text x="355" y="65" text-anchor="middle" data-en="PHYSICAL PROCESS" data-ru="ФИЗИЧЕСКИЙ ПРОЦЕСС">PHYSICAL PROCESS</text>
+          <text x="690" y="65" text-anchor="middle" data-en="LIVING INTERFACE" data-ru="ЖИВОЙ ИНТЕРФЕЙС">LIVING INTERFACE</text>
+          <text x="1025" y="65" text-anchor="middle" data-en="MEASUREMENT / STATE" data-ru="ИЗМЕРЕНИЕ / СОСТОЯНИЕ">MEASUREMENT / STATE</text>
+          <text x="1310" y="65" text-anchor="end" data-en="ENGINEERED RESPONSE" data-ru="ИНЖЕНЕРНАЯ РЕАКЦИЯ">ENGINEERED RESPONSE</text>
+        </g>
+        <g fill="#9BA39E" font-family="Manrope,sans-serif" font-size="11">
+          <text x="355" y="151" text-anchor="middle" data-en="medium · substrate" data-ru="среда · субстрат">medium · substrate</text>
+          <text x="690" y="151" text-anchor="middle" data-en="membrane · tissue" data-ru="мембрана · ткань">membrane · tissue</text>
+          <text x="1025" y="151" text-anchor="middle" data-en="flux · composition" data-ru="поток · состав">flux · composition</text>
+          <text x="1310" y="151" text-anchor="end" data-en="transfer · output" data-ru="перенос · результат">transfer · output</text>
+          <text x="355" y="271" text-anchor="middle" data-en="gradient · potential" data-ru="градиент · потенциал">gradient · potential</text>
+          <text x="690" y="271" text-anchor="middle" data-en="conversion · exchange" data-ru="преобразование · обмен">conversion · exchange</text>
+          <text x="1025" y="271" text-anchor="middle" data-en="load · dissipation" data-ru="нагрузка · рассеяние">load · dissipation</text>
+          <text x="1310" y="271" text-anchor="end" data-en="response · balance" data-ru="реакция · баланс">response · balance</text>
+          <text x="355" y="395" text-anchor="middle" data-en="sensing" data-ru="измерение">sensing</text>
+          <text x="690" y="395" text-anchor="middle" data-en="validation" data-ru="валидация">validation</text>
+          <text x="1025" y="395" text-anchor="middle" data-en="state / control" data-ru="состояние / управление">state / control</text>
+          <text x="1310" y="395" text-anchor="end" data-en="actuation / feedback" data-ru="воздействие / обратная связь">actuation / feedback</text>
+        </g>
+        <g fill="none" stroke="#A4A0FF" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#information-arrow)">
+          <path d="M1300 368C1300 419 98 419 98 378"/>
+          <path d="M815 345V300H1000V345"/>
+        </g>
+        <g fill="#A4A0FF" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1">
+          <text x="700" y="427" text-anchor="middle" data-en="OBSERVED FEEDBACK / CLOSED LOOP" data-ru="НАБЛЮДАЕМАЯ ОБРАТНАЯ СВЯЗЬ / ЗАМКНУТЫЙ КОНТУР">OBSERVED FEEDBACK / CLOSED LOOP</text>
+        </g>
+      </svg>
+      <div class="river-ai"><span>AI / ERICA</span><i></i><small data-en="ADVISORY INPUT · VALIDATED BEFORE USE · NO DIRECT ACTUATION" data-ru="СОВЕТУЮЩИЙ ВХОД · ВАЛИДАЦИЯ ДО ПРИМЕНЕНИЯ · БЕЗ ПРЯМОГО УПРАВЛЕНИЯ">ADVISORY INPUT · VALIDATED BEFORE USE · NO DIRECT ACTUATION</small></div>
+    </div></div>
   <div class="integration-stage-explorer">
     <div class="integration-stage-list" role="group" aria-label="Explore the system integration path">
       <button type="button" data-diagram="integration" data-key="physical" aria-pressed="true"><span>01</span><b data-en="Physical" data-ru="Физика">Physical</b></button>
