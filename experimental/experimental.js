@@ -23,12 +23,12 @@
  }
  languageButton.addEventListener("click",()=>setLanguage(language==="en"?"ru":"en"));
 
- const vertexSource=\`
+ const vertexSource=`
  attribute vec2 aPosition;
  varying vec2 vUv;
  void main(){vUv=aPosition*.5+.5;gl_Position=vec4(aPosition,0.0,1.0);}
- \`;
- const fragmentSource=\`
+ `;
+ const fragmentSource=`
  precision highp float;
  varying vec2 vUv;
  uniform vec2 uResolution;
@@ -108,7 +108,7 @@
    float vignette=1.0-smoothstep(.58,1.38,length((gl_FragCoord.xy-.5*uResolution.xy)/uResolution.y)*1.15);
    col*=.72+.28*vignette;col=pow(max(col,0.0),vec3(.92));gl_FragColor=vec4(col,1.0);
  }
- \`;
+ `;
  function compileShader(type,source){
   const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const error=gl.getShaderInfoLog(shader)||"Unknown GLSL compile error";gl.deleteShader(shader);throw new Error(error);}
