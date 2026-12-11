@@ -140,6 +140,17 @@ class BioDigitalRC1Tests(unittest.TestCase):
             self.assertIn(identifier, research)
         self.assertIn("golden-thread.js", self.html)
 
+    def test_golden_thread_controls_have_keyboard_touch_and_language_contracts(self):
+        golden_js = (ROOT / "experimental/golden-thread.js").read_text(encoding="utf-8")
+        for selector in ('button[data-golden-stage]', 'button[data-golden-fate]'):
+            self.assertIn(selector, golden_js)
+        self.assertIn('document.addEventListener("bio:language"', golden_js)
+        self.assertIn('data-golden-stage="dispersion"', self.html)
+        self.assertIn('data-golden-stage="interface"', self.html)
+        self.assertIn('data-golden-fate="ionic"', self.html)
+        self.assertIn("min-height:44px", self.css)
+        self.assertIn("min-width:44px", self.css)
+
     def test_exhibition_is_noindex_and_ids_are_unique(self):
         self.assertIn('name="robots" content="noindex,follow"', self.html)
         self.assertEqual(len(self.parser.ids), len(set(self.parser.ids)))
