@@ -130,6 +130,16 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn(".exhibition-footer>span,.exhibition-footer #year{color:#9BA39E;opacity:1}", self.css)
         self.assertIn("AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR.", self.html)
 
+    def test_golden_thread_is_integrated_into_the_single_research_chapter(self):
+        research = self.html.split('<section class="chapter research"', 1)[1].split("</section>", 1)[0]
+        for stage in ("material", "dispersion", "interface"):
+            self.assertIn(f'data-golden-stage="{stage}"', research)
+        for fate in ("surface", "particle", "ionic"):
+            self.assertIn(f'data-golden-fate="{fate}"', research)
+        for identifier in ("23102049", "24736522", "PMC4224293", "34102370"):
+            self.assertIn(identifier, research)
+        self.assertIn("golden-thread.js", self.html)
+
     def test_exhibition_is_noindex_and_ids_are_unique(self):
         self.assertIn('name="robots" content="noindex,follow"', self.html)
         self.assertEqual(len(self.parser.ids), len(set(self.parser.ids)))
