@@ -30,7 +30,7 @@ The governing idea:
 
 The result must feel like a living natural world that has been carefully observed, not an abstract software-generated universe with a few botanical references added to it.
 
- 
+
 ## 2.1 From elemental order to emergent complexity
 
 The visual narrative must show how complexity increases without becoming arbitrary.
