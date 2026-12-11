@@ -1,7 +1,7 @@
 # GOLDEN GREENS CROP® — BIO-DIGITAL / A Living Systems Architecture
 
 **Art direction:** PROPOSED / RC1 DRAFT
-**Concept:** BIO-DIGITAL RC1 — scientific editorial / organic constructivism
+**Concept:** BIO-DIGITAL SYSTEMS / BIOMIMETIC SYSTEMS ENGINEERING / BIO-DIGITAL ORGANIC FUTURISM
 **Date:** December 2026
 **Route:** /experimental/
 **Status:** experimental digital exhibition / visual prototype
@@ -9,9 +9,17 @@
 
 ## Core thesis
 
-> Nature is a system. Engineering is a language. Intelligence is the connection.
+**Conceptual identity:** BIO-DIGITAL SYSTEMS
 
-This is an authored digital exhibition, not a conventional AgTech landing page. It presents the Golden Greens Crop systems philosophy through a continuous visual journey: biology, engineering, computation and integration as parts of one living architecture.
+**Methodology:** BIOMIMETIC SYSTEMS ENGINEERING
+
+**Visual language:** BIO-DIGITAL ORGANIC FUTURISM
+
+> Nature is not a motif. It is a system of systems. Engineering translates its principles into purposeful technology.
+
+This is an authored digital artwork, not a conventional AgTech landing page. It presents nature as interconnected systems of matter, energy, information, boundaries, feedback and adaptation. Biological structures are scientifically decomposed, abstracted into functions and relationships, and translated into engineering concepts. The exhibition moves through natural systems, scientific decomposition, system abstraction, engineering translation, technological implementation and applied systems.
+
+The canonical design authority is `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`. The previous Scientific Editorial / Organic Constructivism label describes supporting layout and composition techniques only; it is not the overarching target identity.
 
 ## Approved visual identity
 
@@ -20,7 +28,7 @@ This is an authored digital exhibition, not a conventional AgTech landing page. 
 - Electric Iris — #A4A0FF — computation, intelligence and signal fields
 - Mineral — #E7E1D4 — editorial content, diagrams and legibility
 
-Colour is intentionally non-uniform. Obsidian dominates; Mineral provides a contrasting editorial plane; Lime marks living systems; Iris marks computational structures.
+Colour is intentionally non-uniform and tied to system meaning. Obsidian establishes spatial depth; Mineral provides physical / technical surfaces; Lime marks biological activity; Iris marks computation and information. Gold is reserved for the Golden Thread research case. The visual language must not collapse into generic green AgTech or cyberpunk.
 
 Typography uses Cormorant Garamond for display, Manrope for reading and IBM Plex Mono for technical annotations. The shared display face is selected for Latin and Cyrillic coverage.
 
@@ -37,7 +45,7 @@ Typography uses Cormorant Garamond for display, Manrope for reading and IBM Plex
 | 06 — Research | Colloidal gold / plant interaction hypothesis |
 | 07 — Contact | Mineral editorial close and contact |
 
-The scenes deliberately alternate in composition and tonal treatment. They are not repeated cards.
+The scenes deliberately alternate in composition and tonal treatment. They are not repeated cards. Their visual identity must come from system morphology, topology, material and energy flows, cross-scale relationships and engineering translation.
 
 ## Living Matrix
 
