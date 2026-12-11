@@ -169,7 +169,9 @@ async function checkDiagramInteractions(page, label) {
     }
     await buttons.nth(1).scrollIntoViewIfNeeded();
     try {
-      await buttons.nth(1).click({ timeout: 5000 });
+      const box = await buttons.nth(1).boundingBox();
+      if (!box) throw new Error("Diagram button has no clickable bounding box");
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     } catch (error) {
       const target = await buttons.nth(1).evaluate(el => {
         const rect = el.getBoundingClientRect();
