@@ -1,123 +1,118 @@
 # BIO-DIGITAL EXPERIENCE — RC1 VERIFICATION REPORT
 
-**Date:** 2026-12-11
-**Branch:** feat/biodigital-rc1-art-direction
-**Pull request:** #36 — draft
-**Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b
-**Current verified branch commit at report creation:** 62582717503b5a762c415ee630b04c44b011e6a7
-**Release status:** NOT RELEASED / REVIEW REQUIRED
+**Date:** 2026-12-11  
+**Branch:** feat/biodigital-rc1-art-direction  
+**Pull request:** #36 — DRAFT  
+**Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b  
+**Release status:** NOT RELEASED / VISUAL DIRECTION GAP AUDIT REQUIRED
 
-## 1. Scope delivered in the RC1 prototype
+## 1. Canonical project direction
 
-### Phase 0 — Inventory
-Completed as a source-level audit. The baseline report records route structure, current eight-scene HTML, five original inline SVGs, single-object ray-marched WebGL shader, existing language/navigation behaviour, SEO, tests and preservation constraints.
+The target design system is now defined by three distinct levels:
 
-### Phase 1 — Art direction and storyboard
-Completed as a proposed art-direction contract:
-- Scientific Editorial / Organic Constructivism.
-- Obsidian, Lime, Iris, Mineral plus controlled botanical, olive, gold and ink tones.
-- Shared font direction: Cormorant Garamond / Manrope / IBM Plex Mono.
-- Distinct composition function and asset requirement for all eight scenes.
-- Explicit separation of conceptual graphics, reference architecture, measured data and verified implementation.
+- **BIO-DIGITAL SYSTEMS** — conceptual identity.
+- **BIOMIMETIC SYSTEMS ENGINEERING** — decomposition, abstraction, modelling and engineering translation methodology.
+- **BIO-DIGITAL ORGANIC FUTURISM** — visual and interactive language.
 
-### Phase 2 — Visual assets
-Implemented in the branch:
-- Eight chapter-local inline SVG compositions (one or more per chapter).
-- Dedicated static SVG fallback for the central Living Matrix.
-- A visual spread for philosophy.
-- Root-zone annotation controls.
-- Engineering reference-architecture explorer.
-- Five-step AI authority graph.
-- Eight-stage integration explorer.
-- Research atlas with maturity boundaries.
-- Contact closing emblem.
-- Main-site BIO-DIGITAL bridge illustration, localized in EN / RU / ES / FR.
+The canonical source is `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`.
 
-All authored diagrams are explicitly described as conceptual or design models where relevant. They are not represented as photographs, measured datasets, live telemetry or deployed installations.
+The former `Scientific Editorial / Organic Constructivism` label is a historical description of supporting composition techniques, not the current overarching design target.
 
-### Phase 3 — Experience implementation
-Implemented in the branch:
-- Cormorant Garamond / Manrope / IBM Plex Mono on the experimental page.
-- Isolated experimental/tokens.css; shared root design tokens have not been overwritten.
-- Five bilingual interactive diagram groups with 28 native HTML buttons, aria-pressed state, focus styling and live detail panels.
-- Existing native chapter navigation and scroll are retained.
-- Existing WebGL shader/program is reused; no Three.js, GSAP or framework added.
-- WebGL context-loss and restoration handlers.
-- Static SVG fallback for WebGL initialisation/context failure.
-- One render scheduler with a 45 fps desktop / 30 fps mobile frame budget.
-- Mobile resolution reduction and fine-pointer-only pointer influence.
-- Document-visibility, pause and reduced-motion handling.
+**Nature as a System of Systems** is the core thesis: make structure, matter, energy, information, system boundaries, flows, feedback and adaptation legible across natural and engineered scales.
 
-### Phase 4 — Main-site integration
-Implemented in the branch:
-- Separate BIO-DIGITAL bridge section on EN / RU / ES / FR home pages.
-- Each localized link resolves to the same /experimental/ experience.
-- Existing primary commercial hero CTA is preserved.
-- Existing service links, route hierarchy and catalogues remain present.
+The design direction is **TARGET ADOPTED**. This report does not claim that the current rendered art has already been fully redesigned to that target.
 
-## 2. Source-level verification — PASS
+## 2. Current implementation inventory
 
-| Check | Result | Evidence |
-|---|---|---|
-| Eight chapter sections | PASS | data-scene=0..7 |
-| One or more authored SVGs per chapter | PASS | Static parser / contract test |
-| Five diagram groups | PASS | Biology, Engineering, Intelligence, Integration, Research |
-| Native interactive controls | PASS | 28 buttons with aria-pressed |
-| EN / RU diagram explanations | PASS | diagrams.js content map and language event |
-| AI authority contract | PASS | AI → Validation → Deterministic Controller → Safety → Actuator |
-| Integration chain | PASS | Physical → Sensors → Validation → State → Control → Safety → Actuation → Feedback |
-| Research maturity caveats | PASS | CEA/CPS, ERICA OS, Spatial, SEP, colloidal-gold hypothesis |
-| WebGL lifecycle handlers | PASS | context lost / restored handlers |
-| WebGL fallback | PASS | Static SVG fallback state |
-| Render frame budget | PASS | 45 fps desktop / 30 fps mobile |
-| Reduced motion / visibility | PASS | Existing policy retained and checked |
-| Experimental indexing | PASS | noindex,follow retained |
-| EN / RU / ES / FR bridge | PASS | One localized bridge per home page |
-| Existing commercial CTA | PASS | Primary hero link retained per locale |
-| Local links / required brand assets | PASS | Repository integrity suite |
-| Catalogue schema and IDs | PASS | Existing 33-offer, four-language suite |
+### Exhibition architecture
 
-## 3. CI verification — PASS
+- One user-facing route: `/experimental/`.
+- Eight scenes: Origin, Philosophy, Biology, Engineering, Intelligence, Integration, Research and Contact.
+- Static HTML / CSS / Vanilla JavaScript / SVG / WebGL.
+- Existing custom WebGL renderer and one render scheduler; no framework or rendering-engine migration.
+- EN / RU exhibition language switch.
+- Reduced-motion, pause, document visibility and WebGL fallback/lifecycle handling.
+- Four localized homepage bridges: EN / RU / ES / FR.
+- Existing commercial hero CTAs, language routes, service catalogues and 33 offer IDs remain preserved.
 
-GitHub Actions run 48780341072 on branch commit 62582717503b5a762c415ee630b04c44b011e6a7 completed successfully:
+### Golden Thread consolidation
+
+The colloidal-gold narrative is integrated into chapter `06 — RESEARCH`:
+- conceptual droplet → dispersed particles → root-interface sequence;
+- three stage controls and three separate material-fate controls;
+- four scientific references;
+- explicit distinction between surface association, intact-particle uptake/transport and ionic uptake followed by possible in-plant formation;
+- clear statement that plant-based gold recovery is not a validated process.
+
+The former `/experimental/concept-03/` path is a `noindex,follow` compatibility redirect to `/experimental/#research`. It is not a second exhibition.
+
+## 3. Source and governance verification — PASS
+
+GitHub Actions run `48796160576` completed successfully:
 - SEO metadata validation: PASS.
-- Full regression test suite: PASS.
-- git diff --check: PASS.
+- Full regression suite: PASS.
+- `git diff --check`: PASS.
 
-The earlier intermediate branch runs which failed were created while related files were still being added and/or Markdown whitespace had not yet been normalized. The current head's run is the authoritative CI result.
+The governance suite now checks that the canonical Bio-Digital Organic Futurism design brief is referenced by the art-direction documents and route documentation.
 
-## 4. Preservation status
+## 4. Browser implementation verification — PASS
 
-No catalogue JSON, catalogue offer ID, service page, canonical URL, Search Console verification asset or sitemap entry was edited by this RC1 branch.
+GitHub Actions browser audit run `48794889161` completed successfully on the consolidated application code.
 
-The following routes remain:
-- / and /ru/, /es/, /fr/
-- localized service catalogues
-- /experimental/ — eight-scene BIO-DIGITAL exhibition
-- /experimental/concept-03/ — separate colloidal-gold research narrative
+Results from its artifact:
+- 24 screenshots captured.
+- Eight exhibition scenes captured at desktop 1440 and mobile 390.
+- Four localized homepages captured at desktop and mobile.
+- Seven exhibition viewport configurations exercised.
+- Zero uncaught JavaScript/page errors.
+- Zero console errors.
+- Zero browser-audit failures.
+- axe reported zero violations on the exhibition and four homepage routes.
+- Three axe checks on the exhibition and two checks on each homepage remained `incomplete`; these require human review.
+- WebGL context-loss handling and restoration both passed in the Chromium SwiftShader test environment.
+- Cormorant Garamond, Manrope and IBM Plex Mono loaded, and font checks passed for Latin, Cyrillic and Latvian test strings.
+- Golden Thread stage/fate interaction, bilingual update, keyboard activation and 44×44 CSS-pixel touch target checks passed.
 
-Both experimental routes retain noindex,follow. Neither route has been added to the sitemap.
+This proves the tested browser implementation contracts, not complete WCAG conformance, real-device GPU performance or artistic acceptance.
 
-## 5. UNVERIFIED — release blockers
+## 5. Design-direction acceptance — PENDING
 
-The source and CI checks do not prove rendered quality or device behaviour. The following acceptance evidence is still required:
+The newly adopted Bio-Digital Organic Futurism direction requires a separate visual gap audit. Current screenshots document the existing RC1 implementation; they are not proof that the new target has been achieved.
 
-1. Browser screenshots and visual review at 1920×1080, 1440×900, 1366×768, 768×1024, 390×844, 360×800 and 320×640.
-2. Actual browser font-load and glyph verification for English, Russian and Latvian strings. Font family selection is based on published glyph-subset metadata; rendered face coverage is not yet verified.
-3. Keyboard-only and touch testing of all diagram controls.
-4. Screen-reader and focus-order review.
-5. WCAG 2.2 AA contrast and reflow audit.
-6. WebGL context-loss/restoration test on a real browser/GPU.
-7. Actual mobile GPU profiling and thermal/resource observation.
-8. Lighthouse / field Core Web Vitals evidence: LCP, INP and CLS at the requested percentile/device categories.
-9. Live GitHub Pages deployment and visual inspection after release.
+The next visual review must evaluate all eight scenes for:
+1. Natural systems represented as meaningful systems, not botanical decoration.
+2. Scientific decomposition and functional abstraction.
+3. Natural morphology and topology grounded in a stated structural principle.
+4. Material, energy and information flow.
+5. Feedback, adaptation, boundaries and system interactions.
+6. Cross-scale transitions without implying false physical equivalence.
+7. Engineering translation into CPS / edge / control / AI concepts.
+8. Scene-specific art direction, typography, composition, motion and mobile re-composition.
+9. Explicit status for conceptual, schematic, modelled, measured and implemented visuals.
 
-No WCAG 2.2 AA conformance or Core Web Vitals target is claimed as achieved at this point.
+The Reference Benchmark remains NOT RUN. The ORIGIN-first gate remains a documented historical deviation because all eight scenes existed before that approval step was introduced.
 
-## 6. Disposition
+## 6. UNVERIFIED / remaining release gates
 
-**RC1 implementation prototype: SOURCE + CI PASS.**
-**Visual / device acceptance: PENDING.**
-**Release: NOT APPROVED / NOT MERGED.**
+1. Scene-by-scene visual gap review against Bio-Digital Organic Futurism.
+2. Reference Benchmark: 2–3 relevant professional references with observations and adaptation boundaries.
+3. New ORIGIN quality benchmark / approval before further visual scaling.
+4. Manual screen-reader and focus-order review.
+5. Manual contrast, zoom/reflow and remaining axe-incomplete checks.
+6. WCAG 2.2 AA conformance review — not certified.
+7. Physical-device WebGL / GPU and thermal/resource profiling.
+8. Field Core Web Vitals measurement for LCP / INP / CLS.
+9. Live GitHub Pages visual review after approved release.
 
-Keep PR #36 as a review candidate until the unverified browser, device, accessibility and performance checks are completed. Do not remove noindex,follow without a separate decision.
+## 7. Preservation and release decision
+
+- `/experimental/` remains `noindex,follow`.
+- `/experimental/concept-03/` redirects to the unified Research chapter and remains `noindex,follow`.
+- Main route hierarchy, language pages, service catalogues, 33 offer IDs, SEO configuration, verification assets and sitemap must remain intact.
+- No production release is authorised by this report.
+
+**Implementation / regression:** PASS for the tested contracts.  
+**Browser automation:** PASS for the audited application commit.  
+**Target art-direction adoption:** COMPLETE AS A DESIGN BRIEF.  
+**Visual conformity to the new target:** NOT YET VERIFIED.  
+**Release:** NOT APPROVED / NOT MERGED.
