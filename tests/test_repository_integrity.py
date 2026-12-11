@@ -16,6 +16,7 @@ ROUTES = {
     "es/services/index.html": "es",
     "fr/services/index.html": "fr",
     "experimental/index.html": "en",
+    "experimental/concept-03/index.html": "en",
 }
 EXPECTED_FIELDS = {
     "id", "category", "name", "price", "billing",
