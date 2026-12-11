@@ -350,3 +350,33 @@ Required:
 - Manrope's Google Fonts metadata lists Cyrillic and Cyrillic Extended: https://github.com/google/fonts/blob/main/ofl/manrope/METADATA.pb
 - IBM states IBM Plex language support includes Cyrillic: https://www.ibm.com/design/language/typography/typeface/
 - Instrument Serif's own published language-support list is Latin-script based and does not include Cyrillic: https://github.com/Instrument/instrument-serif#language-support
+
+
+## 11. Refined art direction — SEED TO COSMOS
+
+This storyboard remains the implementation contract for the single `/experimental/` route. Its visual target is refined by `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`.
+
+**Art direction:** MORPHOGENETIC NATURALISM × WILD SYSTEMS MINIMALISM, inside BIO-DIGITAL ORGANIC FUTURISM.
+
+The key change is a move away from free-floating abstract forms toward physically and biologically grounded visual structures. Build from the seed as a legible biological object, then reveal progressively larger layers of physical, biochemical, cellular, tissue, organism, ecosystem, engineered and cosmic scale. These are purposeful changes of scale, not claims that one structure literally transforms into another.
+
+### Scene-level visual corrections
+
+- **00 ORIGIN:** replace generic abstract matrix dominance with a designed seed / embryo focal study. Include shell, embryo axis, radicle/plumule direction, construction geometry and a first branching trace. The matrix may remain as a restrained field behind it, not as the principal subject.
+- **01 PHILOSOPHY:** express physical order through boundaries, gradients, flows, fields, constraints and energy exchange. Avoid presenting a slogan over unexplained abstract geometry.
+- **02 BIOLOGY:** use recognisable seed, root, membrane, cell and tissue anatomy. Build an explicit progression from biochemical interface to cellular and organismal organisation; label diagrams SCHEMATIC and NOT TO SCALE when appropriate.
+- **03 ENGINEERING:** show how an observed natural function is decomposed into a principle, system boundary, requirements, interfaces and CPS architecture. The drawing should resemble an authored engineering plate, not a generic exploded tech graphic.
+- **04 INTELLIGENCE:** use physical signals, information paths, state, feedback and control boundaries. Preserve the AI → Validation → Deterministic Controller → Safety → Actuator authority contract.
+- **05 INTEGRATION:** show actual matter, energy and information exchanges across interfaces. Distinguish flow direction, boundary, source, sink and feedback.
+- **06 RESEARCH:** retain Golden Thread as a bounded research case. Use material, dispersion, interface and evidence layers with scientific status labels; gold remains a local research accent, not a global palette.
+- **07 CONTACT:** resolve the visual line back toward the seed / origin mark. It must feel like the end of one cycle and the beginning of another, not a generic footer.
+
+### Drawing and motion corrections
+
+- Introduce hand-drawn linework, field-note annotations and irregular natural contours, held within explicit line-weight, density and whitespace hierarchy.
+- Use golden-section geometry as a selective compositional guide only; never distort anatomy or claim a universal biological law.
+- Replace decorative particles with mechanism-specific visualisation: diffusion, transport, branching, membrane exchange, reaction, feedback or spatial field.
+- Let a recurring trace evolve across chapters while clearly separating biological, physical, computational and engineered meanings.
+- Keep static and reduced-motion states fully composed. The experience must still read as authored art and a coherent system when all motion is disabled.
+
+**Implementation status:** TARGET REFINED / CODE NOT YET REWORKED / VISUAL ACCEPTANCE NOT YET PERFORMED. ORIGIN remains the first new quality benchmark.
