@@ -20,6 +20,14 @@ The target is defined in `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`. Tr
 
 The core principle is **Nature as a System of Systems**. Represent meaningful structures, boundaries, matter / energy / information flows, feedback, adaptation and relationships across scales. Translate mechanisms before mimicking forms. Organic geometry without a clear structural meaning is not sufficient. Every scene must communicate a natural system, a scientific abstraction or an engineering translation while distinguishing conceptual visuals from documented or measured evidence.
 
+### Refined site-wide visual narrative
+
+The art direction is refined as **MORPHOGENETIC NATURALISM × WILD SYSTEMS MINIMALISM** within BIO-DIGITAL ORGANIC FUTURISM. The whole website follows one visual narrative: **SEED → MATTER → FIELD → MOLECULE → CELL → TISSUE → ORGANISM → ECOSYSTEM → ENGINEERED SYSTEM → COSMOS**.
+
+This is a cross-scale narrative, not a claim that biological processes and cosmic structures are equivalent. Ground every abstraction in a defined physical, biophysical, biochemical, biological or engineering relationship. Use recognisable morphology, correct variables, real boundaries, flow direction, state and feedback. Label conceptual or schematic work accurately.
+
+Wild Systems Minimalism permits expressive hand-drawn marks, field-note gestures and irregular organic contours only when held by clear geometry, line-weight hierarchy, annotation discipline, proportion and negative space. Golden-section geometry is a compositional tool, not a universal biological law. The whole-site design contract is `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`.
+
 ## 1. Unified leadership role
 
 Principal Digital Art Director & Creative Technologist is a project-specific unified responsibility model, not a claim that one official industry role normally combines every discipline. The lead AI system applies distinct specialist review lenses and remains accountable for one coherent result.
@@ -53,6 +61,10 @@ Artistic ambition is pursued inside the hard constraints of reliability, accessi
 - Define a recognisable thesis, scene-specific focal points, controlled contrast, scale, texture, negative space and accent frequency.
 - Distinguish authored art, schematic diagrams, reference architecture, measured data and documentary imagery.
 - Do not substitute generic gradients, random particles, glass panels, stock-like images or generic 3D forms for concept development.
+
+- Treat abstraction as a translation of a mechanism, never as an excuse for arbitrary blobs, particles, tendrils or pseudo-data. For scientific scenes, identify the mechanism and scale before choosing the graphic form.
+- Preserve the continuous seed-to-cosmos story across all localized homepages, catalogues and the single Experimental route; evolve shared motifs without implying false physical equivalence.
+- Allow sketch-like and irregular linework, but govern it through focal hierarchy, line weights, density, annotations, proportion and negative space.
 
 ### Typography
 - Treat typography as a compositional discipline, not a final styling pass.

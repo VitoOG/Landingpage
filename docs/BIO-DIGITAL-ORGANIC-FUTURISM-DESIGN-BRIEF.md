@@ -1,10 +1,10 @@
 # BIO-DIGITAL ORGANIC FUTURISM
 ## Golden Greens Crop — Canonical Design Direction
 
-**Version:** 1.0
+**Version:** 1.1
 **Date:** 2026-12-11
 **Status:** TARGET DESIGN CONCEPT / AUTHORITATIVE PROJECT BRIEF
-**Applies to:** `/experimental/`, future brand visuals and any approved main-site design evolution
+**Applies to:** EN / RU / ES / FR landing pages, service catalogues, `/experimental/` and future approved brand surfaces
 **Repository:** `VitoOG/Landingpage`
 
 ---
@@ -187,3 +187,67 @@ Use:
 - `experimental/README.md` for the user-facing route and implementation inventory.
 
 Any material redesign must proceed through Reference Benchmark → Art Direction → ORIGIN benchmark → scene implementation → Visual Review → Design Regression → release gate.
+
+
+## 11. Site-wide refinement — SEED TO COSMOS
+
+The target visual expression is refined as **MORPHOGENETIC NATURALISM × WILD SYSTEMS MINIMALISM** within BIO-DIGITAL ORGANIC FUTURISM.
+
+The complete site narrative is now defined by `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`. This specification applies to the whole landing experience, all localized home routes, catalogues and the single Experimental exhibition.
+
+**Narrative:** SEED → MATTER → FIELD → MOLECULE → CELL → TISSUE → ORGANISM → ECOSYSTEM → ENGINEERED SYSTEM → COSMOS.
+
+A seed is the visual origin: compact structure and latent potential. Physical and biochemical interactions progressively organise matter and form. Biological structures develop into organisms and ecological relations. Engineering observes, decomposes and translates relevant mechanisms into applied systems. The final movement opens into larger physical scales and reconnects to the origin.
+
+This is a cross-scale artistic narrative, not a claim that biological mechanisms are identical to astrophysical processes. Every transition must preserve the distinction between physical law, chemical organisation, biological morphogenesis, ecological interaction and engineered abstraction.
+
+### 11.1 Morphogenetic naturalism
+
+Visual abstraction must be grounded in identifiable physical, biophysical, biochemical or biological dynamics. Suitable source mechanisms include concentration and temperature gradients, diffusion, osmosis, convection, capillarity, fluid transport, surface tension, membrane exchange, ion gradients, reaction kinetics, molecular binding, polymerisation, nucleation, crystallisation, reaction–diffusion, branching, vascular transport and feedback.
+
+Select the correct mechanism for the depicted scale. Do not replace real structure with generic particles, blobs, tendrils or pseudo-neural networks. Anatomical forms must be recognisable or clearly labelled schematic. Molecular and biochemical depictions require source-backed structure or an explicit schematic label.
+
+### 11.2 Wild Systems Minimalism
+
+Combine hand-drawn contours, irregular pen and pencil strokes, field-note marks, cross-hatching, marginal annotations, construction circles and topographic traces with engineering hierarchy: line weights, dimensions, legends, axes, section marks, system boundaries and interface notation.
+
+The artwork may appear wild, but its composition must remain controlled:
+- one dominant focal object;
+- deliberate line-weight and density hierarchy;
+- deliberate negative space;
+- restrained and consistent annotations;
+- organic form and engineering overlay must clarify rather than obscure one another.
+
+### 11.3 Golden section and natural proportion
+
+Golden-section and Fibonacci relationships may guide focal placement, rhythm, nested framing and selected growth compositions. The golden ratio is a compositional tool, not a universal law of nature. Do not force it onto anatomy or imply all natural systems follow it; scientific and anatomical accuracy takes priority over decorative proportion.
+
+### 11.4 Seven semantic visual layers
+
+1. Spatial field — coordinates, extent, orientation and scale.
+2. Physical field — gradients, vectors, contours and forces.
+3. Matter / chemistry — molecules, bonds, distributions and phase boundaries.
+4. Biological morphology — seeds, membranes, cells, tissues, roots, veins and organisms.
+5. Ecological network — exchange, dependency and environment.
+6. Engineering notation — dimensions, callouts, schematics and interfaces.
+7. Information / control — signals, state, feedback and authority boundaries.
+
+Use only the layers that carry meaning in each composition. A recurring line or structure may evolve across pages, but a visual analogy must not imply physical equivalence.
+
+### 11.5 Whole-site story contract
+
+The landing page itself participates in the same narrative:
+- Hero: seed, embryo, shell and first growth axis.
+- Profile: the first structure opens and reveals identity.
+- Scope: growth branches into real engineering disciplines.
+- Services: natural flows become annotated engineering interfaces and defined services.
+- Selected work: distinct development branches retain truthful maturity and evidence labels.
+- Method: observation → decomposition → abstraction → architecture → verification.
+- Experimental bridge: the seed's trace expands into the cross-scale exhibition.
+- Contact: the final line resolves into an origin mark and leaves the system open to further growth.
+
+The existing eight Experimental chapters retain one route and their current structural identity. Their visual treatment follows the seed-to-cosmos specification. No second exhibition or competing visual variant is authorised.
+
+### 11.6 Target status
+
+This is a design target and site-wide art-direction contract. The current published site and the current PR artwork are **NOT YET VERIFIED** against it. The next visual implementation must start with one fully resolved SEED / ORIGIN benchmark, receive visual approval, and only then scale to the other sections and scenes.
