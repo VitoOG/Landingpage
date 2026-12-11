@@ -30,6 +30,25 @@ const records = [];
 const screenshots = [];
 const pageErrors = [];
 const consoleErrors = [];
+const contexts = new Map();
+async function contextFor(viewport) {
+  const key = viewport.name;
+  if (!contexts.has(key)) {
+    contexts.set(key, await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      deviceScaleFactor: 1,
+      isMobile: viewport.width <= 760,
+      hasTouch: viewport.width <= 760,
+    }));
+  }
+  return contexts.get(key);
+}
+async function waitForFonts(page) {
+  await page.evaluate(async () => Promise.race([
+    document.fonts.ready,
+    new Promise(resolve => setTimeout(resolve, 8000)),
+  ]));
+}
 
 function fail(message) {
   failures.push(message);
@@ -131,8 +150,8 @@ async function checkNoOverflow(page, label) {
 async function screenshotChapterSet(page, viewportName) {
   for (let scene = 0; scene < 8; scene += 1) {
     const section = page.locator('section.chapter[data-scene="' + scene + '"]');
-    await section.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(100);
+    await section.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.waitForTimeout(80);
     const file = path.join(outputDir, "exhibition-" + viewportName + "-scene-" + scene + ".png");
     await page.screenshot({ path: file, animations: "disabled" });
     screenshots.push(file);
@@ -148,7 +167,18 @@ async function checkDiagramInteractions(page, label) {
       fail(label + ": diagram group " + group + " has fewer than two controls");
       continue;
     }
-    await buttons.nth(1).click();
+    await buttons.nth(1).scrollIntoViewIfNeeded();
+    try {
+      await buttons.nth(1).click({ timeout: 5000 });
+    } catch (error) {
+      const target = await buttons.nth(1).evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return { button: el.outerHTML, hit: hit?.outerHTML || null, rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height } };
+      });
+      fail(label + ": diagram " + group + " control could not be clicked: " + JSON.stringify(target) + " / " + String(error));
+      continue;
+    }
     const pressed = await buttons.nth(1).getAttribute("aria-pressed");
     const detail = await page.locator('[data-detail-panel="' + group + '"] [data-detail-title]').textContent();
     if (pressed !== "true") fail(label + ": " + group + " control did not enter selected state");
@@ -208,14 +238,17 @@ const browser = await chromium.launch({
 });
 try {
   for (const viewport of viewports) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1, isMobile: viewport.width <= 760, hasTouch: viewport.width <= 760 });
+    const context = await contextFor(viewport);
+    const page = await context.newPage();
+    page.setDefaultTimeout(7000);
+    page.setDefaultNavigationTimeout(15000);
     page.on("pageerror", error => pageErrors.push(viewport.name + ": " + String(error)));
     page.on("console", message => {
       if (message.type() === "error") consoleErrors.push(viewport.name + ": " + message.text());
     });
-    await page.goto(baseUrl + "/experimental/", { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(100);
-    await page.waitForTimeout(220);
+    await page.goto(baseUrl + "/experimental/", { waitUntil: "domcontentloaded", timeout: 15000 });
+    await waitForFonts(page);
+    await page.waitForTimeout(120);
     const metrics = await checkNoOverflow(page, "experimental/" + viewport.name);
     if (metrics.chapterCount !== 8) fail(viewport.name + ": expected 8 scenes, got " + metrics.chapterCount);
     if (metrics.svgCount < 8) fail(viewport.name + ": expected at least 8 chapter SVGs, got " + metrics.svgCount);
@@ -254,10 +287,16 @@ try {
 
   for (const route of routes.filter(item => item.type === "home")) {
     for (const viewport of [viewports[1], viewports[4], viewports[6]]) {
-      const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
+      const context = await contextFor(viewport);
+      const page = await context.newPage();
+      page.setDefaultTimeout(7000);
+      page.setDefaultNavigationTimeout(15000);
       page.on("pageerror", error => pageErrors.push(route.path + " " + viewport.name + ": " + String(error)));
-      await page.goto(baseUrl + route.path, { waitUntil: "domcontentloaded" });
-      await page.evaluate(() => document.fonts.ready);
+      page.on("console", message => {
+        if (message.type() === "error") consoleErrors.push(route.path + " " + viewport.name + ": " + message.text());
+      });
+      await page.goto(baseUrl + route.path, { waitUntil: "domcontentloaded", timeout: 15000 });
+      await waitForFonts(page);
       const metrics = await checkNoOverflow(page, route.path + viewport.name);
       const bridge = page.locator(".bio-digital-bridge");
       const bridgeCount = await bridge.count();
@@ -320,5 +359,6 @@ try {
   console.log(JSON.stringify({ result: report.result, failures, warnings, screenshots: screenshots.length, pageErrors: pageErrors.length }));
   if (failures.length) process.exitCode = 1;
 } finally {
+  await Promise.all([...contexts.values()].map(context => context.close().catch(() => undefined)));
   await browser.close();
 }
