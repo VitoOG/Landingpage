@@ -6,14 +6,23 @@
  const motionButton=document.getElementById("motion-toggle");
  const progressBar=document.getElementById("scroll-progress-bar");
  const sceneLabel=document.getElementById("world-scene");
+  const scaleLabel=document.getElementById("world-coordinate");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null,contextLost=false;
  let uniforms={},startTime=performance.now(),lastPointer=[.5,.5],lastFrameTime=0;
  const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
  const fallback=document.getElementById("world-fallback");
- const sceneNames=["ORIGIN","PHILOSOPHY","BIOLOGY","ENGINEERING","INTELLIGENCE","INTEGRATION","RESEARCH","CONTACT"];
+ const sceneNames={
+   en:["ORIGIN","PHILOSOPHY","BIOLOGY","ENGINEERING","INTELLIGENCE","INTEGRATION","RESEARCH","CONTACT"],
+   ru:["ИСТОК","ФИЛОСОФИЯ","БИОЛОГИЯ","ИНЖЕНЕРИЯ","ИНТЕЛЛЕКТ","ИНТЕГРАЦИЯ","ИССЛЕДОВАНИЯ","КОНТАКТ"]
+  };
+  const scaleNotes={
+   en:["SEED / INITIAL ORDER","PHYSICAL FIELD / EXCHANGE","CELL → TISSUE → ORGANISM","FUNCTION → SYSTEM MODEL","SIGNAL / STATE / FEEDBACK","MATTER / ENERGY / INFORMATION","HYPOTHESIS / MODEL / EVIDENCE","RETURN / OPEN CYCLE"],
+   ru:["СЕМЯ / ИСХОДНЫЙ ПОРЯДОК","ФИЗИЧЕСКОЕ ПОЛЕ / ОБМЕН","КЛЕТКА → ТКАНЬ → ОРГАНИЗМ","ФУНКЦИЯ → МОДЕЛЬ СИСТЕМЫ","СИГНАЛ / СОСТОЯНИЕ / СВЯЗЬ","ВЕЩЕСТВО / ЭНЕРГИЯ / ИНФОРМАЦИЯ","ГИПОТЕЗА / МОДЕЛЬ / ДОКАЗАТЕЛЬСТВО","ВОЗВРАТ / ОТКРЫТЫЙ ЦИКЛ"]
+  };
  function setLanguage(next){
   language=next;root.lang=next;root.dataset.language=next;
+  if(scaleLabel)scaleLabel.textContent=scaleNotes[next][activeScene]||scaleNotes.en[0];
   document.querySelectorAll("[data-en][data-ru]").forEach(el=>{
    const value=el.getAttribute("data-"+next);if(value!==null)el.textContent=value;
   });
@@ -205,7 +214,8 @@
  canvas.addEventListener("webglcontextrestored",()=>{contextLost=false;if(initWebGL()){resize();setFallback(false);if(paused||reduced)renderStatic();else start();}else setFallback(true);});
  const webglReady=initWebGL();if(!webglReady){canvas.style.display="none";setFallback(true);}else{setFallback(false);}
  function activateScene(scene){
-  activeScene=Number(scene)||0;sceneLabel.textContent=String(activeScene).padStart(2,"0")+" / "+sceneNames[activeScene];
+  activeScene=Number(scene)||0;sceneLabel.textContent=String(activeScene).padStart(2,"0")+" / "+sceneNames[language][activeScene];
+  if(scaleLabel)scaleLabel.textContent=scaleNotes[language][activeScene]||scaleNotes.en[0];
   const targetId=document.querySelector('[data-scene="'+activeScene+'"]')?.id;
   document.querySelectorAll(".chapter-nav a,.chapter-rail a").forEach(a=>a.classList.toggle("is-active",a.getAttribute("href")==="#"+targetId));
   if(paused||reduced)renderStatic();
