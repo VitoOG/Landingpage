@@ -86,10 +86,10 @@
      d=smin(d,min(root1,min(root2,root3)),.065);
    }else if(uScene<3.5){
      vec3 frame=q;frame.xz=rotate2d(.35)*frame.xz;
-     float outer=abs(sdBox(frame,vec3(.67,.69,.43)))-.019;
-     float inner=abs(sdBox(frame-vec3(.0,.0,.04),vec3(.35,.38,.26)))-.014;
+     float boxShell=abs(sdBox(frame,vec3(.67,.69,.43)))-.019;
+     float innerShell=abs(sdBox(frame-vec3(.0,.0,.04),vec3(.35,.38,.26)))-.014;
      float spine=sdCapsule(q,vec3(-.62,0.0,0.0),vec3(.62,0.0,0.0),.022);
-     d=min(min(outer,inner),spine);material=2.0;
+     d=min(min(boxShell,innerShell),spine);material=2.0;
    }else if(uScene<4.5){
      d=sdSphere(q,.43);
      float orbitA=sdTorus(q,vec2(.82,.015));
