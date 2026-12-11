@@ -1,9 +1,9 @@
 # BIO-DIGITAL EXPERIENCE — RC1 VERIFICATION REPORT
 
-**Date:** 2026-12-11  
-**Branch:** feat/biodigital-rc1-art-direction  
-**Pull request:** #36 — DRAFT  
-**Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b  
+**Date:** 2026-12-11
+**Branch:** feat/biodigital-rc1-art-direction
+**Pull request:** #36 — DRAFT
+**Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b
 **Release status:** NOT RELEASED / VISUAL DIRECTION GAP AUDIT REQUIRED
 
 ## 1. Canonical project direction
@@ -111,8 +111,8 @@ The Reference Benchmark remains NOT RUN. The ORIGIN-first gate remains a documen
 - Main route hierarchy, language pages, service catalogues, 33 offer IDs, SEO configuration, verification assets and sitemap must remain intact.
 - No production release is authorised by this report.
 
-**Implementation / regression:** PASS for the tested contracts.  
-**Browser automation:** PASS for the audited application commit.  
-**Target art-direction adoption:** COMPLETE AS A DESIGN BRIEF.  
-**Visual conformity to the new target:** NOT YET VERIFIED.  
+**Implementation / regression:** PASS for the tested contracts.
+**Browser automation:** PASS for the audited application commit.
+**Target art-direction adoption:** COMPLETE AS A DESIGN BRIEF.
+**Visual conformity to the new target:** NOT YET VERIFIED.
 **Release:** NOT APPROVED / NOT MERGED.
