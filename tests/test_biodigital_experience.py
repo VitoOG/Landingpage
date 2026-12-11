@@ -88,6 +88,22 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn("visibilitychange", self.js)
         self.assertIn("prefers-reduced-motion", self.js)
 
+
+    def test_existing_webgl_renderer_has_distinct_scene_geometry(self):
+        for fragment in (
+            "float sdBox(vec3 p,vec3 b)",
+            "float sdSphere(vec3 p,float r)",
+            "else if(uScene<2.5)",
+            "else if(uScene<3.5)",
+            "else if(uScene<4.5)",
+            "else if(uScene<5.5)",
+            "else if(uScene<6.5)",
+            "boxShell",
+            "innerShell",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, self.js)
+
     def test_shared_bilingual_type_and_isolated_tokens_are_loaded(self):
         self.assertIn("Cormorant+Garamond", self.html)
         self.assertIn("Manrope", self.html)
