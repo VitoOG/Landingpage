@@ -1,9 +1,9 @@
 # BIO-DIGITAL — ART DIRECTION & STORYBOARD / RC1
 
-**Version:** 1.0  
-**Date:** 2026-12-11  
-**Status:** PROPOSED ART DIRECTION / IMPLEMENTATION CONTRACT  
-**Target route:** /experimental/  
+**Version:** 1.0
+**Date:** 2026-12-11
+**Status:** PROPOSED ART DIRECTION / IMPLEMENTATION CONTRACT
+**Target route:** /experimental/
 **Baseline:** main@1c0a9b6c935f242e442b1f07ef74475b590b757b
 
 ## 1. Artistic thesis
