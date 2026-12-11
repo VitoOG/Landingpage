@@ -554,3 +554,111 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
 @media(prefers-reduced-motion:reduce){
   #world-canvas{opacity:.1}
 }
+
+
+/* SEED TO COSMOS — functional diagrams, coupled flows and return-to-origin. */
+.translation-ribbon{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 16px;
+  margin-top:28px;
+  padding:13px 0 15px;
+  border-top:1px solid rgba(21,26,25,.22);
+  border-bottom:1px solid rgba(21,26,25,.22);
+  color:rgba(21,26,25,.72);
+  font:8px/1.5 var(--mono);
+  letter-spacing:.11em;
+}
+.translation-ribbon span:first-child{color:#607448}
+.translation-ribbon span:last-child{color:#6b6d9d}
+.translation-ribbon i{font-style:normal;color:rgba(21,26,25,.38)}
+.neural-art{
+  padding:16px 0 10px;
+  border-top:1px solid rgba(164,160,255,.22);
+  border-bottom:1px solid rgba(164,160,255,.18);
+  background:linear-gradient(135deg,rgba(164,160,255,.025),transparent 58%);
+}
+.neural-art svg{max-height:560px;filter:none}
+.neural-art figcaption{
+  gap:8px 18px;
+  flex-wrap:wrap;
+  padding:9px 5px 0;
+  border-top:1px solid rgba(231,225,212,.13);
+  line-height:1.55;
+}
+.integration-river{
+  margin-top:5vh;
+  padding:18px 0 58px;
+  border-block:1px solid rgba(231,225,212,.15);
+  background:linear-gradient(180deg,rgba(231,225,212,.018),transparent);
+}
+.integration-river svg{
+  max-height:430px;
+  overflow:visible;
+}
+.integration-river .river-ai{
+  max-width:min(100%,760px);
+  bottom:7px;
+  justify-content:center;
+  white-space:normal;
+}
+.integration-river .river-ai span{
+  flex:0 0 auto;
+}
+.integration-river .river-ai i{
+  flex:0 1 36px;
+}
+.integration-river .river-ai small{
+  line-height:1.55;
+}
+.contact-emblem{
+  right:4vw;
+  top:5vh;
+  width:min(48vw,680px);
+  opacity:.17;
+  mix-blend-mode:screen;
+}
+.contact-emblem img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:75vh;
+  object-fit:contain;
+  filter:grayscale(.45) drop-shadow(0 20px 34px rgba(0,0,0,.2));
+}
+.final-equation{
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  gap:12px 20px;
+  letter-spacing:.15em;
+}
+.final-equation span:first-child{color:#687c46}
+.final-equation span:last-child{color:#687c46}
+@media(max-width:860px){
+  .translation-ribbon{gap:7px 10px;font-size:7px}
+  .integration-river .river-ai{left:0;right:0;transform:none;padding-inline:8px}
+  .integration-river .river-ai small{max-width:70%}
+  .contact-emblem{right:-8vw;top:8vh;width:66vw;opacity:.11}
+}
+@media(max-width:620px){
+  .translation-ribbon{gap:6px 8px;line-height:1.4}
+  .translation-ribbon span{font-size:7px}
+  .integration-river{padding:10px 0 86px}
+  .integration-river svg{min-width:680px;width:150%;max-width:none;transform:translateX(-16%)}
+  .integration-river .river-ai{
+    bottom:8px;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+  .integration-river .river-ai small{
+    flex:1 1 100%;
+    max-width:100%;
+    text-align:center;
+  }
+  .contact-emblem{right:-30vw;top:18vh;width:100vw;opacity:.085}
+  .final-equation{gap:8px 10px;font-size:7px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .neural-art svg,.integration-river svg,.contact-emblem img{transition:none!important;animation:none!important}
+}
