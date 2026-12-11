@@ -14,13 +14,13 @@ The target design system is now defined by three distinct levels:
 - **BIOMIMETIC SYSTEMS ENGINEERING** — decomposition, abstraction, modelling and engineering translation methodology.
 - **BIO-DIGITAL ORGANIC FUTURISM** — visual and interactive language.
 
-The canonical source is `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`.
+The canonical source is `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`. The refined site-wide visual contract is `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`.
 
 The former `Scientific Editorial / Organic Constructivism` label is a historical description of supporting composition techniques, not the current overarching design target.
 
 **Nature as a System of Systems** is the core thesis: make structure, matter, energy, information, system boundaries, flows, feedback and adaptation legible across natural and engineered scales.
 
-The design direction is **TARGET ADOPTED**. This report does not claim that the current rendered art has already been fully redesigned to that target.
+The design direction is **TARGET REFINED / NOT IMPLEMENTED**. The visual sub-language is MORPHOGENETIC NATURALISM × WILD SYSTEMS MINIMALISM, and the complete site narrative is SEED TO COSMOS. The current rendered art has not been redesigned or visually accepted against this target.
 
 ## 2. Current implementation inventory
 
@@ -91,6 +91,19 @@ The next visual review must evaluate all eight scenes for:
 9. Explicit status for conceptual, schematic, modelled, measured and implemented visuals.
 
 The Reference Benchmark remains NOT RUN. The ORIGIN-first gate remains a documented historical deviation because all eight scenes existed before that approval step was introduced.
+
+## 5.1 Refined visual target — NOT YET IMPLEMENTED
+
+The user clarified that the current artwork is too abstract. The accepted direction now requires:
+- a seed / embryo as the ORIGIN focal object;
+- progressive visual expansion from matter and physical / biochemical fields through molecule, cell, tissue, organism and ecosystem to engineered systems and cosmic context;
+- mechanism-specific graphics for biophysics, biochemistry and morphogenesis;
+- recognisable natural anatomy or clearly marked schematic abstraction;
+- hand-drawn and irregular field marks governed by engineering hierarchy, proportion, annotations and negative space;
+- selective golden-section composition without presenting it as a universal natural law;
+- one layered narrative across all localized homepages, catalogues and the single Experimental exhibition.
+
+The new design contract is documented in `docs/SEED-TO-COSMOS-MORPHOGENETIC-DESIGN-SYSTEM.md`. This is a documentation change only; no main-site or Experimental artwork has yet been reworked. The current implementation remains a visual baseline, not the target result.
 
 ## 6. UNVERIFIED / remaining release gates
 
