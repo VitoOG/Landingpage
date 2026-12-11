@@ -1,7 +1,7 @@
 # Golden Greens Crop — Experimental
 
-**Route:** /experimental/  
-**Status:** exploratory visual and editorial concept  
+**Route:** /experimental/
+**Status:** exploratory visual and editorial concept
 **Indexing:** intentionally `noindex,follow` until reviewed and approved
 
 ## Name origin / research thesis
