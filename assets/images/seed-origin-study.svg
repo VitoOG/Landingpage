@@ -1,112 +1,125 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
-<title id="title">Dicot seed anatomy and first growth system</title>
-<desc id="desc">Original schematic longitudinal section of a dicot seed showing testa, paired cotyledons, plumule, embryonic axis, hypocotyl and radicle, with water uptake paths and an early root network. Not to scale. Golden-section guides are compositional only.</desc>
-<defs>
-  <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#E7E1D4" stroke-opacity=".018" stroke-width=".7"/></pattern>
-  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V8" stroke="#A9BC86" stroke-opacity=".13" stroke-width="1"/></pattern>
-  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="none" stroke="#A9BC86" stroke-width="1"/></marker>
-</defs>
-<style>
-  .ink{fill:none;stroke:#E7E1D4;stroke-linecap:round;stroke-linejoin:round}
-  .fine{stroke-width:1;stroke-opacity:.43}
-  .mid{stroke-width:1.55;stroke-opacity:.75}
-  .heavy{stroke-width:2.35;stroke-opacity:.88}
-  .bio{fill:none;stroke:#A9BC86;stroke-linecap:round;stroke-linejoin:round}
-  .info{fill:none;stroke:#A4A0FF;stroke-linecap:round;stroke-linejoin:round}
-  .label{fill:#E7E1D4;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1.45px}
-  .small{fill:#9BA39E;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.35px}
-  .leader{fill:none;stroke:#9BA39E;stroke-width:1;stroke-opacity:.65}
-  .guide{fill:none;stroke:#A4A0FF;stroke-width:1;stroke-opacity:.08;stroke-dasharray:2 9}
-</style>
+  <title id="title">Seed anatomy and first growth system</title>
+  <desc id="desc">A hand-drawn schematic study of a dicot seed in longitudinal section, showing the seed coat, paired cotyledon masses, embryonic axis, plumule, radicle, early root branching and water uptake paths. Proportion guides are compositional only. Not to scale.</desc>
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7E1D4" stop-opacity=".06"/><stop offset=".48" stop-color="#C7FF72" stop-opacity=".035"/><stop offset="1" stop-color="#A4A0FF" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="cotyledon" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#C7FF72" stop-opacity=".085"/><stop offset="1" stop-color="#78845A" stop-opacity=".025"/></linearGradient>
+    <radialGradient id="seed-halo"><stop stop-color="#C7FF72" stop-opacity=".045"/><stop offset="1" stop-color="#C7FF72" stop-opacity="0"/></radialGradient>
+    <pattern id="fine-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#E7E1D4" stroke-opacity=".018" stroke-width=".7"/></pattern>
+    <pattern id="cotyledon-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V9" stroke="#C7FF72" stroke-opacity=".17" stroke-width="1"/></pattern>
+    <marker id="arrow-lime" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="none" stroke="#C7FF72" stroke-width="1"/></marker>
+    <marker id="arrow-iris" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="none" stroke="#A4A0FF" stroke-width="1"/></marker>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <style>
+    .ink{fill:none;stroke:#E7E1D4;stroke-linecap:round;stroke-linejoin:round}
+    .fine{stroke-width:1;stroke-opacity:.44}
+    .mid{stroke-width:1.55;stroke-opacity:.78}
+    .heavy{stroke-width:2.4;stroke-opacity:.9}
+    .bio{fill:none;stroke:#A9BC86;stroke-linecap:round;stroke-linejoin:round}
+    .info{fill:none;stroke:#A4A0FF;stroke-linecap:round;stroke-linejoin:round}
+    .label{fill:#E7E1D4;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1.45px}
+    .small{fill:#9BA39E;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px}
+    .accent{fill:#A9BC86}
+    .iris{fill:#A4A0FF}
+    .leader{fill:none;stroke:#9BA39E;stroke-width:1;stroke-opacity:.62}
+    .registration{fill:none;stroke:#A4A0FF;stroke-opacity:.08;stroke-width:1;stroke-dasharray:2 9}
+  </style>
 
-<rect width="900" height="1100" fill="url(#grid)"/>
+  <rect x="0" y="0" width="900" height="1100" fill="url(#fine-grid)"/>
 
-<!-- A restrained proportional construction: a compositional guide, not anatomy. -->
-<g class="guide">
-  <path d="M132 190H768V826H132Z"/>
-  <path d="M525 190V826M132 586H768"/>
-  <path d="M632 190A106 106 0 0 1 738 296V402A212 212 0 0 1 526 614H314A424 424 0 0 1 132 432"/>
-</g>
-<g class="ink fine" opacity=".2">
-  <path d="M165 132C280 76 404 70 516 102S716 173 779 263"/>
-  <path d="M147 158C277 98 403 95 521 129S704 197 757 276"/>
-  <path d="M183 735C262 690 333 706 387 745S515 805 695 734"/>
-  <path d="M165 766C255 722 328 737 382 773S520 830 717 768"/>
-</g>
+  <!-- Spatial / proportional construction: a guide, not a biological law. -->
+  <g class="registration">
+    <path d="M132 190H768V826H132Z"/>
+    <path d="M132 586H525V826H132Z"/>
+    <path d="M525 190H768V586H525Z"/>
+    <path d="M525 190V826M132 586H768"/>
+    <path d="M132 190L768 826M768 190L132 826" opacity=".06"/>
+    <path d="M632 190A106 106 0 0 1 738 296V402A212 212 0 0 1 526 614H314A424 424 0 0 1 132 432" opacity=".1"/>
+  </g>
+  <g class="ink fine" opacity=".34">
+    <path d="M165 132C280 76 404 70 516 102S716 173 779 263"/>
+    <path d="M147 158C277 98 403 95 521 129S704 197 757 276"/>
+    <path d="M140 894C256 952 382 974 508 948S710 868 770 787"/>
+    <path d="M154 918C274 981 397 994 515 969S695 897 750 818"/>
+  </g>
 
-<!-- Water uptake is shown as a conceptual process path, not measured flux. -->
-<g class="bio" stroke-width="1.05" stroke-opacity=".5" stroke-dasharray="3 7" marker-end="url(#arrow)">
-  <path d="M158 365C198 360 224 366 259 390"/>
-  <path d="M133 476C185 468 214 472 253 491"/>
-  <path d="M740 356C698 356 677 370 654 395"/>
-  <path d="M764 480C712 472 685 483 657 505"/>
-</g>
-<g class="small"><text x="88" y="338">H₂O</text><text x="88" y="353">IMBIBITION</text><text x="732" y="330">WATER</text><text x="732" y="345">POTENTIAL</text></g>
+  <!-- Water uptake / imbibition paths. -->
+  <g class="bio" stroke-width="1.05" stroke-opacity=".48" marker-end="url(#arrow-lime)">
+    <path d="M158 365C198 360 224 366 259 390" stroke-dasharray="3 7"/>
+    <path d="M133 476C185 468 214 472 253 491" stroke-dasharray="3 7"/>
+    <path d="M740 356C698 356 677 370 654 395" stroke-dasharray="3 7"/>
+    <path d="M764 480C712 472 685 483 657 505" stroke-dasharray="3 7"/>
+  </g>
+  <g class="small"><text x="88" y="338">H₂O</text><text x="88" y="353">IMBIBITION</text><text x="732" y="330">WATER</text><text x="732" y="345">POTENTIAL</text></g>
 
-<!-- Generic dicot seed, longitudinal schematic section. -->
-<path d="M443 186C350 178 275 240 247 344C218 451 255 566 331 636C366 668 415 696 461 706C515 695 569 657 605 607C668 518 682 409 648 310C619 228 543 178 470 184C459 184 450 184 443 186Z" fill="#17211B" fill-opacity=".92" stroke="#E7E1D4" stroke-width="2.35" stroke-opacity=".9"/>
-<path d="M445 199C360 191 292 252 265 349C239 443 272 556 344 620C379 651 419 675 460 684C507 674 551 641 586 593C647 510 659 411 627 320C601 245 535 194 470 198C460 198 452 198 445 199Z" class="ink mid"/>
-<path d="M450 215C373 211 310 272 287 364C265 453 294 548 354 607C385 635 420 654 460 662C500 654 538 634 567 607C629 548 657 453 634 365C610 272 549 211 470 214C463 213 456 213 450 215Z" class="ink fine" stroke-dasharray="2 4"/>
+  <!-- A generic dicot seed, shown as a longitudinal schematic section. -->
+  <path d="M450 186C353 183 275 250 246 356C218 459 251 576 327 642C365 676 410 697 460 705C510 697 555 676 593 642C669 576 702 459 674 356C645 250 567 183 470 186C463 185 456 185 450 186Z" fill="#1a241e" fill-opacity=".78" stroke="#E7E1D4" stroke-width="2.4" stroke-opacity=".9"/>
+  <path d="M450 199C360 197 292 262 266 360C240 456 271 562 341 624C375 654 416 675 460 683C504 675 545 654 579 624C649 562 680 456 654 360C628 262 560 197 470 199C463 198 456 198 450 199Z" class="ink mid"/>
+  <path d="M450 214C371 211 310 272 286 365C263 453 291 548 353 607C382 634 420 654 460 661C500 654 538 634 567 607C629 548 657 453 634 365C610 272 549 211 470 214C463 213 456 213 450 214Z" class="ink fine" stroke-dasharray="2 4"/>
 
-<!-- Paired cotyledons: deliberately non-identical tissue masses. -->
-<path d="M444 247C393 253 342 294 319 365C295 438 309 518 361 568C389 594 424 611 452 613C463 587 459 555 451 521C440 472 446 423 459 369C468 327 468 278 444 247Z" fill="#536B49" fill-opacity=".18" stroke="#A9BC86" stroke-width="1.8" stroke-opacity=".68"/>
-<path d="M478 249C531 255 580 300 602 369C625 441 608 516 557 567C530 594 495 611 467 613C456 587 460 555 468 521C479 472 473 423 460 369C451 327 452 279 478 249Z" fill="#536B49" fill-opacity=".17" stroke="#A9BC86" stroke-width="1.8" stroke-opacity=".68"/>
-<path d="M444 247C393 253 342 294 319 365C295 438 309 518 361 568C389 594 424 611 452 613" fill="none" stroke="url(#hatch)" stroke-width="5" opacity=".35"/>
-<path d="M478 249C531 255 580 300 602 369C625 441 608 516 557 567C530 594 495 611 467 613" fill="none" stroke="url(#hatch)" stroke-width="5" opacity=".35"/>
-<g class="ink fine">
-  <path d="M348 347C370 325 398 309 426 305M333 390C367 363 403 348 439 347M330 444C368 421 404 405 442 399M348 500C380 478 413 461 447 453"/>
-  <path d="M572 347C550 325 522 309 494 305M587 390C553 363 517 348 481 347M590 444C552 421 516 405 478 399M572 500C540 478 507 461 473 453"/>
-</g>
+  <!-- Cotyledon masses: paired storage tissues, with hand-drawn contour variation. -->
+  <path d="M444 247C393 253 342 294 319 365C295 438 309 518 361 568C389 594 424 611 452 613C463 587 459 555 451 521C440 472 446 423 459 369C468 327 468 278 444 247Z" fill="#536b49" fill-opacity=".19" stroke="#A9BC86" stroke-width="1.9" stroke-opacity=".58"/>
+  <path d="M476 246C527 252 578 295 600 366C623 438 608 518 557 568C531 594 495 611 467 613C456 587 460 555 468 521C479 472 473 423 460 369C451 327 452 278 476 246Z" fill="#536b49" fill-opacity=".19" stroke="#A9BC86" stroke-width="1.9" stroke-opacity=".58"/>
+  <path d="M444 247C393 253 342 294 319 365C295 438 309 518 361 568C389 594 424 611 452 613" fill="none" stroke="url(#cotyledon-hatch)" stroke-width="12" opacity=".8"/>
+  <path d="M476 246C527 252 578 295 600 366C623 438 608 518 557 568C531 594 495 611 467 613" fill="none" stroke="url(#cotyledon-hatch)" stroke-width="12" opacity=".8"/>
+  <g class="ink fine">
+    <path d="M348 347C370 325 398 309 426 305M333 390C367 363 403 348 439 347M330 444C368 421 404 405 442 399M348 500C380 478 413 461 447 453"/>
+    <path d="M572 347C550 325 522 309 494 305M587 390C553 363 517 348 481 347M590 444C552 421 516 405 478 399M572 500C540 478 507 461 473 453"/>
+  </g>
 
-<!-- Embryonic axis, plumule, hypocotyl and radicle. -->
-<path d="M458 581C452 548 449 519 454 488C460 451 459 420 456 389C452 354 443 328 425 308" class="bio heavy"/>
-<path d="M454 489C442 461 430 443 413 425C397 409 379 403 361 403M458 485C471 458 484 443 503 430C519 418 537 416 553 421" class="bio mid"/>
-<path d="M425 309C413 289 395 278 374 278C383 299 401 312 425 309Z" fill="#A9BC86" fill-opacity=".17" stroke="#A9BC86" stroke-width="1.6"/>
-<path d="M425 309C431 284 449 269 472 266C467 291 451 307 425 309Z" fill="#A9BC86" fill-opacity=".14" stroke="#A9BC86" stroke-width="1.6"/>
-<path d="M457 581C463 626 460 665 457 703C454 744 444 781 430 814" class="bio heavy"/>
-<path d="M451 675C426 711 406 744 384 778C364 809 347 836 320 858M460 694C484 724 506 753 531 779C554 804 578 829 604 848" class="bio mid"/>
-<path d="M438 771C412 789 393 813 380 840M478 744C505 762 526 789 540 817M418 810C400 839 388 865 376 896M502 791C523 816 537 843 548 875" class="bio fine"/>
-<path d="M430 814C418 847 405 879 389 908M389 908C384 925 379 944 372 963" class="bio mid"/>
-<path d="M320 858C303 881 286 897 266 908M320 858C318 886 311 905 300 928M604 848C623 873 643 889 664 899M604 848C609 876 620 899 637 919" class="bio fine"/>
-<g class="bio" stroke-width="1" stroke-opacity=".58">
-  <path d="M430 842C414 847 399 858 388 874M446 875C429 884 418 899 409 916M493 820C511 829 527 845 538 861M560 878C578 885 591 898 601 913"/>
-  <path d="M374 789l-12-9m18 19-16-3m43-51-13-10m21 19-14-4m132 17 13-9m-17 19 14-3m21 50 14-7m-19 18 15-1"/>
-</g>
+  <!-- Embryonic axis, plumule, hypocotyl and radicle. -->
+  <path d="M458 581C452 548 449 519 454 488C460 451 459 420 456 389C452 354 443 328 425 308" class="bio heavy"/>
+  <path d="M454 489C442 461 430 443 413 425C397 409 379 403 361 403" class="bio mid"/>
+  <path d="M458 485C471 458 484 443 503 430C519 418 537 416 553 421" class="bio mid"/>
+  <path d="M425 309C413 289 395 278 374 278C383 299 401 312 425 309Z" fill="#C7FF72" fill-opacity=".19" stroke="#C7FF72" stroke-width="1.6"/>
+  <path d="M425 309C431 284 449 269 472 266C467 291 451 307 425 309Z" fill="#C7FF72" fill-opacity=".16" stroke="#C7FF72" stroke-width="1.6"/>
+  <path d="M457 581C463 626 460 665 457 703C454 744 444 781 430 814" class="bio heavy"/>
+  <path d="M451 675C426 711 406 744 384 778C364 809 347 836 320 858" class="bio mid"/>
+  <path d="M460 694C484 724 506 753 531 779C554 804 578 829 604 848" class="bio mid"/>
+  <path d="M438 771C412 789 393 813 380 840M478 744C505 762 526 789 540 817M418 810C400 839 388 865 376 896M502 791C523 816 537 843 548 875" class="bio fine"/>
+  <path d="M430 814C418 847 405 879 389 908" class="bio mid"/>
+  <path d="M389 908C384 925 379 944 372 963" class="bio heavy"/>
+  <path d="M320 858C303 881 286 897 266 908M320 858C318 886 311 905 300 928M604 848C623 873 643 889 664 899M604 848C609 876 620 899 637 919" class="bio fine"/>
+  <g class="bio" stroke-width="1.1" stroke-opacity=".65">
+    <path d="M430 842C414 847 399 858 388 874M446 875C429 884 418 899 409 916M493 820C511 829 527 845 538 861M560 878C578 885 591 898 601 913"/>
+  </g>
 
-<!-- Soil / hydration contour field around the emerging radicle. -->
-<g class="info" stroke-width="1" stroke-opacity=".42" fill="none">
-  <path d="M183 735C262 690 333 706 387 745S515 805 695 734"/>
-  <path d="M165 766C255 722 328 737 382 773S520 830 717 768"/>
-  <path d="M180 802C260 765 323 778 374 808S519 859 694 808"/>
-  <path d="M203 837C275 806 327 817 371 845S513 885 657 848"/>
-</g>
+  <!-- Fine soil / moisture contours around the growing radicle. -->
+  <g class="info" stroke-width="1" stroke-opacity=".42" fill="none">
+    <path d="M183 735C262 690 333 706 387 745S515 805 695 734"/>
+    <path d="M165 766C255 722 328 737 382 773S520 830 717 768"/>
+    <path d="M180 802C260 765 323 778 374 808S519 859 694 808"/>
+    <path d="M203 837C275 806 327 817 371 845S513 885 657 848"/>
+  </g>
 
-<!-- Anatomical callouts. -->
-<g class="leader">
-  <path d="M257 260H170L126 226M611 301H716L766 252"/>
-  <path d="M326 492H188L135 533M555 565H694L760 609"/>
-  <path d="M456 304V143H528M458 693V995H560"/>
-</g>
-<g class="label">
-  <text x="76" y="214">TESTA</text><text x="76" y="230" class="small">SEED COAT</text>
-  <text x="718" y="238">COTYLEDON</text><text x="718" y="254" class="small">STORAGE TISSUE</text>
-  <text x="70" y="522">EMBRYONIC</text><text x="70" y="538">AXIS</text>
-  <text x="700" y="598">HYPOCOTYL</text>
-  <text x="540" y="139">PLUMULE</text><text x="540" y="155" class="small">EMBRYONIC SHOOT</text>
-  <text x="572" y="995">RADICLE</text><text x="572" y="1011" class="small">PRIMARY ROOT</text>
-</g>
-<g fill="#A4A0FF"><circle cx="257" cy="260" r="3.5"/><circle cx="611" cy="301" r="3.5"/><circle cx="326" cy="492" r="3.5"/><circle cx="555" cy="565" r="3.5"/><circle cx="456" cy="304" r="3.5"/><circle cx="458" cy="693" r="3.5"/></g>
+  <!-- Callout leaders and scientific labels. -->
+  <g class="leader">
+    <path d="M257 260H170L126 226"/><path d="M611 301H716L766 252"/>
+    <path d="M326 492H188L135 533"/><path d="M555 565H694L760 609"/>
+    <path d="M456 304V143H528"/><path d="M458 693V995H560"/>
+  </g>
+  <g class="label">
+    <text x="76" y="214">TESTA</text><text x="76" y="230" class="small">SEED COAT</text>
+    <text x="718" y="238">COTYLEDON</text><text x="718" y="254" class="small">STORAGE TISSUE</text>
+    <text x="70" y="522">EMBRYONIC</text><text x="70" y="538">AXIS</text>
+    <text x="700" y="598">HYPOCOTYL</text>
+    <text x="540" y="139">PLUMULE</text><text x="540" y="155" class="small">EMBRYONIC SHOOT</text>
+    <text x="572" y="995">RADICLE</text><text x="572" y="1011" class="small">PRIMARY ROOT</text>
+  </g>
+  <g class="iris"><circle cx="257" cy="260" r="3.5"/><circle cx="611" cy="301" r="3.5"/><circle cx="326" cy="492" r="3.5"/><circle cx="555" cy="565" r="3.5"/><circle cx="456" cy="304" r="3.5"/><circle cx="458" cy="693" r="3.5"/></g>
 
-<g class="small">
-  <text x="68" y="66">FIG. 00.1 / LONGITUDINAL SECTION</text>
-  <text x="642" y="66">DICOT SEED / SCHEMATIC</text>
-  <text x="69" y="1050">MORPHOGENESIS / INITIAL ORGANISATION</text>
-  <text x="639" y="1050">COMPOSITIONAL GUIDE ONLY</text>
-  <text x="650" y="700">ROOT-ZONE FIELD / SCHEMATIC</text>
-</g>
-<g class="ink fine" stroke-opacity=".55">
-  <path d="M68 80H185M714 80H832M68 1035H185M714 1035H832"/>
-  <path d="M68 88V96M185 88V96M714 88V96M832 88V96M68 1027V1035M185 1027V1035M714 1027V1035M832 1027V1035"/>
-  <path d="M450 95V113M441 104H459M450 1018V1036M441 1027H459"/>
-</g>
+  <!-- Margin notes and registration marks. -->
+  <g class="small">
+    <text x="68" y="66">FIG. 00.1 / LONGITUDINAL SECTION</text>
+    <text x="642" y="66">DICOT SEED / SCHEMATIC</text>
+    <text x="69" y="1050">MORPHOGENESIS / INITIAL ORGANISATION</text>
+    <text x="639" y="1050">COMPOSITIONAL GUIDE ONLY</text>
+    <text x="650" y="700">ROOT-ZONE FIELD / SCHEMATIC</text>
+  </g>
+  <g class="ink fine" stroke-opacity=".55">
+    <path d="M68 80H185M714 80H832M68 1035H185M714 1035H832"/>
+    <path d="M68 88V96M185 88V96M714 88V96M832 88V96M68 1027V1035M185 1027V1035M714 1027V1035M832 1027V1035"/>
+    <path d="M450 95V113M441 104H459M450 1018V1036M441 1027H459"/>
+  </g>
 </svg>
