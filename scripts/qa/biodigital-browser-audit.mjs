@@ -260,6 +260,13 @@ try {
       await screenshotChapterSet(page, viewport.name);
     }
     if (viewport.name === "mobile-390") {
+      const allDiagramButtons = page.locator("button[data-diagram]");
+      for (let index = 0; index < await allDiagramButtons.count(); index += 1) {
+        const box = await allDiagramButtons.nth(index).boundingBox();
+        if (!box || box.width < 44 || box.height < 44) {
+          fail("mobile-390: diagram button " + index + " is below 44 CSS px");
+        }
+      }
       const touchTarget = page.locator('button[data-diagram="biology"][data-key="epidermis"]');
       await touchTarget.scrollIntoViewIfNeeded();
       const touchBox = await touchTarget.boundingBox();
