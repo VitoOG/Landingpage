@@ -1,10 +1,10 @@
 # GOLDEN GREENS CROP® — BIO-DIGITAL / A Living Systems Architecture
 
-**Art direction:** APPROVED  
-**Concept:** 02 — Immersive editorial / generative WebGL  
-**Date:** December 2026  
-**Route:** /experimental/  
-**Status:** experimental digital exhibition / visual prototype  
+**Art direction:** APPROVED
+**Concept:** 02 — Immersive editorial / generative WebGL
+**Date:** December 2026
+**Route:** /experimental/
+**Status:** experimental digital exhibition / visual prototype
 **Indexing:** noindex,follow pending final review
 
 ## Core thesis
