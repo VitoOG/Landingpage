@@ -116,12 +116,13 @@ class BioDigitalRC1Tests(unittest.TestCase):
 
 
     def test_a11y_controls_contrast_and_accessible_names_have_minimum_contract(self):
-        self.assertIn('aria-label="GOLDEN GREENS CROP ENGINEERING &amp; R&amp;D"', self.html)
+        self.assertIn('aria-label="GOLDEN GREENS CROP® ENGINEERING &amp; R&amp;D"', self.html)
         self.assertIn('aria-label="RU — Switch language to Russian"', self.html)
         self.assertIn("RU — Switch language to Russian", self.js)
         self.assertIn("EN — Переключить язык на английский", self.js)
         self.assertIn("color:#9BA39E", self.css)
-        self.assertIn("min-width:28px;min-height:28px", self.css)
+        self.assertIn("width:32px;height:32px;min-width:32px;min-height:32px", self.css)
+        self.assertIn(".exhibition-footer>span,.exhibition-footer #year{color:#9BA39E;opacity:1}", self.css)
         self.assertIn("AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR.", self.html)
 
     def test_exhibition_is_noindex_and_ids_are_unique(self):
