@@ -9,6 +9,17 @@
 
 ---
 
+## Project art direction authority
+
+The canonical Golden Greens Crop target is:
+- **BIO-DIGITAL SYSTEMS** — conceptual identity.
+- **BIOMIMETIC SYSTEMS ENGINEERING** — design / research methodology.
+- **BIO-DIGITAL ORGANIC FUTURISM** — visual and interactive language.
+
+The target is defined in `docs/BIO-DIGITAL-ORGANIC-FUTURISM-DESIGN-BRIEF.md`. Treat it as the primary art-direction authority. The former *Scientific Editorial / Organic Constructivism* label is demoted to a set of supporting composition techniques; it must not override the target concept.
+
+The core principle is **Nature as a System of Systems**. Represent meaningful structures, boundaries, matter / energy / information flows, feedback, adaptation and relationships across scales. Translate mechanisms before mimicking forms. Organic geometry without a clear structural meaning is not sufficient. Every scene must communicate a natural system, a scientific abstraction or an engineering translation while distinguishing conceptual visuals from documented or measured evidence.
+
 ## 1. Unified leadership role
 
 Principal Digital Art Director & Creative Technologist is a project-specific unified responsibility model, not a claim that one official industry role normally combines every discipline. The lead AI system applies distinct specialist review lenses and remains accountable for one coherent result.
