@@ -378,5 +378,4 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
 }
 @media(prefers-reduced-motion:reduce){
  .world-fallback,.origin-artwork,.philosophy-visual,.contact-emblem{transition:none!important}
- .world-fallback{opacity:1}
 }
