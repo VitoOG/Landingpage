@@ -6,9 +6,10 @@
  const motionButton=document.getElementById("motion-toggle");
  const progressBar=document.getElementById("scroll-progress-bar");
  const sceneLabel=document.getElementById("world-scene");
+ const depthLabel=document.getElementById("world-depth");
   const scaleLabel=document.getElementById("world-coordinate");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null,contextLost=false;
+ let language="en",activeScene=0,raf=0,paused=false,gl=null,program=null,contextLost=false,travelProgress=0;
  let uniforms={},startTime=performance.now(),lastPointer=[.5,.5],lastFrameTime=0;
  const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
  const fallback=document.getElementById("world-fallback");
@@ -17,8 +18,8 @@
    ru:["ИСТОК","ФИЛОСОФИЯ","БИОЛОГИЯ","ИНЖЕНЕРИЯ","ИНТЕЛЛЕКТ","ИНТЕГРАЦИЯ","ИССЛЕДОВАНИЯ","КОНТАКТ"]
   };
   const scaleNotes={
-   en:["SEED / INITIAL ORDER","PHYSICAL FIELD / EXCHANGE","CELL → TISSUE → ORGANISM","FUNCTION → SYSTEM MODEL","SIGNAL / STATE / FEEDBACK","MATTER / ENERGY / INFORMATION","HYPOTHESIS / MODEL / EVIDENCE","RETURN / OPEN CYCLE"],
-   ru:["СЕМЯ / ИСХОДНЫЙ ПОРЯДОК","ФИЗИЧЕСКОЕ ПОЛЕ / ОБМЕН","КЛЕТКА → ТКАНЬ → ОРГАНИЗМ","ФУНКЦИЯ → МОДЕЛЬ СИСТЕМЫ","СИГНАЛ / СОСТОЯНИЕ / СВЯЗЬ","ВЕЩЕСТВО / ЭНЕРГИЯ / ИНФОРМАЦИЯ","ГИПОТЕЗА / МОДЕЛЬ / ДОКАЗАТЕЛЬСТВО","ВОЗВРАТ / ОТКРЫТЫЙ ЦИКЛ"]
+   en:["BIOLOGY → ENGINEERING → COMPUTATION","PHYSICAL PROCESS / BOUNDARIES","ROOT ZONE / MATERIAL EXCHANGE","SENSORS / CONTROL / SAFETY","LOCAL INFERENCE / AUTHORITY","HARDWARE / OT / EDGE / DATA","RESEARCH / HYPOTHESIS / EVIDENCE","ENGINEERING / CONTACT"],
+   ru:["БИОЛОГИЯ → ИНЖЕНЕРИЯ → ВЫЧИСЛЕНИЯ","ФИЗИЧЕСКИЙ ПРОЦЕСС / ГРАНИЦЫ","КОРНЕВАЯ ЗОНА / ОБМЕН ВЕЩЕСТВОМ","ДАТЧИКИ / УПРАВЛЕНИЕ / БЕЗОПАСНОСТЬ","ЛОКАЛЬНЫЙ ИНФЕРЕНС / ПОЛНОМОЧИЯ","HARDWARE / OT / EDGE / DATA","ИССЛЕДОВАНИЯ / ГИПОТЕЗА / ДОКАЗАТЕЛЬСТВА","ИНЖЕНЕРИЯ / КОНТАКТ"]
   };
  function setLanguage(next){
   language=next;root.lang=next;root.dataset.language=next;
@@ -55,6 +56,7 @@
  uniform float uScene;
  uniform float uMotion;
  uniform float uMobile;
+ uniform float uTravel;
  mat2 rotate2d(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
  float organicWave(vec3 p,float t){
    float a=sin(p.x*3.2+p.z*1.7+t*.18)*cos(p.y*3.7-p.z*2.1);
@@ -67,6 +69,9 @@
  float sdTorus(vec3 p,vec2 t){return length(vec2(length(p.xz)-t.x,p.y))-t.y;}
  float sdCapsule(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);return length(pa-ba*h)-r;}
  float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.0,1.0);return mix(b,a,h)-k*h*(1.0-h);}
+ float sdTunnelRing(vec3 p,float radius,float tube){
+   return length(vec2(length(p.xy)-radius,p.z))-tube;
+ }
  vec2 mapWorld(vec3 p){
    float t=uTime*uMotion;vec3 q=p;
    q.xz=rotate2d(.23*sin(t*.17)+uScene*.12)*q.xz;
@@ -136,6 +141,17 @@
      float halo=sdTorus(q.xzy,vec2(.94,.009));
      if(halo<d){d=halo;material=2.0;}
    }
+   // Periodic transverse rings and longitudinal ribs form an open-ended tunnel.
+   // The centre remains clear so each chapter's authored object stays visible.
+   float tunnelRadius=2.28+.10*uTravel+.06*sin(uScene*.72);
+   float ringPeriod=2.72;
+   float ringZ=mod(p.z+ringPeriod*.5,ringPeriod)-ringPeriod*.5;
+   float ring=sdTunnelRing(vec3(p.xy,ringZ),tunnelRadius,.013);
+   float radial=length(p.xy);
+   float angle=atan(p.y,p.x);
+   float ribs=max(abs(radial-tunnelRadius)-.011,abs(sin(angle*12.0))*tunnelRadius-.009);
+   float tunnel=min(ring,ribs);
+   if(tunnel<d){d=tunnel;material=3.0;}
    return vec2(d,material);
  }
  vec3 getNormal(vec3 p){
@@ -152,7 +168,7 @@
    uv.x-=mix(.43,.05,uMobile);
    vec2 mouse=(uPointer-.5)*vec2(uResolution.x/uResolution.y,1.0);uv+=mouse*.055;
    float t=uTime*uMotion;uv=rotate2d(.08*sin(t*.14)+uScene*.045)*uv;
-   vec3 ro=vec3(0.0,0.0,-4.7),rd=normalize(vec3(uv,1.72));
+   vec3 ro=vec3(0.0,0.0,-4.7-uTravel*8.6),rd=normalize(vec3(uv,1.72));
    vec3 bgA=vec3(.055,.067,.071),bgB=vec3(.085,.075,.13);
    if(uScene>2.5&&uScene<4.5)bgB=vec3(.11,.09,.19);
    if(uScene>5.5&&uScene<6.5)bgB=vec3(.13,.105,.065);
@@ -161,13 +177,13 @@
    float orbitA=abs(length(vec2(uv.x*.84,uv.y))-1.03),orbitB=abs(length(vec2(uv.x*1.1,uv.y*.7))-1.22);
    col+=palette(uScene)*exp(-orbitA*65.0)*.045;col+=vec3(.64,.62,1.0)*exp(-orbitB*75.0)*.025;
    float travel=0.0,material=0.0;bool hit=false;vec3 pos=ro;
-   for(int i=0;i<62;i++){pos=ro+rd*travel;vec2 d=mapWorld(pos);if(d.x<.0018){hit=true;material=d.y;break;}travel+=d.x*.78;if(travel>12.0)break;}
+   for(int i=0;i<62;i++){pos=ro+rd*travel;vec2 d=mapWorld(pos);if(d.x<.0018){hit=true;material=d.y;break;}travel+=d.x*.78;if(travel>22.0)break;}
    if(hit){
      vec3 n=getNormal(pos),lightDir=normalize(vec3(-.52,.77,-.65)),viewDir=normalize(ro-pos),halfDir=normalize(lightDir+viewDir);
      float diff=max(dot(n,lightDir),0.0),spec=pow(max(dot(n,halfDir),0.0),52.0),fres=pow(1.0-max(dot(n,viewDir),0.0),3.0);
      float grain=.5+.5*sin(pos.x*17.0+sin(pos.y*13.0))*cos(pos.z*16.0+pos.y*3.0),vein=abs(sin(atan(pos.y,pos.x)*18.0+pos.z*14.0+grain*5.0)),filament=smoothstep(.91,.99,vein);
      vec3 base=palette(uScene);
-     if(material>1.5)base=mix(base,vec3(.64,.62,1.0),.72);else if(material>.5)base=mix(base,vec3(.90,.88,.81),.42);
+     if(material>2.5)base=mix(vec3(.10,.18,.18),base,.62);else if(material>1.5)base=mix(base,vec3(.64,.62,1.0),.72);else if(material>.5)base=mix(base,vec3(.90,.88,.81),.42);
      if(uScene>5.5&&uScene<6.5)base=mix(base,vec3(.91,.69,.32),.58);
      float ao=smoothstep(.0,.85,grain)*.22+.72;
      vec3 surface=base*(.16+.86*diff)*ao+vec3(1.0,.94,.78)*spec*.75+base*fres*.68+mix(base,vec3(.91,.77,.48),.6)*filament*.32+base*(.08+grain*.08);
@@ -194,7 +210,7 @@
    gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
    const position=gl.getAttribLocation(program,"aPosition");gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-   ["uResolution","uPointer","uTime","uScene","uMotion","uMobile"].forEach(name=>uniforms[name]=gl.getUniformLocation(program,name));
+   ["uResolution","uPointer","uTime","uScene","uMotion","uMobile","uTravel"].forEach(name=>uniforms[name]=gl.getUniformLocation(program,name));
    return true;
   }catch(error){console.warn("Living Matrix WebGL unavailable:",error);gl=null;return false;}
  }
@@ -209,11 +225,11 @@
   if(now-lastFrameTime<frameInterval){raf=requestAnimationFrame(draw);return;}
   lastFrameTime=now;
   gl.useProgram(program);gl.uniform1f(uniforms.uTime,(now-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);
-  gl.uniform1f(uniforms.uMotion,paused||reduced||document.hidden?0:1);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);
+  gl.uniform1f(uniforms.uMotion,paused||reduced||document.hidden?0:1);gl.uniform1f(uniforms.uTravel,paused||reduced?0:travelProgress);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   if(!paused&&!reduced&&!document.hidden&&!contextLost)raf=requestAnimationFrame(draw);
  }
- function renderStatic(){if(!gl||!program||contextLost)return;gl.useProgram(program);gl.uniform1f(uniforms.uTime,(performance.now()-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);gl.uniform1f(uniforms.uMotion,0);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+ function renderStatic(){if(!gl||!program||contextLost)return;gl.useProgram(program);gl.uniform1f(uniforms.uTime,(performance.now()-startTime)*.001);gl.uniform1f(uniforms.uScene,activeScene);gl.uniform1f(uniforms.uMotion,0);gl.uniform1f(uniforms.uTravel,0);gl.uniform2f(uniforms.uPointer,lastPointer[0],lastPointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
  function start(){if(!gl||paused||reduced||contextLost||document.hidden)return;if(raf)cancelAnimationFrame(raf);lastFrameTime=0;raf=requestAnimationFrame(draw);}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}renderStatic();}
  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();contextLost=true;if(raf){cancelAnimationFrame(raf);raf=0;}gl=null;program=null;setFallback(true);});
@@ -230,11 +246,21 @@
  document.querySelectorAll("[data-scene]").forEach(section=>sceneObserver.observe(section));
  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.12});
  document.querySelectorAll(".chapter-heading,.origin-content,.origin-art-caption,.origin-side-note,.philosophy-stage,.principle-strip,.biology-copy,.root-art,.biology-foot,.engineering-head,.blueprint,.engineering-foot,.intelligence-copy,.neural-art,.authority-line,.integration-title,.integration-river,.integration-footer,.research-art,.research-copy,.research-bottom,.contact-composition,.final-equation").forEach(el=>{el.setAttribute("data-reveal","");revealObserver.observe(el);});
- function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=((max>0?window.scrollY/max:0)*100).toFixed(2)+"%";}
+ function updateProgress(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  travelProgress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  const progressPercent=Math.round(travelProgress*100);
+  if(depthLabel)depthLabel.textContent="DEPTH / "+String(progressPercent).padStart(3,"0")+"%";
+  const visualProgress=paused||reduced?0:travelProgress;
+  root.style.setProperty("--depth-progress",visualProgress.toFixed(4));
+  root.style.setProperty("--depth-scale",(1+visualProgress*.38).toFixed(4));
+  progressBar.style.width=(travelProgress*100).toFixed(2)+"%";
+  if(paused||reduced)renderStatic();
+ }
  window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
  if(finePointer)window.addEventListener("pointermove",e=>{lastPointer=[e.clientX/window.innerWidth,1-e.clientY/window.innerHeight];});
  window.addEventListener("resize",()=>{resize();if(gl&&(paused||reduced))renderStatic();});
- motionButton.addEventListener("click",()=>{paused=!paused;body.classList.toggle("motion-paused",paused);motionButton.textContent=paused?"▶":"Ⅱ";motionButton.setAttribute("aria-pressed",String(paused));motionButton.setAttribute("aria-label",paused?"Resume motion":"Pause motion");if(paused)stop();else start();});
+ motionButton.addEventListener("click",()=>{paused=!paused;body.classList.toggle("motion-paused",paused);motionButton.textContent=paused?"▶":"Ⅱ";motionButton.setAttribute("aria-pressed",String(paused));motionButton.setAttribute("aria-label",paused?"Resume motion":"Pause motion");updateProgress();if(paused)stop();else start();});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(!paused&&!reduced)start();else renderStatic();});
  document.getElementById("year").textContent=String(new Date().getFullYear());
  setLanguage("en");resize();if(webglReady){if(reduced)renderStatic();else start();}

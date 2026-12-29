@@ -174,6 +174,27 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn('name="robots" content="noindex,follow"', self.html)
         self.assertEqual(len(self.parser.ids), len(set(self.parser.ids)))
 
+    def test_infinite_depth_camera_and_accessible_scroll_contract(self):
+        self.assertIn('id="world-depth"', self.html)
+        self.assertIn('class="world-depth-overlay"', self.html)
+        self.assertIn('class="origin-capabilities"', self.html)
+        self.assertIn('uniform float uTravel;', self.js)
+        self.assertIn("sdTunnelRing", self.js)
+        self.assertIn("ringPeriod=2.72", self.js)
+        self.assertIn("uTravel*8.6", self.js)
+        self.assertIn('uniforms.uTravel,paused||reduced?0:travelProgress', self.js)
+        self.assertIn('uniforms.uTravel,0', self.js)
+        self.assertIn('--depth-scale', self.css)
+        self.assertIn('@media(prefers-reduced-motion:reduce)', self.css)
+
+    def test_engineering_positioning_is_explicit_and_bilingual(self):
+        self.assertIn("Engineering living", self.html)
+        self.assertIn("Инженерия живых", self.html)
+        self.assertIn("controlled-environment agriculture", self.html)
+        self.assertIn("Linux/Edge infrastructure", self.html)
+        self.assertIn("ERICA OS is an evolving local-first software architecture", self.html)
+        self.assertIn("Integration connects sensors, embedded firmware", self.html)
+        self.assertIn("Evidence sets the limit", self.html)
 
 if __name__ == "__main__":
     unittest.main()

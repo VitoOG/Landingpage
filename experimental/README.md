@@ -34,16 +34,16 @@ Typography uses Cormorant Garamond for display, Manrope for reading and IBM Plex
 
 ## Eight-scene narrative
 
-| Scene | Artistic / editorial function |
+| Scene | Engineering / communication function |
 |---|---|
-| 00 — Origin | Identity emergence and the Living Matrix |
-| 01 — Philosophy | The living world as architecture; first principles |
-| 02 — Biology | Root-zone, organism/environment exchange and CEA |
-| 03 — Engineering | Exploded cyber-physical system drawing |
-| 04 — Intelligence | ERICA OS, computational field and AI authority boundary |
-| 05 — Integration | Continuous flow from physical process to feedback |
-| 06 — Research | Colloidal gold / plant interaction hypothesis |
-| 07 — Contact | Mineral editorial close and contact |
+| 00 — Origin | Golden Greens Crop: cyber-physical systems, engineering and applied R&D |
+| 01 — Philosophy | Physical-process analysis, system boundaries, constraints and interface definition |
+| 02 — Biology | Controlled-environment biology, root-zone processes and organism/environment exchange |
+| 03 — Engineering | CPS reference architecture: sensing, validation, deterministic control, safety and actuation |
+| 04 — Intelligence | ERICA OS, local-first computation and the advisory authority boundary for AI |
+| 05 — Integration | Hardware, firmware, OT, Linux/Edge, networks, data and subsystem failure behaviour |
+| 06 — Research | Applied R&D atlas, maturity states and the colloidal-gold / plant-interface hypothesis |
+| 07 — Contact | Engineering collaboration and project scoping |
 
 The scenes deliberately alternate in composition and tonal treatment. They are not repeated cards. Their visual identity must come from system morphology, topology, material and energy flows, cross-scale relationships and engineering translation.
 
@@ -52,8 +52,8 @@ The scenes deliberately alternate in composition and tonal treatment. They are n
 - Existing custom WebGL fragment shader and ray marcher retained; no rendering engine migration.
 - Chapter-specific SDF forms now distinguish origin, philosophy, biology, engineering, intelligence, integration, research and contact.
 - Scene-specific material palette remains keyed to the active exhibition scene.
-- Pointer input influences the visual field.
-- Scroll-driven active-scene state and progress indicator.
+- Pointer input influences the visual field; document progress controls the camera dolly and depth reticle.
+- Scroll-driven active-scene state, progress indicator and backward camera travel through a repeating SDF tunnel.
 - Motion pause control and prefers-reduced-motion support.
 - Rendering resolution is scaled down for mobile / GPU load.
 - If WebGL is unavailable or the context is lost, a dedicated static matrix SVG, CSS atmosphere, semantic chapter content and authored SVG scene artwork remain visible.
@@ -61,6 +61,19 @@ The scenes deliberately alternate in composition and tonal treatment. They are n
 - Biology hotspots are laid out in document flow so the explanation panel cannot overlap or block their controls.
 
 This is a custom WebGL proof of concept, not a Three.js scene.
+
+## Infinite Depth travel layer
+
+**Implementation:** scroll-driven camera retreat in the existing WebGL fragment shader. This is a continuous spatial layer behind the eight semantic HTML chapters, not eight separate scene files and not a video background.
+
+- Native document scrolling remains in control. Normalised document progress is mapped to a camera translation along the negative Z axis.
+- The SDF scene includes a repeated transverse ring field and longitudinal ribs. The central corridor remains open so the chapter-specific subject stays visible.
+- The travel layer uses the existing single WebGL context, shader program, render scheduler and scene observer. No Three.js, GSAP or other runtime dependency is introduced.
+- A restrained CSS reticle adds a second depth cue. It is driven by the same normalised progress value.
+- Pause and reduced-motion preferences freeze camera travel. The static WebGL scene, semantic chapter content and SVG fallback remain available.
+- Camera travel is deliberately bounded. The shader ray range is extended to preserve the central subject during the retreat.
+
+The current mapping is a visual composition parameter, not a physical distance model: cameraZ = -4.7 - 8.6 × progress, where progress is clamped to [0, 1]. Geometry and palette are conceptual / authored visual material, not measured system data.
 
 ## Authored graphic material
 
