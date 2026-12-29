@@ -11,9 +11,9 @@ SERVICE_PAGES = {
 }
 HOME_LINKS = {
     "index.html": ('href="services/">Engineering services</a>',),
-    "ru/index.html": ('href="../services/">Инженерные услуги</a>',),
-    "es/index.html": ('href="../services/">Servicios de ingeniería</a>',),
-    "fr/index.html": ('href="../services/">Services d’ingénierie</a>',),
+    "ru/index.html": ('href="services/">Инженерные услуги</a>',),
+    "es/index.html": ('href="services/">Servicios de ingeniería</a>',),
+    "fr/index.html": ('href="services/">Services d’ingénierie</a>',),
 }
 
 
