@@ -14,19 +14,19 @@ PAGES = {
     "ru/index.html": {
         "language": "ru",
         "labels": ["Профиль", "Области работы", "Услуги", "Инженерные услуги", "Experimental", "Проекты", "Метод", "Контакт"],
-        "hrefs": ["#profile", "#scope", "#services", "../services/", "../experimental/", "#work", "#method", "#contact"],
+        "hrefs": ["#profile", "#scope", "#services", "services/", "../experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "../", "ru": "./", "es": "../es/", "fr": "../fr/"},
     },
     "es/index.html": {
         "language": "es",
         "labels": ["Perfil", "Áreas de trabajo", "Servicios", "Servicios de ingeniería", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
-        "hrefs": ["#profile", "#scope", "#services", "../services/", "../experimental/", "#work", "#method", "#contact"],
+        "hrefs": ["#profile", "#scope", "#services", "services/", "../experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "../", "ru": "../ru/", "es": "./", "fr": "../fr/"},
     },
     "fr/index.html": {
         "language": "fr",
         "labels": ["Profil", "Domaines d’intervention", "Services", "Services d’ingénierie", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
-        "hrefs": ["#profile", "#scope", "#services", "../services/", "../experimental/", "#work", "#method", "#contact"],
+        "hrefs": ["#profile", "#scope", "#services", "services/", "../experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "../", "ru": "../ru/", "es": "../es/", "fr": "./"},
     },
     "services/index.html": {
