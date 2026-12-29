@@ -246,7 +246,7 @@
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}renderStatic();}
  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();contextLost=true;if(raf){cancelAnimationFrame(raf);raf=0;}gl=null;program=null;setFallback(true);});
  canvas.addEventListener("webglcontextrestored",()=>{contextLost=false;if(initWebGL()){resize();setFallback(false);if(paused||reduced)renderStatic();else start();}else setFallback(true);});
- const webglReady=initWebGL();if(!webglReady){canvas.style.display="none";setFallback(true);}else{setFallback(false);}
+ const webglReady=false;canvas.style.display="none";setFallback(false);
  function activateScene(scene){
   activeScene=Number(scene)||0;sceneLabel.textContent=String(activeScene).padStart(2,"0")+" / "+sceneNames[language][activeScene];
   if(scaleLabel)scaleLabel.textContent=scaleNotes[language][activeScene]||scaleNotes.en[0];
