@@ -1,0 +1,34 @@
+/* Spatial camera prototype: Origin -> Philosophy. */
+.world{isolation:isolate}
+.camera-tunnel{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;perspective:900px;perspective-origin:68% 50%;opacity:.94}
+.camera-tunnel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.camera-tunnel .portal{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
+.camera-tunnel .portal--a{stroke:rgba(199,255,114,.62)}
+.camera-tunnel .portal--b{stroke:rgba(164,160,255,.55)}
+.camera-tunnel .portal--c{stroke:rgba(231,225,212,.34)}
+.camera-tunnel .portal--d{stroke:rgba(199,255,114,.27)}
+.camera-tunnel .portal--e{stroke:rgba(164,160,255,.24)}
+.camera-tunnel .tunnel-axis{stroke:rgba(231,225,212,.18);stroke-width:1;stroke-dasharray:2 9;vector-effect:non-scaling-stroke}
+.camera-tunnel .tunnel-glow{fill:url(#cameraGlow);opacity:.2}
+body.spatial-camera-ready .world-depth-overlay{opacity:0!important}
+body.spatial-camera-ready #world-canvas{display:none!important}
+body.spatial-camera-ready .chapter[data-camera-scene]{transform-style:preserve-3d;backface-visibility:hidden;transform-origin:50% 50%;will-change:transform,opacity}
+body.spatial-camera-ready .chapter[data-camera-scene="0"]{z-index:3}
+body.spatial-camera-ready .chapter[data-camera-scene="1"]{z-index:2}
+body.spatial-camera-ready .chapter[data-camera-scene] .chapter-heading,
+body.spatial-camera-ready .chapter[data-camera-scene] .origin-content,
+body.spatial-camera-ready .chapter[data-camera-scene] .origin-artwork,
+body.spatial-camera-ready .chapter[data-camera-scene] .philosophy-stage,
+body.spatial-camera-ready .chapter[data-camera-scene] .principle-strip,
+body.spatial-camera-ready .chapter[data-camera-scene] .philosophy-visual{backface-visibility:hidden}
+body.spatial-camera-ready .origin:before,
+body.spatial-camera-ready .philosophy:before{transition:opacity .15s linear}
+@media(max-width:700px){
+ .camera-tunnel{perspective:720px;perspective-origin:50% 48%;opacity:.78}
+ .camera-tunnel .portal{stroke-width:1.2}
+ body.spatial-camera-ready .chapter[data-camera-scene]{will-change:transform,opacity}
+}
+@media(prefers-reduced-motion:reduce){
+ .camera-tunnel{opacity:.35}
+ body.spatial-camera-ready .chapter[data-camera-scene]{transform:none!important;opacity:1!important;filter:none!important}
+}
