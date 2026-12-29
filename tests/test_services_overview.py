@@ -80,7 +80,9 @@ class ServicePageTests(unittest.TestCase):
         for lang, route in SERVICE_PAGES.items():
             html = (ROOT / route).read_text(encoding="utf-8")
             b = html[html.index('id="service-b"'):html.index('id="service-c"')]
-            c = html[html.index('id="service-c"'):html.index("</div>\\n      </div>", html.index('id="service-c"')) if "</div>\\n      </div>" in html[html.index('id="service-c"'):] else len(html)]
+            c_start = html.index('id="service-c"')
+            c_end = html.index("</a>", c_start) + len("</a>")
+            c = html[c_start:c_end]
             with self.subTest(language=lang):
                 for marker in CUSTOM_MARKERS[lang][:2]:
                     self.assertIn(marker, html)
@@ -96,17 +98,20 @@ class ServicePageTests(unittest.TestCase):
                 self.assertIn('<div class="service-scope-note-wrap">', html)
                 self.assertIn('<p class="service-scope-note">', html)
                 self.assertEqual(html.count('<div class="service-offers__grid">'), 1)
-                self.assertNotIn('.service-scope-note-wrap .service-offers__grid', html)
+                grid_end = html.index("</div>", html.index('<div class="service-offers__grid">'))
+                note_start = html.index('<div class="service-scope-note-wrap">')
+                self.assertGreater(note_start, grid_end)
+                self.assertNotIn('<div class="service-offers__grid">\\n      <div class="service-offers__grid">', html)
         css = (ROOT / "css/services-overview.css").read_text(encoding="utf-8")
         self.assertIn("justify-content: flex-start", css)
         self.assertIn("text-align: left", css)
         self.assertIn("margin: 22px auto 0 0", css)
 
     def test_service_page_has_commercial_sequence_instead_of_capability_catalogue(self):
-        order = ["defined-services", "technical-scope", "engagement-process", "services-contact"]
+        order = ['class="defined-services ', 'class="technical-scope ', 'class="engagement-process ', 'class="services-contact"']
         for lang, route in SERVICE_PAGES.items():
             html = (ROOT / route).read_text(encoding="utf-8")
-            positions = [html.index(f'class="{name}"') for name in order]
+            positions = [html.index(name) for name in order]
             with self.subTest(language=lang):
                 self.assertEqual(positions, sorted(positions))
                 self.assertIn('href="../../', html) if lang != "en" else self.assertIn('href="../#scope"', html)
