@@ -117,9 +117,9 @@ class ServicePageTests(unittest.TestCase):
     def test_english_defined_engagements_use_one_non_nested_grid(self):
         html = (ROOT / "services/index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('<div class="service-offers__grid">'), 1)
-        self.assertNotRegex(
+        self.assertNotIn(
+            '<div class="service-offers__grid">\n      <div class="service-offers__grid">',
             html,
-            r'<div class="service-offers__grid">\\s*<div class="service-offers__grid">',
         )
         self.assertIn('<p class="service-scope-note">', html)
         self.assertIn('aria-labelledby="engagements-title"', html)
