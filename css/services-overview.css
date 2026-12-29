@@ -1,25 +1,26 @@
-/* Four engineering service cards. Namespaced to avoid the homepage .service-card component. */
+/* Dedicated engineering-services page.
+   All selectors are page-scoped and do not reuse homepage card classes. */
 .services-hero {
   padding-block: clamp(72px, 8vw, 104px) 42px;
 }
 .services-hero h1 {
-  max-width: 860px;
+  max-width: 900px;
   margin: 20px 0 16px;
   font-family: var(--font-display);
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(40px, 5vw, 66px);
   font-weight: 500;
   letter-spacing: -.04em;
   line-height: 1.02;
 }
 .services-lead {
-  max-width: 780px;
+  max-width: 800px;
   margin: 0;
   color: var(--color-text-soft);
   font-size: 15px;
   line-height: 1.8;
 }
 .service-offers {
-  padding-block: 22px 110px;
+  padding-block: 22px 96px;
 }
 .service-offers__grid {
   display: grid;
@@ -31,37 +32,49 @@
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 365px;
+  min-height: 390px;
   flex-direction: column;
+  overflow: hidden;
   padding: clamp(24px, 2.8vw, 34px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: #171d15;
+  background: linear-gradient(145deg, rgb(29 38 25 / 88%), rgb(18 23 17 / 96%));
   color: var(--color-text);
   text-decoration: none;
   transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
+.service-offer-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle at top right, rgb(185 213 142 / 8%), transparent 72%);
+  content: "";
+  pointer-events: none;
+}
 .service-offer-card:hover {
   transform: translateY(-2px);
   border-color: var(--color-border-strong);
-  background: #1b2418;
+  background: linear-gradient(145deg, rgb(34 45 29 / 96%), rgb(20 26 18 / 98%));
 }
 .service-offer-card:focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 4px;
 }
 .service-offer-card__top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-bottom: 20px;
+  padding-bottom: 19px;
   border-bottom: 1px solid var(--color-border);
 }
 .service-offer-card__id {
   display: inline-grid;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid var(--color-border-strong);
@@ -72,24 +85,26 @@
   font-size: 12px;
 }
 .service-offer-card__category {
-  max-width: 75%;
+  max-width: 78%;
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: .1em;
-  line-height: 1.5;
+  line-height: 1.55;
   text-align: right;
 }
 .service-offer-card__main {
-  padding-block: 22px 18px;
+  position: relative;
+  padding-block: 22px 20px;
 }
 .service-offer-card__main h2 {
+  max-width: 520px;
   margin: 0 0 11px;
   color: var(--color-text);
-  font-size: clamp(20px, 2vw, 25px);
+  font-size: clamp(21px, 2vw, 26px);
   font-weight: 650;
   letter-spacing: -.035em;
-  line-height: 1.25;
+  line-height: 1.24;
 }
 .service-offer-card__main p {
   max-width: 620px;
@@ -99,13 +114,14 @@
   line-height: 1.75;
 }
 .service-offer-card__outputs {
+  position: relative;
   margin-top: auto;
-  padding-top: 19px;
+  padding-top: 18px;
   border-top: 1px solid var(--color-border);
 }
 .service-offer-card__label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
   color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 9px;
@@ -114,7 +130,7 @@
 .service-offer-card__outputs ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 18px;
+  gap: 9px 18px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -124,13 +140,13 @@
   min-width: 0;
   padding-left: 13px;
   color: var(--color-text-soft);
-  font-size: 11px;
-  line-height: 1.55;
+  font-size: 12px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 .service-offer-card__outputs li::before {
   position: absolute;
-  top: .58em;
+  top: .65em;
   left: 0;
   width: 4px;
   height: 4px;
@@ -139,10 +155,11 @@
   content: "";
 }
 .service-offer-card__bottom {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 19px;
   padding-top: 15px;
   border-top: 1px solid var(--color-border);
 }
@@ -153,8 +170,8 @@
 }
 .service-offer-card__arrow {
   display: inline-grid;
-  width: 28px;
-  height: 28px;
+  width: 29px;
+  height: 29px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid var(--color-border-strong);
@@ -206,26 +223,54 @@
   flex: 0 0 auto;
 }
 @media (max-width: 760px) {
-  .service-offers { padding-block: 10px 76px; }
-  .service-offers__grid { grid-template-columns: 1fr; gap: 13px; }
-  .service-offer-card { min-height: 0; padding: 23px 20px; }
-  .service-offer-card__main { padding-block: 20px 17px; }
-  .service-offer-card__main h2 { font-size: 21px; }
-  .service-offer-card__main p { font-size: 14px; }
-  .service-offer-card__outputs li { font-size: 12px; }
+  .services-hero {
+    padding-block: 64px 32px;
+  }
+  .service-offers {
+    padding-block: 10px 76px;
+  }
+  .service-offers__grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .service-offer-card {
+    min-height: 0;
+    padding: 23px 20px;
+  }
+  .service-offer-card__main {
+    padding-block: 20px 18px;
+  }
+  .service-offer-card__main h2 {
+    font-size: 21px;
+  }
+  .service-offer-card__main p {
+    font-size: 14px;
+  }
+  .service-offer-card__outputs li {
+    font-size: 13px;
+  }
   .services-contact-inner {
     align-items: flex-start;
     flex-direction: column;
     gap: 24px;
     padding-block: 58px;
   }
-  .services-contact .button { width: 100%; }
+  .services-contact .button {
+    width: 100%;
+  }
 }
 @media (max-width: 420px) {
-  .service-offer-card__outputs ul { grid-template-columns: 1fr; }
-  .service-offer-card__category { max-width: 72%; font-size: 8px; }
+  .service-offer-card__outputs ul {
+    grid-template-columns: 1fr;
+  }
+  .service-offer-card__category {
+    max-width: 72%;
+    font-size: 8px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-offer-card,
-  .service-offer-card__arrow { transition: none; }
+  .service-offer-card__arrow {
+    transition: none;
+  }
 }
