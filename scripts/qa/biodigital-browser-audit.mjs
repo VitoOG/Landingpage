@@ -475,6 +475,89 @@ try {
     await page.close();
   }
 
+
+  // Verify translated commercial Services pages at desktop, plus LV/PL on mobile.
+  const localizedServices = [
+    { path: "/ru/services/", locale: "ru" },
+    { path: "/es/services/", locale: "es" },
+    { path: "/fr/services/", locale: "fr" },
+    { path: "/lv/services/", locale: "lv" },
+    { path: "/pl/services/", locale: "pl" },
+  ];
+  for (const route of localizedServices) {
+    const targetViewports = route.locale === "lv" || route.locale === "pl"
+      ? [viewports[1], viewports[4]]
+      : [viewports[1]];
+    for (const viewport of targetViewports) {
+      const context = await contextFor(viewport);
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      page.setDefaultNavigationTimeout(15000);
+      page.on("pageerror", error => pageErrors.push(route.path + " " + viewport.name + ": " + String(error)));
+      page.on("console", message => {
+        if (message.type() === "error") consoleErrors.push(route.path + " " + viewport.name + ": " + message.text());
+      });
+      await page.goto(baseUrl + route.path, { waitUntil: "domcontentloaded", timeout: 15000 });
+      await waitForFonts(page);
+      const metrics = await checkNoOverflow(page, route.path + viewport.name);
+      const result = await page.evaluate(() => {
+        const grid = document.querySelector(".service-offers__grid");
+        const note = document.querySelector(".service-scope-note");
+        const section = document.querySelector(".defined-services");
+        const switcher = document.querySelector(".language-switch");
+        const links = [...(switcher?.querySelectorAll("a[lang]") || [])].map(a => ({
+          lang: a.lang,
+          current: a.getAttribute("aria-current") === "page",
+          href: a.getAttribute("href"),
+        }));
+        const noteRect = note?.getBoundingClientRect();
+        const sectionRect = section?.getBoundingClientRect();
+        return {
+          documentLanguage: document.documentElement.lang,
+          gridChildren: grid ? grid.querySelectorAll(":scope > .service-offer-card").length : 0,
+          nestedGrids: grid?.querySelectorAll(".service-offers__grid").length ?? -1,
+          noteTextAlign: note ? getComputedStyle(note).textAlign : null,
+          noteLeft: noteRect?.left ?? null,
+          sectionLeft: sectionRect?.left ?? null,
+          localeLinks: links,
+        };
+      });
+      if (result.documentLanguage !== route.locale) {
+        fail(route.path + ": html lang does not match route locale");
+      }
+      if (result.gridChildren !== 3) {
+        fail(route.path + ": expected three direct commercial offer cards");
+      }
+      if (result.nestedGrids !== 0) {
+        fail(route.path + ": nested commercial offer grid detected");
+      }
+      if (result.noteTextAlign !== "left") {
+        fail(route.path + ": implementation / hardware / commissioning note is not left-aligned");
+      }
+      if (result.noteLeft !== null && result.sectionLeft !== null && Math.abs(result.noteLeft - result.sectionLeft) > 2) {
+        fail(route.path + ": scope note is not aligned with the Services content edge");
+      }
+      if (result.localeLinks.length !== 6 || result.localeLinks.filter(x => x.current).length !== 1) {
+        fail(route.path + ": language switch must expose six locales and one current locale");
+      }
+      if (!result.localeLinks.some(x => x.lang === route.locale && x.current)) {
+        fail(route.path + ": current locale is not marked in the language switch");
+      }
+      records.push({ route: route.path, viewport, metrics, localization: result });
+      if (route.locale === "lv" && viewport.name === "desktop-1440") {
+        const file = path.join(outputDir, "services-lv-desktop-1440.png");
+        await page.screenshot({ path: file, animations: "disabled", fullPage: true });
+        screenshots.push(file);
+      }
+      if ((route.locale === "lv" || route.locale === "pl") && viewport.name === "mobile-390") {
+        const file = path.join(outputDir, "services-" + route.locale + "-mobile-390.png");
+        await page.screenshot({ path: file, animations: "disabled", fullPage: true });
+        screenshots.push(file);
+      }
+      await page.close();
+    }
+  }
+
   if (pageErrors.length) pageErrors.forEach(item => fail("Uncaught browser error: " + item));
   const report = {
     generatedAt: new Date().toISOString(),
