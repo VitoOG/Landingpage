@@ -25,6 +25,8 @@ class FourServicePageTests(unittest.TestCase):
                 self.assertEqual(html.count('class="service-offer-card"'), 4)
                 self.assertEqual(html.count("service-offer-card__outputs"), 4)
                 self.assertNotIn('class="service-card"', html)
+                for key in ("a", "b", "c", "d"):
+                    self.assertIn(f'id="service-{key}"', html)
                 for name in names:
                     self.assertIn(name, html)
 
@@ -36,7 +38,7 @@ class FourServicePageTests(unittest.TestCase):
                 self.assertIn(f'href="{relative}"', html)
 
     def test_service_cards_open_prefilled_mailto_requests(self):
-        pattern = re.compile(r'<a class="service-offer-card" href="([^"]+)"')
+        pattern = re.compile(r'<a\b[^>]*class="service-offer-card"[^>]*href="([^"]+)"')
         for route in SERVICE_PAGES:
             with self.subTest(route=route):
                 html = (ROOT / route).read_text(encoding="utf-8")
@@ -46,6 +48,20 @@ class FourServicePageTests(unittest.TestCase):
                     self.assertTrue(href.startswith("mailto:viksim1221@gmail.com?"), href[:100])
                     self.assertIn("subject=", href)
                     self.assertIn("body=", href)
+                self.assertEqual(html.count('href="mailto:viksim1221@gmail.com?'), 5)
+
+    def test_homepage_previews_are_four_packages_and_link_to_the_matching_service(self):
+        for route in HOME_LINKS:
+            with self.subTest(route=route):
+                html = (ROOT / route).read_text(encoding="utf-8")
+                self.assertEqual(html.count('class="service-preview-card"'), 4)
+                self.assertIn("service-preview.css", html)
+                for key in ("a", "b", "c", "d"):
+                    self.assertIn(f'href="services/#service-{key}"', html)
+                self.assertNotIn("Explore the four engineering services", html)
+                self.assertNotIn("Посмотреть 4 инженерных направления", html)
+                self.assertNotIn("€400", html)
+                self.assertNotIn("Device-to-Service Integration Diagnostic", html)
 
     def test_legacy_catalogue_runtime_is_not_loaded_by_service_pages(self):
         forbidden = ("catalog.js", "catalog.css", "catalog-grid", "catalog-search", "offer-dialog", "data-catalog-url")
