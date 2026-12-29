@@ -51,6 +51,35 @@ async function inspectPage(page,v){
  if(start.scrollHeight<v.height*6)fail(v.name+": camera travel runway is too short");
  const startShot=path.join(outputDir,v.name+"-start.png");
  await page.screenshot({path:startShot});screenshots.push(startShot);
+
+ const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+ await page.evaluate(max=>window.scrollTo(0,max*(280/6400)),maxScroll);
+ await page.waitForTimeout(100);
+ const approach=await page.evaluate(()=>({
+  cameraZ:Number(document.documentElement.dataset.cameraZ),
+  visibleRings:Number(document.documentElement.dataset.visibleRings)
+ }));
+ if(Math.abs(approach.cameraZ-280)>2)fail(v.name+": portal approach camera coordinate is incorrect ("+approach.cameraZ+")");
+ if(approach.visibleRings!==start.visibleRings)fail(v.name+": first portal disappeared before threshold crossing");
+ if(v.name==="desktop-1440"||v.name==="mobile-390"){
+  const crossingApproach=path.join(outputDir,v.name+"-crossing-approach.png");
+  await page.screenshot({path:crossingApproach});screenshots.push(crossingApproach);
+ }
+
+ await page.evaluate(max=>window.scrollTo(0,max*(320/6400)),maxScroll);
+ await page.waitForTimeout(100);
+ const crossing=await page.evaluate(()=>({
+  cameraZ:Number(document.documentElement.dataset.cameraZ),
+  visibleRings:Number(document.documentElement.dataset.visibleRings)
+ }));
+ if(Math.abs(crossing.cameraZ-320)>2)fail(v.name+": portal crossing camera coordinate is incorrect ("+crossing.cameraZ+")");
+ if(crossing.visibleRings!==approach.visibleRings-1)fail(v.name+": near portal did not exit at the camera threshold");
+ if(crossing.visibleRings<10)fail(v.name+": tunnel did not retain the next portal after crossing");
+ if(v.name==="desktop-1440"||v.name==="mobile-390"){
+  const crossingExit=path.join(outputDir,v.name+"-crossing-exit.png");
+  await page.screenshot({path:crossingExit});screenshots.push(crossingExit);
+ }
+
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight*.5));
  await page.waitForTimeout(100);
  const middle=await page.evaluate(()=>({
@@ -75,7 +104,7 @@ async function inspectPage(page,v){
  if(end.progress<v.width-3)fail(v.name+": progress did not reach 100%");
  const endShot=path.join(outputDir,v.name+"-end.png");
  await page.screenshot({path:endShot});screenshots.push(endShot);
- return {viewport:v,start,middle,end};
+ return {viewport:v,start,crossing:{approach,crossing},middle,end};
 }
 async function axeCheck(page){
  await page.addScriptTag({content:axe.source});
