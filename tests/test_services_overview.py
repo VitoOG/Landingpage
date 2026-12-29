@@ -98,7 +98,7 @@ class ServicePageTests(unittest.TestCase):
                 self.assertIn('<div class="service-scope-note-wrap">', html)
                 self.assertIn('<p class="service-scope-note">', html)
                 self.assertEqual(html.count('<div class="service-offers__grid">'), 1)
-                grid_end = html.index("</div>\\n      <div class="service-scope-note-wrap">", html.index('<div class="service-offers__grid">'))
+                grid_end = html.index('</div>\n      <div class="service-scope-note-wrap">', html.index('<div class="service-offers__grid">'))
                 note_start = html.index('<div class="service-scope-note-wrap">')
                 self.assertGreater(note_start, grid_end)
                 self.assertNotIn('<div class="service-offers__grid">\\n      <div class="service-offers__grid">', html)
