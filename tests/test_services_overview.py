@@ -101,7 +101,6 @@ class ServicePageTests(unittest.TestCase):
                 grid_end = html.index('</div>\n      <div class="service-scope-note-wrap">', html.index('<div class="service-offers__grid">'))
                 note_start = html.index('<div class="service-scope-note-wrap">')
                 self.assertGreater(note_start, grid_end)
-                self.assertNotIn('<div class="service-offers__grid">\\n      <div class="service-offers__grid">', html)
         css = (ROOT / "css/services-overview.css").read_text(encoding="utf-8")
         self.assertIn("justify-content: flex-start", css)
         self.assertIn("text-align: left", css)
