@@ -58,7 +58,7 @@
     const portal=document.createElement('div');
     portal.className='portal'+(index===0?' is-near':'');
     portal.style.setProperty('--portal-color',palette[index%palette.length]);
-    portal.style.transform='translate3d(-50%,-50%,'+(firstRingZ-index*ringStep)+'px) rotateZ('+(Math.sin(index*.22)*2.8).toFixed(2)+'deg)';
+    portal.style.transform='translate3d(-50%,-50%,'+(firstRingZ-index*ringStep)+'px)';
     const svg=svgEl('svg',{viewBox:'0 0 1000 700',preserveAspectRatio:'none','aria-hidden':'true'});
     const echo=svgEl('path',{d:pathForRing(index,1.065),class:'echo'});
     const inner=svgEl('path',{d:pathForRing(index,.82),class:'inner'});
