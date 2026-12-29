@@ -29,7 +29,7 @@ SERVICE_NAMES = {
     "pl": ["Diagnostyka integracji systemów", "Projekt integracji danych przemysłowych IoT / OT–IT", "Oprzyrządowanie i walidacja CEA"],
 }
 A_FIXED_TERMS = {
-    "en": ("One defined device-to-service integration path", "read-only", "up to 6 hours", "3 working days", "€400", "plus applicable taxes"),
+    "en": ("One defined device-to-service integration path", "Read-only", "Up to 6 hours", "3 working days", "€400", "plus applicable taxes"),
     "ru": ("Один определённый путь от устройства до сервиса", "без внесения изменений", "До 6 часов", "3 рабочих дней", "€400", "применимые налоги"),
     "es": ("Una ruta definida entre dispositivo y servicio", "solo lectura", "6 horas", "3 días laborables", "€400", "impuestos aplicables"),
     "fr": ("Un parcours défini entre un équipement et un service", "lecture seule", "6 heures", "3 jours ouvrés", "€400", "taxes applicables"),
