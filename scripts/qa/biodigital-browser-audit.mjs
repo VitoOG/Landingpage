@@ -28,24 +28,25 @@ async function contextFor(v,reduced=false){
 }
 async function inspectPage(page,v){
  await page.goto(baseUrl+"/experimental/",{waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.querySelectorAll(".portal").length===24&&document.querySelectorAll(".tunnel-beam").length>300);
+ await page.waitForFunction(()=>document.querySelectorAll(".tunnel-ring").length===40&&document.querySelectorAll(".tunnel-rib").length===16);
  const start=await page.evaluate(()=>({
   width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
   scrollHeight:document.documentElement.scrollHeight,
-  rings:document.querySelectorAll(".portal").length,
-  ribs:document.querySelectorAll(".tunnel-beam:not(.is-helix)").length,
-  helices:document.querySelectorAll(".tunnel-beam.is-helix").length,
+  rings:document.querySelectorAll(".tunnel-ring").length,
+  ribs:document.querySelectorAll(".tunnel-rib").length,
+  helices:document.querySelectorAll(".tunnel-helix").length,
   particles:document.querySelectorAll(".tunnel-particle").length,
+  visibleRings:Number(document.documentElement.dataset.visibleRings),
   legacyCanvas:!!document.querySelector("#world-canvas"),
   legacyChapters:document.querySelectorAll(".chapter").length,
-  transform:getComputedStyle(document.querySelector("#world-space")).transform,
-  firstRing:getComputedStyle(document.querySelector(".portal")).transform
+  cameraZ:document.documentElement.dataset.cameraZ
  }));
  if(start.scrollWidth>v.width+1)fail(v.name+": horizontal overflow "+start.scrollWidth+" > "+v.width);
- if(start.rings!==24)fail(v.name+": expected 24 cross-sections, got "+start.rings);
- if(start.ribs<250)fail(v.name+": insufficient longitudinal ribs "+start.ribs);
- if(start.helices<80)fail(v.name+": insufficient helical connectors "+start.helices);
- if(start.particles<30)fail(v.name+": insufficient depth particles "+start.particles);
+ if(start.rings!==40)fail(v.name+": expected 40 cross-sections, got "+start.rings);
+ if(start.ribs!==16)fail(v.name+": expected 16 longitudinal rails, got "+start.ribs);
+ if(start.helices!==4)fail(v.name+": expected four helical rails, got "+start.helices);
+ if(start.particles<50)fail(v.name+": insufficient depth particles "+start.particles);
+ if(start.visibleRings<20)fail(v.name+": far field contains too few visible rings "+start.visibleRings);
  if(start.legacyCanvas||start.legacyChapters)fail(v.name+": legacy exhibition implementation is loaded");
  if(start.scrollHeight<v.height*6)fail(v.name+": camera travel runway is too short");
  const startShot=path.join(outputDir,v.name+"-start.png");
@@ -53,22 +54,24 @@ async function inspectPage(page,v){
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight*.5));
  await page.waitForTimeout(100);
  const middle=await page.evaluate(()=>({
-  scrollY:scrollY,transform:getComputedStyle(document.querySelector("#world-space")).transform,
-  cameraZ:document.querySelector("#camera-readout").textContent,
+  cameraZ:Number(document.documentElement.dataset.cameraZ),
+  visibleRings:Number(document.documentElement.dataset.visibleRings),
   progress:document.querySelector("#progress").getBoundingClientRect().width
  }));
- if(middle.transform===start.transform)fail(v.name+": scroll does not translate camera world");
- if(Number(middle.cameraZ)<2500)fail(v.name+": camera translation below expected mid-travel");
+ if(middle.cameraZ<2500)fail(v.name+": camera translation below expected mid-travel");
+ if(middle.visibleRings<12)fail(v.name+": tunnel collapses before middle travel ("+middle.visibleRings+" rings)");
  if(middle.progress<v.width*.45)fail(v.name+": progress bar did not advance");
  const middleShot=path.join(outputDir,v.name+"-middle.png");
  await page.screenshot({path:middleShot});screenshots.push(middleShot);
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
  await page.waitForTimeout(100);
  const end=await page.evaluate(()=>({
-  cameraZ:document.querySelector("#camera-readout").textContent,
+  cameraZ:Number(document.documentElement.dataset.cameraZ),
+  visibleRings:Number(document.documentElement.dataset.visibleRings),
   progress:document.querySelector("#progress").getBoundingClientRect().width
  }));
- if(Number(end.cameraZ)<6300)fail(v.name+": camera did not reach exit field");
+ if(end.cameraZ<6300)fail(v.name+": camera did not reach exit travel coordinate");
+ if(end.visibleRings<10)fail(v.name+": tunnel disappears at end field ("+end.visibleRings+" rings)");
  if(end.progress<v.width-3)fail(v.name+": progress did not reach 100%");
  const endShot=path.join(outputDir,v.name+"-end.png");
  await page.screenshot({path:endShot});screenshots.push(endShot);
@@ -77,7 +80,10 @@ async function inspectPage(page,v){
 async function axeCheck(page){
  await page.addScriptTag({content:axe.source});
  const result=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
- const violations=result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length,help:v.help}));
+ const violations=result.violations.map(v=>({
+  id:v.id,impact:v.impact,help:v.help,
+  nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))
+ }));
  const severe=violations.filter(v=>v.impact==="critical"||v.impact==="serious");
  if(severe.length)fail("desktop: "+severe.length+" serious/critical accessibility violations");
  if(violations.length)warn("desktop: "+violations.length+" accessibility findings");
@@ -97,11 +103,15 @@ try{
  const mobile=viewports.find(v=>v.name==="mobile-390");
  const reduced=await (await contextFor(mobile,true)).newPage();
  await reduced.goto(baseUrl+"/experimental/",{waitUntil:"domcontentloaded"});
- await reduced.waitForFunction(()=>document.querySelectorAll(".portal").length===24);
+ await reduced.waitForFunction(()=>document.querySelectorAll(".tunnel-ring").length===40);
  await reduced.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight*.5));
  await reduced.waitForTimeout(100);
- const reducedState=await reduced.evaluate(()=>({cameraZ:document.querySelector("#camera-readout").textContent}));
- if(Number(reducedState.cameraZ)!==0)fail("reduced motion: camera must remain stationary");
+ const reducedState=await reduced.evaluate(()=>({
+  cameraZ:Number(document.documentElement.dataset.cameraZ),
+  visibleRings:Number(document.documentElement.dataset.visibleRings)
+ }));
+ if(reducedState.cameraZ!==0)fail("reduced motion: camera must remain stationary");
+ if(reducedState.visibleRings<20)fail("reduced motion: tunnel geometry must remain visible");
  records.push({reducedMotion:reducedState});
  await reduced.close();
  pageErrors.forEach(e=>fail("browser error: "+e));
@@ -109,7 +119,7 @@ try{
  const report={generatedAt:new Date().toISOString(),baseUrl,viewports,records,screenshots,pageErrors,consoleErrors,warnings,failures,result:failures.length?"FAIL":"PASS"};
  await fs.writeFile(path.join(outputDir,"report.json"),JSON.stringify(report,null,2));
  await fs.writeFile(path.join(outputDir,"summary.md"),[
- "# BIO-DIGITAL Continuous Tunnel Audit","",
+ "# BIO-DIGITAL Perspective Camera Audit","",
  "Result: **"+report.result+"**","",
  "Failures: "+failures.length,"Warnings: "+warnings.length,"Screenshots: "+screenshots.length,"",
  "## Failures",...(failures.length?failures.map(x=>"- "+x):["- None"]),"",
