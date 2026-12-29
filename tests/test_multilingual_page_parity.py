@@ -34,10 +34,10 @@ class MultilingualPageParityTests(unittest.TestCase):
 
     def test_bio_digital_bridge_is_localized_and_preserves_primary_cta(self):
         expected = {
-            "index.html": ("experimental/", "ENTER BIO-DIGITAL", "#contact"),
-            "ru/index.html": ("../experimental/", "ОТКРЫТЬ BIO-DIGITAL", "#contact"),
-            "es/index.html": ("../experimental/", "ENTRAR EN BIO-DIGITAL", "#work"),
-            "fr/index.html": ("../experimental/", "ENTRER DANS BIO-DIGITAL", "#work"),
+            "index.html": ("experimental/", "ENTER BIO-DIGITAL", "services/"),
+            "ru/index.html": ("../experimental/", "ОТКРЫТЬ BIO-DIGITAL", "../services/"),
+            "es/index.html": ("../experimental/", "ENTRAR EN BIO-DIGITAL", "../services/"),
+            "fr/index.html": ("../experimental/", "ENTRER DANS BIO-DIGITAL", "../services/"),
         }
         for route, (href, label, primary_href) in expected.items():
             html = (ROOT / route).read_text(encoding="utf-8")
