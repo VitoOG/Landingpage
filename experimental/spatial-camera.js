@@ -29,13 +29,13 @@
   const sceneState=chapters.map((el,index)=>{
    const rect=el.getBoundingClientRect(),center=rect.top+rect.height*.5;
    const distance=(center-vh*.5)/vh;
-   const proximity=clamp(1-Math.abs(distance)*.72,.38,1);
-   const z=-Math.min(520,Math.abs(distance)*360);
-   const scale=clamp(.72+proximity*.28,.72,1);
+   const proximity=clamp(1-Math.abs(distance)*.76,0,1);
+   const z=-Math.min(1100,Math.abs(distance)*720);
+   const scale=.46+proximity*.54;
    const x=(index===0?-1:1)*Math.min(12,Math.abs(distance)*10);
    el.style.transform='perspective(1400px) translate3d('+x.toFixed(2)+'px,0,'+z.toFixed(1)+'px) scale('+scale.toFixed(4)+')';
-   el.style.opacity=String(clamp(.48+proximity*.52,.48,1));
-   return distance;
+   el.style.opacity=String(.28+proximity*.72);
+   const layers=el.querySelectorAll(".origin-artwork,.origin-content,.philosophy-stage,.philosophy-visual");\n   layers.forEach((layer,layerIndex)=>{const depth=[-42,18,28,-34][layerIndex]||0;layer.style.transform="translate3d(0,0,"+(depth*progress).toFixed(1)+"px)";});\n   return distance;
   });
   stage.style.setProperty("--camera-progress",progress.toFixed(4));
   lastY=scrollY;
