@@ -93,7 +93,7 @@
      float embryo=min(axis,min(radicle,min(plumuleA,plumuleB)));
      d=smin(body,embryo,.075);
      material=embryo<body+.08?1.0:0.0;
-     float cotyledonSeam=sdCapsule(seed,vec3(-.015,-.28,.335),vec3(.015,.34,.335),.012);
+     float cotyledonSeam=sdCapsule(seed,vec3(-.015,-.28,-.335),vec3(.015,.34,-.335),.012);
      if(cotyledonSeam<d){d=cotyledonSeam;material=2.0;}
    }else if(uScene<1.5){
      d=sdEllipsoid(q,vec3(.42,.70,.38));
