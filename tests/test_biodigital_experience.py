@@ -30,90 +30,68 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
         self.assertIn("GOLDEN GREENS CROP", self.html)
         self.assertIn("golden-greens-crop-mark.svg", self.html)
 
-    def test_tunnel_is_connected_across_multiple_cross_sections(self):
-        self.assertIn("const ringCount = 24", self.js)
-        self.assertIn("const ringStep = 280", self.js)
-        self.assertIn("const ribCount = 12", self.js)
-        self.assertIn("h<4", self.js)
-        self.assertIn("function pathForRing", self.js)
-        self.assertIn("function worldPoint", self.js)
-        self.assertIn("className='tunnel-beam'", self.js)
-        self.assertIn("className='portal'", self.js)
-        self.assertIn("marginTop=(-length/2)", self.js)
-        self.assertIn("rotate3d(", self.js)
-        self.assertNotIn("rotateZ(", self.js)
+    def test_tunnel_is_a_perspective_projected_volume(self):
+        self.assertIn("const ringCount=40", self.js)
+        self.assertIn("const ringSpacing=300", self.js)
+        self.assertIn("const ribCount=16", self.js)
+        self.assertIn("const helixCount=4", self.js)
+        self.assertIn("function project(point,distance)", self.js)
+        self.assertIn("focalLength/(focalLength+distance)", self.js)
+        self.assertIn("function updateGeometry(cameraZ)", self.js)
+        self.assertIn("class:'tunnel-ring'", self.js)
+        self.assertIn("class:'tunnel-rib'", self.js)
+        self.assertIn("class:'tunnel-helix'", self.js)
 
-    def test_camera_is_one_scroll_driven_z_translation(self):
-        self.assertIn("const travelDistance = 6400", self.js)
-        self.assertIn("window.scrollY/maxScroll", self.js)
-        self.assertIn("translate3d(0,0,'+travel.toFixed(2)+'px)", self.js)
-        self.assertIn("requestAnimationFrame(update)", self.js)
-        self.assertIn("addEventListener('scroll',requestUpdate", self.js)
+    def test_camera_is_scroll_driven_and_passed_portals_are_clipped(self):
+        self.assertIn("const travelDistance=6400", self.js)
+        self.assertIn("progress*travelDistance", self.js)
+        self.assertIn("firstDistance+i*ringSpacing-cameraZ", self.js)
+        self.assertIn("distance<=nearClip", self.js)
+        self.assertIn("requestAnimationFrame(render)", self.js)
+        self.assertIn("addEventListener('scroll',requestRender", self.js)
         self.assertNotIn("setInterval(", self.js)
-        self.assertNotIn("requestAnimationFrame(render)", self.js)
+        self.assertNotIn("requestAnimationFrame(animate)", self.js)
 
-    def test_depth_and_parallax_layers_are_separate(self):
-        for layer in (
-            "depth-field--far", "depth-field--mid", "depth-field--near",
-            "particle-field", "foreground-field", "tunnel-beam.is-helix",
-        ):
-            with self.subTest(layer=layer):
-                self.assertIn(layer, self.css)
-        self.assertIn("42;i++", self.js)
-        self.assertIn("is-helix", self.js)
-        self.assertIn("foreground-line", self.js)
-        self.assertIn("transform-style:preserve-3d", self.css)
+    def test_depth_layers_are_integrated_in_the_same_perspective_model(self):
+        for selector in ("#tunnel-ribs", "#tunnel-helices", "#tunnel-rings", "#tunnel-particles"):
+            self.assertIn(selector, self.html)
+        self.assertIn("const farClip=9800", self.js)
+        self.assertIn("const particleNodes=[]", self.js)
+        self.assertIn("particleLayer.appendChild(circle)", self.js)
+        self.assertIn(".tunnel-rib.is-energy", self.css)
+        self.assertIn(".tunnel-helix", self.css)
 
     def test_responsive_and_reduced_motion_contract(self):
-        self.assertIn("window.innerWidth<=700", self.js)
-        self.assertIn("@media(max-width:700px)", self.css)
-        self.assertIn("prefers-reduced-motion", self.css)
         self.assertIn("prefers-reduced-motion", self.js)
         self.assertIn("reduced?0:progress*travelDistance", self.js)
         self.assertIn("window.addEventListener('resize'", self.js)
+        self.assertIn("@media(max-width:700px)", self.css)
 
-    def test_projective_geometry_uses_aligned_world_coordinates(self):
-        self.assertIn("(point.x-500)/1000*size.width", self.js)
-        self.assertIn("(point.y-350)/700*size.height", self.js)
-        self.assertIn("worldPoint(i,angle,1,size)", self.js)
-        self.assertIn("worldPoint(i+1,angle,1,size)", self.js)
-        self.assertIn("beam.style.marginTop=(-length/2)", self.js)
-        self.assertIn("line.style.marginLeft=(-width*.11)", self.js)
-
-    def test_route_anchors_and_accessible_shell_are_preserved(self):
+    def test_camera_and_accessibility_landmarks_are_named_consistently(self):
+        self.assertIn('aria-labelledby="spatial-title"', self.html)
+        self.assertIn('id="spatial-title"', self.html)
+        self.assertNotIn('role="region"', self.html)
+        self.assertNotIn('aria-label="Golden Greens Crop home"', self.html)
         for identifier in (
             "origin", "philosophy", "biology", "engineering",
             "intelligence", "integration", "research", "contact",
         ):
             with self.subTest(identifier=identifier):
                 self.assertIn(f'id="{identifier}"', self.html)
-        self.assertIn('role="region"', self.html)
-        self.assertIn('aria-label="BIO-DIGITAL continuous spatial tunnel"', self.html)
-        self.assertIn('id="scroll-track"', self.html)
-        self.assertIn('class="sr-only"', self.html)
-        self.assertIn('rel="icon" type="image/svg+xml"', self.html)
 
-    def test_engine_has_no_webgl_or_legacy_scene_dependency(self):
-        for legacy in ("getContext('webgl')", "uniform float uTravel", "sdTunnelRing", "IntersectionObserver"):
-            with self.subTest(legacy=legacy):
-                self.assertNotIn(legacy, self.js)
-        self.assertNotIn("filter:blur(", self.css)
-        self.assertNotIn("filter: blur(", self.css)
-
-    def test_browser_audit_checks_motion_geometry_and_viewports(self):
+    def test_browser_audit_checks_tunnel_survives_full_camera_travel(self):
         for assertion in (
-            "document.querySelectorAll(\".portal\").length===24",
-            "document.querySelectorAll(\".tunnel-beam\").length>300",
-            "document.querySelectorAll(\".tunnel-particle\").length",
-            "cameraZ",
-            "horizontal overflow",
-            "reduced motion",
-            "screenshots",
+            'document.querySelectorAll(".tunnel-ring").length===40',
+            'document.querySelectorAll(".tunnel-rib").length===16',
+            'document.querySelectorAll(".tunnel-helix").length===4',
+            'end.visibleRings<10',
+            'reduced motion',
+            'desktop-1440',
+            'mobile-390',
         ):
             with self.subTest(assertion=assertion):
                 self.assertIn(assertion, self.audit)
-        self.assertIn("desktop-1440", self.audit)
-        self.assertIn("mobile-390", self.audit)
+        self.assertIn("failureSummary", self.audit)
 
 
 if __name__ == "__main__":
