@@ -113,6 +113,17 @@ class ServicePageTests(unittest.TestCase):
         self.assertIn(".service-offer-card.service-offer-card--featured", card_css)
         self.assertIn("grid-template-areas:", card_css)
 
+
+    def test_english_defined_engagements_use_one_non_nested_grid(self):
+        html = (ROOT / "services/index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count('<div class="service-offers__grid">'), 1)
+        self.assertNotRegex(
+            html,
+            r'<div class="service-offers__grid">\\s*<div class="service-offers__grid">',
+        )
+        self.assertIn('<p class="service-scope-note">', html)
+        self.assertIn('aria-labelledby="engagements-title"', html)
+
     def test_legacy_catalogue_runtime_is_not_loaded_by_service_pages(self):
         forbidden = ("catalog.js", "catalog.css", "catalog-grid", "catalog-search", "offer-dialog", "data-catalog-url")
         for route in SERVICE_PAGES:
