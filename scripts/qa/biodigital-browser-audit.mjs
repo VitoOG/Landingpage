@@ -57,10 +57,11 @@ async function inspectPage(page,v){
  await page.waitForTimeout(100);
  const approach=await page.evaluate(()=>({
   cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings)
+  visibleRings:Number(document.documentElement.dataset.visibleRings),
+  firstRingVisible:document.documentElement.dataset.firstRingVisible==="true"
  }));
  if(Math.abs(approach.cameraZ-280)>2)fail(v.name+": portal approach camera coordinate is incorrect ("+approach.cameraZ+")");
- if(approach.visibleRings!==start.visibleRings)fail(v.name+": first portal disappeared before threshold crossing");
+ if(!approach.firstRingVisible)fail(v.name+": first portal disappeared before threshold crossing");
  if(v.name==="desktop-1440"||v.name==="mobile-390"){
   const crossingApproach=path.join(outputDir,v.name+"-crossing-approach.png");
   await page.screenshot({path:crossingApproach});screenshots.push(crossingApproach);
@@ -70,11 +71,14 @@ async function inspectPage(page,v){
  await page.waitForTimeout(100);
  const crossing=await page.evaluate(()=>({
   cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings)
+  visibleRings:Number(document.documentElement.dataset.visibleRings),
+  firstRingVisible:document.documentElement.dataset.firstRingVisible==="true",
+  nextRingVisible:document.documentElement.dataset.nextRingVisible==="true"
  }));
  if(Math.abs(crossing.cameraZ-320)>2)fail(v.name+": portal crossing camera coordinate is incorrect ("+crossing.cameraZ+")");
- if(crossing.visibleRings!==approach.visibleRings-1)fail(v.name+": near portal did not exit at the camera threshold");
- if(crossing.visibleRings<10)fail(v.name+": tunnel did not retain the next portal after crossing");
+ if(crossing.firstRingVisible)fail(v.name+": near portal remained visible after crossing the camera");
+ if(!crossing.nextRingVisible)fail(v.name+": next portal did not remain visible after crossing");
+ if(crossing.visibleRings<10)fail(v.name+": tunnel did not retain enough geometry after crossing");
  if(v.name==="desktop-1440"||v.name==="mobile-390"){
   const crossingExit=path.join(outputDir,v.name+"-crossing-exit.png");
   await page.screenshot({path:crossingExit});screenshots.push(crossingExit);
