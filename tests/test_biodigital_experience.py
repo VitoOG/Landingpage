@@ -203,6 +203,13 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn("rgba(231,225,212,.68)", self.css)
         self.assertIn(".origin-artwork{opacity:.82}", self.css)
 
+
+    def test_browser_audit_uses_deterministic_scroll_and_svg_detection(self):
+        audit = (ROOT / "scripts/qa/biodigital-browser-audit.mjs").read_text(encoding="utf-8")
+        self.assertIn("scrollIntoViewInstant", audit)
+        self.assertNotIn("scrollIntoViewIfNeeded", audit)
+        self.assertIn('endsWith(".svg")', audit)
+
     def test_engineering_positioning_is_explicit_and_bilingual(self):
         self.assertIn("Engineering living", self.html)
         self.assertIn("Инженерия живых", self.html)
