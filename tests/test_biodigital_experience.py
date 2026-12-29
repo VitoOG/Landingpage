@@ -41,6 +41,7 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
         self.assertIn("className='portal'", self.js)
         self.assertIn("marginTop=(-length/2)", self.js)
         self.assertIn("rotate3d(", self.js)
+        self.assertNotIn("rotateZ(", self.js)
 
     def test_camera_is_one_scroll_driven_z_translation(self):
         self.assertIn("const travelDistance = 6400", self.js)
