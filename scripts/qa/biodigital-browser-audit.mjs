@@ -22,6 +22,8 @@ const routes = [
   { path: "/ru/", type: "home", locale: "ru", expectedHref: "/experimental/", primaryHref: "services/" },
   { path: "/es/", type: "home", locale: "es", expectedHref: "/experimental/", primaryHref: "services/" },
   { path: "/fr/", type: "home", locale: "fr", expectedHref: "/experimental/", primaryHref: "services/" },
+  { path: "/lv/", type: "home", locale: "lv", expectedHref: "/experimental/", primaryHref: "services/" },
+  { path: "/pl/", type: "home", locale: "pl", expectedHref: "/experimental/", primaryHref: "services/" },
 ];
 
 const failures = [];
