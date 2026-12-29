@@ -32,28 +32,30 @@ The supplied SVG in `assets/brand/` is the canonical Golden Greens Crop brand ma
 
 ## Architecture
 
-- **HTML:** eight semantic, language-specific static pages.
-- **CSS:** shared design tokens, base styles, layout, components, responsive rules, and separate catalogue styling.
-- **JavaScript:** vanilla JavaScript for mobile navigation, footer year, catalogue loading, filtering, search and the offer-details dialog.
-- **Data:** `data/catalog.en.json`, `data/catalog.ru.json`, `data/catalog.es.json` and `data/catalog.fr.json`, each containing 33 offers with matching IDs, fields and source prices.
+- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, plus the separate EN/RU interactive exhibition.
+- **CSS:** shared design tokens, base styles, layout, components, responsive rules, and page-scoped commercial Services styling.
+- **JavaScript:** vanilla JavaScript for mobile navigation and footer year. The commercial Services pages use static HTML and prefilled mailto templates.
+- **Legacy catalogue data:** `data/catalog.en.json`, `data/catalog.ru.json`, `data/catalog.es.json` and `data/catalog.fr.json` retain the historical 33-offer dataset. These files are not loaded by the current commercial Services pages.
 - **SEO:** `seo/site-config.json` is the authoritative source for route metadata and person / organization identity. Python scripts generate and validate managed metadata, `robots.txt` and `sitemap.xml`.
 - **Assets:** the supplied SVG brand mark and a reserved location for publication-safe project images.
 
-There is no framework, package manager, Node build, generated frontend bundle or application backend. The homepages load Google Fonts through an external stylesheet and retain CSS fallback fonts. Catalogue enquiry links use `mailto:`; the current `main` branch does not collect visitor details through a server-side form.
+There is no framework, package manager, Node build, generated frontend bundle or application backend. Profile and Services pages load Google Fonts through an external stylesheet and retain CSS fallback fonts. Service enquiry links use prefilled `mailto:` templates; the site does not collect visitor details through a server-side form.
 
-## Service catalogue
+## Commercial Services
 
-- Data: `data/catalog.en.json`, `data/catalog.ru.json`.
-- Renderer and interaction: `js/catalog.js`.
-- Styling: `css/catalog.css`.
-- English catalogue: `/services/`.
-- Russian catalogue: `/ru/services/`.
+The six localized Services routes share one commercial structure:
 
-The catalogue provides localized service descriptions, indicative prices, billing models, intended buyers, problems addressed, deliverables and scope boundaries. Internal sales-planning fields are not part of the public data.
+- **A. Systems Integration Diagnostic:** fixed scope, one defined device-to-service integration path, read-only review, up to 6 hours, delivery within 3 working days after agreed inputs, €400 plus applicable taxes.
+- **B. Industrial IoT / OT–IT Integration Design:** custom scope, with deliverables, price and schedule confirmed after technical scoping.
+- **C. CEA Instrumentation & Validation:** custom engagement, with scope, protocol, deliverables and schedule confirmed after reviewing the facility, process and instrumentation.
+
+Implementation, hardware work and commissioning are scoped separately after constraints, responsibilities and acceptance criteria are established. The technical scope is summarized on Services and linked to the fuller Scope and Selected Work sections on each localized profile page.
+
+The legacy 33-offer catalogue under `data/catalog.*.json` is retained as historical source material and is not presented as the current public Services offer set.
 
 ## SEO and discovery
 
-`seo/site-config.json` defines the six public routes, canonical URLs, language groups, titles, descriptions and entity information. The managed HTML blocks contain canonical metadata, reciprocal `hreflang`, localized Open Graph metadata and JSON-LD. The schema distinguishes the Person, Organization, WebSite and page entities.
+`seo/site-config.json` defines twelve localized profile and Services routes, canonical URLs, language groups, titles, descriptions and entity information. The managed HTML blocks contain canonical metadata, reciprocal `hreflang`, localized Open Graph metadata and JSON-LD. The schema distinguishes the Person, Organization, WebSite and page entities.
 
 - `scripts/apply_seo.py` generates managed metadata and the sitemap from the configuration. It is designed to be deterministic and idempotent; by default it makes a `.pre-seo-*.bak` backup before changing an existing file.
 - `scripts/verify_seo.py` checks route metadata, language alternates, JSON-LD, robots directives and sitemap consistency.
@@ -71,7 +73,7 @@ Run from the repository root:
 python3 -m http.server 8081 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8081/`, `/ru/`, `/es/`, `/fr/`, `/services/` or `/ru/services/`.
+Open any of the six profile routes (`/`, `/ru/`, `/es/`, `/fr/`, `/lv/`, `/pl/`) or their matching `/services/` routes. The separate `/experimental/` exhibition is currently EN/RU.
 
 To regenerate SEO output intentionally:
 
@@ -109,7 +111,7 @@ The `SEO integrity` GitHub Actions workflow runs the SEO validator and regressio
 │   ├── layout.css
 │   ├── components.css
 │   ├── responsive.css
-│   └── catalog.css
+│   └── services-overview.css
 ├── data/
 │   ├── catalog.en.json
 │   └── catalog.ru.json
