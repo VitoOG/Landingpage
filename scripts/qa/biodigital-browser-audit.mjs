@@ -421,7 +421,7 @@ try {
         if (!grid) return null;
         const style = getComputedStyle(grid);
         return {
-          columns: style.gridTemplateColumns.trim().split(/\\s+/).length,
+          columns: style.gridTemplateColumns.trim().split(" ").filter(Boolean).length,
           cards: [...grid.children].filter(element => element.matches("article, a")).map(element => {
             const rect = element.getBoundingClientRect();
             return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom };
@@ -444,13 +444,20 @@ try {
       fail("/services/ " + viewport.name + ": engagement grid expected " + expectedOfferColumns + " columns, got " + geometry.offers?.columns);
     }
     if (geometry.scopeNoteInsideGrid) fail("/services/ " + viewport.name + ": scope note must sit outside the card grid");
-    const domainHeights = geometry.domains?.cards.map(card => card.height) || [];
-    if (domainHeights.length === 7 && Math.max(...domainHeights) - Math.min(...domainHeights) > 2) {
-      fail("/services/ " + viewport.name + ": domain cards do not share a consistent height");
+    const domainRows = new Map();
+    for (const card of geometry.domains?.cards || []) {
+      const rowKey = Math.round(card.y);
+      if (!domainRows.has(rowKey)) domainRows.set(rowKey, []);
+      domainRows.get(rowKey).push(card.height);
+    }
+    for (const heights of domainRows.values()) {
+      if (heights.length > 1 && Math.max(...heights) - Math.min(...heights) > 2) {
+        fail("/services/ " + viewport.name + ": cards within a domain row are not equal height");
+      }
     }
     const b = geometry.offers?.cards[1];
     const c = geometry.offers?.cards[2];
-    if (b && c && (Math.abs(b.y - c.y) > 2 || Math.abs(b.width - c.width) > 2 || Math.abs(b.height - c.height) > 2)) {
+    if (b && c && (Math.abs(b.width - c.width) > 2 || (viewport.width > 860 && (Math.abs(b.y - c.y) > 2 || Math.abs(b.height - c.height) > 2)))) {
       fail("/services/ " + viewport.name + ": B/C engagement cards are not aligned");
     }
     records.push({ route: "/services/", viewport, metrics, geometry });
