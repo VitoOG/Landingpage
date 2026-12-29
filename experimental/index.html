@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#070b0e">
 <meta name="robots" content="noindex,follow">
 <title>BIO-DIGITAL — Spatial Mechanics Prototype</title>
+<link rel="icon" type="image/svg+xml" href="../assets/brand/golden-greens-crop-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
 </head>
 <body>
 <a class="skip-link" href="#scroll-track">Skip spatial scene</a>
-<div class="viewport" aria-label="Scroll-controlled spatial tunnel prototype">
+<div class="viewport" role="region" aria-label="BIO-DIGITAL continuous spatial tunnel">
   <div class="atmosphere atmosphere--back" aria-hidden="true"></div>
   <div class="camera" id="camera">
     <div class="world-space" id="world-space">
@@ -29,9 +30,9 @@
   <div class="atmosphere atmosphere--front" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
   <header class="hud">
-    <a class="brand" href="../" aria-label="Golden Greens Crop home">
-      <span class="brand-mark">GGC<span>®</span></span>
-      <span class="brand-name">BIO-DIGITAL<br><small>SPATIAL MECHANICS / 02</small></span>
+    <a class="brand brand-lockup" href="../" aria-label="Golden Greens Crop home">
+      <img src="../assets/brand/golden-greens-crop-mark.svg" width="36" height="36" alt="">
+      <span><span class="wordmark-name">GOLDEN GREENS CROP</span><small class="wordmark-subtitle">ENGINEERING &amp; R&amp;D</small></span>
     </a>
     <div class="hud-readout"><span>CAMERA Z</span><strong id="camera-readout">0000</strong><i></i><span id="depth-readout">FAR FIELD</span></div>
   </header>
@@ -41,9 +42,16 @@
   <div class="scroll-hint" id="scroll-hint"><span class="scroll-hint-line"></span><span>SCROLL TO MOVE THROUGH THE TUNNEL</span></div>
   <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
 </div>
-<main id="scroll-track" class="scroll-track" aria-label="Camera travel distance">
-  <div class="track-start" aria-hidden="true"></div>
-  <div class="track-end" aria-hidden="true"></div>
+<main id="scroll-track" class="scroll-track" aria-label="Camera travel and spatial navigation">
+  <h1 class="sr-only">BIO-DIGITAL spatial mechanics</h1>
+  <span class="scene-anchor" id="origin" style="top:0" aria-hidden="true"></span>
+  <span class="scene-anchor" id="philosophy" style="top:14.3%" aria-hidden="true"></span>
+  <span class="scene-anchor" id="biology" style="top:28.6%" aria-hidden="true"></span>
+  <span class="scene-anchor" id="engineering" style="top:42.9%" aria-hidden="true"></span>
+  <span class="scene-anchor" id="intelligence" style="top:57.2%" aria-hidden="true"></span>
+  <span class="scene-anchor" id="integration" style="top:71.5%" aria-hidden="true"></span>
+  <span class="scene-anchor" id="research" style="top:85.8%" aria-hidden="true"></span>
+  <span class="scene-anchor" id="contact" style="top:98%" aria-hidden="true"></span>
 </main>
 </body>
 </html>
