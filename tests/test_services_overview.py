@@ -28,6 +28,13 @@ class FourServicePageTests(unittest.TestCase):
                 for name in names:
                     self.assertIn(name, html)
 
+    def test_all_locales_load_isolated_card_stylesheet(self):
+        for route in SERVICE_PAGES:
+            with self.subTest(route=route):
+                html = (ROOT / route).read_text(encoding="utf-8")
+                relative = "../../css/services-overview.css" if route.startswith(("ru/", "es/", "fr/")) else "../css/services-overview.css"
+                self.assertIn(f'href="{relative}"', html)
+
     def test_service_cards_open_prefilled_mailto_requests(self):
         pattern = re.compile(r'<a class="service-offer-card" href="([^"]+)"')
         for route in SERVICE_PAGES:
