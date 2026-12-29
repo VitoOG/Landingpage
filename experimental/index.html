@@ -15,35 +15,31 @@
 </head>
 <body>
 <a class="skip-link" href="#scroll-track">Skip spatial scene</a>
-<div class="viewport" role="region" aria-label="BIO-DIGITAL continuous spatial tunnel">
+<div class="viewport">
   <div class="atmosphere atmosphere--back" aria-hidden="true"></div>
-  <div class="camera" id="camera">
-    <div class="world-space" id="world-space">
-      <div class="tunnel-shell" id="tunnel-shell" aria-hidden="true"></div>
-      <div class="depth-field depth-field--far" aria-hidden="true"></div>
-      <div class="depth-field depth-field--mid" aria-hidden="true"></div>
-      <div class="depth-field depth-field--near" aria-hidden="true"></div>
-      <div class="particle-field" id="particle-field" aria-hidden="true"></div>
-      <div class="foreground-field" id="foreground-field" aria-hidden="true"></div>
-    </div>
-  </div>
+  <svg id="tunnel-svg" class="tunnel-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <g id="tunnel-ribs"></g>
+    <g id="tunnel-helices"></g>
+    <g id="tunnel-rings"></g>
+    <g id="tunnel-particles"></g>
+  </svg>
   <div class="atmosphere atmosphere--front" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
   <header class="hud">
-    <a class="brand brand-lockup" href="../" aria-label="Golden Greens Crop home">
+    <a class="brand brand-lockup" href="../">
       <img src="../assets/brand/golden-greens-crop-mark.svg" width="36" height="36" alt="">
       <span><span class="wordmark-name">GOLDEN GREENS CROP</span><small class="wordmark-subtitle">ENGINEERING &amp; R&amp;D</small></span>
     </a>
     <div class="hud-readout"><span>CAMERA Z</span><strong id="camera-readout">0000</strong><i></i><span id="depth-readout">FAR FIELD</span></div>
   </header>
   <div class="crosshair" aria-hidden="true"><i></i><b></b></div>
-  <div class="edge-label edge-label--left" aria-hidden="true">CONTINUOUS SPACE <span> / </span> CONNECTED GEOMETRY</div>
+  <div class="edge-label edge-label--left" aria-hidden="true">CONTINUOUS SPACE <span> / </span> PERSPECTIVE FIELD</div>
   <div class="edge-label edge-label--right" aria-hidden="true">SCROLL <span>↓</span> CAMERA TRAVEL</div>
   <div class="scroll-hint" id="scroll-hint"><span class="scroll-hint-line"></span><span>SCROLL TO MOVE THROUGH THE TUNNEL</span></div>
   <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
 </div>
-<main id="scroll-track" class="scroll-track" aria-label="Camera travel and spatial navigation">
-  <h1 class="sr-only">BIO-DIGITAL spatial mechanics</h1>
+<main id="scroll-track" class="scroll-track" aria-labelledby="spatial-title">
+  <h1 class="sr-only" id="spatial-title">BIO-DIGITAL spatial mechanics</h1>
   <span class="scene-anchor" id="origin" style="top:0" aria-hidden="true"></span>
   <span class="scene-anchor" id="philosophy" style="top:14.3%" aria-hidden="true"></span>
   <span class="scene-anchor" id="biology" style="top:28.6%" aria-hidden="true"></span>
