@@ -827,3 +827,50 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
 @media(prefers-reduced-motion:reduce){
  .world-depth-overlay{opacity:.22}
 }
+
+
+/* ORIGIN BENCHMARK — make the procedural world the primary spatial layer. */
+.world #world-canvas{opacity:.68;mix-blend-mode:screen;filter:saturate(1.16)}
+.world-depth-overlay{opacity:.30}
+.depth-ring--outer{border-color:rgba(199,255,114,.22);box-shadow:0 0 52px rgba(199,255,114,.055),inset 0 0 46px rgba(199,255,114,.03)}
+.depth-ring--middle{border-color:rgba(164,160,255,.22)}
+.depth-ring--inner{border-color:rgba(231,225,212,.20)}
+/* Reduce the opaque editorial veils so the shared ray-marched corridor remains visible. */
+.philosophy:before{
+ background:radial-gradient(ellipse at 82% 50%,rgba(164,160,255,.11),transparent 42%),linear-gradient(115deg,rgba(231,225,212,.68),rgba(207,200,186,.58));
+}
+.biology:before{
+ background:radial-gradient(ellipse at 72% 48%,rgba(89,145,91,.16),transparent 43%),linear-gradient(90deg,rgba(17,22,25,.70) 0%,rgba(17,22,25,.48) 50%,rgba(17,22,25,.28) 100%);
+}
+.engineering:before{
+ background:radial-gradient(ellipse at 73% 52%,rgba(164,160,255,.13),transparent 43%),linear-gradient(135deg,rgba(231,225,212,.68),rgba(220,214,201,.59));
+}
+.intelligence:before{
+ background:radial-gradient(ellipse at 76% 45%,rgba(164,160,255,.16),transparent 46%),linear-gradient(110deg,rgba(17,22,25,.70),rgba(25,24,43,.60));
+}
+.integration:before{
+ background:radial-gradient(ellipse at 52% 55%,rgba(164,160,255,.09),transparent 55%),linear-gradient(180deg,rgba(17,22,25,.68),rgba(17,22,25,.76));
+}
+.research:before{
+ background:radial-gradient(ellipse at 27% 54%,rgba(188,151,73,.16),transparent 39%),linear-gradient(90deg,rgba(17,22,25,.72),rgba(17,22,25,.60));
+}
+.contact:before{
+ background:radial-gradient(ellipse at 76% 43%,rgba(164,160,255,.16),transparent 43%),linear-gradient(125deg,rgba(231,225,212,.70),rgba(221,216,204,.59));
+}
+/* Keep the seed drawing legible as a foreground study, not as the whole spatial experience. */
+.origin-artwork{opacity:.82}
+.origin:after{background:linear-gradient(90deg,transparent 0%,rgba(17,22,25,.04) 48%,rgba(17,22,25,.22) 100%)}
+@media(max-width:1100px){
+ .world #world-canvas{opacity:.58}
+ .world-depth-overlay{opacity:.26}
+}
+@media(max-width:700px){
+ .world #world-canvas{opacity:.48}
+ .world-depth-overlay{opacity:.22}
+ .origin-artwork{opacity:.38}
+ .origin:after{background:linear-gradient(180deg,rgba(17,22,25,.02),rgba(17,22,25,.24) 46%,rgba(17,22,25,.82) 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .world #world-canvas{opacity:.34}
+ .world-depth-overlay{opacity:.12}
+}

@@ -79,10 +79,22 @@
    float d=10.0,material=0.0;
 
    if(uScene<.5){
-     vec3 seed=q;seed.y+=.08*sin(t*.3);
-     d=sdEllipsoid(seed,vec3(.56,.82,.42))+organicWave(seed*1.8,t)*.035;
-     float equator=sdTorus(seed,vec2(.76,.018));
-     if(equator<d){d=equator;material=1.0;}
+     // Origin benchmark: paired cotyledon masses and a differentiated embryonic axis.
+     vec3 seed=q;seed.y+=.025*sin(t*.3);
+     vec3 cotA=seed-vec3(-.16,.0,0.0);
+     vec3 cotB=seed-vec3(.16,.0,0.0);
+     float lobeA=sdEllipsoid(cotA,vec3(.39,.72,.35))+organicWave(cotA*1.8,t)*.018;
+     float lobeB=sdEllipsoid(cotB,vec3(.39,.72,.35))+organicWave(cotB*1.8,t+.7)*.018;
+     float body=smin(lobeA,lobeB,.16);
+     float axis=sdCapsule(seed,vec3(.0,.48,.0),vec3(.02,-.53,.02),.038);
+     float radicle=sdCapsule(seed,vec3(.02,-.48,.02),vec3(.12,-1.08,.07),.027);
+     float plumuleA=sdCapsule(seed,vec3(-.01,.46,.0),vec3(-.22,.84,.03),.028);
+     float plumuleB=sdCapsule(seed,vec3(.0,.48,.0),vec3(.20,.80,.02),.024);
+     float embryo=min(axis,min(radicle,min(plumuleA,plumuleB)));
+     d=smin(body,embryo,.075);
+     material=embryo<body+.08?1.0:0.0;
+     float cotyledonSeam=sdCapsule(seed,vec3(-.015,-.28,-.335),vec3(.015,.34,-.335),.012);
+     if(cotyledonSeam<d){d=cotyledonSeam;material=2.0;}
    }else if(uScene<1.5){
      d=sdEllipsoid(q,vec3(.42,.70,.38));
      float orbitA=sdTorus(q,vec2(.96,.016));
@@ -143,8 +155,8 @@
    }
    // Periodic transverse rings and longitudinal ribs form an open-ended tunnel.
    // The centre remains clear so each chapter's authored object stays visible.
-   float tunnelRadius=1.62+.08*uTravel+.04*sin(uScene*.72);
-   float ringPeriod=2.35;
+   float tunnelRadius=1.56+.12*uTravel+.04*sin(uScene*.72);
+   float ringPeriod=1.95;
    float ringZ=mod(p.z+ringPeriod*.5,ringPeriod)-ringPeriod*.5;
    float ring=sdTunnelRing(vec3(p.xy,ringZ),tunnelRadius,.02);
    float radial=length(p.xy);
@@ -168,7 +180,7 @@
    uv.x-=mix(.43,.05,uMobile);
    vec2 mouse=(uPointer-.5)*vec2(uResolution.x/uResolution.y,1.0);uv+=mouse*.055;
    float t=uTime*uMotion;uv=rotate2d(.08*sin(t*.14)+uScene*.045)*uv;
-   vec3 ro=vec3(0.0,0.0,-4.7-uTravel*8.6),rd=normalize(vec3(uv,1.72));
+   vec3 ro=vec3(0.0,0.0,-4.7-uTravel*12.0),rd=normalize(vec3(uv,1.72));
    vec3 bgA=vec3(.055,.067,.071),bgB=vec3(.085,.075,.13);
    if(uScene>2.5&&uScene<4.5)bgB=vec3(.11,.09,.19);
    if(uScene>5.5&&uScene<6.5)bgB=vec3(.13,.105,.065);
