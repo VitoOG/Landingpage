@@ -14,37 +14,38 @@ The page is not currently an eight-chapter exhibition. It is a camera viewport a
 
 ## Spatial architecture
 
-- **Viewport:** one fixed screen-space viewport.
-- **Camera:** CSS perspective with one scroll-derived translation along the Z axis.
-- **World:** a shared 3D coordinate space. Tunnel geometry is positioned relative to the camera, not animated independently.
-- **Cross-sections:** 24 organic SVG contours distributed along Z. First contour: -380 px; interval: 280 px.
-- **Longitudinal structure:** 12 ribs connect each adjacent pair of contours.
-- **Helical structure:** 4 additional continuous rails connect adjacent cross-sections with a changing angular offset.
-- **Depth field:** independent far, middle and near planes plus deterministic particles and foreground traces.
-- **Scroll driver:** normalized document scroll maps to a 6,400 px camera travel distance.
+- **Viewport:** one fixed screen-space viewport with an SVG geometry surface.
+- **Camera:** one scroll-derived Z coordinate. Normalized scroll progress maps to a 6,400 px camera travel distance.
+- **Perspective projection:** each world-space cross-section is projected into the viewport using `scale = focalLength / (focalLength + distanceAhead)`. The camera therefore approaches the same physical cross-sections; it does not scale whole page sections.
+- **Cross-sections:** 40 organic SVG contours distributed along Z. First contour: 340 px ahead of the initial camera; interval: 300 px.
+- **Longitudinal structure:** 16 continuous rails connect the sequence of projected cross-sections.
+- **Helical structure:** 4 independent rails add a secondary twisting depth cue.
+- **Depth field:** 56 deterministic particles are distributed through near, middle and far distances and projected by the same camera model.
+- **Clipping:** cross-sections behind the camera near plane are removed from the projected view. A far clip bounds the rendered geometry. This prevents objects from crossing the perspective singularity and expanding across the viewport.
 - **Scheduler:** scroll, resize, page-show and visibility events request a single animation frame. There is no perpetual render loop.
 
-The SVG contours use a normalized 1000 × 700 coordinate frame. The same geometry function projects each cross-section into viewport-space CSS coordinates for the connecting ribs, keeping the ring and rib endpoints aligned.
+Each organic cross-section is precomputed as 64 normalized points. On camera updates the engine recalculates only perspective-projected screen coordinates and updates SVG path data for rings, longitudinal rails, helical rails and particles.
 
 ## Rendering and performance boundary
 
-The current engine uses HTML, SVG and CSS 3D transforms. It does not load the previous WebGL ray marcher, legacy chapter scripts, IntersectionObserver reveal effects, GSAP or another animation runtime.
+The current engine uses SVG path geometry and a deterministic perspective projection. It does not load the previous WebGL ray marcher, legacy chapter scripts, IntersectionObserver reveal effects, GSAP or another animation runtime.
 
-Geometry is created once at initialization and rebuilt only when the viewport dimensions change. Scroll updates change the world transform and small readouts only. Blur filters and independently animated SVG paths are not used.
+World-space cross-section profiles are precomputed at initialization. Geometry is rebuilt only when viewport dimensions change. Scroll updates perform bounded projection work for 40 cross-sections, 20 continuous rails and 56 particles. The renderer updates only in response to scroll or viewport lifecycle events.
 
-prefers-reduced-motion keeps the camera stationary while retaining the spatial geometry. Mobile viewports use a separate perspective and tunnel envelope.
+prefers-reduced-motion keeps the camera stationary while retaining the spatial geometry. Mobile viewports use the same normalized model without increasing the number of projected objects.
 
 ## Acceptance gates
 
 1. **Geometry:** the tunnel must read as one connected space, not isolated portal outlines.
 2. **Camera:** slow scrolling must produce continuous forward travel through successive contours without section-like jumps.
-3. **Depth:** foreground, midground and far geometry must show distinct apparent movement from perspective.
-4. **Continuity:** longitudinal ribs and helical lines must remain attached to their cross-sections through the whole travel range.
-5. **Responsive behaviour:** desktop, tablet and narrow mobile viewports must preserve the tunnel composition without horizontal overflow.
-6. **Performance:** no continuous render loop; no avoidable large-area blur or excessive per-element animation.
-7. **Accessibility:** reduced-motion mode, semantic landmarks, focusable skip navigation and sufficient HUD contrast.
+3. **Passage:** a near contour must grow in perspective, cross the viewport boundary and disappear behind the camera while the next contour remains visible.
+4. **Depth:** longitudinal rails and near / middle / far particles must show distinct apparent movement from perspective.
+5. **Continuity:** longitudinal and helical rails must remain connected to successive cross-sections through the whole travel range.
+6. **Responsive behaviour:** desktop, tablet and narrow mobile viewports must preserve the tunnel composition without horizontal overflow.
+7. **Performance:** no continuous render loop; no avoidable large-area blur or excessive per-element animation.
+8. **Accessibility:** reduced-motion mode, semantic landmarks, focusable skip navigation and sufficient HUD contrast.
 
-The browser audit captures start, middle and end frames for seven viewport sizes and checks camera movement, geometry counts, overflow and reduced-motion behaviour. A passing automated audit does not replace visual acceptance on actual desktop and mobile devices.
+The browser audit captures start, middle and end frames for seven viewport sizes and checks camera travel, visible cross-sections at the end of the travel range, geometry counts, overflow and reduced-motion behaviour. A passing automated audit does not replace visual acceptance on actual desktop and mobile devices.
 
 ## Deferred work
 
