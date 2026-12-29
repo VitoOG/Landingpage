@@ -4,6 +4,7 @@
 **Status:** implementation prototype, pending visual acceptance
 **Route:** /experimental/
 **Content state:** intentionally empty
+**Visual direction:** BIO-DIGITAL ORGANIC FUTURISM (unchanged)
 
 ## Current objective
 
