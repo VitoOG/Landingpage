@@ -778,3 +778,52 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offse
  .world-depth-overlay{opacity:.12}
  .depth-ring,.depth-ring--middle,.depth-ring--inner{transform:translate3d(-50%,-50%,0) perspective(1000px) rotateX(69deg)!important}
 }
+
+
+/* INFINITE DEPTH — visibility and viewport-fit correction */
+.world-label{top:calc(var(--header) + 52px);gap:5px}
+.world-label span{text-shadow:0 1px 9px rgba(0,0,0,.28)}
+.world-depth-overlay{opacity:.62}
+.depth-ring--outer{border-color:rgba(199,255,114,.34);box-shadow:0 0 70px rgba(199,255,114,.07),inset 0 0 62px rgba(199,255,114,.045)}
+.depth-ring--middle{border-color:rgba(164,160,255,.34)}
+.depth-ring--inner{border-color:rgba(231,225,212,.32)}
+.depth-ring:after{border-color:rgba(231,225,212,.2)}
+/* Editorial light scenes remain light, but no longer erase the spatial layer. */
+.philosophy:before{
+ background:radial-gradient(ellipse at 82% 50%,rgba(164,160,255,.12),transparent 42%),linear-gradient(115deg,rgba(231,225,212,.86),rgba(207,200,186,.81));
+}
+.biology:before{
+ background:radial-gradient(ellipse at 72% 48%,rgba(89,145,91,.2),transparent 43%),linear-gradient(90deg,rgba(17,22,25,.86) 0%,rgba(17,22,25,.62) 50%,rgba(17,22,25,.38) 100%);
+}
+.engineering:before{
+ background:radial-gradient(ellipse at 73% 52%,rgba(164,160,255,.14),transparent 43%),linear-gradient(135deg,rgba(231,225,212,.86),rgba(220,214,201,.79));
+}
+.intelligence:before{
+ background:radial-gradient(ellipse at 76% 45%,rgba(164,160,255,.18),transparent 46%),linear-gradient(110deg,rgba(17,22,25,.86),rgba(25,24,43,.76));
+}
+.integration:before{
+ background:radial-gradient(ellipse at 52% 55%,rgba(164,160,255,.10),transparent 55%),linear-gradient(180deg,rgba(17,22,25,.84),rgba(17,22,25,.9));
+}
+.research:before{
+ background:radial-gradient(ellipse at 27% 54%,rgba(188,151,73,.18),transparent 39%),linear-gradient(90deg,rgba(17,22,25,.88),rgba(17,22,25,.76));
+}
+.contact:before{
+ background:radial-gradient(ellipse at 76% 43%,rgba(164,160,255,.2),transparent 43%),linear-gradient(125deg,rgba(231,225,212,.88),rgba(221,216,204,.81));
+}
+/* Shorter editorial headlines preserve scale without pushing the visual hierarchy below the fold. */
+.philosophy-stage h2{font-size:clamp(58px,7vw,106px);line-height:.9}
+.engineering-head h2{font-size:clamp(60px,7.2vw,108px);line-height:.88}
+.intelligence-copy h2{font-size:clamp(62px,7.2vw,108px);line-height:.88}
+.integration-title h2{font-size:clamp(60px,7.1vw,106px);line-height:.9}
+.research-copy h2{font-size:clamp(62px,7.4vw,108px);line-height:.9}
+.contact-composition h2{font-size:clamp(66px,8vw,118px);line-height:.86}
+@media(max-width:700px){
+ .world-label{top:calc(var(--header) + 26px);right:var(--gutter)}
+ .world-depth-overlay{opacity:.42}
+ .philosophy-stage h2,.engineering-head h2,.intelligence-copy h2,.integration-title h2,.research-copy h2,.contact-composition h2{font-size:clamp(48px,12vw,70px);line-height:.92}
+ .chapter-nav{min-width:0;max-width:100%;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:5px}
+ .chapter-nav::-webkit-scrollbar{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-depth-overlay{opacity:.22}
+}

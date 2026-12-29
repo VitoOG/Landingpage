@@ -180,7 +180,7 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn('class="origin-capabilities"', self.html)
         self.assertIn('uniform float uTravel;', self.js)
         self.assertIn("sdTunnelRing", self.js)
-        self.assertIn("ringPeriod=2.72", self.js)
+        self.assertIn("ringPeriod=2.35", self.js)
         self.assertIn("uTravel*8.6", self.js)
         self.assertIn('uniforms.uTravel,paused||reduced?0:travelProgress', self.js)
         self.assertIn('uniforms.uTravel,0', self.js)
@@ -194,7 +194,17 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn("Linux/Edge infrastructure", self.html)
         self.assertIn("ERICA OS is an evolving local-first software architecture", self.html)
         self.assertIn("Integration connects sensors, embedded firmware", self.html)
-        self.assertIn("Evidence sets the limit", self.html)
+        self.assertIn("Questions first.", self.html)
+        self.assertIn("Evidence decides.", self.html)
+    def test_depth_scene_styles_keep_the_tunnel_visible_and_headlines_bounded(self):
+        for selector in ('.philosophy:before', '.biology:before', '.engineering:before', '.intelligence:before', '.integration:before', '.research:before', '.contact:before'):
+            self.assertIn(selector, self.css)
+        self.assertIn('rgba(231,225,212,.86)', self.css)
+        self.assertIn('float tunnelRadius=1.62', self.js)
+        self.assertIn('col+=base*.82', self.js)
+        self.assertIn('overflow-x:auto', self.css)
+        self.assertIn('Start with the process.', self.html)
+        self.assertIn('Questions first.', self.html)
 
 if __name__ == "__main__":
     unittest.main()
