@@ -28,7 +28,7 @@ class MultilingualPageParityTests(unittest.TestCase):
     def test_all_six_homepages_use_the_same_section_order(self):
         for route in HOME_PAGES:
             html = (ROOT / route).read_text(encoding="utf-8")
-            section_ids = re.findall(r'<section\\b[^>]*\\bid="([^"]+)"', html)
+            section_ids = re.findall(r'<section\b[^>]*\bid="([^"]+)"', html)
             with self.subTest(route=route):
                 self.assertEqual(section_ids, EXPECTED_SECTIONS)
 
