@@ -45,7 +45,7 @@ prefers-reduced-motion keeps the camera stationary while retaining the spatial g
 7. **Performance:** no continuous render loop; no avoidable large-area blur or excessive per-element animation.
 8. **Accessibility:** reduced-motion mode, semantic landmarks, focusable skip navigation and sufficient HUD contrast.
 
-The browser audit captures start, middle and end frames for seven viewport sizes and checks camera travel, visible cross-sections at the end of the travel range, geometry counts, overflow and reduced-motion behaviour. A passing automated audit does not replace visual acceptance on actual desktop and mobile devices.
+The browser audit captures start, middle and end frames for seven viewport sizes. On desktop and mobile it also captures the near-portal approach and near-plane exit to verify that one ring grows into the viewport, is clipped after camera passage, and leaves the next ring visible. It checks camera travel, visible cross-sections at the end of the travel range, geometry counts, overflow and reduced-motion behaviour. A passing automated audit does not replace visual acceptance on actual desktop and mobile devices.
 
 ## Deferred work
 
