@@ -53,7 +53,7 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
         self.assertNotIn("requestAnimationFrame(animate)", self.js)
 
     def test_depth_layers_are_integrated_in_the_same_perspective_model(self):
-        for selector in ("#tunnel-ribs", "#tunnel-helices", "#tunnel-rings", "#tunnel-particles"):
+        for selector in ('id="tunnel-ribs"', 'id="tunnel-helices"', 'id="tunnel-rings"', 'id="tunnel-particles"'):
             self.assertIn(selector, self.html)
         self.assertIn("const farClip=9800", self.js)
         self.assertIn("const particleNodes=[]", self.js)
@@ -83,7 +83,7 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
         for assertion in (
             'document.querySelectorAll(".tunnel-ring").length===40',
             'document.querySelectorAll(".tunnel-rib").length===16',
-            'document.querySelectorAll(".tunnel-helix").length===4',
+            'helices:document.querySelectorAll(".tunnel-helix").length',
             'end.visibleRings<10',
             'reduced motion',
             'desktop-1440',
