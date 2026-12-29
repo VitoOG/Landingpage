@@ -5,7 +5,7 @@
     "pages": [
       {
         "path": "index.html",
-        "canonical_url": "https://vitoog.github.io/Landingpage//",
+        "canonical_url": "https://vitoog.github.io/Landingpage/",
         "language": "en",
         "locale": "en_US",
         "translation_group": "home",
@@ -29,7 +29,7 @@
         "language": "ru",
         "locale": "ru_RU",
         "translation_group": "home",
-        "schema_type": "AboutPage",
+        "schema_type": "WebPage",
         "title": "Golden Greens Crop | Системный архитектор и инженер интеграции",
         "description": "Независимый системный архитектор и инженер интеграции в Латвии. Киберфизические системы, embedded и edge-инфраструктура, промышленные системы и R&D в CEA / AgTech."
       },
