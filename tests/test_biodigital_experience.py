@@ -95,6 +95,8 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
             with self.subTest(assertion=assertion):
                 self.assertIn(assertion, self.audit)
         self.assertIn("failureSummary", self.audit)
+        self.assertIn("const maxScroll=await page.evaluate", self.audit)
+        self.assertNotIn("const maxScroll=Math.max(1,document.documentElement", self.audit)
 
 
 if __name__ == "__main__":
