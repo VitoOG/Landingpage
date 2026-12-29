@@ -53,6 +53,12 @@ jobs:
           BIO_DIGITAL_AUDIT_DIR: artifacts/biodigital-rc1
         run: node scripts/qa/biodigital-browser-audit.mjs
 
+      - name: Audit localized engineering service pages
+        env:
+          BIO_DIGITAL_BASE_URL: http://127.0.0.1:8081
+          BIO_DIGITAL_AUDIT_DIR: artifacts/biodigital-rc1/services
+        run: node scripts/qa/services-page-audit.mjs
+
       - name: Upload screenshots and browser audit report
         if: always()
         uses: actions/upload-artifact@v4

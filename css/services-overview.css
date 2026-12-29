@@ -274,3 +274,104 @@
     transition: none;
   }
 }
+
+
+/* Keep long category labels readable without changing the two-column card layout. */
+.service-offer-card__top,
+.service-offer-card__main,
+.service-offer-card__outputs,
+.service-offer-card__bottom {
+  min-width: 0;
+}
+.service-offer-card__category,
+.service-offer-card__main h2,
+.service-offer-card__outputs li {
+  overflow-wrap: anywhere;
+}
+.service-offer-card__main h2 {
+  text-wrap: balance;
+}
+
+/* Editorial bridge between service selection and the general inquiry. */
+.engagement-process {
+  padding-block: 0 clamp(76px, 8vw, 104px);
+}
+.engagement-process__heading {
+  max-width: 800px;
+  margin-bottom: 34px;
+}
+.engagement-process__heading h2 {
+  margin: 13px 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.06;
+}
+.engagement-process__intro {
+  max-width: 760px;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.engagement-process__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+.engagement-process__step {
+  min-width: 0;
+  padding: 21px 0 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+.engagement-process__index {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  line-height: 1.6;
+}
+.engagement-process__step h3 {
+  margin: 19px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+.engagement-process__step p {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.engagement-process__note {
+  max-width: 920px;
+  margin: 21px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .engagement-process {
+    padding-bottom: 64px;
+  }
+  .engagement-process__heading {
+    margin-bottom: 21px;
+  }
+  .engagement-process__heading h2 {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+  .engagement-process__steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .engagement-process__step {
+    padding-block: 18px;
+  }
+}

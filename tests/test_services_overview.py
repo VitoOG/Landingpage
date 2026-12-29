@@ -63,6 +63,37 @@ class FourServicePageTests(unittest.TestCase):
                 self.assertNotIn("€400", html)
                 self.assertNotIn("Device-to-Service Integration Diagnostic", html)
 
+    def test_all_service_pages_include_the_engagement_process_before_contact(self):
+        for route in SERVICE_PAGES:
+            with self.subTest(route=route):
+                html = (ROOT / route).read_text(encoding="utf-8")
+                offers = html.index('<section class="service-offers')
+                process = html.index('<section class="engagement-process')
+                contact = html.index('<section class="services-contact"')
+                self.assertLess(offers, process)
+                self.assertLess(process, contact)
+                self.assertEqual(html.count('class="engagement-process__step"'), 3)
+
+    def test_service_pages_have_a_clean_main_footer_boundary(self):
+        for route in SERVICE_PAGES:
+            with self.subTest(route=route):
+                html = (ROOT / route).read_text(encoding="utf-8")
+                self.assertNotIn("</main>n>", html)
+                self.assertRegex(html, r"</main>\\s*<footer class=\"site-footer\">")
+
+    def test_homepage_service_button_copy_has_no_service_count(self):
+        expected = {
+            "index.html": "Explore engineering services",
+            "ru/index.html": "Посмотреть инженерные услуги",
+            "es/index.html": "Explorar servicios de ingeniería",
+            "fr/index.html": "Explorer les services d’ingénierie",
+        }
+        for route, label in expected.items():
+            with self.subTest(route=route):
+                html = (ROOT / route).read_text(encoding="utf-8")
+                self.assertIn(f'<a class="button button-primary" href="services/">{label}', html)
+                self.assertNotRegex(label.lower(), r"\\b(?:4|four|cuatro|quatre)\\b")
+
     def test_legacy_catalogue_runtime_is_not_loaded_by_service_pages(self):
         forbidden = ("catalog.js", "catalog.css", "catalog-grid", "catalog-search", "offer-dialog", "data-catalog-url")
         for route in SERVICE_PAGES:
