@@ -1,6 +1,6 @@
-/* Four-service overview page */
+/* Interactive four-service cards */
 .services-hero {
-  padding-block: 104px 54px;
+  padding-block: 104px 44px;
 }
 .services-hero h1 {
   max-width: 860px;
@@ -18,64 +18,94 @@
   font-size: 16px;
   line-height: 1.8;
 }
-.services-overview {
-  padding-block: 22px 112px;
+.service-cards-section {
+  padding-block: 28px 112px;
 }
-.services-table-wrap {
-  overflow-x: auto;
-  border-top: 1px solid var(--color-border-strong);
+.service-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-.services-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
+.service-card {
+  position: relative;
+  display: flex;
+  min-height: 265px;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgb(29 38 26 / 94%), rgb(19 25 18 / 96%));
+  color: var(--color-text);
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
-.services-table th {
-  padding: 17px 20px;
-  border-bottom: 1px solid var(--color-border-strong);
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+.service-card::after {
+  position: absolute;
+  right: -44px;
+  bottom: -74px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgb(185 213 142 / 9%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transition: transform 220ms ease, border-color 220ms ease;
 }
-.services-table th:first-child,
-.services-table td:first-child {
-  width: 86px;
-  padding-left: 4px;
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  background: linear-gradient(145deg, rgb(37 49 32 / 98%), rgb(21 29 19 / 98%));
 }
-.services-table th:nth-child(2) { width: 36%; }
-.services-table td {
-  padding: 27px 20px;
-  border-bottom: 1px solid var(--color-border);
-  vertical-align: top;
+.service-card:hover::after {
+  transform: scale(1.12);
+  border-color: rgb(185 213 142 / 18%);
 }
-.services-table tbody tr {
-  transition: background 160ms ease;
+.service-card:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 4px;
 }
-.services-table tbody tr:hover {
-  background: rgb(185 213 142 / 4%);
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
-.services-table-id {
-  color: var(--color-accent);
+.service-card-id {
+  color: var(--color-accent-strong);
   font-family: var(--font-mono);
   font-size: 12px;
 }
-.services-table-name {
-  display: block;
-  color: var(--color-text);
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -.025em;
-  line-height: 1.45;
+.service-card-action {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .12em;
 }
-.services-table-result {
-  max-width: 600px;
+.service-card h2 {
+  max-width: 500px;
+  margin: 31px 0 12px;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.service-card p {
+  max-width: 540px;
   margin: 0;
   color: var(--color-text-soft);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.8;
+}
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--color-accent-strong);
+  font-size: 11px;
+  font-weight: 650;
 }
 .services-contact {
   border-block: 1px solid var(--color-border);
@@ -110,38 +140,9 @@
 }
 @media (max-width: 760px) {
   .services-hero { padding-block: 72px 38px; }
-  .services-overview { padding-block: 14px 78px; }
-  .services-table,
-  .services-table tbody,
-  .services-table tr,
-  .services-table td { display: block; width: 100%; }
-  .services-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-  .services-table tbody tr {
-    padding-block: 9px;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .services-table td,
-  .services-table th:first-child,
-  .services-table td:first-child {
-    width: 100%;
-    padding: 12px 4px;
-    border: 0;
-  }
-  .services-table td {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 14px;
-  }
-  .services-table td::before {
-    content: attr(data-label);
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .services-table-name { font-size: 16px; }
-  .services-table-result { font-size: 13px; }
+  .service-cards-section { padding-block: 14px 78px; }
+  .service-cards-grid { grid-template-columns: 1fr; }
+  .service-card { min-height: 230px; }
   .services-contact-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -151,5 +152,5 @@
   .services-contact .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .services-table tbody tr { transition: none; }
+  .service-card, .service-card::after { transition: none; }
 }
