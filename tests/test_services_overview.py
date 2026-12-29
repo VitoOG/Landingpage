@@ -4,10 +4,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVICE_PAGES = {
-    "services/index.html": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
-    "ru/services/index.html": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
-    "es/services/index.html": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
-    "fr/services/index.html": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
+    "services/index.html": {
+        "count": 3,
+        "keys": ("a", "b", "c"),
+        "names": [
+            "Systems Integration &amp; Architecture Assessment",
+            "Industrial IoT / OT–IT Data Integration Design",
+            "CEA / AgTech Instrumentation &amp; Validation",
+        ],
+    },
+    "ru/services/index.html": {
+        "count": 4,
+        "keys": ("a", "b", "c", "d"),
+        "names": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
+    },
+    "es/services/index.html": {
+        "count": 4,
+        "keys": ("a", "b", "c", "d"),
+        "names": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
+    },
+    "fr/services/index.html": {
+        "count": 4,
+        "keys": ("a", "b", "c", "d"),
+        "names": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
+    },
 }
 HOME_LINKS = {
     "index.html": ('href="services/">Services</a>',),
@@ -17,17 +37,18 @@ HOME_LINKS = {
 }
 
 
-class FourServicePageTests(unittest.TestCase):
-    def test_every_locale_shows_exactly_four_interactive_service_cards(self):
-        for route, names in SERVICE_PAGES.items():
+class ServicePageTests(unittest.TestCase):
+    def test_each_service_page_has_its_expected_offer_set(self):
+        for route, expected in SERVICE_PAGES.items():
             with self.subTest(route=route):
                 html = (ROOT / route).read_text(encoding="utf-8")
-                self.assertEqual(html.count('class="service-offer-card"'), 4)
-                self.assertEqual(html.count("service-offer-card__outputs"), 4)
+                cards = re.findall(r'<a\b[^>]*class="service-offer-card[^"]*"[^>]*>', html)
+                self.assertEqual(len(cards), expected["count"])
+                self.assertEqual(html.count("service-offer-card__outputs"), expected["count"])
                 self.assertNotIn('class="service-card"', html)
-                for key in ("a", "b", "c", "d"):
+                for key in expected["keys"]:
                     self.assertIn(f'id="service-{key}"', html)
-                for name in names:
+                for name in expected["names"]:
                     self.assertIn(name, html)
 
     def test_all_locales_load_isolated_card_stylesheet(self):
@@ -38,30 +59,51 @@ class FourServicePageTests(unittest.TestCase):
                 self.assertIn(f'href="{relative}"', html)
 
     def test_service_cards_open_prefilled_mailto_requests(self):
-        pattern = re.compile(r'<a\b[^>]*class="service-offer-card"[^>]*href="([^"]+)"')
-        for route in SERVICE_PAGES:
+        pattern = re.compile(r'<a\b[^>]*class="service-offer-card[^"]*"[^>]*href="([^"]+)"')
+        for route, expected in SERVICE_PAGES.items():
             with self.subTest(route=route):
                 html = (ROOT / route).read_text(encoding="utf-8")
                 hrefs = pattern.findall(html)
-                self.assertEqual(len(hrefs), 4)
+                self.assertEqual(len(hrefs), expected["count"])
                 for href in hrefs:
                     self.assertTrue(href.startswith("mailto:viksim1221@gmail.com?"), href[:100])
                     self.assertIn("subject=", href)
                     self.assertIn("body=", href)
-                self.assertEqual(html.count('href="mailto:viksim1221@gmail.com?'), 5)
+                self.assertEqual(html.count('href="mailto:viksim1221@gmail.com?'), expected["count"] + 1)
 
-    def test_homepage_previews_are_four_packages_and_link_to_the_matching_service(self):
-        for route in HOME_LINKS:
+    def test_english_homepage_has_no_inline_service_grid(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('id="services"', html)
+        self.assertNotIn('class="service-preview-card"', html)
+        self.assertNotIn("service-preview.css", html)
+        self.assertIn('href="services/">Services</a>', html)
+        self.assertIn('<a class="button button-primary" href="services/">Explore engineering services', html)
+
+    def test_other_localized_homepages_keep_their_existing_previews(self):
+        for route in ("ru/index.html", "es/index.html", "fr/index.html"):
             with self.subTest(route=route):
                 html = (ROOT / route).read_text(encoding="utf-8")
                 self.assertEqual(html.count('class="service-preview-card"'), 4)
                 self.assertIn("service-preview.css", html)
                 for key in ("a", "b", "c", "d"):
                     self.assertIn(f'href="services/#service-{key}"', html)
-                self.assertNotIn("Explore the four engineering services", html)
-                self.assertNotIn("Посмотреть 4 инженерных направления", html)
-                self.assertNotIn("€400", html)
-                self.assertNotIn("Device-to-Service Integration Diagnostic", html)
+
+    def test_english_service_page_contains_the_fixed_scope_and_price_boundary(self):
+        html = (ROOT / "services/index.html").read_text(encoding="utf-8")
+        for marker in (
+            "Device-to-Service Integration Diagnostic",
+            "up to 6 hours",
+            "within 3 working days",
+            "€400",
+            "plus applicable taxes",
+            "does not include production changes, hardware commissioning or a guaranteed fix",
+            "Implementation, hardware work and commissioning are scoped separately",
+        ):
+            self.assertIn(marker, html)
+        self.assertNotIn('id="service-d"', html)
+        self.assertNotIn("Engineering Documentation Package", html)
+        self.assertNotIn("Technical Security Assessment", html)
+        self.assertNotIn(">CEA Engineering<", html)
 
     def test_legacy_catalogue_runtime_is_not_loaded_by_service_pages(self):
         forbidden = ("catalog.js", "catalog.css", "catalog-grid", "catalog-search", "offer-dialog", "data-catalog-url")

@@ -28,6 +28,89 @@
   gap: 18px;
   align-items: stretch;
 }
+.service-offer-card--featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  grid-template-areas:
+    "top top"
+    "main entry"
+    "outputs entry"
+    "bottom bottom";
+  column-gap: clamp(26px, 4vw, 54px);
+  min-height: 0;
+}
+.service-offer-card--featured .service-offer-card__top { grid-area: top; }
+.service-offer-card--featured .service-offer-card__main { grid-area: main; }
+.service-offer-card--featured .service-offer-card__outputs {
+  grid-area: outputs;
+  margin-top: 0;
+}
+.service-offer-card--featured .service-offer-card__entry { grid-area: entry; }
+.service-offer-card--featured .service-offer-card__bottom { grid-area: bottom; }
+.service-offer-card__entry {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  margin-block: 22px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: rgb(9 13 9 / 48%);
+}
+.service-offer-card__entry h3 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.service-offer-card__entry > p {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.service-offer-card__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-block: 18px 13px;
+  padding-block: 13px;
+  border-block: 1px solid var(--color-border);
+}
+.service-offer-card__price strong {
+  color: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.service-offer-card__price span {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.service-offer-card__entry > .service-offer-card__disclaimer {
+  color: var(--color-muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+.service-scope-note {
+  max-width: 920px;
+  margin: 22px 0 0;
+  padding: 14px 18px;
+  border-left: 2px solid var(--color-border-strong);
+  background: rgb(185 213 142 / 4%);
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
 .service-offer-card {
   position: relative;
   display: flex;
@@ -236,6 +319,23 @@
   .service-offer-card {
     min-height: 0;
     padding: 23px 20px;
+  }
+  .service-offer-card--featured {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "main"
+      "outputs"
+      "entry"
+      "bottom";
+    column-gap: 0;
+  }
+  .service-offer-card--featured .service-offer-card__outputs {
+    margin-top: 0;
+  }
+  .service-offer-card__entry {
+    margin-block: 18px 0;
+    padding: 20px;
   }
   .service-offer-card__main {
     padding-block: 20px 18px;
