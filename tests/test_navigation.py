@@ -3,57 +3,45 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-PAGES = {
-    "index.html": {
-        "language": "en",
-        "labels": ["Profile", "Scope", "Services", "Experimental", "Selected work", "Method", "Contact"],
-        "hrefs": ["#profile", "#scope", "services/", "experimental/", "#work", "#method", "#contact"],
-        "language_hrefs": {"en": "./", "ru": "ru/", "es": "es/", "fr": "fr/"},
-    },
-    "ru/index.html": {
-        "language": "ru",
-        "labels": ["Профиль", "Области работы", "Услуги", "Experimental", "Проекты", "Метод", "Контакт"],
-        "hrefs": ["#profile", "#scope", "services/", "../experimental/", "#work", "#method", "#contact"],
-        "language_hrefs": {"en": "../", "ru": "./", "es": "../es/", "fr": "../fr/"},
-    },
-    "es/index.html": {
-        "language": "es",
-        "labels": ["Perfil", "Áreas de trabajo", "Servicios", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
-        "hrefs": ["#profile", "#scope", "services/", "../experimental/", "#work", "#method", "#contact"],
-        "language_hrefs": {"en": "../", "ru": "../ru/", "es": "./", "fr": "../fr/"},
-    },
-    "fr/index.html": {
-        "language": "fr",
-        "labels": ["Profil", "Domaines d’intervention", "Services", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
-        "hrefs": ["#profile", "#scope", "services/", "../experimental/", "#work", "#method", "#contact"],
-        "language_hrefs": {"en": "../", "ru": "../ru/", "es": "../es/", "fr": "./"},
-    },
-    "services/index.html": {
-        "language": "en",
-        "labels": ["Profile", "Scope", "Services", "Experimental", "Selected work", "Method", "Contact"],
-        "hrefs": ["../#profile", "../#scope", "./", "../experimental/", "../#work", "../#method", "../#contact"],
-        "language_hrefs": {"en": "./", "ru": "../ru/services/", "es": "../es/services/", "fr": "../fr/services/"},
-    },
-    "ru/services/index.html": {
-        "language": "ru",
-        "labels": ["Профиль", "Области работы", "Услуги", "Инженерные услуги", "Experimental", "Проекты", "Метод", "Контакт"],
-        "hrefs": ["../../ru/#profile", "../../ru/#scope", "../../ru/#services", "./", "../../experimental/", "../../ru/#work", "../../ru/#method", "../../ru/#contact"],
-        "language_hrefs": {"en": "../../services/", "ru": "./", "es": "../../es/services/", "fr": "../../fr/services/"},
-    },
-    "es/services/index.html": {
-        "language": "es",
-        "labels": ["Perfil", "Áreas de trabajo", "Servicios", "Servicios de ingeniería", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
-        "hrefs": ["../../es/#profile", "../../es/#scope", "../../es/#services", "./", "../../experimental/", "../../es/#work", "../../es/#method", "../../es/#contact"],
-        "language_hrefs": {"en": "../../services/", "ru": "../../ru/services/", "es": "./", "fr": "../../fr/services/"},
-    },
-    "fr/services/index.html": {
-        "language": "fr",
-        "labels": ["Profil", "Domaines d’intervention", "Services", "Services d’ingénierie", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
-        "hrefs": ["../../fr/#profile", "../../fr/#scope", "../../fr/#services", "./", "../../experimental/", "../../fr/#work", "../../fr/#method", "../../fr/#contact"],
-        "language_hrefs": {"en": "../../services/", "ru": "../../ru/services/", "es": "../../es/services/", "fr": "./"},
-    },
+LANGS = ("en", "ru", "es", "fr", "lv", "pl")
+LABELS = {
+    "en": ["Profile", "Scope", "Services", "Experimental", "Selected work", "Method", "Contact"],
+    "ru": ["Профиль", "Области работы", "Услуги", "Experimental", "Проекты", "Метод", "Контакт"],
+    "es": ["Perfil", "Áreas de trabajo", "Servicios", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
+    "fr": ["Profil", "Domaines d’intervention", "Services", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
+    "lv": ["Profils", "Darbības jomas", "Pakalpojumi", "Eksperimentālā ekspozīcija (EN/RU)", "Izvēlētie darbi", "Metode", "Kontakti"],
+    "pl": ["Profil", "Zakres", "Usługi", "Wystawa eksperymentalna (EN/RU)", "Wybrane projekty", "Metoda", "Kontakt"],
 }
+LANG_ARIA = {
+    "en": "Language selection", "ru": "Выбор языка", "es": "Selección de idioma",
+    "fr": "Sélection de la langue", "lv": "Valodas izvēle", "pl": "Wybór języka",
+}
+PAGES = {}
+for lang in LANGS:
+    home = "index.html" if lang == "en" else f"{lang}/index.html"
+    service = "services/index.html" if lang == "en" else f"{lang}/services/index.html"
+    home_root = "../" if lang != "en" else "../"
+    home_experimental = "experimental/" if lang == "en" else "../experimental/"
+    service_root = "../" if lang == "en" else f"../../{lang}/"
+    service_experimental = "../experimental/" if lang == "en" else "../../experimental/"
+    PAGES[home] = {
+        "language": lang, "labels": LABELS[lang],
+        "hrefs": ["#profile", "#scope", "services/", home_experimental, "#work", "#method", "#contact"],
+        "language_hrefs": {target: ("./" if target == lang else
+            ("../" if target == "en" else f"../{target}/")) for target in LANGS},
+        "is_services": False,
+    }
+    PAGES[service] = {
+        "language": lang, "labels": LABELS[lang],
+        "hrefs": [
+            f"{service_root}#profile", f"{service_root}#scope", "./",
+            service_experimental, f"{service_root}#work", f"{service_root}#method", f"{service_root}#contact",
+        ],
+        "language_hrefs": {target: ("./" if target == lang else
+            (("../" if lang == "en" else "../../") + ("services/" if target == "en" else f"{target}/services/")))
+            for target in LANGS},
+        "is_services": True,
+    }
 
 
 class HeaderParser(HTMLParser):
@@ -64,10 +52,13 @@ class HeaderParser(HTMLParser):
         self.links = []
         self.in_subtitle = False
         self.subtitle_parts = []
+        self.html_language = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         classes = (attrs.get("class") or "").split()
+        if tag == "html":
+            self.html_language = attrs.get("lang")
         if tag == "nav" and attrs.get("id") == "primary-navigation":
             self.in_nav = True
         if tag == "span" and "wordmark-subtitle" in classes:
@@ -92,29 +83,31 @@ class HeaderParser(HTMLParser):
 
 
 class NavigationContractTests(unittest.TestCase):
-    def test_all_routes_share_brand_and_localized_navigation(self):
+    def test_all_twelve_routes_use_localized_navigation_and_brand(self):
         for route, expected in PAGES.items():
             with self.subTest(route=route):
                 parser = HeaderParser()
                 parser.feed((ROOT / route).read_text(encoding="utf-8"))
+                self.assertEqual(parser.html_language, expected["language"])
                 subtitle = " ".join(" ".join(parser.subtitle_parts).split())
                 self.assertEqual(subtitle, "ENGINEERING & R&D")
                 menu = [item for item in parser.links if not item["attrs"].get("lang")]
                 labels = [" ".join(" ".join(item["parts"]).replace("↗", "").split()) for item in menu]
                 self.assertEqual(labels, expected["labels"])
                 self.assertEqual([item["attrs"].get("href") for item in menu], expected["hrefs"])
-                active_index = 2 if route == "services/index.html" else 3
-                catalogue_current = menu[active_index]["attrs"].get("aria-current")
-                self.assertEqual(catalogue_current, "page" if route.endswith("services/index.html") else None)
+                self.assertEqual(menu[2]["attrs"].get("aria-current"), "page" if expected["is_services"] else None)
 
-    def test_language_switch_targets_and_current_locale(self):
+    def test_language_switch_has_six_locales_and_correct_current_page(self):
         for route, expected in PAGES.items():
             with self.subTest(route=route):
                 parser = HeaderParser()
                 parser.feed((ROOT / route).read_text(encoding="utf-8"))
                 language_links = {item["attrs"].get("lang"): item for item in parser.links if item["attrs"].get("lang")}
-                self.assertEqual(set(language_links), {"en", "ru", "es", "fr"})
-                self.assertEqual({lang: item["attrs"].get("href") for lang, item in language_links.items()}, expected["language_hrefs"])
+                self.assertEqual(set(language_links), set(LANGS))
+                self.assertEqual(
+                    {lang: item["attrs"].get("href") for lang, item in language_links.items()},
+                    expected["language_hrefs"],
+                )
                 for lang, item in language_links.items():
                     self.assertEqual(item["attrs"].get("aria-current") == "page", lang == expected["language"])
 
