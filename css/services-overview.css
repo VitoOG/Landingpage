@@ -28,7 +28,7 @@
   gap: 18px;
   align-items: stretch;
 }
-.service-offer-card--featured {
+.service-offer-card.service-offer-card--featured {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
@@ -320,7 +320,7 @@
     min-height: 0;
     padding: 23px 20px;
   }
-  .service-offer-card--featured {
+  .service-offer-card.service-offer-card--featured {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "top"

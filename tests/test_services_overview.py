@@ -104,6 +104,9 @@ class ServicePageTests(unittest.TestCase):
         self.assertNotIn("Engineering Documentation Package", html)
         self.assertNotIn("Technical Security Assessment", html)
         self.assertNotIn(">CEA Engineering<", html)
+        card_css = (ROOT / "css/services-overview.css").read_text(encoding="utf-8")
+        self.assertIn(".service-offer-card.service-offer-card--featured", card_css)
+        self.assertIn("grid-template-areas:", card_css)
 
     def test_legacy_catalogue_runtime_is_not_loaded_by_service_pages(self):
         forbidden = ("catalog.js", "catalog.css", "catalog-grid", "catalog-search", "offer-dialog", "data-catalog-url")
