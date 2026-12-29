@@ -28,7 +28,7 @@ for lang in LANGS:
         "language": lang, "labels": LABELS[lang],
         "hrefs": ["#profile", "#scope", "services/", home_experimental, "#work", "#method", "#contact"],
         "language_hrefs": {target: ("./" if target == lang else
-            ("../" if target == "en" else f"../{target}/")) for target in LANGS},
+            (f"{target}/" if lang == "en" else ("../" if target == "en" else f"../{target}/"))) for target in LANGS},
         "is_services": False,
     }
     PAGES[service] = {
