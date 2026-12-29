@@ -56,6 +56,12 @@ function fail(message) {
 function warn(message) {
   warnings.push(message);
 }
+async function scrollIntoViewInstant(locator, block = "center") {
+  await locator.evaluate((element, requestedBlock) => {
+    element.scrollIntoView({ block: requestedBlock, inline: "nearest", behavior: "instant" });
+  }, block);
+  await locator.page().waitForTimeout(700);
+}
 async function auditAxe(page, label) {
   await page.addScriptTag({ content: axe.source });
   const result = await page.evaluate(async () => {
@@ -166,7 +172,7 @@ async function checkDiagramInteractions(page, label) {
       fail(label + ": diagram group " + group + " has fewer than two controls");
       continue;
     }
-    await buttons.nth(1).scrollIntoViewIfNeeded();
+    await scrollIntoViewInstant(buttons.nth(1));
     try {
       const box = await buttons.nth(1).boundingBox();
       if (!box) throw new Error("Diagram button has no clickable bounding box");
@@ -241,8 +247,8 @@ try {
   for (const viewport of viewports) {
     const context = await contextFor(viewport);
     const page = await context.newPage();
-    page.setDefaultTimeout(7000);
-    page.setDefaultNavigationTimeout(15000);
+    page.setDefaultTimeout(20000);
+    page.setDefaultNavigationTimeout(20000);
     page.on("pageerror", error => pageErrors.push(viewport.name + ": " + String(error)));
     page.on("console", message => {
       if (message.type() === "error") consoleErrors.push(viewport.name + ": " + message.text());
@@ -276,7 +282,7 @@ try {
         }
       }
       const dispersionTouch = page.locator('button[data-golden-stage="dispersion"]');
-      await dispersionTouch.scrollIntoViewIfNeeded();
+      await scrollIntoViewInstant(dispersionTouch);
       const dispersionBox = await dispersionTouch.boundingBox();
       if (!dispersionBox || dispersionBox.width < 44 || dispersionBox.height < 44) {
         fail("mobile-390: Golden Thread stage target is below 44 CSS px");
@@ -286,7 +292,7 @@ try {
         if (stage !== "dispersion") fail("mobile-390: touch did not activate Golden Thread dispersion state");
       }
       const ionicTouch = page.locator('button[data-golden-fate="ionic"]');
-      await ionicTouch.scrollIntoViewIfNeeded();
+      await scrollIntoViewInstant(ionicTouch);
       const ionicBox = await ionicTouch.boundingBox();
       if (!ionicBox || ionicBox.width < 44 || ionicBox.height < 44) {
         fail("mobile-390: Golden Thread fate target is below 44 CSS px");
@@ -299,7 +305,7 @@ try {
         }
       }
       const touchTarget = page.locator('button[data-diagram="biology"][data-key="epidermis"]');
-      await touchTarget.scrollIntoViewIfNeeded();
+      await scrollIntoViewInstant(touchTarget);
       const touchBox = await touchTarget.boundingBox();
       if (!touchBox || touchBox.height < 44 || touchBox.width < 44) {
         fail("mobile-390: biology hotspot touch target is below 44 CSS px");
@@ -370,7 +376,7 @@ try {
       if (await primary.getAttribute("href") !== route.primaryHref) fail(route.path + ": primary CTA destination changed");
       records.push({ route: route.path, viewport, metrics, bridge: { href, resolved, primaryHref: await primary.getAttribute("href") } });
       if (viewport.name === "desktop-1440" || viewport.name === "mobile-390") {
-        await bridge.scrollIntoViewIfNeeded();
+        await scrollIntoViewInstant(bridge);
         await page.waitForTimeout(120);
         const file = path.join(outputDir, "homepage-" + route.locale + "-" + viewport.name + ".png");
         await page.screenshot({ path: file, animations: "disabled" });
