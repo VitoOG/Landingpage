@@ -56,12 +56,6 @@ function fail(message) {
 function warn(message) {
   warnings.push(message);
 }
-async function scrollIntoViewInstant(locator, block = "center") {
-  await locator.evaluate((element, requestedBlock) => {
-    element.scrollIntoView({ block: requestedBlock, inline: "nearest", behavior: "instant" });
-  }, block);
-  await locator.page().waitForTimeout(70);
-}
 async function auditAxe(page, label) {
   await page.addScriptTag({ content: axe.source });
   const result = await page.evaluate(async () => {
@@ -172,7 +166,7 @@ async function checkDiagramInteractions(page, label) {
       fail(label + ": diagram group " + group + " has fewer than two controls");
       continue;
     }
-    await scrollIntoViewInstant(buttons.nth(1));
+    await buttons.nth(1).scrollIntoViewIfNeeded();
     try {
       const box = await buttons.nth(1).boundingBox();
       if (!box) throw new Error("Diagram button has no clickable bounding box");
@@ -282,7 +276,7 @@ try {
         }
       }
       const dispersionTouch = page.locator('button[data-golden-stage="dispersion"]');
-      await scrollIntoViewInstant(dispersionTouch);
+      await dispersionTouch.scrollIntoViewIfNeeded();
       const dispersionBox = await dispersionTouch.boundingBox();
       if (!dispersionBox || dispersionBox.width < 44 || dispersionBox.height < 44) {
         fail("mobile-390: Golden Thread stage target is below 44 CSS px");
@@ -292,7 +286,7 @@ try {
         if (stage !== "dispersion") fail("mobile-390: touch did not activate Golden Thread dispersion state");
       }
       const ionicTouch = page.locator('button[data-golden-fate="ionic"]');
-      await scrollIntoViewInstant(ionicTouch);
+      await ionicTouch.scrollIntoViewIfNeeded();
       const ionicBox = await ionicTouch.boundingBox();
       if (!ionicBox || ionicBox.width < 44 || ionicBox.height < 44) {
         fail("mobile-390: Golden Thread fate target is below 44 CSS px");
@@ -305,7 +299,7 @@ try {
         }
       }
       const touchTarget = page.locator('button[data-diagram="biology"][data-key="epidermis"]');
-      await scrollIntoViewInstant(touchTarget);
+      await touchTarget.scrollIntoViewIfNeeded();
       const touchBox = await touchTarget.boundingBox();
       if (!touchBox || touchBox.height < 44 || touchBox.width < 44) {
         fail("mobile-390: biology hotspot touch target is below 44 CSS px");
@@ -376,7 +370,7 @@ try {
       if (await primary.getAttribute("href") !== route.primaryHref) fail(route.path + ": primary CTA destination changed");
       records.push({ route: route.path, viewport, metrics, bridge: { href, resolved, primaryHref: await primary.getAttribute("href") } });
       if (viewport.name === "desktop-1440" || viewport.name === "mobile-390") {
-        await scrollIntoViewInstant(bridge);
+        await bridge.scrollIntoViewIfNeeded();
         await page.waitForTimeout(120);
         const file = path.join(outputDir, "homepage-" + route.locale + "-" + viewport.name + ".png");
         await page.screenshot({ path: file, animations: "disabled" });
