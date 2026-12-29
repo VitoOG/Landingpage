@@ -52,7 +52,7 @@ async function inspectPage(page,v){
  const startShot=path.join(outputDir,v.name+"-start.png");
  await page.screenshot({path:startShot});screenshots.push(startShot);
 
- const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+ const maxScroll=await page.evaluate(()=>Math.max(1,document.documentElement.scrollHeight-window.innerHeight));
  await page.evaluate(max=>window.scrollTo(0,max*(280/6400)),maxScroll);
  await page.waitForTimeout(100);
  const approach=await page.evaluate(()=>({
