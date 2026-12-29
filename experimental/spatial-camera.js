@@ -35,7 +35,9 @@
    const x=(index===0?-1:1)*Math.min(12,Math.abs(distance)*10);
    el.style.transform='perspective(1400px) translate3d('+x.toFixed(2)+'px,0,'+z.toFixed(1)+'px) scale('+scale.toFixed(4)+')';
    el.style.opacity=String(.28+proximity*.72);
-   const layers=el.querySelectorAll(".origin-artwork,.origin-content,.philosophy-stage,.philosophy-visual");\n   layers.forEach((layer,layerIndex)=>{const depth=[-42,18,28,-34][layerIndex]||0;layer.style.transform="translate3d(0,0,"+(depth*progress).toFixed(1)+"px)";});\n   return distance;
+   const layers=el.querySelectorAll(".origin-artwork,.origin-content,.philosophy-stage,.philosophy-visual");
+   layers.forEach((layer,layerIndex)=>{const depth=[-42,18,28,-34][layerIndex]||0;layer.style.transform="translate3d(0,0,"+(depth*progress).toFixed(1)+"px)";});
+   return distance;
   });
   stage.style.setProperty("--camera-progress",progress.toFixed(4));
   lastY=scrollY;
