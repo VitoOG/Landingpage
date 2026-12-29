@@ -9,7 +9,7 @@ a{color:inherit}
 .camera{position:absolute;inset:0;perspective:1050px;perspective-origin:50% 50%;transform-style:preserve-3d;overflow:hidden}
 .world-space{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(0,0,var(--camera-z,0px));will-change:transform}
 .tunnel-shell{position:absolute;inset:0;transform-style:preserve-3d}
-.portal{position:absolute;left:50%;top:50%;width:min(78vw,1120px);height:min(78vh,760px);margin-left:min(-39vw,-560px);margin-top:min(-39vh,-380px);transform-style:preserve-3d;overflow:visible}
+.portal{position:absolute;left:50%;top:50%;width:min(78vw,1120px);height:min(78vh,760px);transform-style:preserve-3d;overflow:visible}
 .portal svg{display:block;width:100%;height:100%;overflow:visible}
 .portal path{fill:none;vector-effect:non-scaling-stroke}
 .portal .outer{stroke:var(--portal-color);stroke-width:1.35;opacity:.72}
@@ -29,7 +29,7 @@ a{color:inherit}
 .axis--horizontal{width:180vw;height:1px}
 .axis--vertical{width:1px;height:180vh;background:linear-gradient(180deg,transparent,rgba(231,225,212,.12),transparent)}
 .atmosphere{position:absolute;inset:-20%;pointer-events:none}
-.atmosphere--back{z-index:1;background:radial-gradient(ellipse at 52% 48%,rgba(164,160,255,.11),transparent 35%),radial-gradient(ellipse at 44% 58%,rgba(199,255,114,.075),transparent 42%);filter:saturate(.8)}
+.atmosphere--back{z-index:1;background:radial-gradient(ellipse at 52% 48%,rgba(164,160,255,.11),transparent 35%),radial-gradient(ellipse at 44% 58%,rgba(199,255,114,.075),transparent 42%)}
 .atmosphere--front{z-index:4;background:radial-gradient(ellipse at center,transparent 34%,rgba(4,7,9,.35) 78%,rgba(4,7,9,.85) 120%)}
 .vignette{position:absolute;z-index:5;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,9,.36),transparent 24%,transparent 76%,rgba(4,7,9,.36))}
 .hud{position:absolute;z-index:10;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:clamp(18px,3.2vh,34px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -56,6 +56,6 @@ a{color:inherit}
 .scroll-track{position:relative;height:720vh;pointer-events:none}
 .track-start,.track-end{position:absolute;left:0;width:1px;height:1px}
 .track-end{bottom:0}
-@media(max-width:700px){.camera{perspective:780px}.portal{width:116vw;height:76vh;margin-left:-58vw;margin-top:-38vh}.edge-label{font-size:6px;opacity:.7}.brand-name{font-size:8px}.hud-readout{gap:7px}.depth-field--near{transform:translate3d(0,0,230px) scale(1.18)}}
-@media(orientation:landscape) and (max-height:520px){.portal{height:94vh;margin-top:-47vh}.hud{top:12px}.scroll-hint{bottom:14px}}
+@media(max-width:700px){.camera{perspective:780px}.portal{width:116vw;height:76vh}.edge-label{font-size:6px;opacity:.7}.brand-name{font-size:8px}.hud-readout{gap:7px}.depth-field--near{transform:translate3d(0,0,230px) scale(1.18)}}
+@media(orientation:landscape) and (max-height:520px){.portal{height:94vh}.hud{top:12px}.scroll-hint{bottom:14px}}
 @media(prefers-reduced-motion:reduce){.world-space{will-change:auto}.scroll-hint{transition:none}}
