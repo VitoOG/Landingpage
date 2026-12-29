@@ -180,12 +180,28 @@ class BioDigitalRC1Tests(unittest.TestCase):
         self.assertIn('class="origin-capabilities"', self.html)
         self.assertIn('uniform float uTravel;', self.js)
         self.assertIn("sdTunnelRing", self.js)
-        self.assertIn("ringPeriod=2.35", self.js)
-        self.assertIn("uTravel*8.6", self.js)
+        self.assertIn("ringPeriod=1.95", self.js)
+        self.assertIn("uTravel*12.0", self.js)
         self.assertIn('uniforms.uTravel,paused||reduced?0:travelProgress', self.js)
         self.assertIn('uniforms.uTravel,0', self.js)
         self.assertIn('--depth-scale', self.css)
         self.assertIn('@media(prefers-reduced-motion:reduce)', self.css)
+
+
+    def test_origin_is_a_three_layer_spatial_benchmark(self):
+        for fragment in (
+            "float lobeA=sdEllipsoid",
+            "float lobeB=sdEllipsoid",
+            "float radicle=sdCapsule",
+            "float plumuleA=sdCapsule",
+            "float cotyledonSeam=sdCapsule",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, self.js)
+        self.assertIn(".world #world-canvas{opacity:.68", self.css)
+        self.assertIn(".world-depth-overlay{opacity:.30}", self.css)
+        self.assertIn("rgba(231,225,212,.68)", self.css)
+        self.assertIn(".origin-artwork{opacity:.82}", self.css)
 
     def test_engineering_positioning_is_explicit_and_bilingual(self):
         self.assertIn("Engineering living", self.html)
@@ -200,7 +216,7 @@ class BioDigitalRC1Tests(unittest.TestCase):
         for selector in ('.philosophy:before', '.biology:before', '.engineering:before', '.intelligence:before', '.integration:before', '.research:before', '.contact:before'):
             self.assertIn(selector, self.css)
         self.assertIn('rgba(231,225,212,.86)', self.css)
-        self.assertIn('float tunnelRadius=1.62', self.js)
+        self.assertIn('float tunnelRadius=1.56+.12*uTravel', self.js)
         self.assertIn('col+=base*.82', self.js)
         self.assertIn('overflow-x:auto', self.css)
         self.assertIn('Start with the process.', self.html)
