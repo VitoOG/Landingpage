@@ -1,6 +1,6 @@
 /* Spatial camera prototype: Origin -> Philosophy. */
 .world{isolation:isolate}
-.camera-tunnel{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;perspective:900px;perspective-origin:68% 50%;opacity:.94}
+.camera-tunnel{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:900px;perspective-origin:68% 50%;opacity:.94}
 .camera-tunnel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .camera-tunnel .portal{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
 .camera-tunnel .portal--a{stroke:rgba(199,255,114,.62)}
