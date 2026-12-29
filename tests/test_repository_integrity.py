@@ -11,10 +11,14 @@ ROUTES = {
     "ru/index.html": "ru",
     "es/index.html": "es",
     "fr/index.html": "fr",
+    "lv/index.html": "lv",
+    "pl/index.html": "pl",
     "services/index.html": "en",
     "ru/services/index.html": "ru",
     "es/services/index.html": "es",
     "fr/services/index.html": "fr",
+    "lv/services/index.html": "lv",
+    "pl/services/index.html": "pl",
     "experimental/index.html": "en",
     "experimental/concept-03/index.html": "en",
 }
@@ -129,7 +133,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
                 self.assertTrue(page["title"].startswith("Golden Greens Crop | "))
 
     def test_four_project_cards_and_support_are_present_on_every_profile(self):
-        for route in ("index.html", "ru/index.html", "es/index.html", "fr/index.html"):
+        for route in ("index.html", "ru/index.html", "es/index.html", "fr/index.html", "lv/index.html", "pl/index.html"):
             html = (ROOT / route).read_text(encoding="utf-8")
             self.assertEqual(html.count('class="work-card"'), 4, route)
             self.assertIn("Golden Greens Spatial Product System", html, route)
@@ -155,6 +159,17 @@ class RepositoryIntegrityTests(unittest.TestCase):
                     for field in EXPECTED_FIELDS:
                         self.assertIsInstance(offer[field], str, field)
                         self.assertTrue(offer[field].strip(), field)
+
+
+    def test_six_language_seo_groups_cover_home_and_services(self):
+        config = json.loads((ROOT / "seo/site-config.json").read_text(encoding="utf-8"))
+        pages = config["site"]["pages"]
+        self.assertEqual(len(pages), 12)
+        for group in ("home", "services"):
+            with self.subTest(group=group):
+                members = [page for page in pages if page["translation_group"] == group]
+                self.assertEqual({page["language"] for page in members}, {"en", "ru", "es", "fr", "lv", "pl"})
+                self.assertEqual(len({page["canonical_url"] for page in members}), 6)
 
     def test_brand_and_search_console_verification_assets_are_preserved(self):
         logo = ROOT / "assets/brand/golden-greens-crop-mark.svg"
