@@ -114,6 +114,8 @@
   }
   function updateGeometry(cameraZ){
     let visibleRings=0;
+    let firstRingVisible=false;
+    let nextRingVisible=false;
     for(const item of ringNodes){
       const distance=firstDistance+item.index*ringSpacing-cameraZ;
       if(distance<=nearClip||distance>=farClip){
@@ -128,6 +130,8 @@
       const opacity=clamp(.86-distance/12500,.18,.78);
       item.outer.style.opacity=opacity.toFixed(3);
       item.echo.style.opacity=(opacity*.42).toFixed(3);
+      if(item.index===0)firstRingVisible=true;
+      if(item.index===1)nextRingVisible=true;
       visibleRings++;
     }
     for(const item of ribNodes){
@@ -164,6 +168,8 @@
       item.circle.style.opacity=(item.alpha*clamp(1-distance/farClip,.15,1)).toFixed(3);
     }
     document.documentElement.dataset.visibleRings=String(visibleRings);
+    document.documentElement.dataset.firstRingVisible=String(firstRingVisible);
+    document.documentElement.dataset.nextRingVisible=String(nextRingVisible);
   }
   function render(){
     raf=0;
