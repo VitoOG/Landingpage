@@ -22,6 +22,8 @@ const routes = [
   { path: "/ru/", type: "home", locale: "ru", expectedHref: "/experimental/", primaryHref: "services/" },
   { path: "/es/", type: "home", locale: "es", expectedHref: "/experimental/", primaryHref: "services/" },
   { path: "/fr/", type: "home", locale: "fr", expectedHref: "/experimental/", primaryHref: "services/" },
+  { path: "/lv/", type: "home", locale: "lv", expectedHref: "/experimental/", primaryHref: "services/" },
+  { path: "/pl/", type: "home", locale: "pl", expectedHref: "/experimental/", primaryHref: "services/" },
 ];
 
 const failures = [];
@@ -404,60 +406,43 @@ try {
     await page.goto(baseUrl + "/services/", { waitUntil: "domcontentloaded", timeout: 15000 });
     await waitForFonts(page);
     const metrics = await checkNoOverflow(page, "/services/ " + viewport.name);
-    const domainGrid = page.locator(".engineering-domains__grid");
-    const domainCards = page.locator(".engineering-domains__grid > .engineering-domain-card");
-    const offerGrid = page.locator(".service-offers__grid");
     const offerCards = page.locator(".service-offers__grid > .service-offer-card");
-    const domainCount = await domainCards.count();
     const offerCount = await offerCards.count();
-    if (domainCount !== 7) fail("/services/ " + viewport.name + ": expected 7 direct domain cards, got " + domainCount);
     if (offerCount !== 3) fail("/services/ " + viewport.name + ": expected 3 direct engagement cards, got " + offerCount);
     if (await page.locator(".service-offers__grid .service-offers__grid").count() !== 0) {
       fail("/services/ " + viewport.name + ": nested service-offer grid detected");
     }
     const geometry = await page.evaluate(() => {
-      const gridInfo = selector => {
-        const grid = document.querySelector(selector);
-        if (!grid) return null;
-        const style = getComputedStyle(grid);
-        return {
-          columns: style.gridTemplateColumns.trim().split(" ").filter(Boolean).length,
-          cards: [...grid.children].filter(element => element.matches("article, a")).map(element => {
-            const rect = element.getBoundingClientRect();
-            return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom };
-          }),
-        };
-      };
+      const grid = document.querySelector(".service-offers__grid");
+      const note = document.querySelector(".service-scope-note");
+      const section = document.querySelector(".defined-services");
+      const gridStyle = grid ? getComputedStyle(grid) : null;
+      const noteRect = note?.getBoundingClientRect();
+      const sectionRect = section?.getBoundingClientRect();
       return {
-        domains: gridInfo(".engineering-domains__grid"),
-        offers: gridInfo(".service-offers__grid"),
+        columns: gridStyle ? gridStyle.gridTemplateColumns.trim().split(" ").filter(Boolean).length : 0,
+        cards: grid ? [...grid.children].filter(element => element.matches("a.service-offer-card")).map(element => {
+          const rect = element.getBoundingClientRect();
+          return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom };
+        }) : [],
         scopeNoteInsideGrid: Boolean(document.querySelector(".service-offers__grid .service-scope-note")),
-        viewportWidth: window.innerWidth,
+        noteTextAlign: note ? getComputedStyle(note).textAlign : null,
+        noteLeft: noteRect?.left ?? null,
+        sectionLeft: sectionRect?.left ?? null,
       };
     });
-    const expectedDomainColumns = viewport.width > 980 ? 3 : viewport.width > 600 ? 2 : 1;
-    const expectedOfferColumns = viewport.width > 860 ? 2 : 1;
-    if (geometry.domains?.columns !== expectedDomainColumns) {
-      fail("/services/ " + viewport.name + ": domain grid expected " + expectedDomainColumns + " columns, got " + geometry.domains?.columns);
-    }
-    if (geometry.offers?.columns !== expectedOfferColumns) {
-      fail("/services/ " + viewport.name + ": engagement grid expected " + expectedOfferColumns + " columns, got " + geometry.offers?.columns);
+    const expectedOfferColumns = viewport.width > 980 ? 2 : 1;
+    if (geometry.columns !== expectedOfferColumns) {
+      fail("/services/ " + viewport.name + ": engagement grid expected " + expectedOfferColumns + " columns, got " + geometry.columns);
     }
     if (geometry.scopeNoteInsideGrid) fail("/services/ " + viewport.name + ": scope note must sit outside the card grid");
-    const domainRows = new Map();
-    for (const card of geometry.domains?.cards || []) {
-      const rowKey = Math.round(card.y);
-      if (!domainRows.has(rowKey)) domainRows.set(rowKey, []);
-      domainRows.get(rowKey).push(card.height);
+    if (geometry.noteTextAlign !== "left") fail("/services/ " + viewport.name + ": scope note text must be left-aligned");
+    if (geometry.noteLeft !== null && geometry.sectionLeft !== null && Math.abs(geometry.noteLeft - geometry.sectionLeft) > 2) {
+      fail("/services/ " + viewport.name + ": scope note is not aligned with the content left edge");
     }
-    for (const heights of domainRows.values()) {
-      if (heights.length > 1 && Math.max(...heights) - Math.min(...heights) > 2) {
-        fail("/services/ " + viewport.name + ": cards within a domain row are not equal height");
-      }
-    }
-    const b = geometry.offers?.cards[1];
-    const c = geometry.offers?.cards[2];
-    if (b && c && (Math.abs(b.width - c.width) > 2 || (viewport.width > 860 && (Math.abs(b.y - c.y) > 2 || Math.abs(b.height - c.height) > 2)))) {
+    const b = geometry.cards[1];
+    const c = geometry.cards[2];
+    if (b && c && (Math.abs(b.width - c.width) > 2 || (viewport.width > 980 && (Math.abs(b.y - c.y) > 2 || Math.abs(b.height - c.height) > 2)))) {
       fail("/services/ " + viewport.name + ": B/C engagement cards are not aligned");
     }
     records.push({ route: "/services/", viewport, metrics, geometry });
@@ -471,6 +456,88 @@ try {
       records.push({ route: "/services/", accessibility });
     }
     await page.close();
+  }
+
+  // Verify translated commercial Services pages at desktop, plus LV/PL on mobile.
+  const localizedServices = [
+    { path: "/ru/services/", locale: "ru" },
+    { path: "/es/services/", locale: "es" },
+    { path: "/fr/services/", locale: "fr" },
+    { path: "/lv/services/", locale: "lv" },
+    { path: "/pl/services/", locale: "pl" },
+  ];
+  for (const route of localizedServices) {
+    const targetViewports = route.locale === "lv" || route.locale === "pl"
+      ? [viewports[1], viewports[4]]
+      : [viewports[1]];
+    for (const viewport of targetViewports) {
+      const context = await contextFor(viewport);
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      page.setDefaultNavigationTimeout(15000);
+      page.on("pageerror", error => pageErrors.push(route.path + " " + viewport.name + ": " + String(error)));
+      page.on("console", message => {
+        if (message.type() === "error") consoleErrors.push(route.path + " " + viewport.name + ": " + message.text());
+      });
+      await page.goto(baseUrl + route.path, { waitUntil: "domcontentloaded", timeout: 15000 });
+      await waitForFonts(page);
+      const metrics = await checkNoOverflow(page, route.path + viewport.name);
+      const result = await page.evaluate(() => {
+        const grid = document.querySelector(".service-offers__grid");
+        const note = document.querySelector(".service-scope-note");
+        const section = document.querySelector(".defined-services");
+        const switcher = document.querySelector(".language-switch");
+        const links = [...(switcher?.querySelectorAll("a[lang]") || [])].map(a => ({
+          lang: a.lang,
+          current: a.getAttribute("aria-current") === "page",
+          href: a.getAttribute("href"),
+        }));
+        const noteRect = note?.getBoundingClientRect();
+        const sectionRect = section?.getBoundingClientRect();
+        return {
+          documentLanguage: document.documentElement.lang,
+          gridChildren: grid ? grid.querySelectorAll(":scope > .service-offer-card").length : 0,
+          nestedGrids: grid?.querySelectorAll(".service-offers__grid").length ?? -1,
+          noteTextAlign: note ? getComputedStyle(note).textAlign : null,
+          noteLeft: noteRect?.left ?? null,
+          sectionLeft: sectionRect?.left ?? null,
+          localeLinks: links,
+        };
+      });
+      if (result.documentLanguage !== route.locale) {
+        fail(route.path + ": html lang does not match route locale");
+      }
+      if (result.gridChildren !== 3) {
+        fail(route.path + ": expected three direct commercial offer cards");
+      }
+      if (result.nestedGrids !== 0) {
+        fail(route.path + ": nested commercial offer grid detected");
+      }
+      if (result.noteTextAlign !== "left") {
+        fail(route.path + ": implementation / hardware / commissioning note is not left-aligned");
+      }
+      if (result.noteLeft !== null && result.sectionLeft !== null && Math.abs(result.noteLeft - result.sectionLeft) > 2) {
+        fail(route.path + ": scope note is not aligned with the Services content edge");
+      }
+      if (result.localeLinks.length !== 6 || result.localeLinks.filter(x => x.current).length !== 1) {
+        fail(route.path + ": language switch must expose six locales and one current locale");
+      }
+      if (!result.localeLinks.some(x => x.lang === route.locale && x.current)) {
+        fail(route.path + ": current locale is not marked in the language switch");
+      }
+      records.push({ route: route.path, viewport, metrics, localization: result });
+      if (route.locale === "lv" && viewport.name === "desktop-1440") {
+        const file = path.join(outputDir, "services-lv-desktop-1440.png");
+        await page.screenshot({ path: file, animations: "disabled", fullPage: true });
+        screenshots.push(file);
+      }
+      if ((route.locale === "lv" || route.locale === "pl") && viewport.name === "mobile-390") {
+        const file = path.join(outputDir, "services-" + route.locale + "-mobile-390.png");
+        await page.screenshot({ path: file, animations: "disabled", fullPage: true });
+        screenshots.push(file);
+      }
+      await page.close();
+    }
   }
 
   if (pageErrors.length) pageErrors.forEach(item => fail("Uncaught browser error: " + item));
