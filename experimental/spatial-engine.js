@@ -46,6 +46,14 @@
     for(let k=0;k<samples;k++)points.push(profile(index,k*Math.PI*2/samples,scale));
     return 'M'+points.map((p,k)=>(k?'L':'')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' ')+'Z';
   }
+  function worldPoint(index,angle,scale,size){
+    const point=profile(index,angle,scale);
+    return {
+      x:(point.x-500)/1000*size.width,
+      y:(point.y-350)/700*size.height,
+      z:point.z
+    };
+  }
   function createPortal(index,size){
     const portal=document.createElement('div');
     portal.className='portal'+(index===0?' is-near':'');
@@ -77,7 +85,8 @@
     parent.appendChild(beam);
   }
   function buildTunnel(){
-    const {width,height}=dimensions();
+    const size=dimensions();
+    const {width,height}=size;
     shell.replaceChildren();
     particleField.replaceChildren();
     for(let i=0;i<ringCount;i++)createPortal(i,{width,height});
@@ -85,13 +94,13 @@
     for(let i=0;i<ringCount-1;i++){
       for(let r=0;r<ribCount;r++){
         const angle=r*Math.PI*2/ribCount;
-        const p1=profile(i,angle);
-        const p2=profile(i+1,angle);
+        const p1=worldPoint(i,angle,1,size);
+        const p2=worldPoint(i+1,angle,1,size);
         addBeam(shell,p1,p2,'rib',r%4===0?'#c7ff72':'#e7e1d4',r%4===0?.34:.22);
       }
       for(let h=0;h<4;h++){
-        const p1=profile(i,h*Math.PI/2+i*.18,1.018);
-        const p2=profile(i+1,h*Math.PI/2+(i+1)*.18,1.018);
+        const p1=worldPoint(i,h*Math.PI/2+i*.18,1.018,size);
+        const p2=worldPoint(i+1,h*Math.PI/2+(i+1)*.18,1.018,size);
         addBeam(shell,p1,p2,'helix','#a4a0ff',.25);
       }
     }
@@ -102,12 +111,11 @@
       const depth=-180-random()*(ringCount*ringStep-300);
       const angle=random()*Math.PI*2;
       const radius=.28+random()*.62;
-      const {width:vw,height:vh}=dimensions();
-      const p=profile(clamp(Math.round((-depth+firstRingZ)/ringStep),0,ringCount-1),angle,radius);
+      const p=worldPoint(clamp(Math.round((-depth+firstRingZ)/ringStep),0,ringCount-1),angle,radius,size);
       const particle=document.createElement('i');
       particle.className='tunnel-particle';
-      particle.style.setProperty('--px',(((p.x-500)/1000)*Math.min(vw*1.12,1600)).toFixed(2)+'px');
-      particle.style.setProperty('--py',(((p.y-350)/700)*Math.min(vh*1.06,1050)).toFixed(2)+'px');
+      particle.style.setProperty('--px',p.x.toFixed(2)+'px');
+      particle.style.setProperty('--py',p.y.toFixed(2)+'px');
       particle.style.setProperty('--pz',depth.toFixed(1)+'px');
       particle.style.setProperty('--particle-color',i%3===0?'#c7ff72':'#e7e1d4');
       particle.style.setProperty('--particle-opacity',(0.12+random()*.28).toFixed(2));
