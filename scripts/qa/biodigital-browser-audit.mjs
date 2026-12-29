@@ -19,9 +19,9 @@ const viewports = [
 const routes = [
   { path: "/experimental/", type: "exhibition" },
   { path: "/", type: "home", locale: "en", expectedHref: "/experimental/", primaryHref: "services/" },
-  { path: "/ru/", type: "home", locale: "ru", expectedHref: "/experimental/", primaryHref: "#contact" },
-  { path: "/es/", type: "home", locale: "es", expectedHref: "/experimental/", primaryHref: "#work" },
-  { path: "/fr/", type: "home", locale: "fr", expectedHref: "/experimental/", primaryHref: "#work" },
+  { path: "/ru/", type: "home", locale: "ru", expectedHref: "/experimental/", primaryHref: "services/" },
+  { path: "/es/", type: "home", locale: "es", expectedHref: "/experimental/", primaryHref: "services/" },
+  { path: "/fr/", type: "home", locale: "fr", expectedHref: "/experimental/", primaryHref: "services/" },
 ];
 
 const failures = [];
