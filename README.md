@@ -8,14 +8,19 @@ A static multilingual engineering and R&D website for the Golden Greens Crop bra
 |---|---|---|
 | `/` | English homepage | `index.html` |
 | `/ru/` | Russian homepage | `ru/index.html` |
-| `/es/` | Spanish personal profile | `es/index.html` |
-| `/fr/` | French personal profile | `fr/index.html` |
-| `/services/` | English service catalogue | `services/index.html` |
-| `/ru/services/` | Russian service catalogue | `ru/services/index.html` |
-| `/es/services/` | Spanish service catalogue | `es/services/index.html` |
-| `/fr/services/` | French service catalogue | `fr/services/index.html` |
+| `/es/` | Spanish homepage | `es/index.html` |
+| `/fr/` | French homepage | `fr/index.html` |
+| `/lv/` | Latvian homepage | `lv/index.html` |
+| `/pl/` | Polish homepage | `pl/index.html` |
+| `/services/` | English Services | `services/index.html` |
+| `/ru/services/` | Russian Services | `ru/services/index.html` |
+| `/es/services/` | Spanish Services | `es/services/index.html` |
+| `/fr/services/` | French Services | `fr/services/index.html` |
+| `/lv/services/` | Latvian Services | `lv/services/index.html` |
+| `/pl/services/` | Polish Services | `pl/services/index.html` |
+| `/experimental/` | Interactive exhibition (EN/RU) | `experimental/index.html` |
 
-Each route is a separately maintained static HTML page. The Spanish `/es/` and French `/fr/` routes are concise personal profiles focused on professional background and selected work; it intentionally does not reproduce the EN/RU service catalogue. Language switches lead to the closest equivalent profile.
+The six profile and Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The interactive `/experimental/` exhibition remains a separate EN/RU experience; it is not represented as localized into ES, FR, LV or PL.
 
 ## Identity and content boundaries
 
