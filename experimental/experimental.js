@@ -143,13 +143,13 @@
    }
    // Periodic transverse rings and longitudinal ribs form an open-ended tunnel.
    // The centre remains clear so each chapter's authored object stays visible.
-   float tunnelRadius=2.28+.10*uTravel+.06*sin(uScene*.72);
-   float ringPeriod=2.72;
+   float tunnelRadius=1.62+.08*uTravel+.04*sin(uScene*.72);
+   float ringPeriod=2.35;
    float ringZ=mod(p.z+ringPeriod*.5,ringPeriod)-ringPeriod*.5;
-   float ring=sdTunnelRing(vec3(p.xy,ringZ),tunnelRadius,.013);
+   float ring=sdTunnelRing(vec3(p.xy,ringZ),tunnelRadius,.02);
    float radial=length(p.xy);
    float angle=atan(p.y,p.x);
-   float ribs=max(abs(radial-tunnelRadius)-.011,abs(sin(angle*12.0))*tunnelRadius-.009);
+   float ribs=max(abs(radial-tunnelRadius)-.016,abs(sin(angle*12.0))*tunnelRadius-.009);
    float tunnel=min(ring,ribs);
    if(tunnel<d){d=tunnel;material=3.0;}
    return vec2(d,material);
@@ -187,7 +187,7 @@
      if(uScene>5.5&&uScene<6.5)base=mix(base,vec3(.91,.69,.32),.58);
      float ao=smoothstep(.0,.85,grain)*.22+.72;
      vec3 surface=base*(.16+.86*diff)*ao+vec3(1.0,.94,.78)*spec*.75+base*fres*.68+mix(base,vec3(.91,.77,.48),.6)*filament*.32+base*(.08+grain*.08);
-     float rim=pow(1.0-max(dot(n,viewDir),0.0),4.0);col=surface+base*rim*.22;
+     float rim=pow(1.0-max(dot(n,viewDir),0.0),4.0);col=surface+base*rim*.22;if(material>2.5)col+=base*.82;
      float fog=1.0-exp(-travel*.035);col=mix(col,vec3(.07,.08,.08),fog*.45);
    }
    float vignette=1.0-smoothstep(.58,1.38,length((gl_FragCoord.xy-.5*uResolution.xy)/uResolution.y)*1.15);
