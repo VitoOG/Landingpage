@@ -109,6 +109,8 @@ class ServicePageTests(unittest.TestCase):
         self.assertIn("Engineering advisory &amp; mentoring", html)
         self.assertIn("Commercial facility integration &amp; deployment", html)
         self.assertNotIn('id="service-d"', html)
+        self.assertNotIn('aria-label="Golden Greens Crop home"', html)
+        self.assertNotIn('aria-label="Discuss service ', html)
         card_css = (ROOT / "css/services-overview.css").read_text(encoding="utf-8")
         self.assertIn(".service-offer-card.service-offer-card--featured", card_css)
         self.assertIn("grid-template-areas:", card_css)
