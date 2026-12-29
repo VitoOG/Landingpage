@@ -93,7 +93,7 @@ async function pageMetrics(page) {
       bodyWidth: document.body.scrollWidth,
       h1Count: document.querySelectorAll("h1").length,
       chapterCount: document.querySelectorAll("section.chapter[data-scene]").length,
-      svgCount: document.querySelectorAll("section.chapter svg").length,
+      svgCount: document.querySelectorAll("section.chapter svg").length + [...document.querySelectorAll("section.chapter img")].filter(img => [img.currentSrc, img.src, img.dataset.enSrc, img.dataset.ruSrc].some(value => /\\.svg(?:[?#]|$)/i.test(value || ""))).length,
       diagramButtons: document.querySelectorAll("button[data-diagram]").length,
       diagramPanels: document.querySelectorAll("[data-detail-panel]").length,
       fallbackActive: document.body.classList.contains("webgl-fallback-active"),
