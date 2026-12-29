@@ -1,11 +1,11 @@
 (() => {
  "use strict";
- const body=document.body,world=document.querySelector(".world"),chapters=[...document.querySelectorAll('.chapter[data-scene="0"],.chapter[data-scene="1"]')];
- if(!world||chapters.length!==2)return;
+ const body=document.body,main=document.querySelector("main"),chapters=[...document.querySelectorAll('.chapter[data-scene="0"],.chapter[data-scene="1"]')];
+ if(!main||chapters.length!==2)return;
  const svgNS="http://www.w3.org/2000/svg";
  const stage=document.createElement("div");stage.className="camera-tunnel";stage.setAttribute("aria-hidden","true");
  stage.innerHTML='<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cameraGlow"><stop offset="0" stop-color="#C7FF72" stop-opacity=".16"/><stop offset="1" stop-color="#C7FF72" stop-opacity="0"/></radialGradient></defs><ellipse class="tunnel-glow" cx="980" cy="450" rx="520" ry="390"/><g class="portal-set"><path class="portal portal--a" d="M720 92 C1010 92 1265 220 1265 450 C1265 680 1010 808 720 808 C430 808 175 680 175 450 C175 220 430 92 720 92Z"/><path class="portal portal--b" d="M720 190 C950 190 1150 290 1150 450 C1150 610 950 710 720 710 C490 710 290 610 290 450 C290 290 490 190 720 190Z"/><path class="portal portal--c" d="M720 275 C900 275 1040 345 1040 450 C1040 555 900 625 720 625 C540 625 400 555 400 450 C400 345 540 275 720 275Z"/><path class="portal portal--d" d="M720 335 C840 335 930 385 930 450 C930 515 840 565 720 565 C600 565 510 515 510 450 C510 385 600 335 720 335Z"/><path class="portal portal--e" d="M720 385 C790 385 840 414 840 450 C840 486 790 515 720 515 C650 515 600 486 600 450 C600 414 650 385 720 385Z"/></g><path class="tunnel-axis" d="M0 450H1440 M980 0V900"/></svg>';
- world.appendChild(stage);
+ main.prepend(stage);
  const portals=[...stage.querySelectorAll(".portal")],reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  chapters.forEach(el=>el.dataset.cameraScene=el.dataset.scene);
  body.classList.add("spatial-camera-ready");
