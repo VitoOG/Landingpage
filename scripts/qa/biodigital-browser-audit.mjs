@@ -406,60 +406,43 @@ try {
     await page.goto(baseUrl + "/services/", { waitUntil: "domcontentloaded", timeout: 15000 });
     await waitForFonts(page);
     const metrics = await checkNoOverflow(page, "/services/ " + viewport.name);
-    const domainGrid = page.locator(".engineering-domains__grid");
-    const domainCards = page.locator(".engineering-domains__grid > .engineering-domain-card");
-    const offerGrid = page.locator(".service-offers__grid");
     const offerCards = page.locator(".service-offers__grid > .service-offer-card");
-    const domainCount = await domainCards.count();
     const offerCount = await offerCards.count();
-    if (domainCount !== 7) fail("/services/ " + viewport.name + ": expected 7 direct domain cards, got " + domainCount);
     if (offerCount !== 3) fail("/services/ " + viewport.name + ": expected 3 direct engagement cards, got " + offerCount);
     if (await page.locator(".service-offers__grid .service-offers__grid").count() !== 0) {
       fail("/services/ " + viewport.name + ": nested service-offer grid detected");
     }
     const geometry = await page.evaluate(() => {
-      const gridInfo = selector => {
-        const grid = document.querySelector(selector);
-        if (!grid) return null;
-        const style = getComputedStyle(grid);
-        return {
-          columns: style.gridTemplateColumns.trim().split(" ").filter(Boolean).length,
-          cards: [...grid.children].filter(element => element.matches("article, a")).map(element => {
-            const rect = element.getBoundingClientRect();
-            return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom };
-          }),
-        };
-      };
+      const grid = document.querySelector(".service-offers__grid");
+      const note = document.querySelector(".service-scope-note");
+      const section = document.querySelector(".defined-services");
+      const gridStyle = grid ? getComputedStyle(grid) : null;
+      const noteRect = note?.getBoundingClientRect();
+      const sectionRect = section?.getBoundingClientRect();
       return {
-        domains: gridInfo(".engineering-domains__grid"),
-        offers: gridInfo(".service-offers__grid"),
+        columns: gridStyle ? gridStyle.gridTemplateColumns.trim().split(" ").filter(Boolean).length : 0,
+        cards: grid ? [...grid.children].filter(element => element.matches("a.service-offer-card")).map(element => {
+          const rect = element.getBoundingClientRect();
+          return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, right: rect.right, bottom: rect.bottom };
+        }) : [],
         scopeNoteInsideGrid: Boolean(document.querySelector(".service-offers__grid .service-scope-note")),
-        viewportWidth: window.innerWidth,
+        noteTextAlign: note ? getComputedStyle(note).textAlign : null,
+        noteLeft: noteRect?.left ?? null,
+        sectionLeft: sectionRect?.left ?? null,
       };
     });
-    const expectedDomainColumns = viewport.width > 980 ? 3 : viewport.width > 600 ? 2 : 1;
-    const expectedOfferColumns = viewport.width > 860 ? 2 : 1;
-    if (geometry.domains?.columns !== expectedDomainColumns) {
-      fail("/services/ " + viewport.name + ": domain grid expected " + expectedDomainColumns + " columns, got " + geometry.domains?.columns);
-    }
-    if (geometry.offers?.columns !== expectedOfferColumns) {
-      fail("/services/ " + viewport.name + ": engagement grid expected " + expectedOfferColumns + " columns, got " + geometry.offers?.columns);
+    const expectedOfferColumns = viewport.width > 980 ? 2 : 1;
+    if (geometry.columns !== expectedOfferColumns) {
+      fail("/services/ " + viewport.name + ": engagement grid expected " + expectedOfferColumns + " columns, got " + geometry.columns);
     }
     if (geometry.scopeNoteInsideGrid) fail("/services/ " + viewport.name + ": scope note must sit outside the card grid");
-    const domainRows = new Map();
-    for (const card of geometry.domains?.cards || []) {
-      const rowKey = Math.round(card.y);
-      if (!domainRows.has(rowKey)) domainRows.set(rowKey, []);
-      domainRows.get(rowKey).push(card.height);
+    if (geometry.noteTextAlign !== "left") fail("/services/ " + viewport.name + ": scope note text must be left-aligned");
+    if (geometry.noteLeft !== null && geometry.sectionLeft !== null && Math.abs(geometry.noteLeft - geometry.sectionLeft) > 2) {
+      fail("/services/ " + viewport.name + ": scope note is not aligned with the content left edge");
     }
-    for (const heights of domainRows.values()) {
-      if (heights.length > 1 && Math.max(...heights) - Math.min(...heights) > 2) {
-        fail("/services/ " + viewport.name + ": cards within a domain row are not equal height");
-      }
-    }
-    const b = geometry.offers?.cards[1];
-    const c = geometry.offers?.cards[2];
-    if (b && c && (Math.abs(b.width - c.width) > 2 || (viewport.width > 860 && (Math.abs(b.y - c.y) > 2 || Math.abs(b.height - c.height) > 2)))) {
+    const b = geometry.cards[1];
+    const c = geometry.cards[2];
+    if (b && c && (Math.abs(b.width - c.width) > 2 || (viewport.width > 980 && (Math.abs(b.y - c.y) > 2 || Math.abs(b.height - c.height) > 2)))) {
       fail("/services/ " + viewport.name + ": B/C engagement cards are not aligned");
     }
     records.push({ route: "/services/", viewport, metrics, geometry });
@@ -474,7 +457,6 @@ try {
     }
     await page.close();
   }
-
 
   // Verify translated commercial Services pages at desktop, plus LV/PL on mobile.
   const localizedServices = [
