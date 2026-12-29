@@ -73,6 +73,7 @@
     width=size.width;height=size.height;
     svg.setAttribute('viewBox','0 0 '+width.toFixed(1)+' '+height.toFixed(1));
     ribLayer.replaceChildren();helixLayer.replaceChildren();ringLayer.replaceChildren();particleLayer.replaceChildren();
+    ringNodes.length=0;ribNodes.length=0;helixNodes.length=0;particleNodes.length=0;
     sections=Array.from({length:ringCount},(_,i)=>Array.from({length:sampleCount},(_,k)=>profile(i,k*Math.PI*2/sampleCount)));
     for(let i=0;i<ringCount;i++){
       const color=palette[i%palette.length];
