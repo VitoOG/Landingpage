@@ -7,32 +7,32 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "index.html": {
         "language": "en",
-        "labels": ["Profile", "Scope", "Services", "Engineering services", "Experimental", "Selected work", "Method", "Contact"],
-        "hrefs": ["#profile", "#scope", "#services", "services/", "experimental/", "#work", "#method", "#contact"],
+        "labels": ["Profile", "Scope", "Services", "Experimental", "Selected work", "Method", "Contact"],
+        "hrefs": ["#profile", "#scope", "services/", "experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "./", "ru": "ru/", "es": "es/", "fr": "fr/"},
     },
     "ru/index.html": {
         "language": "ru",
-        "labels": ["Профиль", "Области работы", "Услуги", "Инженерные услуги", "Experimental", "Проекты", "Метод", "Контакт"],
-        "hrefs": ["#profile", "#scope", "#services", "services/", "../experimental/", "#work", "#method", "#contact"],
+        "labels": ["Профиль", "Области работы", "Услуги", "Experimental", "Проекты", "Метод", "Контакт"],
+        "hrefs": ["#profile", "#scope", "services/", "../experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "../", "ru": "./", "es": "../es/", "fr": "../fr/"},
     },
     "es/index.html": {
         "language": "es",
-        "labels": ["Perfil", "Áreas de trabajo", "Servicios", "Servicios de ingeniería", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
-        "hrefs": ["#profile", "#scope", "#services", "services/", "../experimental/", "#work", "#method", "#contact"],
+        "labels": ["Perfil", "Áreas de trabajo", "Servicios", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
+        "hrefs": ["#profile", "#scope", "services/", "../experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "../", "ru": "../ru/", "es": "./", "fr": "../fr/"},
     },
     "fr/index.html": {
         "language": "fr",
-        "labels": ["Profil", "Domaines d’intervention", "Services", "Services d’ingénierie", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
-        "hrefs": ["#profile", "#scope", "#services", "services/", "../experimental/", "#work", "#method", "#contact"],
+        "labels": ["Profil", "Domaines d’intervention", "Services", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
+        "hrefs": ["#profile", "#scope", "services/", "../experimental/", "#work", "#method", "#contact"],
         "language_hrefs": {"en": "../", "ru": "../ru/", "es": "../es/", "fr": "./"},
     },
     "services/index.html": {
         "language": "en",
-        "labels": ["Profile", "Scope", "Services", "Engineering services", "Experimental", "Selected work", "Method", "Contact"],
-        "hrefs": ["../#profile", "../#scope", "../#services", "./", "../experimental/", "../#work", "../#method", "../#contact"],
+        "labels": ["Profile", "Scope", "Services", "Experimental", "Selected work", "Method", "Contact"],
+        "hrefs": ["../#profile", "../#scope", "./", "../experimental/", "../#work", "../#method", "../#contact"],
         "language_hrefs": {"en": "./", "ru": "../ru/services/", "es": "../es/services/", "fr": "../fr/services/"},
     },
     "ru/services/index.html": {
@@ -97,44 +97,26 @@ class NavigationContractTests(unittest.TestCase):
             with self.subTest(route=route):
                 parser = HeaderParser()
                 parser.feed((ROOT / route).read_text(encoding="utf-8"))
-
                 subtitle = " ".join(" ".join(parser.subtitle_parts).split())
                 self.assertEqual(subtitle, "ENGINEERING & R&D")
-
                 menu = [item for item in parser.links if not item["attrs"].get("lang")]
-                labels = [
-                    " ".join(" ".join(item["parts"]).replace("↗", "").split())
-                    for item in menu
-                ]
+                labels = [" ".join(" ".join(item["parts"]).replace("↗", "").split()) for item in menu]
                 self.assertEqual(labels, expected["labels"])
                 self.assertEqual([item["attrs"].get("href") for item in menu], expected["hrefs"])
-
-                catalogue_current = menu[3]["attrs"].get("aria-current")
-                self.assertEqual(
-                    catalogue_current,
-                    "page" if route.endswith("services/index.html") else None,
-                )
+                active_index = 2 if route == "services/index.html" else 3
+                catalogue_current = menu[active_index]["attrs"].get("aria-current")
+                self.assertEqual(catalogue_current, "page" if route.endswith("services/index.html") else None)
 
     def test_language_switch_targets_and_current_locale(self):
         for route, expected in PAGES.items():
             with self.subTest(route=route):
                 parser = HeaderParser()
                 parser.feed((ROOT / route).read_text(encoding="utf-8"))
-                language_links = {
-                    item["attrs"].get("lang"): item
-                    for item in parser.links
-                    if item["attrs"].get("lang")
-                }
+                language_links = {item["attrs"].get("lang"): item for item in parser.links if item["attrs"].get("lang")}
                 self.assertEqual(set(language_links), {"en", "ru", "es", "fr"})
-                self.assertEqual(
-                    {lang: item["attrs"].get("href") for lang, item in language_links.items()},
-                    expected["language_hrefs"],
-                )
+                self.assertEqual({lang: item["attrs"].get("href") for lang, item in language_links.items()}, expected["language_hrefs"])
                 for lang, item in language_links.items():
-                    self.assertEqual(
-                        item["attrs"].get("aria-current") == "page",
-                        lang == expected["language"],
-                    )
+                    self.assertEqual(item["attrs"].get("aria-current") == "page", lang == expected["language"])
 
 
 if __name__ == "__main__":
