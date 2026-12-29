@@ -32,3 +32,7 @@ body.spatial-camera-ready .philosophy:before{transition:opacity .15s linear}
  .camera-tunnel{opacity:.35}
  body.spatial-camera-ready .chapter[data-camera-scene]{transform:none!important;opacity:1!important;filter:none!important}
 }
+
+/* Let the fixed camera geometry show through the two transition scenes. */
+body.spatial-camera-ready .philosophy{background:transparent!important}
+body.spatial-camera-ready .philosophy:before{background:radial-gradient(ellipse at 82% 50%,rgba(164,160,255,.09),transparent 42%),linear-gradient(130deg,rgba(17,22,25,.48),rgba(17,22,25,.30))}
