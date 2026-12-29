@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090d10">
+<meta name="theme-color" content="#070b0e">
 <meta name="robots" content="noindex,follow">
 <title>BIO-DIGITAL — Spatial Mechanics Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@
       <div class="depth-field depth-field--far" aria-hidden="true"></div>
       <div class="depth-field depth-field--mid" aria-hidden="true"></div>
       <div class="depth-field depth-field--near" aria-hidden="true"></div>
-      <div class="axis axis--horizontal" aria-hidden="true"></div>
-      <div class="axis axis--vertical" aria-hidden="true"></div>
+      <div class="particle-field" id="particle-field" aria-hidden="true"></div>
+      <div class="foreground-field" id="foreground-field" aria-hidden="true"></div>
     </div>
   </div>
   <div class="atmosphere atmosphere--front" aria-hidden="true"></div>
@@ -31,14 +31,14 @@
   <header class="hud">
     <a class="brand" href="../" aria-label="Golden Greens Crop home">
       <span class="brand-mark">GGC<span>®</span></span>
-      <span class="brand-name">BIO-DIGITAL<br><small>SPATIAL MECHANICS / 01</small></span>
+      <span class="brand-name">BIO-DIGITAL<br><small>SPATIAL MECHANICS / 02</small></span>
     </a>
     <div class="hud-readout"><span>CAMERA Z</span><strong id="camera-readout">0000</strong><i></i><span id="depth-readout">FAR FIELD</span></div>
   </header>
   <div class="crosshair" aria-hidden="true"><i></i><b></b></div>
-  <div class="edge-label edge-label--left" aria-hidden="true">CONTINUOUS SPACE <span> / </span> NO SCENE CUTS</div>
+  <div class="edge-label edge-label--left" aria-hidden="true">CONTINUOUS SPACE <span> / </span> CONNECTED GEOMETRY</div>
   <div class="edge-label edge-label--right" aria-hidden="true">SCROLL <span>↓</span> CAMERA TRAVEL</div>
-  <div class="scroll-hint" id="scroll-hint"><span class="scroll-hint-line"></span><span>SCROLL TO MOVE THROUGH SPACE</span></div>
+  <div class="scroll-hint" id="scroll-hint"><span class="scroll-hint-line"></span><span>SCROLL TO MOVE THROUGH THE TUNNEL</span></div>
   <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
 </div>
 <main id="scroll-track" class="scroll-track" aria-label="Camera travel distance">
