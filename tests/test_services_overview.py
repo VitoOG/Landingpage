@@ -88,7 +88,7 @@ class ServicePageTests(unittest.TestCase):
                 for key in ("a", "b", "c", "d"):
                     self.assertIn(f'href="services/#service-{key}"', html)
 
-    def test_english_service_page_contains_the_fixed_scope_and_price_boundary(self):
+    def test_english_service_page_contains_seven_domains_and_fixed_engagement_scope(self):
         html = (ROOT / "services/index.html").read_text(encoding="utf-8")
         for marker in (
             "Device-to-Service Integration Diagnostic",
@@ -100,10 +100,15 @@ class ServicePageTests(unittest.TestCase):
             "Implementation, hardware work and commissioning are scoped separately",
         ):
             self.assertIn(marker, html)
+        self.assertEqual(html.count('class="engineering-domain-card"'), 7)
+        for domain_id in (
+            "domain-systems", "domain-cyber-physical", "domain-software",
+            "domain-infrastructure", "domain-data-ai", "domain-security", "domain-cea",
+        ):
+            self.assertIn(f'id="{domain_id}"', html)
+        self.assertIn("Engineering advisory &amp; mentoring", html)
+        self.assertIn("Commercial facility integration &amp; deployment", html)
         self.assertNotIn('id="service-d"', html)
-        self.assertNotIn("Engineering Documentation Package", html)
-        self.assertNotIn("Technical Security Assessment", html)
-        self.assertNotIn(">CEA Engineering<", html)
         card_css = (ROOT / "css/services-overview.css").read_text(encoding="utf-8")
         self.assertIn(".service-offer-card.service-offer-card--featured", card_css)
         self.assertIn("grid-template-areas:", card_css)
