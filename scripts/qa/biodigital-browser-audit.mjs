@@ -59,7 +59,7 @@ async function inspectPage(page,v){
  }));
  if(middle.transform===start.transform)fail(v.name+": scroll does not translate camera world");
  if(Number(middle.cameraZ)<2500)fail(v.name+": camera translation below expected mid-travel");
- if(middle.progress<innerWidth*.45)fail(v.name+": progress bar did not advance");
+ if(middle.progress<v.width*.45)fail(v.name+": progress bar did not advance");
  const middleShot=path.join(outputDir,v.name+"-middle.png");
  await page.screenshot({path:middleShot});screenshots.push(middleShot);
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
@@ -69,7 +69,7 @@ async function inspectPage(page,v){
   progress:document.querySelector("#progress").getBoundingClientRect().width
  }));
  if(Number(end.cameraZ)<6300)fail(v.name+": camera did not reach exit field");
- if(end.progress<innerWidth-3)fail(v.name+": progress did not reach 100%");
+ if(end.progress<v.width-3)fail(v.name+": progress did not reach 100%");
  const endShot=path.join(outputDir,v.name+"-end.png");
  await page.screenshot({path:endShot});screenshots.push(endShot);
  return {viewport:v,start,middle,end};
