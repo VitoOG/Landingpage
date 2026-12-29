@@ -1,172 +1,196 @@
 (() => {
   'use strict';
-  const track = document.getElementById('scroll-track');
-  const shell = document.getElementById('tunnel-shell');
-  const particleField = document.getElementById('particle-field');
-  const foregroundField = document.getElementById('foreground-field');
-  const readout = document.getElementById('camera-readout');
-  const depthReadout = document.getElementById('depth-readout');
-  const progressBar = document.getElementById('progress');
-  const hint = document.getElementById('scroll-hint');
-  const world = document.getElementById('world-space');
-  if (!track || !shell || !world || !particleField || !foregroundField) return;
+  const svg=document.getElementById('tunnel-svg');
+  const ribLayer=document.getElementById('tunnel-ribs');
+  const helixLayer=document.getElementById('tunnel-helices');
+  const ringLayer=document.getElementById('tunnel-rings');
+  const particleLayer=document.getElementById('tunnel-particles');
+  const readout=document.getElementById('camera-readout');
+  const depthReadout=document.getElementById('depth-readout');
+  const progressBar=document.getElementById('progress');
+  const hint=document.getElementById('scroll-hint');
+  const track=document.getElementById('scroll-track');
+  if(!svg||!ribLayer||!helixLayer||!ringLayer||!particleLayer||!track)return;
 
-  const NS = 'http://www.w3.org/2000/svg';
-  const ringCount = 24;
-  const ringStep = 280;
-  const firstRingZ = -380;
-  const ribCount = 12;
-  const travelDistance = 6400;
-  const palette = ['#c7ff72','#a4a0ff','#e7e1d4','#c7ff72','#a4a0ff'];
+  const NS='http://www.w3.org/2000/svg';
+  const ringCount=40;
+  const ringSpacing=300;
+  const firstDistance=340;
+  const ribCount=16;
+  const helixCount=4;
+  const sampleCount=64;
+  const travelDistance=6400;
+  const focalLength=960;
+  const farClip=9800;
+  const nearClip=42;
+  const palette=['#c7ff72','#a4a0ff','#e7e1d4','#c7ff72','#a4a0ff'];
+  const ringNodes=[];
+  const ribNodes=[];
+  const helixNodes=[];
+  const particleNodes=[];
+  let width=0,height=0,raf=0,sections=[];
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
-  function svgEl(name,attrs){
-    const node=document.createElementNS(NS,name);
-    Object.keys(attrs).forEach(key=>node.setAttribute(key,attrs[key]));
-    return node;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function node(name,attrs){
+    const el=document.createElementNS(NS,name);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
+    return el;
   }
   function dimensions(){
-    const mobile=window.innerWidth<=700;
-    const width=mobile?window.innerWidth*1.38:Math.min(window.innerWidth*1.12,1600);
-    const height=mobile?window.innerHeight:Math.min(window.innerHeight*1.06,1050);
-    return {width,height};
+    const rect=svg.getBoundingClientRect();
+    return {width:Math.max(1,rect.width),height:Math.max(1,rect.height)};
   }
   function profile(index,angle,scale=1){
-    const twist=index*.038+Math.sin(index*.17)*.018;
+    const phase=index*.145;
+    const twist=index*.026+Math.sin(phase*1.4)*.045;
     const a=angle+twist;
-    const wave=1+.052*Math.sin(3*angle+index*.19)+.026*Math.cos(5*angle-index*.13);
-    const rx=421*(1+.035*Math.sin(index*.21))*wave*scale;
-    const ry=298*(1+.038*Math.cos(index*.18))*wave*scale;
-    const cx=500+18*Math.sin(index*.24);
-    const cy=350+13*Math.cos(index*.20);
-    return {x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry,z:firstRingZ-index*ringStep};
+    const wave=1+.048*Math.sin(3*angle+phase*1.15)+.026*Math.cos(5*angle-phase*.82);
+    const rx=.91*(1+.035*Math.sin(phase*.9))*wave*scale;
+    const ry=.86*(1+.038*Math.cos(phase*1.1))*wave*scale;
+    const cx=.035*Math.sin(phase*.85);
+    const cy=.026*Math.cos(phase*1.25);
+    return {x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry};
   }
-  function pathForRing(index,scale=1){
-    const samples=64,points=[];
-    for(let k=0;k<samples;k++)points.push(profile(index,k*Math.PI*2/samples,scale));
-    return 'M'+points.map((p,k)=>(k?'L':'')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' ')+'Z';
-  }
-  function worldPoint(index,angle,scale,size){
-    const point=profile(index,angle,scale);
+  function project(point,distance){
+    const perspective=focalLength/(focalLength+distance);
     return {
-      x:(point.x-500)/1000*size.width,
-      y:(point.y-350)/700*size.height,
-      z:point.z
+      x:width*.5+point.x*width*.52*perspective,
+      y:height*.5+point.y*height*.56*perspective,
+      scale:perspective
     };
   }
-  function createPortal(index,size){
-    const portal=document.createElement('div');
-    portal.className='portal'+(index===0?' is-near':'');
-    portal.style.setProperty('--portal-color',palette[index%palette.length]);
-    portal.style.transform='translate3d(-50%,-50%,'+(firstRingZ-index*ringStep)+'px)';
-    const svg=svgEl('svg',{viewBox:'0 0 1000 700',preserveAspectRatio:'none','aria-hidden':'true'});
-    const echo=svgEl('path',{d:pathForRing(index,1.065),class:'echo'});
-    const inner=svgEl('path',{d:pathForRing(index,.82),class:'inner'});
-    const outer=svgEl('path',{d:pathForRing(index),class:'outer'});
-    const ticks=svgEl('path',{d:pathForRing(index,1.012),class:'ticks'});
-    svg.append(echo,inner,outer,ticks);
-    portal.appendChild(svg);
-    shell.appendChild(portal);
-  }
-  function addBeam(parent,p1,p2,kind,color,opacity){
-    const dx=p2.x-p1.x,dy=p2.y-p1.y,dz=p2.z-p1.z;
-    const length=Math.hypot(dx,dy,dz);
-    if(length<1)return;
-    const axisX=dz,axisZ=-dx;
-    const axisLength=Math.hypot(axisX,axisZ)||1;
-    const angle=Math.acos(clamp(dy/length,-1,1));
-    const midX=(p1.x+p2.x)/2,midY=(p1.y+p2.y)/2,midZ=(p1.z+p2.z)/2;
-    const beam=document.createElement('i');
-    beam.className='tunnel-beam'+(kind==='helix'?' is-helix':'');
-    beam.style.height=length.toFixed(2)+'px';
-    beam.style.marginTop=(-length/2).toFixed(2)+'px';
-    beam.style.setProperty('--beam-color',color);
-    beam.style.setProperty('--beam-opacity',String(opacity));
-    beam.style.transform='translate3d('+midX.toFixed(2)+'px,'+midY.toFixed(2)+'px,'+midZ.toFixed(2)+'px) rotate3d('+(axisX/axisLength).toFixed(5)+',0,'+(axisZ/axisLength).toFixed(5)+','+angle.toFixed(5)+'rad)';
-    parent.appendChild(beam);
-  }
-  function buildTunnel(){
-    const size=dimensions();
-    const {width,height}=size;
-    shell.replaceChildren();
-    particleField.replaceChildren();
-    for(let i=0;i<ringCount;i++)createPortal(i,{width,height});
-
-    for(let i=0;i<ringCount-1;i++){
-      for(let r=0;r<ribCount;r++){
-        const angle=r*Math.PI*2/ribCount;
-        const p1=worldPoint(i,angle,1,size);
-        const p2=worldPoint(i+1,angle,1,size);
-        addBeam(shell,p1,p2,'rib',r%4===0?'#c7ff72':'#e7e1d4',r%4===0?.34:.22);
-      }
-      for(let h=0;h<4;h++){
-        const p1=worldPoint(i,h*Math.PI/2+i*.18,1.018,size);
-        const p2=worldPoint(i+1,h*Math.PI/2+(i+1)*.18,1.018,size);
-        addBeam(shell,p1,p2,'helix','#a4a0ff',.25);
-      }
+  function makePath(points){
+    let d='';
+    for(let i=0;i<points.length;i++){
+      const p=points[i];
+      d+=(i?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2);
     }
-
+    return d;
+  }
+  function build(){
+    const size=dimensions();
+    width=size.width;height=size.height;
+    svg.setAttribute('viewBox','0 0 '+width.toFixed(1)+' '+height.toFixed(1));
+    ribLayer.replaceChildren();helixLayer.replaceChildren();ringLayer.replaceChildren();particleLayer.replaceChildren();
+    sections=Array.from({length:ringCount},(_,i)=>Array.from({length:sampleCount},(_,k)=>profile(i,k*Math.PI*2/sampleCount)));
+    for(let i=0;i<ringCount;i++){
+      const color=palette[i%palette.length];
+      const outer=node('path',{class:'tunnel-ring',stroke:color});
+      const echo=node('path',{class:'tunnel-ring-echo'});
+      ringLayer.append(outer,echo);
+      ringNodes.push({outer,echo,index:i});
+    }
+    for(let r=0;r<ribCount;r++){
+      const path=node('path',{class:'tunnel-rib'+(r%4===0?' is-energy':'')});
+      ribLayer.appendChild(path);
+      ribNodes.push({path,angle:r*Math.PI*2/ribCount});
+    }
+    for(let h=0;h<helixCount;h++){
+      const path=node('path',{class:'tunnel-helix'});
+      helixLayer.appendChild(path);
+      helixNodes.push({path,angle:h*Math.PI*2/helixCount});
+    }
     let seed=73129;
     function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
-    for(let i=0;i<42;i++){
-      const depth=-180-random()*(ringCount*ringStep-300);
-      const angle=random()*Math.PI*2;
-      const radius=.28+random()*.62;
-      const p=worldPoint(clamp(Math.round((-depth+firstRingZ)/ringStep),0,ringCount-1),angle,radius,size);
-      const particle=document.createElement('i');
-      particle.className='tunnel-particle';
-      particle.style.setProperty('--px',p.x.toFixed(2)+'px');
-      particle.style.setProperty('--py',p.y.toFixed(2)+'px');
-      particle.style.setProperty('--pz',depth.toFixed(1)+'px');
-      particle.style.setProperty('--particle-color',i%3===0?'#c7ff72':'#e7e1d4');
-      particle.style.setProperty('--particle-opacity',(0.12+random()*.28).toFixed(2));
-      particleField.appendChild(particle);
+    for(let i=0;i<56;i++){
+      const circle=node('circle',{class:'tunnel-particle',r:(1.1+random()*1.7).toFixed(2)});
+      const item={
+        circle,
+        x:(random()*2-1)*.92,
+        y:(random()*2-1)*.88,
+        z:180+random()*(farClip-220),
+        alpha:.12+random()*.32,
+        color:i%4===0?'#c7ff72':'#e7e1d4'
+      };
+      circle.style.setProperty('--particle-color',item.color);
+      particleLayer.appendChild(circle);
+      particleNodes.push(item);
     }
-
-    const edges=[
-      [-.47,-.36,.42,-.22],[-.47,.36,.42,.22],[.47,-.36,-.42,-.22],[.47,.36,-.42,.22]
-    ];
-    edges.forEach((v,i)=>{
-      const line=document.createElement('i');
-      line.className='foreground-line';
-      line.style.width=(width*.22)+'px';
-      line.style.marginLeft=(-width*.11)+'px';
-      line.style.marginTop='-.5px';
-      line.style.opacity='.22';
-      line.style.transform='translate3d('+(v[0]*width*.82)+'px,'+(v[1]*height*.82)+'px,220px) rotate('+Math.atan2(v[3]-v[1],v[2]-v[0])+'rad)';
-      foregroundField.appendChild(line);
-    });
     document.documentElement.dataset.tunnelRings=String(ringCount);
-    document.documentElement.dataset.tunnelRibs=String((ringCount-1)*ribCount);
-    document.documentElement.dataset.tunnelHelices=String((ringCount-1)*4);
+    document.documentElement.dataset.tunnelRibs=String(ribCount);
+    document.documentElement.dataset.tunnelHelices=String(helixCount);
   }
-
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf=0;
-  let lastWidth=window.innerWidth,lastHeight=window.innerHeight;
-  function update(){
+  function updateGeometry(cameraZ){
+    let visibleRings=0;
+    for(const item of ringNodes){
+      const distance=firstDistance+item.index*ringSpacing-cameraZ;
+      if(distance<=nearClip||distance>=farClip){
+        item.outer.setAttribute('d','');
+        item.echo.setAttribute('d','');
+        continue;
+      }
+      const points=sections[item.index].map(p=>project(p,distance));
+      item.outer.setAttribute('d',makePath(points)+'Z');
+      const echoPoints=sections[item.index].map(p=>project({x:p.x*.91,y:p.y*.91},distance));
+      item.echo.setAttribute('d',makePath(echoPoints)+'Z');
+      const opacity=clamp(.86-distance/12500,.18,.78);
+      item.outer.style.opacity=opacity.toFixed(3);
+      item.echo.style.opacity=(opacity*.42).toFixed(3);
+      visibleRings++;
+    }
+    for(const item of ribNodes){
+      const points=[];
+      for(let i=0;i<ringCount;i++){
+        const distance=firstDistance+i*ringSpacing-cameraZ;
+        if(distance<=nearClip||distance>=farClip)continue;
+        const p=project(profile(i,item.angle),distance);
+        points.push(p);
+      }
+      item.path.setAttribute('d',points.length>1?makePath(points):'');
+    }
+    for(const item of helixNodes){
+      const points=[];
+      for(let i=0;i<ringCount;i++){
+        const distance=firstDistance+i*ringSpacing-cameraZ;
+        if(distance<=nearClip||distance>=farClip)continue;
+        const angle=item.angle+i*.115;
+        const p=project(profile(i,angle,1.015),distance);
+        points.push(p);
+      }
+      item.path.setAttribute('d',points.length>1?makePath(points):'');
+    }
+    for(const item of particleNodes){
+      const distance=item.z-cameraZ;
+      if(distance<=nearClip||distance>=farClip){
+        item.circle.setAttribute('display','none');
+        continue;
+      }
+      const p=project({x:item.x,y:item.y},distance);
+      item.circle.setAttribute('display','');
+      item.circle.setAttribute('cx',p.x.toFixed(2));
+      item.circle.setAttribute('cy',p.y.toFixed(2));
+      item.circle.style.opacity=(item.alpha*clamp(1-distance/farClip,.15,1)).toFixed(3);
+    }
+    document.documentElement.dataset.visibleRings=String(visibleRings);
+  }
+  function render(){
     raf=0;
     const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
     const progress=clamp(window.scrollY/maxScroll,0,1);
-    const travel=reduced?0:progress*travelDistance;
-    world.style.setProperty('--camera-z',travel.toFixed(2)+'px');
-    world.style.transform='translate3d(0,0,'+travel.toFixed(2)+'px)';
-    readout.textContent=String(Math.round(travel)).padStart(4,'0');
-    depthReadout.textContent=progress<.12?'FAR FIELD':progress<.82?'TUNNEL / THRESHOLD':'EXIT FIELD';
+    const cameraZ=reduced?0:progress*travelDistance;
+    updateGeometry(cameraZ);
+    readout.textContent=String(Math.round(cameraZ)).padStart(4,'0');
+    depthReadout.textContent=progress<.12?'FAR FIELD':progress<.82?'TUNNEL / THRESHOLD':'DEEP FIELD';
     progressBar.style.width=(progress*100).toFixed(2)+'%';
     hint.style.opacity=progress>.025?'0':'1';
+    document.documentElement.dataset.cameraZ=cameraZ.toFixed(1);
     document.documentElement.dataset.cameraProgress=progress.toFixed(3);
   }
-  function requestUpdate(){if(!raf)raf=requestAnimationFrame(update);}
-  window.addEventListener('scroll',requestUpdate,{passive:true});
-  window.addEventListener('resize',()=>{
-    if(window.innerWidth!==lastWidth||window.innerHeight!==lastHeight){
-      lastWidth=window.innerWidth;lastHeight=window.innerHeight;buildTunnel();
+  function requestRender(){if(!raf)raf=requestAnimationFrame(render);}
+  let lastWidth=0,lastHeight=0;
+  function onResize(){
+    const size=dimensions();
+    if(Math.abs(size.width-lastWidth)>1||Math.abs(size.height-lastHeight)>1){
+      lastWidth=size.width;lastHeight=size.height;build();
     }
-    requestUpdate();
-  },{passive:true});
-  window.addEventListener('pageshow',requestUpdate);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestUpdate();});
-  buildTunnel();
-  requestUpdate();
+    requestRender();
+  }
+  build();
+  const initial=dimensions();lastWidth=initial.width;lastHeight=initial.height;
+  window.addEventListener('scroll',requestRender,{passive:true});
+  window.addEventListener('resize',onResize,{passive:true});
+  window.addEventListener('pageshow',requestRender);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRender();});
+  requestRender();
 })();
