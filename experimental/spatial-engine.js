@@ -79,6 +79,7 @@
     const beam=document.createElement('i');
     beam.className='tunnel-beam'+(kind==='helix'?' is-helix':'');
     beam.style.height=length.toFixed(2)+'px';
+    beam.style.marginTop=(-length/2).toFixed(2)+'px';
     beam.style.setProperty('--beam-color',color);
     beam.style.setProperty('--beam-opacity',String(opacity));
     beam.style.transform='translate3d('+midX.toFixed(2)+'px,'+midY.toFixed(2)+'px,'+midZ.toFixed(2)+'px) rotate3d('+(axisX/axisLength).toFixed(5)+',0,'+(axisZ/axisLength).toFixed(5)+','+angle.toFixed(5)+'rad)';
@@ -129,6 +130,8 @@
       const line=document.createElement('i');
       line.className='foreground-line';
       line.style.width=(width*.22)+'px';
+      line.style.marginLeft=(-width*.11)+'px';
+      line.style.marginTop='-.5px';
       line.style.opacity='.22';
       line.style.transform='translate3d('+(v[0]*width*.82)+'px,'+(v[1]*height*.82)+'px,220px) rotate('+Math.atan2(v[3]-v[1],v[2]-v[0])+'rad)';
       foregroundField.appendChild(line);
