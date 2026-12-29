@@ -14,6 +14,16 @@
         "description": "Independent systems architect and integration engineer in Latvia. Cyber-physical systems, embedded and edge infrastructure, industrial integration, and CEA / AgTech R&D."
       },
       {
+        "path": "services/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/services/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "services",
+        "schema_type": "CollectionPage",
+        "title": "Engineering Services | Golden Greens Crop",
+        "description": "Defined engineering engagements for systems integration, industrial IoT / OT–IT data integration, and CEA instrumentation and validation."
+      },
+      {
         "path": "ru/index.html",
         "canonical_url": "https://vitoog.github.io/Landingpage/ru/",
         "language": "ru",
@@ -22,6 +32,16 @@
         "schema_type": "WebPage",
         "title": "Golden Greens Crop | Системный архитектор и инженер интеграции",
         "description": "Независимый системный архитектор и инженер интеграции в Латвии. Киберфизические системы, embedded и edge-инфраструктура, промышленные системы и R&D в CEA / AgTech."
+      },
+      {
+        "path": "ru/services/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/ru/services/",
+        "language": "ru",
+        "locale": "ru_RU",
+        "translation_group": "services",
+        "schema_type": "CollectionPage",
+        "title": "Инженерные услуги | Golden Greens Crop",
+        "description": "Фиксированная диагностика интеграции систем и индивидуальные проекты по промышленной интеграции данных IoT / OT–IT и измерительным системам CEA / AgTech."
       },
       {
         "path": "es/index.html",
@@ -34,6 +54,16 @@
         "description": "Ingeniero independiente en Letonia. Arquitectura e integración de sistemas ciberfísicos, electrónica, sistemas embebidos, Linux y edge, automatización e I+D en CEA / AgTech."
       },
       {
+        "path": "es/services/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/es/services/",
+        "language": "es",
+        "locale": "es_ES",
+        "translation_group": "services",
+        "schema_type": "CollectionPage",
+        "title": "Servicios de ingeniería | Golden Greens Crop",
+        "description": "Diagnóstico de integración de sistemas con alcance fijo y colaboraciones a medida en integración de datos industriales IoT / OT–IT e instrumentación CEA / AgTech."
+      },
+      {
         "path": "fr/index.html",
         "canonical_url": "https://vitoog.github.io/Landingpage/fr/",
         "language": "fr",
@@ -44,36 +74,6 @@
         "description": "Ingénieur indépendant en Lettonie. Architecture et intégration de systèmes cyberphysiques, électronique, systèmes embarqués, Linux et edge, automatisation et R&D en CEA / AgTech."
       },
       {
-        "path": "services/index.html",
-        "canonical_url": "https://vitoog.github.io/Landingpage/services/",
-        "language": "en",
-        "locale": "en_US",
-        "translation_group": "services",
-        "schema_type": "CollectionPage",
-        "title": "Engineering Services | Golden Greens Crop",
-        "description": "Seven engineering domains spanning systems integration, cyber-physical engineering, software, infrastructure, data and AI, security research, and CEA / AgTech R&D."
-      },
-      {
-        "path": "ru/services/index.html",
-        "canonical_url": "https://vitoog.github.io/Landingpage/ru/services/",
-        "language": "ru",
-        "locale": "ru_RU",
-        "translation_group": "services",
-        "schema_type": "CollectionPage",
-        "title": "Инженерные услуги | Golden Greens Crop",
-        "description": "Четыре инженерных направления: оценка архитектуры, инженерная документация, оценка технической безопасности и инженерия CEA."
-      },
-      {
-        "path": "es/services/index.html",
-        "canonical_url": "https://vitoog.github.io/Landingpage/es/services/",
-        "language": "es",
-        "locale": "es_ES",
-        "translation_group": "services",
-        "schema_type": "CollectionPage",
-        "title": "Servicios de ingeniería | Golden Greens Crop",
-        "description": "Cuatro áreas de ingeniería: evaluación de arquitectura, documentación de ingeniería, evaluación de seguridad técnica e ingeniería CEA."
-      },
-      {
         "path": "fr/services/index.html",
         "canonical_url": "https://vitoog.github.io/Landingpage/fr/services/",
         "language": "fr",
@@ -81,7 +81,47 @@
         "translation_group": "services",
         "schema_type": "CollectionPage",
         "title": "Services d’ingénierie | Golden Greens Crop",
-        "description": "Quatre domaines d’ingénierie : évaluation de l’architecture, documentation d’ingénierie, évaluation de la sécurité technique et ingénierie CEA."
+        "description": "Diagnostic d’intégration de systèmes à périmètre fixe et missions sur mesure en intégration de données industrielles IoT / OT–IT et instrumentation CEA / AgTech."
+      },
+      {
+        "path": "lv/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "home",
+        "schema_type": "AboutPage",
+        "title": "Golden Greens Crop | Sistēmu arhitekts un integrators",
+        "description": "Neatkarīgs sistēmu arhitekts un integrators Latvijā. Kiberfizikālās sistēmas, iegultās un edge platformas, rūpnieciskā integrācija un CEA / AgTech pētniecība un izstrāde."
+      },
+      {
+        "path": "lv/services/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/services/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "services",
+        "schema_type": "CollectionPage",
+        "title": "Inženiertehniskie pakalpojumi | Golden Greens Crop",
+        "description": "Fiksēta apjoma sistēmu integrācijas diagnostika un individuāli projekti rūpniecisko IoT / OT–IT datu integrācijai un CEA / AgTech mērījumu sistēmām."
+      },
+      {
+        "path": "pl/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "home",
+        "schema_type": "AboutPage",
+        "title": "Golden Greens Crop | Architekt systemów i integrator",
+        "description": "Niezależny architekt systemów i integrator na Łotwie. Systemy cyberfizyczne, systemy wbudowane i edge, integracja przemysłowa oraz prace B+R w CEA / AgTech."
+      },
+      {
+        "path": "pl/services/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/services/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "services",
+        "schema_type": "CollectionPage",
+        "title": "Usługi inżynierskie | Golden Greens Crop",
+        "description": "Diagnostyka integracji systemów o stałym zakresie oraz indywidualne projekty integracji danych przemysłowych IoT / OT–IT i oprzyrządowania CEA / AgTech."
       }
     ]
   },
