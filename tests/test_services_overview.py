@@ -51,7 +51,7 @@ class ServicePageTests(unittest.TestCase):
         for lang, route in SERVICE_PAGES.items():
             with self.subTest(language=lang):
                 html = (ROOT / route).read_text(encoding="utf-8")
-                cards = re.findall(r'<a\\b[^>]*class="service-offer-card[^"]*"[^>]*>', html)
+                cards = re.findall(r'<a\b[^>]*class="service-offer-card[^"]*"[^>]*>', html)
                 self.assertEqual(len(cards), 3)
                 self.assertEqual(html.count('class="service-offer-card__outputs"'), 3)
                 self.assertEqual(html.count('class="service-offer-card__entry"') + html.count('class="service-offer-card__entry service-offer-card__entry--custom"'), 3)
@@ -113,7 +113,7 @@ class ServicePageTests(unittest.TestCase):
                 self.assertIn("service-scope-note", html)
 
     def test_service_cards_and_general_inquiry_use_prefilled_mailto_templates(self):
-        pattern = re.compile(r'<a\\b[^>]*class="service-offer-card[^"]*"[^>]*href="([^"]+)"')
+        pattern = re.compile(r'<a\b[^>]*class="service-offer-card[^"]*"[^>]*href="([^"]+)"')
         for lang, route in SERVICE_PAGES.items():
             html = (ROOT / route).read_text(encoding="utf-8")
             hrefs = pattern.findall(html)
