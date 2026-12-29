@@ -10,10 +10,10 @@ SERVICE_PAGES = {
     "fr/services/index.html": ["Architecture Assessment", "Engineering Documentation Package", "Technical Security Assessment", "CEA Engineering"],
 }
 HOME_LINKS = {
-    "index.html": ('href="services/">Engineering services</a>',),
-    "ru/index.html": ('href="services/">Инженерные услуги</a>',),
-    "es/index.html": ('href="services/">Servicios de ingeniería</a>',),
-    "fr/index.html": ('href="services/">Services d’ingénierie</a>',),
+    "index.html": ('href="services/">Services</a>',),
+    "ru/index.html": ('href="services/">Услуги</a>',),
+    "es/index.html": ('href="services/">Servicios</a>',),
+    "fr/index.html": ('href="services/">Services</a>',),
 }
 
 
@@ -72,12 +72,17 @@ class FourServicePageTests(unittest.TestCase):
                     self.assertNotIn(marker, html)
                 self.assertNotRegex(html, r"33 (?:defined|servicios|prestations|услуг)")
 
-    def test_homepage_catalogue_links_resolve_to_the_four_service_overview(self):
+    def test_homepage_has_one_services_navigation_link_to_local_catalogue(self):
         for route, snippets in HOME_LINKS.items():
             with self.subTest(route=route):
                 html = (ROOT / route).read_text(encoding="utf-8")
+                nav_start = html.index('<nav class="primary-navigation"')
+                nav_end = html.index("</nav>", nav_start)
+                navigation = html[nav_start:nav_end]
                 for snippet in snippets:
-                    self.assertIn(snippet, html)
+                    self.assertIn(snippet, navigation)
+                self.assertEqual(navigation.count('href="services/"'), 1)
+                self.assertNotIn('href="#services"', navigation)
                 self.assertNotIn("33 service offers", html)
                 self.assertNotIn("33 ofertas de servicios", html)
                 self.assertNotIn("33 prestations d’ingénierie", html)
