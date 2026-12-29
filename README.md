@@ -20,7 +20,7 @@ A static multilingual engineering and R&D website for the Golden Greens Crop bra
 | `/pl/services/` | Polish Services | `pl/services/index.html` |
 | `/experimental/` | Interactive exhibition (EN/RU) | `experimental/index.html` |
 
-The six profile and Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The interactive `/experimental/` exhibition remains a separate EN/RU experience; it is not represented as localized into ES, FR, LV or PL.
+The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The interactive `/experimental/` exhibition remains a separate EN/RU experience; it is not represented as localized into ES, FR, LV or PL.
 
 ## Identity and content boundaries
 
