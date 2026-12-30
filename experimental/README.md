@@ -53,7 +53,7 @@ Scroll input updates a target progress. The camera follows it with time-based ex
 
 - No external rendering framework, model, font, or image is required for the world itself.
 - WebGL 2 compile/link and context loss handling remain explicit.
-- Renderer frame cadence is adaptive: 24 FPS for software rendering, 45 FPS for integrated GPUs, and 60 FPS for discrete/unknown hardware.
+- Renderer frame cadence is adaptive: 24 FPS / 16 raymarch steps / 180k pixels for software or automated rendering, 45 FPS / 42 steps / 1.1M pixels for integrated GPUs, and 60 FPS / 64 steps / 1.8M pixels for discrete or unknown hardware.
 - The chapter overlay is a DOM projection anchored to world coordinates, not independent page sections.
 - The shader is procedural and is not a physical scan or path-traced material simulation.
 - The local Chromium/SwiftShader audit verifies render pipeline and camera mechanics; it does not certify performance on every physical GPU.
