@@ -21,6 +21,11 @@ ROUTES = {
     "pl/services/index.html": "pl",
     "experimental/index.html": "en",
     "experimental/concept-03/index.html": "en",
+    "expertise/index.html": "en",
+    "expertise/cyber-physical-systems/index.html": "en",
+    "expertise/cea-agtech/index.html": "en",
+    "expertise/embedded-linux-edge/index.html": "en",
+    "expertise/ai-ml-dl-systems/index.html": "en",
 }
 EXPECTED_FIELDS = {
     "id", "category", "name", "price", "billing",
@@ -130,7 +135,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
         config = json.loads((ROOT / "seo/site-config.json").read_text(encoding="utf-8"))
         for page in config["site"]["pages"]:
             if page["translation_group"] == "home":
-                self.assertTrue(page["title"].startswith("Golden Greens Crop | "))
+                self.assertTrue(page["title"].startswith("Viktors Simonenko | ") if page["language"] == "en" else page["title"].startswith("Golden Greens Crop | "))
 
     def test_four_project_cards_and_support_are_present_on_every_profile(self):
         for route in ("index.html", "ru/index.html", "es/index.html", "fr/index.html", "lv/index.html", "pl/index.html"):
@@ -164,7 +169,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
     def test_six_language_seo_groups_cover_home_and_services(self):
         config = json.loads((ROOT / "seo/site-config.json").read_text(encoding="utf-8"))
         pages = config["site"]["pages"]
-        self.assertEqual(len(pages), 12)
+        self.assertEqual(len(pages), 17)
         for group in ("home", "services"):
             with self.subTest(group=group):
                 members = [page for page in pages if page["translation_group"] == group]
