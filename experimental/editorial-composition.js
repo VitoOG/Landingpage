@@ -1,244 +1,129 @@
 (() => {
-"use strict";
-const chapters = {
-  "chemistry": {
-    "index": "01",
-    "title": "Chemistry",
-    "eyebrow": "THE GRAMMAR OF MATTER",
-    "statement": "COMPOSITION / BONDS / TRANSFORMATION",
-    "opening": "Before a living cell, there is a world of elements in relation.",
-    "copy": "Chemistry describes how matter is composed, how bonds form and how substances change. Atomic structure, molecular geometry, ions, redox reactions and solution equilibria give us a language for the materials that sustain a living process. In controlled cultivation, that language becomes practical: nutrient formulations, solubility, pH, electrical conductivity and the availability of elements in the root zone.",
-    "tags": [
-      "ATOMIC & MOLECULAR STRUCTURE",
-      "INORGANIC / ORGANIC CHEMISTRY",
-      "BIOCHEMISTRY / ELECTROCHEMISTRY",
-      "SOLUTIONS / pH / EC",
-      "NUTRIENT FORMULATION"
-    ],
-    "note": "FROM ELEMENTS TO A LIVING SOLUTION",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Molecular bonds and elemental structure\"><g class=\"diagram-orbit\"><ellipse cx=\"110\" cy=\"94\" rx=\"82\" ry=\"34\" transform=\"rotate(-32 110 94)\"/><ellipse cx=\"110\" cy=\"94\" rx=\"82\" ry=\"34\" transform=\"rotate(32 110 94)\"/><ellipse cx=\"110\" cy=\"94\" rx=\"82\" ry=\"34\"/></g><g class=\"diagram-bonds\"><path d=\"M110 94 48 53 73 145 167 144 178 56 110 94M48 53 178 56M73 145 110 94M167 144 48 53\"/></g><g class=\"diagram-nodes\"><circle cx=\"110\" cy=\"94\" r=\"13\"/><circle cx=\"48\" cy=\"53\" r=\"7\"/><circle cx=\"73\" cy=\"145\" r=\"8\"/><circle cx=\"167\" cy=\"144\" r=\"6\"/><circle cx=\"178\" cy=\"56\" r=\"9\"/></g><text x=\"110\" y=\"98\" text-anchor=\"middle\">C</text><text x=\"35\" y=\"37\">O</text><text x=\"65\" y=\"165\">N</text><text x=\"180\" y=\"166\">K</text><text x=\"190\" y=\"42\">Ca</text></svg>"
-  },
-  "physics": {
-    "index": "02",
-    "title": "Physics",
-    "eyebrow": "THE CONDITIONS OF CHANGE",
-    "statement": "ENERGY / FORCE / FIELD / FLOW",
-    "opening": "Matter does not merely exist. It moves, exchanges energy and responds to fields.",
-    "copy": "Physics reveals the conditions under which matter changes. Mechanics describes motion and force; thermodynamics follows energy and heat; optics studies light; electromagnetism connects fields and charge; fluid mechanics explains the movement of air and water. In a growing environment, these are not abstractions: they shape illumination, heat transfer, airflow, pressure, irrigation and the movement of energy through the system.",
-    "tags": [
-      "CLASSICAL MECHANICS",
-      "THERMODYNAMICS / HEAT TRANSFER",
-      "OPTICS / PHOTONICS",
-      "ELECTROMAGNETISM",
-      "FLUID MECHANICS / AERODYNAMICS"
-    ],
-    "note": "FROM ENERGY TO ENVIRONMENT",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Wave, light and energy field\"><path class=\"diagram-wave\" d=\"M8 92 C28 25 48 25 68 92 S108 159 128 92 168 25 188 92 208 159 220 92\"/><path class=\"diagram-spectrum\" d=\"M18 142H202\"/><path class=\"diagram-ray\" d=\"M30 127 78 54M68 127 104 39M106 127 130 34M144 127 154 44M182 127 178 59\"/><g class=\"diagram-nodes\"><circle cx=\"78\" cy=\"54\" r=\"4\"/><circle cx=\"104\" cy=\"39\" r=\"4\"/><circle cx=\"130\" cy=\"34\" r=\"4\"/><circle cx=\"154\" cy=\"44\" r=\"4\"/><circle cx=\"178\" cy=\"59\" r=\"4\"/></g><text x=\"18\" y=\"164\">400 nm</text><text x=\"202\" y=\"164\" text-anchor=\"end\">700 nm</text></svg>"
-  },
-  "biology": {
-    "index": "03",
-    "title": "Biology",
-    "eyebrow": "WHEN MATTER BECOMES LIFE",
-    "statement": "CELL / METABOLISM / ADAPTATION",
-    "opening": "At a certain complexity, chemistry becomes a process that can sustain itself.",
-    "copy": "Biology studies living organisation, from the cell to the ecosystem. Plant physiology connects photosynthesis, respiration, metabolism, transpiration and growth into one dynamic organism. Roots exchange matter with their environment; leaves transform light into chemical energy; water links the plant to the climate around it. Controlled-environment agriculture begins here: not by treating a plant as a machine, but by understanding the living process and shaping its conditions.",
-    "tags": [
-      "CELL BIOLOGY / MICROBIOLOGY",
-      "PLANT PHYSIOLOGY",
-      "PHOTOSYNTHESIS / METABOLISM",
-      "ROOT-ZONE / WATER RELATIONS",
-      "ECOLOGY / CROP STEERING"
-    ],
-    "note": "FROM CELLULAR PROCESS TO CULTIVATION",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Leaf, veins and living vascular network\"><path class=\"leaf-shape\" d=\"M110 164C35 132 28 62 111 22 187 49 194 117 110 164Z\"/><path class=\"leaf-vein\" d=\"M110 164Q107 91 111 22M109 127 64 76M109 105 158 65M108 143 73 112M111 84 139 48M108 119 151 99M109 96 76 58\"/><circle class=\"diagram-core\" cx=\"111\" cy=\"22\" r=\"5\"/><path class=\"diagram-ray\" d=\"M110 8V0M35 55 20 43M185 55 201 43\"/></svg>"
-  },
-  "mathematics": {
-    "index": "04",
-    "title": "Mathematics",
-    "eyebrow": "THE LANGUAGE OF RELATION",
-    "statement": "PATTERN / QUANTITY / MODEL / PROOF",
-    "opening": "To understand change, we must learn to describe relationships.",
-    "copy": "Mathematics makes structure legible. Algebra expresses relations; geometry gives form to space; calculus describes continuous change; linear algebra organises multidimensional systems; statistics separates signal from uncertainty. Numerical methods, optimisation and system identification turn observations into models that can be challenged against reality. A model is not the world. It is a disciplined instrument for asking better questions of it.",
-    "tags": [
-      "ALGEBRA / GEOMETRY",
-      "CALCULUS / LINEAR ALGEBRA",
-      "STATISTICS / PROBABILITY",
-      "NUMERICAL METHODS",
-      "OPTIMISATION / SYSTEM MODELLING"
-    ],
-    "note": "FROM PATTERN TO MEASURABLE MODEL",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Geometric construction and mathematical spiral\"><path class=\"diagram-grid\" d=\"M18 18H202V172H18ZM18 18H132V172H18ZM132 18H202V113H132ZM132 113H175V172H132Z\"/><path class=\"golden-spiral\" d=\"M18 172A154 154 0 0 1 172 18A95 95 0 0 1 77 113A59 59 0 0 1 136 172A36 36 0 0 1 100 136A22 22 0 0 1 122 158\"/><circle class=\"diagram-nodes\" cx=\"172\" cy=\"18\" r=\"3\"/><circle class=\"diagram-nodes\" cx=\"77\" cy=\"113\" r=\"3\"/></svg>"
-  },
-  "cybernetics": {
-    "index": "05",
-    "title": "Cybernetics",
-    "eyebrow": "THE ART OF REGULATION",
-    "statement": "SENSING / STATE / FEEDBACK / RESPONSE",
-    "opening": "A system endures by sensing the difference between what is and what should be.",
-    "copy": "Cybernetics studies communication, control and feedback in living, mechanical and computational systems. A controller observes a measured state, compares it with a defined objective, chooses a bounded response and checks what changed. This is the logic behind control theory, state machines, system identification, signal processing and resilient automation. In physical systems, the loop must be deterministic, observable and constrained by independent safety mechanisms.",
-    "tags": [
-      "CONTROL THEORY / AUTOMATION",
-      "FEEDBACK / STATE MACHINES",
-      "SYSTEM IDENTIFICATION",
-      "SIGNAL / INFORMATION THEORY",
-      "OBSERVABILITY / RESILIENCE"
-    ],
-    "note": "FROM MEASUREMENT TO CONTROLLED RESPONSE",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Closed-loop cybernetic control system\"><circle class=\"diagram-orbit\" cx=\"110\" cy=\"94\" r=\"69\"/><circle class=\"diagram-orbit\" cx=\"110\" cy=\"94\" r=\"42\"/><g class=\"diagram-bonds\"><path d=\"M110 25V55M179 94H151M110 163V133M41 94H69M110 55 149 94 110 133 71 94Z\"/></g><g class=\"diagram-nodes\"><circle cx=\"110\" cy=\"25\" r=\"6\"/><circle cx=\"179\" cy=\"94\" r=\"6\"/><circle cx=\"110\" cy=\"163\" r=\"6\"/><circle cx=\"41\" cy=\"94\" r=\"6\"/><circle cx=\"110\" cy=\"94\" r=\"13\"/></g><path class=\"diagram-ray\" d=\"m103 32 7-7 7 7m62 48 7 7-7 7m-55 62-7 7-7-7M41 87l-7 7 7 7\"/></svg>"
-  },
-  "technology": {
-    "index": "06",
-    "title": "Technology",
-    "eyebrow": "THOUGHT MADE TANGIBLE",
-    "statement": "HARDWARE / FIRMWARE / EDGE / INTEGRATION",
-    "opening": "An idea becomes engineering when it meets the resistance of the real world.",
-    "copy": "Technology gives ideas physical interfaces. Electronics and semiconductors make sensing and computation possible; embedded hardware and firmware connect software to devices; networks, Linux and edge systems move information across machines and services. Industrial IoT, OT/IT integration, databases, data pipelines and applied AI extend what a system can observe and coordinate. Intelligence may analyse and advise. Physical action remains under validated deterministic control.",
-    "tags": [
-      "ELECTRONICS / SEMICONDUCTORS",
-      "EMBEDDED / FIRMWARE / SENSORS",
-      "LINUX / EDGE / NETWORKS",
-      "OT / IT / INDUSTRIAL IoT",
-      "DATA / SOFTWARE / AI"
-    ],
-    "note": "FROM COMPONENT TO CYBER-PHYSICAL SYSTEM",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Microprocessor connected to physical interfaces\"><rect class=\"chip-body\" x=\"65\" y=\"48\" width=\"90\" height=\"90\" rx=\"5\"/><rect class=\"chip-core\" x=\"88\" y=\"71\" width=\"44\" height=\"44\" rx=\"2\"/><g class=\"chip-pins\"><path d=\"M78 48V28M98 48V20M118 48V20M138 48V28M78 138V158M98 138V168M118 138V168M138 138V158M65 61H45M65 83H35M65 105H35M65 127H45M155 61H175M155 83H185M155 105H185M155 127H175\"/></g><path class=\"diagram-loop\" d=\"M26 48C10 15 45 4 76 16M144 174C177 188 209 162 198 132\"/><path class=\"diagram-ray\" d=\"m69 9 9 7-11 5M190 125l8 7-1 11\"/></svg>"
-  },
-  "metaphysics": {
-    "index": "07",
-    "title": "Metaphysics",
-    "eyebrow": "THE QUESTION BENEATH THE MODEL",
-    "statement": "BEING / IDENTITY / CAUSALITY / MEANING",
-    "opening": "Before drawing a boundary around a system, we must ask what makes it one.",
-    "copy": "Metaphysics asks what exists, what persists and how parts become a whole. Ontology examines categories and being; epistemology asks what can be known and how knowledge is justified. Questions of identity, causality, time, emergence and relation sit beneath every architecture: what belongs to the system, what remains outside it, which changes matter, and what evidence allows us to say that we understand. This is the philosophical lens of the journey, not a substitute for scientific method.",
-    "tags": [
-      "ONTOLOGY / EPISTEMOLOGY",
-      "IDENTITY / BOUNDARIES",
-      "CAUSALITY / TIME",
-      "EMERGENCE / RELATION",
-      "KNOWLEDGE / MEANING"
-    ],
-    "note": "FROM PARTS TO A COHERENT WHOLE",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Nested forms and relational geometry\"><circle class=\"diagram-orbit\" cx=\"110\" cy=\"94\" r=\"74\"/><ellipse class=\"diagram-orbit\" cx=\"110\" cy=\"94\" rx=\"92\" ry=\"34\" transform=\"rotate(-32 110 94)\"/><ellipse class=\"diagram-orbit\" cx=\"110\" cy=\"94\" rx=\"92\" ry=\"34\" transform=\"rotate(32 110 94)\"/><path class=\"diagram-geometry\" d=\"M110 20 176 132H44ZM44 56H176L110 168Z\"/><circle class=\"diagram-core\" cx=\"110\" cy=\"94\" r=\"18\"/><circle class=\"diagram-nodes\" cx=\"110\" cy=\"20\" r=\"4\"/><circle class=\"diagram-nodes\" cx=\"176\" cy=\"132\" r=\"4\"/><circle class=\"diagram-nodes\" cx=\"44\" cy=\"132\" r=\"4\"/></svg>"
-  },
-  "cosmos": {
-    "index": "08",
-    "title": "Cosmos",
-    "eyebrow": "THE ARCHITECTURE OF INTERDEPENDENCE",
-    "statement": "LIFE / SYSTEMS / SCALE / FUTURE",
-    "opening": "The whole is not a final object. It is a web of relations across scale.",
-    "copy": "A cell belongs to a plant; a plant belongs to an ecosystem; a cultivation environment belongs to a wider flow of water, energy, materials, knowledge and people. The disciplines are different lenses on one reality, and engineering is the practice of connecting them without erasing their boundaries. This is where my work converges: CEA and AgTech as the applied field, cyber-physical systems as the architecture, and independent research as a way to keep extending what can be understood and built.",
-    "tags": [
-      "CEA / AGTECH / CPBS",
-      "HARDWARE → CONTROL → EDGE",
-      "LOCAL-FIRST INTELLIGENCE",
-      "ERICA OS / SEED RESEARCH",
-      "SYSTEMS ARCHITECTURE / INTEGRATION"
-    ],
-    "note": "ONE LIVING WORLD / MANY CONNECTED SCALES",
-    "timeline": [
-      [
-        "2018",
-        "Smart-greenhouse research"
-      ],
-      [
-        "2020",
-        "Independent systems R&D"
-      ],
-      [
-        "31.07.2026",
-        "Golden Greens Crop established"
-      ]
-    ],
-    "closing": "Golden Greens Crop brings this systems perspective into controlled-environment agriculture. The work connects biological processes, sensing, embedded systems, deterministic control, Linux and edge infrastructure, data and intelligent tools. Other research tracks, including ERICA OS and Algorithmic Seed, remain distinct projects within the wider intelligence and systems research practice.",
-    "svg": "<svg viewBox=\"0 0 220 190\" role=\"img\" aria-label=\"Nested orbital systems across scales\"><circle class=\"diagram-orbit\" cx=\"110\" cy=\"94\" r=\"20\"/><circle class=\"diagram-orbit\" cx=\"110\" cy=\"94\" r=\"46\"/><circle class=\"diagram-orbit\" cx=\"110\" cy=\"94\" r=\"72\"/><ellipse class=\"diagram-orbit\" cx=\"110\" cy=\"94\" rx=\"96\" ry=\"36\" transform=\"rotate(-35 110 94)\"/><ellipse class=\"diagram-orbit\" cx=\"110\" cy=\"94\" rx=\"96\" ry=\"36\" transform=\"rotate(35 110 94)\"/><circle class=\"diagram-core\" cx=\"110\" cy=\"94\" r=\"7\"/><circle class=\"diagram-nodes\" cx=\"110\" cy=\"22\" r=\"5\"/><circle class=\"diagram-nodes\" cx=\"174\" cy=\"132\" r=\"4\"/><circle class=\"diagram-nodes\" cx=\"47\" cy=\"57\" r=\"4\"/></svg>"
+  "use strict";
+  const root = document.getElementById("world-typography");
+  if (!root) return;
+  const chapters = [{"key":"mathematics","title":"Mathematics","eyebrow":"01 / THE LANGUAGE OF STRUCTURE","statement":"PATTERN / QUANTITY / RELATION / PROOF","opening":"Reality becomes legible when relationships can be described.","copy":"Algebra, geometry, calculus, linear algebra, statistics, probability, numerical methods and optimisation turn observation into explicit models. A model is an instrument, not the world. Its assumptions must remain visible and its predictions must be tested against measurement.","terms":["ALGEBRA & GEOMETRY","CALCULUS / LINEAR ALGEBRA","STATISTICS / PROBABILITY","NUMERICAL METHODS","OPTIMISATION / MODELLING"],"glyph":"∑","accent":"#d8bd78","motif":"lattice"},{"key":"physics","title":"Physics","eyebrow":"02 / THE LAWS OF THE PHYSICAL WORLD","statement":"ENERGY / FORCE / FIELD / FLOW","opening":"Matter moves, exchanges energy and responds to constraints.","copy":"Mechanics, thermodynamics, heat transfer, optics, photonics, electromagnetism and fluid mechanics describe how physical processes behave. Light, temperature, pressure, airflow and water movement are measurable boundary conditions for every engineered environment.","terms":["MECHANICS","THERMODYNAMICS / HEAT TRANSFER","OPTICS / PHOTONICS","ELECTROMAGNETISM","FLUID MECHANICS"],"glyph":"Δ","accent":"#72caff","motif":"wave"},{"key":"chemistry","title":"Chemistry","eyebrow":"03 / THE ORGANISATION OF MATTER","statement":"ELEMENTS / BONDS / REACTIONS / EQUILIBRIA","opening":"The behaviour of matter is written in its interactions.","copy":"Atomic and molecular structure, organic and inorganic chemistry, biochemistry, electrochemistry, redox reactions, solubility and acid-base equilibria explain material transformation. In cultivation, this becomes nutrient formulation, pH, electrical conductivity and root-zone availability.","terms":["ATOMIC / MOLECULAR STRUCTURE","ORGANIC / INORGANIC","BIOCHEMISTRY","ELECTROCHEMISTRY / REDOX","SOLUTIONS / pH / EC"],"glyph":"Au","accent":"#efb15d","motif":"molecule"},{"key":"biology","title":"Biology","eyebrow":"04 / THE ORGANISATION OF LIFE","statement":"CELL / METABOLISM / ADAPTATION / ECOLOGY","opening":"Life is a network of coupled processes, not a static object.","copy":"Cell biology, microbiology, plant physiology, photosynthesis, respiration, transpiration and metabolism explain how living organisms exchange matter and energy. Root-zone conditions, water relations, climate and crop steering shape the conditions in which a plant develops.","terms":["CELL BIOLOGY / MICROBIOLOGY","PLANT PHYSIOLOGY","PHOTOSYNTHESIS / METABOLISM","ROOT-ZONE / WATER RELATIONS","ECOLOGY / CROP STEERING"],"glyph":"BIO","accent":"#83d98a","motif":"leaf"},{"key":"metaphysics","title":"Metaphysics","eyebrow":"05 / THE QUESTION BENEATH THE MODEL","statement":"BEING / IDENTITY / CAUSALITY / MEANING","opening":"Before defining a system, ask what makes it one.","copy":"Ontology, epistemology, identity, boundaries, causality, time, emergence and relation examine what exists and how knowledge is justified. This reflective layer clarifies the assumptions beneath an architecture without replacing empirical evidence or scientific method.","terms":["ONTOLOGY","EPISTEMOLOGY","IDENTITY / BOUNDARIES","CAUSALITY / TIME","EMERGENCE / RELATION"],"glyph":"∞","accent":"#d99bc5","motif":"orbit"},{"key":"cybernetics","title":"Cybernetics","eyebrow":"06 / COMMUNICATION AND REGULATION","statement":"SENSING / STATE / FEEDBACK / RESPONSE","opening":"A system must observe the difference between state and intent.","copy":"Cybernetics studies communication, control and feedback in living, mechanical and computational systems. Measurements are validated, state is established, bounded responses are applied and outcomes are checked. Deterministic control, observability and independent safety mechanisms matter at the physical boundary.","terms":["CONTROL THEORY","FEEDBACK / STATE MACHINES","SYSTEM IDENTIFICATION","SIGNAL PROCESSING","OBSERVABILITY / RESILIENCE"],"glyph":"↻","accent":"#d0df7a","motif":"feedback"},{"key":"computer-science","title":"Computer Science","eyebrow":"07 / FORMAL METHODS EXECUTED","statement":"ALGORITHMS / DATA / COMPUTATION / COMPLEXITY","opening":"A procedure becomes useful when its behaviour is explicit.","copy":"Algorithms, data structures, formal logic, operating systems, concurrency, databases, networking and distributed systems provide the foundations for reliable computation. Correctness, complexity and reproducibility connect abstract procedures to executable systems.","terms":["ALGORITHMS / DATA STRUCTURES","FORMAL METHODS","OPERATING SYSTEMS","DATABASES / NETWORKING","DISTRIBUTED SYSTEMS"],"glyph":"λ","accent":"#a5b7ff","motif":"algorithm"},{"key":"it","title":"IT","eyebrow":"08 / INFORMATION TECHNOLOGY","statement":"INFRASTRUCTURE / NETWORKS / SERVICES / DATA","opening":"Computation needs an operational environment.","copy":"Linux systems, networks, identity, storage, virtualisation, services, APIs, databases and observability form the operational substrate. Local-first architecture, explicit configuration, backups, access boundaries and recoverability keep infrastructure understandable and maintainable.","terms":["LINUX / SYSTEMS","NETWORKING / IDENTITY","STORAGE / BACKUP","APIs / SERVICES","OBSERVABILITY / OPERATIONS"],"glyph":"IT","accent":"#8ac9c0","motif":"network"},{"key":"cryptography-web3-digital-twin","title":"Cryptography / Web3 / Digital Twin","eyebrow":"09 / TRUST, OWNERSHIP AND REPRESENTATION","statement":"CRYPTOGRAPHY / DISTRIBUTED TRUST / DIGITAL MODELS","opening":"A digital representation is only as trustworthy as its provenance.","copy":"Applied cryptography, hashes, signatures, key management, distributed ledgers, Web3 protocols and digital twins address integrity, provenance and shared state. Security assumptions, custody, consistency and the relationship between a model and its physical counterpart must remain explicit.","terms":["HASHES / DIGITAL SIGNATURES","KEY MANAGEMENT","DISTRIBUTED LEDGERS","WEB3 PROTOCOLS","DIGITAL TWIN / PROVENANCE"],"glyph":"⌘","accent":"#c3a6ff","motif":"cipher"},{"key":"ai-ml","title":"AI / ML","eyebrow":"10 / LEARNING AND INFERENCE","statement":"DATA / TRAINING / EVALUATION / INFERENCE","opening":"A model learns patterns; engineering defines its boundaries.","copy":"Statistical learning, neural networks, training, validation, testing, inference, retrieval and model evaluation turn data into bounded estimates and recommendations. Models require provenance, measurable performance, drift monitoring and rollback. AI analyses and advises; it does not bypass deterministic control or safety boundaries.","terms":["STATISTICAL LEARNING","NEURAL NETWORKS","TRAIN / VALIDATE / TEST","INFERENCE / RETRIEVAL","EVALUATION / ROLLBACK"],"glyph":"AI","accent":"#b0a1ff","motif":"neural"},{"key":"runtime","title":"Runtime","eyebrow":"11 / EXECUTION IN A LIVE ENVIRONMENT","statement":"PROCESS / STATE / SCHEDULING / RECOVERY","opening":"Software architecture is proven by what happens at runtime.","copy":"Processes, scheduling, memory, configuration, interfaces, queues, telemetry, logging, health checks and recovery govern actual execution. Runtime state must be observable. Versioning, deterministic startup, fault isolation and rollback turn deployment into a controlled process.","terms":["PROCESSES / SCHEDULING","MEMORY / RESOURCES","STATE / CONFIGURATION","LOGGING / TELEMETRY","RECOVERY / ROLLBACK"],"glyph":"RUN","accent":"#8db6ce","motif":"pulse"},{"key":"embedded-ot","title":"Embedded / OT","eyebrow":"12 / COMPUTATION AT THE PHYSICAL BOUNDARY","statement":"MCU / FIRMWARE / SENSORS / ACTUATORS","opening":"The physical world does not wait for an unreliable software loop.","copy":"Microcontrollers, firmware, real-time I/O, sensors, actuators, industrial controllers and field networks connect computation to equipment. Watchdogs, signal validation, electrical isolation, fault states and explicit safety interlocks constrain physical action.","terms":["MICROCONTROLLERS","FIRMWARE / REAL-TIME I/O","SENSORS / ACTUATORS","PLC / FIELD NETWORKS","WATCHDOGS / SAFETY"],"glyph":"µC","accent":"#e2b16b","motif":"circuit"},{"key":"iot-automation","title":"IoT / Automation","eyebrow":"13 / CONNECTED DEVICES AND CONTROL","statement":"SENSORS / TELEMETRY / ORCHESTRATION","opening":"A connected device is useful when its state can be trusted.","copy":"Industrial IoT, device identity, telemetry, gateways, protocols, event pipelines and automation connect distributed equipment. Reliable orchestration requires validated measurements, explicit ownership of control, bounded commands, offline behaviour and traceable events.","terms":["DEVICE IDENTITY","MQTT / INDUSTRIAL PROTOCOLS","GATEWAYS / EDGE","TELEMETRY / EVENTS","AUTOMATION / ORCHESTRATION"],"glyph":"IoT","accent":"#83cdb7","motif":"mesh"},{"key":"cps","title":"CPS","eyebrow":"14 / CYBER-PHYSICAL SYSTEMS","statement":"SENSORS → STATE → CONTROL → SAFETY → ACTUATORS","opening":"The system is the verified relationship between code and physics.","copy":"CPS integrates sensing, validation, state estimation, deterministic controllers, safety mechanisms, actuators and feedback around a physical process. Hardware, firmware, OT, Linux, networks, data and software must agree on interfaces, timing, ownership and failure states.","terms":["SYSTEM BOUNDARIES","STATE ESTIMATION","DETERMINISTIC CONTROL","SAFETY / INTERLOCKS","INTEGRATION / VERIFICATION"],"glyph":"CPS","accent":"#d3d97d","motif":"coupled"},{"key":"cea-applications","title":"CEA Applications","eyebrow":"15 / CONTROLLED-ENVIRONMENT AGRICULTURE","statement":"LIGHT / CLIMATE / WATER / NUTRIENTS / PLANT","opening":"Engineering meets a living process that continues to change.","copy":"CEA connects plant physiology with climate, light, water, nutrient delivery, root-zone conditions, sensing, dosing, embedded control and edge infrastructure. The application is the integrated growing environment: biological processes remain central, while engineering makes conditions measurable, controllable and verifiable.","terms":["PLANT PHYSIOLOGY / CROP STEERING","PPFD / LIGHT / CLIMATE","WATER / NUTRIENT DELIVERY","SENSING / DOSING / CONTROL","CEA / AGTECH / CPBS"],"glyph":"CEA","accent":"#8dd17b","motif":"leaf"},{"key":"appsec-secops","title":"AppSec / SecOps","eyebrow":"16 / SECURITY ENGINEERING AND OPERATIONS","statement":"THREAT MODEL / ASSURANCE / DETECTION / RESPONSE","opening":"Trust is maintained through evidence, isolation and recovery.","copy":"Application security, secure development, identity and access control, secrets management, hardening, monitoring, incident response and operational security protect the software and infrastructure lifecycle. Security controls must be testable, observable and proportionate to demonstrated risk and impact.","terms":["THREAT MODELLING","SECURE DESIGN / CODE","IDENTITY / SECRETS","MONITORING / DETECTION","INCIDENT RESPONSE / RECOVERY"],"glyph":"SEC","accent":"#e19b8b","motif":"shield"}];
+  const ns = "http://www.w3.org/2000/svg";
+  const positions = [
+    {x:-78,y:52,ex:-92,ey:38,rx:-8,ry:24,rz:-5},
+    {x:74,y:48,ex:88,ey:32,rx:7,ry:-22,rz:4},
+    {x:-26,y:18,ex:-78,ey:12,rx:6,ry:17,rz:-3},
+    {x:60,y:4,ex:80,ey:8,rx:-5,ry:-18,rz:5},
+    {x:-64,y:-24,ex:-84,ey:-22,rx:4,ry:20,rz:-4},
+    {x:62,y:-44,ex:86,ey:-48,rx:-6,ry:-20,rz:3},
+    {x:-92,y:2,ex:-110,ey:14,rx:8,ry:28,rz:-7},
+    {x:93,y:-12,ex:112,ey:-20,rx:-9,ry:-26,rz:6},
+    {x:-72,y:-42,ex:-88,ey:-52,rx:6,ry:18,rz:-3},
+    {x:76,y:-49,ex:94,ey:-54,rx:-5,ry:-18,rz:4},
+    {x:4,y:42,ex:12,ey:58,rx:9,ry:6,rz:2},
+    {x:4,y:-53,ex:-4,ey:-67,rx:-8,ry:-8,rz:-2}
+  ];
+
+  function node(tag,className,text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text !== undefined) el.textContent = text;
+    el.dataset.spatialFragment = "";
+    return el;
   }
-};const esc = value => String(value).replace(/[&<>"]/g, char => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
-}[char]));
+  function place(el,p,scale=1,localZ=0) {
+    Object.entries({x:p.x,y:p.y,entryX:p.ex,entryY:p.ey,rx:p.rx,ry:p.ry,rz:p.rz,scale,localZ}).forEach(([k,v])=>el.dataset[k]=String(v));
+    return el;
+  }
+  function positionFor(stageIndex,slot) {
+    const source=positions[slot];
+    const mirror=stageIndex%2===0?1:-1;
+    const angle=[-0.14,0.10,0.19,-0.08][stageIndex%4];
+    const cos=Math.cos(angle), sin=Math.sin(angle);
+    const rotate=(x,y)=>[x*cos-y*sin,x*sin+y*cos];
+    const [x,y]=rotate(source.x*mirror,source.y);
+    const [ex,ey]=rotate(source.ex*mirror,source.ey);
+    return {
+      x:x+(stageIndex%3-1)*3, y:y+(stageIndex%4-1.5)*2,
+      ex,ey,rx:source.rx+(stageIndex%3-1)*3,
+      ry:source.ry+mirror*stageIndex%4*2, rz:source.rz+angle*18
+    };
+  }
 
-const sentences = value => String(value)
-  .match(/[^.!?]+[.!?]+|[^.!?]+$/g)
-  ?.map(part => part.trim())
-  .filter(Boolean) || [];
-
-const renderFragments = (value, className) => sentences(value)
-  .map((part, index) => '<p class="' + className + '" data-reveal style="--reveal-order:' + index + '">' + esc(part) + '</p>')
-  .join("");
-
-function render(chapter) {
-  const tags = chapter.tags.map((tag, index) =>
-    '<span class="editorial-term" data-reveal style="--reveal-order:' + index + '">' + esc(tag) + '</span>'
-  ).join("");
-
-  const timeline = chapter.timeline
-    ? '<div class="editorial-timeline" style="--assembly-order:4" aria-label="Golden Greens Crop milestones">' +
-      chapter.timeline.map((item, index) =>
-        '<div class="editorial-milestone" data-reveal style="--reveal-order:' + index + '">' +
-          '<strong>' + esc(item[0]) + '</strong><small>' + esc(item[1]) + '</small>' +
-        '</div>'
-      ).join("") +
-      '</div>'
-    : "";
-
-  const closing = chapter.closing
-    ? '<div class="editorial-closing" style="--assembly-order:5">' + renderFragments(chapter.closing, "editorial-fragment") + '</div>'
-    : "";
-
-  const link = chapter.index === "08"
-    ? '<a class="world-panel__link" style="--assembly-order:6" href="../services/" data-reveal>EXPLORE ENGINEERING SERVICES <span aria-hidden="true">↗</span></a>'
-    : "";
-
-  return [
-    '<div class="editorial-head" style="--assembly-order:0">',
-      '<span class="editorial-index" data-reveal>' + chapter.index + ' <i>/ 08</i></span>',
-      '<span class="editorial-eyebrow" data-reveal>' + esc(chapter.eyebrow) + '</span>',
-      '<span class="editorial-wordmark" data-reveal>GGC / BIO-DIGITAL</span>',
-    '</div>',
-    '<div class="editorial-title" style="--assembly-order:1">',
-      '<span class="editorial-number" data-reveal aria-hidden="true">' + chapter.index + '</span>',
-      '<div class="editorial-title-copy">',
-        '<h2 data-reveal>' + chapter.title + '<i>.</i></h2>',
-        '<p class="editorial-statement" data-reveal>' + esc(chapter.statement) + '</p>',
-      '</div>',
-    '</div>',
-    '<div class="editorial-stage" style="--assembly-order:2">',
-      '<div class="editorial-copy">',
-        '<span class="editorial-copy-label" data-reveal>DISCIPLINE / SUBDOMAINS ' + chapter.index + '</span>',
-        '<p class="editorial-opening" data-reveal style="--reveal-order:0">' + esc(chapter.opening) + '</p>',
-        renderFragments(chapter.copy, "editorial-fragment"),
-      '</div>',
-      '<figure class="editorial-figure">',
-        chapter.svg,
-        '<figcaption data-reveal>' + esc(chapter.note) + '</figcaption>',
-      '</figure>',
-    '</div>',
-    '<div class="editorial-meta" style="--assembly-order:3"><div class="editorial-tags">' + tags + '</div></div>',
-    timeline,
-    closing,
-    link,
-    '<div class="editorial-footer" style="--assembly-order:7">',
-      '<span data-reveal>THE ARCHITECTURE OF LIFE</span>',
-      '<span data-reveal>' + chapter.index + ' / 08</span>',
-    '</div>'
-  ].join("");
-}
-
-Object.entries(chapters).forEach(([key, chapter]) => {
-  const target = document.querySelector('.world-panel[data-zone="' + key + '"] .world-panel__frame');
-  if (target) {
-    target.innerHTML = render(chapter);
-    target.querySelectorAll(".editorial-figure svg path,.editorial-figure svg ellipse,.editorial-figure svg rect,.editorial-figure svg circle").forEach(shape => {
-      try {
-        const length = shape.getTotalLength();
-        if (Number.isFinite(length) && length > 0) {
-          shape.style.setProperty("--draw-length", String(length));
-        }
-      } catch (_error) {
-        /* Keep the static vector visible if geometry measurement is unavailable. */
-      }
+  function addOrbit(stage,chapter) {
+    const svg=document.createElementNS(ns,"svg");
+    svg.setAttribute("viewBox","0 0 360 260");
+    svg.setAttribute("aria-hidden","true");
+    svg.classList.add("spatial-orbit");
+    svg.dataset.spatialFragment="";
+    Object.assign(svg.dataset,{x:"0",y:"-2",entryX:"0",entryY:"-72",rx:"-16",ry:"12",rz:"0",scale:"0.92",localZ:"-12"});
+    const common=[
+      ["ellipse",{cx:"180",cy:"130",rx:"132",ry:"78",transform:"rotate(-24 180 130)"}],
+      ["ellipse",{cx:"180",cy:"130",rx:"132",ry:"78",transform:"rotate(24 180 130)"}],
+      ["ellipse",{cx:"180",cy:"130",rx:"92",ry:"52"}]
+    ];
+    const motifs={
+      lattice:[["path",{d:"M28 32H332V228H28ZM28 32 332 228M332 32 28 228M180 32V228M28 130H332"}]],
+      wave:[["path",{d:"M12 130C38 38 64 38 90 130S142 222 168 130 220 38 246 130 298 222 324 130"}],["path",{d:"M12 170C38 78 64 78 90 170S142 262 168 170 220 78 246 170 298 262 324 170"}]],
+      molecule:[["path",{d:"M180 130 78 64 68 194 238 206 284 72 180 130M78 64 284 72"}],["circle",{cx:"180",cy:"130",r:"12",class:"orbit-node"}],["circle",{cx:"78",cy:"64",r:"7",class:"orbit-node"}],["circle",{cx:"68",cy:"194",r:"7",class:"orbit-node"}],["circle",{cx:"238",cy:"206",r:"7",class:"orbit-node"}],["circle",{cx:"284",cy:"72",r:"7",class:"orbit-node"}]],
+      leaf:[["path",{d:"M180 232C62 184 48 76 180 28 312 76 298 184 180 232Z"}],["path",{d:"M180 232Q176 128 180 28M178 174 104 104M180 142 254 92M178 198 116 156M180 110 226 66"}]],
+      orbit:[["ellipse",{cx:"180",cy:"130",rx:"150",ry:"42",transform:"rotate(-38 180 130)"}],["ellipse",{cx:"180",cy:"130",rx:"150",ry:"42",transform:"rotate(38 180 130)"}],["circle",{cx:"180",cy:"130",r:"12",class:"orbit-node"}]],
+      feedback:[["path",{d:"M180 22A108 108 0 0 1 286 130M286 130 262 112M286 130 264 150M180 238A108 108 0 0 1 74 130M74 130 96 110M74 130 96 150"}]],
+      algorithm:[["path",{d:"M48 54H312V206H48ZM48 54 180 130 312 54M48 206 180 130 312 206M180 54V206"}]],
+      network:[["path",{d:"M60 58 180 32 300 58 324 178 180 228 36 178Z M60 58 180 228M300 58 36 178M180 32V228"}]],
+      cipher:[["path",{d:"M42 42H318V218H42ZM42 42 318 218M318 42 42 218M90 42V218M180 42V218M270 42V218M42 100H318M42 160H318"}]],
+      neural:[["path",{d:"M54 68 154 42 286 68M54 68 154 130 286 68M54 192 154 130 286 192M54 192 154 218 286 192M154 42V218"}],["circle",{cx:"54",cy:"68",r:"7",class:"orbit-node"}],["circle",{cx:"54",cy:"192",r:"7",class:"orbit-node"}],["circle",{cx:"154",cy:"42",r:"7",class:"orbit-node"}],["circle",{cx:"154",cy:"130",r:"10",class:"orbit-node"}],["circle",{cx:"154",cy:"218",r:"7",class:"orbit-node"}],["circle",{cx:"286",cy:"68",r:"7",class:"orbit-node"}],["circle",{cx:"286",cy:"192",r:"7",class:"orbit-node"}]],
+      pulse:[["path",{d:"M18 132H88L116 76 158 188 202 102 232 132H342"}]],
+      circuit:[["path",{d:"M42 42H124V92H236V42H318M42 218H124V168H236V218H318M42 42V218M318 42V218M124 92V168M236 92V168"}]],
+      mesh:[["path",{d:"M36 64 104 28 180 64 256 28 324 64M36 130 104 94 180 130 256 94 324 130M36 196 104 160 180 196 256 160 324 196M104 28V160M180 64V196M256 28V160"}]],
+      coupled:[["path",{d:"M40 130C40 50 130 32 180 88 230 32 320 50 320 130 320 210 230 228 180 172 130 228 40 210 40 130Z"}],["circle",{cx:"180",cy:"130",r:"22",class:"orbit-node"}]],
+      shield:[["path",{d:"M180 24 294 66V132C294 190 246 222 180 242 114 222 66 190 66 132V66Z"}],["path",{d:"M132 132 166 166 232 94"}]]
+    };
+    const shapes=[...common,...(motifs[chapter.motif]||motifs.orbit)];
+    shapes.push(["circle",{cx:"180",cy:"130",r:"4",class:"orbit-node"}]);
+    shapes.forEach(([tag,attrs])=>{
+      const shape=document.createElementNS(ns,tag);
+      Object.entries(attrs).forEach(([k,v])=>shape.setAttribute(k,v));
+      svg.appendChild(shape);
     });
+    svg.dataset.motif=chapter.motif;
+    stage.appendChild(svg);
   }
-});
 
-document.documentElement.classList.add("editorial-composition-ready");
+  chapters.forEach((chapter,index)=>{
+    const stage=document.createElement("section");
+    stage.className="world-stage";
+    stage.dataset.stage=chapter.key;
+    stage.dataset.layout=String(index%4);
+    stage.setAttribute("aria-label",`${String(index+1).padStart(2,"0")} ${chapter.title}`);
+    stage.setAttribute("aria-hidden","true");
+    stage.inert=true;
+    stage.style.setProperty("--stage-accent",chapter.accent);
+    const side=index%2===0?-1:1;
+    const p=positionFor;
+
+    stage.appendChild(place(node("span","spatial-fragment spatial-index",`${String(index+1).padStart(2,"0")} / 16`),p(index,0),0.84,-4));
+    stage.appendChild(place(node("span","spatial-fragment spatial-eyebrow",chapter.eyebrow),p(index,1),0.78,4));
+    const title=node("h2","spatial-fragment spatial-title",chapter.title);
+    if(chapter.title.length>20) title.dataset.long="true";
+    stage.appendChild(place(title,p(index,2),1.0,0));
+    stage.appendChild(place(node("p","spatial-fragment spatial-statement",chapter.statement),p(index,3),0.82,3));
+    stage.appendChild(place(node("p","spatial-fragment spatial-opening",chapter.opening),p(index,4),0.92,-3));
+    stage.appendChild(place(node("p","spatial-fragment spatial-copy",chapter.copy),p(index,5),0.78,6));
+    stage.appendChild(place(node("span","spatial-fragment spatial-mark",chapter.glyph),p(index,11),0.9,-8));
+    addOrbit(stage,chapter);
+
+    chapter.terms.forEach((term,termIndex)=>{
+      const pos=p(index,6+termIndex);
+      const item=node("span","spatial-fragment spatial-term",term);
+      const scale=termIndex%2===0?0.76:0.72;
+      stage.appendChild(place(item,pos,scale,termIndex%2?7:-6));
+    });
+    if(chapter.key==="cea-applications"){
+      const action=node("a","spatial-fragment spatial-action","EXPLORE ENGINEERING SERVICES ↗");
+      action.href="../services/";
+      action.dataset.entryX=String(side*76); action.dataset.entryY="-54";
+      Object.assign(action.dataset,{x:String(side*54),y:"-42",rx:"0",ry:String(side*-20),rz:"0",scale:"0.8",localZ:"0"});
+      stage.appendChild(action);
+    }
+    root.appendChild(stage);
+  });
+
+  document.documentElement.classList.add("spatial-typography-ready");
+  window.bioSpatialContentReady=true;
 })();

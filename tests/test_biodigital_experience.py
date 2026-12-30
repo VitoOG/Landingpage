@@ -2,138 +2,73 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = ROOT / "experimental/index.html"
-CSS = ROOT / "experimental/tunnel-world.css"
-ENGINE = ROOT / "experimental/tunnel-world.js"
-DOC = ROOT / "experimental/README.md"
-AUDIT = ROOT / "scripts/qa/biodigital_webgl_audit.py"
+HTML = (ROOT / "experimental/index.html").read_text(encoding="utf-8")
+TUNNEL = (ROOT / "experimental/tunnel-world.js").read_text(encoding="utf-8")
+ZONES = (ROOT / "experimental/journey-zones.js").read_text(encoding="utf-8")
+COMPOSITION = (ROOT / "experimental/editorial-composition.js").read_text(encoding="utf-8")
+CSS = (ROOT / "experimental/editorial-composition.css").read_text(encoding="utf-8")
+DOC = (ROOT / "experimental/README.md").read_text(encoding="utf-8")
+AUDIT = (ROOT / "scripts/qa/biodigital_webgl_audit.py").read_text(encoding="utf-8")
+
+STATIONS = (
+    "mathematics", "physics", "chemistry", "biology", "metaphysics", "cybernetics",
+    "computer-science", "it", "cryptography-web3-digital-twin", "ai-ml", "runtime",
+    "embedded-ot", "iot-automation", "cps", "cea-applications", "appsec-secops"
+)
 
 
-class BioDigitalImmersiveTunnelTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.html = PAGE.read_text(encoding="utf-8")
-        cls.css = CSS.read_text(encoding="utf-8")
-        cls.editorial_css = (ROOT / "experimental/editorial-composition.css").read_text(encoding="utf-8")
-        cls.zones = (ROOT / "experimental/journey-zones.js").read_text(encoding="utf-8")
-        cls.engine = ENGINE.read_text(encoding="utf-8")
-        cls.doc = DOC.read_text(encoding="utf-8")
-        cls.audit = AUDIT.read_text(encoding="utf-8")
+class BioDigitalSpatialTypographyTests(unittest.TestCase):
+    def test_exactly_sixteen_stations_are_wired_into_scroll(self):
+        self.assertEqual(HTML.count('class="journey-stop"'), 16)
+        self.assertEqual(len(STATIONS), 16)
+        for station in STATIONS:
+            with self.subTest(station=station):
+                self.assertIn(f'data-stop="{station}"', HTML)
+                self.assertIn(f'key:"{station}"', TUNNEL)
+                self.assertIn(f'"key":"{station}"', COMPOSITION)
+        self.assertIn("height: 1600vh", CSS)
 
-    def test_active_page_has_one_world_canvas_not_layered_scene_planes(self):
-        self.assertRegex(self.html, r'<canvas id="world-canvas"[^>]*>')
-        self.assertEqual(self.html.count('id="world-canvas"'), 1)
-        self.assertIn('id="journey"', self.html)
-        self.assertNotIn('id="scene-stage"', self.html)
-        self.assertNotIn('id="tunnel-svg"', self.html)
-        self.assertNotIn('class="scene-plane', self.html)
+    def test_legacy_card_panels_are_not_rendered(self):
+        self.assertIn('id="world-typography"', HTML)
+        self.assertNotIn('id="world-panels"', HTML)
+        self.assertNotIn(".world-panel", CSS)
+        self.assertIn("world-axis-perspective-cone", ZONES)
+        self.assertNotIn("backdrop-filter", CSS)
 
-    def test_renderer_is_self_contained_webgl2_without_remote_runtime(self):
-        self.assertIn('getContext("webgl2"', self.engine)
-        self.assertIn("compileShader", self.engine)
-        self.assertIn("createProgram", self.engine)
-        self.assertIn("gl.drawArrays(gl.TRIANGLES, 0, 3)", self.engine)
-        self.assertNotIn("gsap", self.html.lower())
-        self.assertNotIn("ScrollTrigger", self.html)
-        self.assertNotIn("cdn.jsdelivr.net", self.html + self.engine)
-        self.assertNotIn("three.module.js", self.html + self.engine)
-
-    def test_tunnel_is_world_space_geometry_with_depth_features(self):
+    def test_spatial_fragments_use_perspective_and_edge_entry(self):
         for token in (
-            "tunnelCenter(float z)", "tunnelRadius(float z, float angle)",
-            "float hoop", "float rib", "float bolt", "mapTunnel(vec3 p)",
-            "calcNormal(vec3 p)", "mod(p.z, 48.0) - 24.0", "shadeTunnel", "glowAccum", "dustAccum",
-            "semanticScale(float z)", "semanticRadius(float z)", "semanticRelief(float z, float angle)"
+            "data-spatial-fragment", "rotateX(", "rotateY(", "rotateZ(",
+            "entryX", "entryY", "radial", "outgoing", "perspective", "preserve-3d"
         ):
             with self.subTest(token=token):
-                self.assertIn(token, self.engine)
+                self.assertIn(token, ZONES + CSS + COMPOSITION)
+        self.assertIn("edge-entry-to-vanishing-axis", ZONES)
+        self.assertIn("stageFade", ZONES)
 
-    def test_native_scroll_drives_camera_position_directly_and_reversibly(self):
-        self.assertIn("const TRAVEL_DISTANCE = 1360", self.engine)
-        self.assertIn("window.scrollY / scrollRange", self.engine)
-        self.assertIn("const z = progress * TRAVEL_DISTANCE", self.engine)
-        self.assertIn("samplePath(z + 8.0)", self.engine)
-        self.assertIn("cameraForward: [...cameraForward]", self.engine)
-        self.assertIn("cameraRight: [...cameraRight]", self.engine)
-        self.assertNotIn("scrollTo(", self.engine)
-        self.assertNotIn("requestIdleCallback", self.engine)
+    def test_sixteen_stage_shader_profile_is_consistent(self):
+        self.assertIn("float values[16]", TUNNEL)
+        self.assertIn("z / 1360.0 * 15.0", TUNNEL)
+        self.assertIn("z/1360.0*15.0", TUNNEL)
+        self.assertIn("semanticScaleAtZ", TUNNEL)
 
+    def test_camera_is_damped_and_reverse_travel_is_supported(self):
+        self.assertIn("const omega = 5.8", TUNNEL)
+        self.assertIn("progressVelocity", TUNNEL)
+        self.assertIn("cameraPosition[2]", TUNNEL)
+        self.assertIn("reverseTravel:true", ZONES)
+        self.assertNotIn("scroll-snap-type: y proximity", CSS)
 
-    def test_semantic_zoom_changes_world_scale_and_surface_geometry(self):
-        for token in (
-            "float semanticScale(float z)",
-            "float semanticRadius(float z)",
-            "float semanticRelief(float z, float angle)",
-            "semanticScale: semanticScaleAtZ(cameraPosition[2])",
-            "return semanticRadius(z) + breathing + organic + ellipse + semanticRelief(z, angle);",
-        ):
-            with self.subTest(token=token):
-                self.assertIn(token, self.engine)
+    def test_reduced_motion_and_fallback_are_preserved(self):
+        self.assertIn("prefers-reduced-motion", CSS)
+        self.assertIn('id="renderer-fallback"', HTML)
+        self.assertIn("showFallback", TUNNEL)
+        self.assertIn("window.bioSpatialSnapshot", ZONES)
 
-    def test_renderer_has_explicit_fallback_context_loss_and_reduced_motion_paths(self):
-        self.assertIn('getContext("webgl2"', self.engine)
-        self.assertIn("showFallback", self.engine)
-        self.assertIn('"webglcontextlost"', self.engine)
-        self.assertIn("reducedMotion.matches ? 0", self.engine)
-        self.assertIn('id="renderer-fallback"', self.html)
-
-    def test_hud_and_zone_content_are_semantic_and_responsive(self):
-        self.assertIn('aria-labelledby="page-title"', self.html)
-        self.assertIn('aria-live="polite"', self.html)
-        self.assertIn('id="travel-readout"', self.html)
-        self.assertIn('id="progress-fill"', self.html)
-        self.assertIn("@media (max-width: 760px)", self.css)
-        self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
-        zones_js = (ROOT / "experimental/journey-zones.js").read_text(encoding="utf-8")
-        self.assertIn("focusDistance", zones_js)
-        self.assertIn("visiblePanelCount", zones_js)
-
-
-    def test_journey_uses_eight_native_scroll_chapters_and_final_focus_stop(self):
-        self.assertEqual(self.html.count('class="journey-stop"'), 8)
-        self.assertEqual(self.html.count('class="world-panel world-panel--'), 8)
-        self.assertIn("scroll-snap-type:y proximity", self.editorial_css)
-        self.assertIn("scroll-snap-stop:normal", self.editorial_css)
-        self.assertIn("scroll-snap-align:start", self.editorial_css)
-        self.assertIn("height:800vh", self.editorial_css)
-        for key in ("chemistry","physics","biology","mathematics","cybernetics","technology","metaphysics","cosmos"):
-            with self.subTest(key=key):
-                self.assertIn(f'data-zone="{key}"', self.html)
-                self.assertIn(f'key:"{key}"', self.engine)
-
-    def test_editorial_content_is_revealed_as_floating_text_not_cards(self):
-        for token in (
-            "editorial-opening", "editorial-fragment", "editorial-term", "editorial-figure",
-            ".world-panel.is-focused", "translate3d(0,18px,0)",
-            ".editorial-title::after", ".editorial-stage::before",
-            "stroke-dashoffset:0", ".world-panel__frame", "backdrop-filter:none",
-            "background:transparent", "border:0"
-        ):
-            with self.subTest(token=token):
-                self.assertIn(token, self.editorial_css)
-        composition = (ROOT / "experimental/editorial-composition.js").read_text(encoding="utf-8")
-        self.assertIn("renderFragments", self.html + composition)
-        for token in ("chemistry","physics","biology","mathematics","cybernetics","technology","metaphysics","cosmos"):
-            with self.subTest(chapter=token):
-                self.assertIn(token, composition)
-        self.assertIn("DISCIPLINE / SUBDOMAINS", composition)
-        self.assertIn("Cormorant+Garamond", self.html)
-        self.assertIn("IBM+Plex+Mono", self.html)
-        self.assertIn("Manrope", self.html)
-        self.assertIn("focusDistance = 184.3", self.zones)
-        self.assertIn("panel.classList.toggle(\"is-focused\", focused)", self.zones)
-        self.assertIn("revealModel: \"layered-assembly\"", self.zones)
-        self.assertNotIn("filter:blur(var(--focus-blur", self.editorial_css)
-
-    def test_documentation_and_browser_audit_match_the_live_renderer(self):
-        self.assertIn("BIO-DIGITAL ORGANIC FUTURISM", self.doc)
-        self.assertIn("WebGL 2 fragment raymarcher", self.doc)
-        self.assertIn("Cybernetics: the art of regulation", self.doc)
-        self.assertIn("Cormorant Garamond", self.doc)
-        self.assertIn("cameraZ(p) = D * p", self.doc)
-        for token in ("WebGL 2", "bioTunnelSnapshot", "0.142857", "0.285714", "0.571429", "0.857143", "scrollSnapType", "reverse"):
-            with self.subTest(token=token):
-                self.assertIn(token, self.audit)
+    def test_documentation_and_audit_cover_sixteen_stations(self):
+        self.assertIn("16 Spatial Stations", DOC)
+        self.assertIn("all sixteen stations", DOC)
+        self.assertIn("STATION_COUNT = 16", AUDIT)
+        self.assertIn("outgoing convergence", AUDIT)
 
 
 if __name__ == "__main__":

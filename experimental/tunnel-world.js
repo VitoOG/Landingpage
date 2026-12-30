@@ -76,87 +76,64 @@
     );
   }
 
-  // Seven semantic scales deform the actual signed-distance world along Z.
-  // Interpolation is world-space deterministic, so reverse travel restores the same geometry.
-  // Eight world-space semantic stations: matter, energy, life, abstraction,
-  // regulation, technology, ontology and nested systems.
+  // Sixteen semantic layers deform the same continuous world-space tunnel.
+  // Every profile is deterministic in Z, so reverse travel restores the same geometry.
   float semanticPhase(float z) {
-    return clamp(z / 1360.0 * 7.0, 0.0, 6.999);
+    return clamp(z / 1360.0 * 15.0, 0.0, 14.999);
   }
 
   float semanticScale(float z) {
-    float values[8];
-    values[0] = 0.72;
-    values[1] = 1.08;
-    values[2] = 0.96;
-    values[3] = 1.26;
-    values[4] = 1.48;
-    values[5] = 1.62;
-    values[6] = 1.14;
-    values[7] = 0.58;
-    float phase = semanticPhase(z);
-    int index = int(min(floor(phase), 6.0));
-    float blend = smoothstep(0.18, 0.82, fract(phase));
-    return mix(values[index], values[index + 1], blend);
+    float values[16];
+    values[0]=0.78; values[1]=1.06; values[2]=0.94; values[3]=1.18;
+    values[4]=1.32; values[5]=1.42; values[6]=1.36; values[7]=1.52;
+    values[8]=1.46; values[9]=1.64; values[10]=1.28; values[11]=1.22;
+    values[12]=1.30; values[13]=1.48; values[14]=1.10; values[15]=1.50;
+    float phase=semanticPhase(z);
+    int index=int(min(floor(phase),14.0));
+    float blend=smoothstep(0.18,0.82,fract(phase));
+    return mix(values[index],values[index+1],blend);
   }
 
   float semanticRadius(float z) {
-    float values[8];
-    values[0] = 12.4;
-    values[1] = 14.4;
-    values[2] = 12.0;
-    values[3] = 15.2;
-    values[4] = 13.8;
-    values[5] = 13.1;
-    values[6] = 11.8;
-    values[7] = 16.4;
-    float phase = semanticPhase(z);
-    int index = int(min(floor(phase), 6.0));
-    float blend = smoothstep(0.18, 0.82, fract(phase));
-    return mix(values[index], values[index + 1], blend);
+    float values[16];
+    values[0]=12.4; values[1]=14.4; values[2]=12.0; values[3]=15.2;
+    values[4]=13.8; values[5]=13.1; values[6]=13.6; values[7]=14.0;
+    values[8]=12.8; values[9]=13.5; values[10]=12.4; values[11]=12.8;
+    values[12]=13.2; values[13]=14.0; values[14]=15.4; values[15]=12.2;
+    float phase=semanticPhase(z);
+    int index=int(min(floor(phase),14.0));
+    float blend=smoothstep(0.18,0.82,fract(phase));
+    return mix(values[index],values[index+1],blend);
   }
 
-  float semanticFeature(int index, float z, float angle) {
-    float angularCell = abs(fract(angle * 1.27323954) - 0.5);
-    float axialCell = abs(fract(z * 0.065) - 0.5);
-    if (index == 0) {
-      return 1.0 - smoothstep(0.07, 0.19, length(vec2(angularCell, axialCell)));
-    }
-    if (index == 1) {
-      return 0.5 + 0.5 * sin(z * 0.078 + angle * 1.1);
-    }
-    if (index == 2) {
-      return 0.5 + 0.5 * sin(angle * 9.0 + z * 0.023);
-    }
-    if (index == 3) {
-      float gridA = 1.0 - smoothstep(0.025, 0.12, abs(fract(angle * 2.228169) - 0.5));
-      float gridB = 1.0 - smoothstep(0.025, 0.12, abs(fract(z * 0.062) - 0.5));
-      return max(gridA, gridB);
-    }
-    if (index == 4) {
-      float feedback = 1.0 - smoothstep(0.0, 0.045, abs(sin(angle * 11.0 + z * 0.105)));
-      float stateNode = 1.0 - smoothstep(0.06, 0.17, length(vec2(angularCell * 1.8, axialCell * 1.2)));
-      return max(feedback, stateNode);
-    }
-    if (index == 5) {
-      float traceCell = abs(fract(angle * 2.864789 + floor(z / 18.0) * 0.025) - 0.5);
-      float trace = 1.0 - smoothstep(0.025, 0.095, traceCell);
-      float circuitNode = 1.0 - smoothstep(0.07, 0.18, length(vec2(angularCell * 1.4, axialCell * 1.5)));
-      return max(trace, circuitNode);
-    }
-    if (index == 6) {
-      return 0.5 + 0.5 * sin(angle * 4.0 + z * 0.035);
-    }
-    return 0.5 + 0.5 * sin(angle * 2.0 + z * 0.012);
+  float semanticFeature(int index,float z,float angle) {
+    float a=abs(fract(angle*1.27323954)-0.5);
+    float b=abs(fract(z*0.065)-0.5);
+    if(index==0) return 1.0-smoothstep(0.04,0.22,length(vec2(a,b)));
+    if(index==1) return 0.5+0.5*sin(z*0.078+angle*1.1);
+    if(index==2) return 0.5+0.5*sin(angle*9.0+z*0.023);
+    if(index==3) return max(1.0-smoothstep(0.025,0.12,abs(fract(angle*2.2)-0.5)),0.5+0.5*sin(angle*5.0+z*0.04));
+    if(index==4) return 0.5+0.5*sin(angle*4.0+z*0.035);
+    if(index==5) return max(1.0-smoothstep(0.0,0.045,abs(sin(angle*11.0+z*0.105))),1.0-smoothstep(0.06,0.17,length(vec2(a*1.8,b*1.2))));
+    if(index==6) return max(1.0-smoothstep(0.025,0.12,abs(fract(angle*2.228169)-0.5)),1.0-smoothstep(0.025,0.12,abs(fract(z*0.062)-0.5)));
+    if(index==7) return 1.0-smoothstep(0.025,0.095,abs(fract(angle*2.864789+floor(z/18.0)*0.025)-0.5));
+    if(index==8) return 0.5+0.5*sin(angle*13.0+z*0.051)*cos(z*0.023);
+    if(index==9) return max(0.5+0.5*sin(angle*7.0+z*0.03),1.0-smoothstep(0.07,0.18,length(vec2(a*1.4,b*1.5))));
+    if(index==10) return 0.5+0.5*sin(z*0.16+sin(angle*3.0));
+    if(index==11) return 1.0-smoothstep(0.025,0.10,abs(fract(angle*3.2+floor(z/16.0)*0.04)-0.5));
+    if(index==12) return max(0.5+0.5*sin(angle*8.0+z*0.045),1.0-smoothstep(0.06,0.16,length(vec2(a,b))));
+    if(index==13) return max(0.5+0.5*sin(angle*6.0+z*0.028),0.5+0.5*cos(angle*3.0-z*0.052));
+    if(index==14) return 0.5+0.5*sin(angle*9.0+z*0.019)*cos(angle*2.0);
+    return max(1.0-smoothstep(0.02,0.09,abs(sin(angle*12.0+z*0.07))),0.5+0.5*cos(angle*5.0-z*0.04));
   }
 
-  float semanticRelief(float z, float angle) {
-    float phase = clamp(z / 1360.0 * 8.0, 0.0, 7.999);
-    int index = int(min(floor(phase), 6.0));
-    float local = smoothstep(0.18, 0.82, fract(phase));
-    float currentFeature = semanticFeature(index, z, angle);
-    float nextFeature = semanticFeature(index + 1, z, angle);
-    return (mix(currentFeature, nextFeature, local) - 0.46) * 0.42;
+  float semanticRelief(float z,float angle) {
+    float phase=clamp(z/1360.0*15.0,0.0,14.999);
+    int index=int(min(floor(phase),14.0));
+    float local=smoothstep(0.18,0.82,fract(phase));
+    float currentFeature=semanticFeature(index,z,angle);
+    float nextFeature=semanticFeature(index+1,z,angle);
+    return (mix(currentFeature,nextFeature,local)-0.46)*0.42;
   }
 
   float tunnelRadius(float z, float angle) {
@@ -434,9 +411,9 @@
   }
 
   function semanticScaleAtZ(z) {
-    const values = [0.72, 1.08, 0.96, 1.26, 1.48, 1.62, 1.14, 0.58];
-    const phase = clamp((z / 1360) * 7, 0, 6.999);
-    const index = Math.min(Math.floor(phase), 6);
+    const values = [0.78,1.06,0.94,1.18,1.32,1.42,1.36,1.52,1.46,1.64,1.28,1.22,1.3,1.48,1.1,1.5];
+    const phase = clamp((z / 1360) * 15, 0, 14.999);
+    const index = Math.min(Math.floor(phase), 14);
     const t = clamp((phase - index - 0.18) / (0.82 - 0.18), 0, 1);
     const blend = t * t * (3 - 2 * t);
     return values[index] + (values[index + 1] - values[index]) * blend;
@@ -464,14 +441,22 @@
   }
 
   const ZONES = [
-    {key:"chemistry",index:"01 / 08 — CHEMISTRY",title:"Chemistry",statement:"COMPOSITION / BONDS / TRANSFORMATION",description:"Before a living cell, there is a world of elements in relation. Chemistry describes the material grammar from which living systems are built.",depth:"CHEMISTRY / MATTER & MOLECULES"},
-    {key:"physics",index:"02 / 08 — PHYSICS",title:"Physics",statement:"ENERGY / FORCE / FIELD / FLOW",description:"Matter moves, exchanges energy and responds to fields. Physics describes the conditions under which change becomes possible.",depth:"PHYSICS / ENERGY & ENVIRONMENT"},
-    {key:"biology",index:"03 / 08 — BIOLOGY",title:"Biology",statement:"CELL / METABOLISM / ADAPTATION",description:"At a certain complexity, chemistry becomes a process that can sustain itself. Biology reveals living organisation from cell to ecosystem.",depth:"BIOLOGY / LIVING SYSTEMS"},
-    {key:"mathematics",index:"04 / 08 — MATHEMATICS",title:"Mathematics",statement:"PATTERN / QUANTITY / MODEL / PROOF",description:"Mathematics gives relationships a language. Models help us measure, predict and test without confusing representation with reality.",depth:"MATHEMATICS / STRUCTURE & MODELS"},
-    {key:"cybernetics",index:"05 / 08 — CYBERNETICS",title:"Cybernetics",statement:"SENSING / STATE / FEEDBACK / RESPONSE",description:"A system endures by sensing, comparing, responding and learning from feedback. Control must remain observable, bounded and safe.",depth:"CYBERNETICS / CONTROL & FEEDBACK"},
-    {key:"technology",index:"06 / 08 — TECHNOLOGY",title:"Technology",statement:"HARDWARE / FIRMWARE / EDGE / INTEGRATION",description:"Technology gives ideas physical interfaces: electronics, embedded systems, firmware, Linux, networks, OT/IT, data and intelligent tools.",depth:"TECHNOLOGY / CYBER-PHYSICAL INTEGRATION"},
-    {key:"metaphysics",index:"07 / 08 — METAPHYSICS",title:"Metaphysics",statement:"BEING / IDENTITY / CAUSALITY / MEANING",description:"Before drawing a boundary around a system, we ask what makes it one. Metaphysics examines being, knowledge, relations and the whole.",depth:"METAPHYSICS / FOUNDATIONS & MEANING"},
-    {key:"cosmos",index:"08 / 08 — COSMOS",title:"Cosmos",statement:"LIFE / SYSTEMS / SCALE / FUTURE",description:"A cell belongs to a plant, a plant to an ecosystem, and every engineered environment to wider flows of energy, water, knowledge and people.",depth:"COSMOS / NESTED SYSTEMS"}
+    {key:"mathematics",index:"01 / 16 — MATHEMATICS",title:"Mathematics",statement:"PATTERN / QUANTITY / RELATION / PROOF",description:"Algebra, geometry, calculus, linear algebra, statistics, probability, numerical methods and optimisation turn observation into explicit models. A model is an instrument, not the world. Its assumptions must remain visible and its predictions must be tested against measurement.",depth:"01 / MATHEMATICS"},
+    {key:"physics",index:"02 / 16 — PHYSICS",title:"Physics",statement:"ENERGY / FORCE / FIELD / FLOW",description:"Mechanics, thermodynamics, heat transfer, optics, photonics, electromagnetism and fluid mechanics describe how physical processes behave. Light, temperature, pressure, airflow and water movement are measurable boundary conditions for every engineered environment.",depth:"02 / PHYSICS"},
+    {key:"chemistry",index:"03 / 16 — CHEMISTRY",title:"Chemistry",statement:"ELEMENTS / BONDS / REACTIONS / EQUILIBRIA",description:"Atomic and molecular structure, organic and inorganic chemistry, biochemistry, electrochemistry, redox reactions, solubility and acid-base equilibria explain material transformation. In cultivation, this becomes nutrient formulation, pH, electrical conductivity and root-zone availability.",depth:"03 / CHEMISTRY"},
+    {key:"biology",index:"04 / 16 — BIOLOGY",title:"Biology",statement:"CELL / METABOLISM / ADAPTATION / ECOLOGY",description:"Cell biology, microbiology, plant physiology, photosynthesis, respiration, transpiration and metabolism explain how living organisms exchange matter and energy. Root-zone conditions, water relations, climate and crop steering shape the conditions in which a plant develops.",depth:"04 / BIOLOGY"},
+    {key:"metaphysics",index:"05 / 16 — METAPHYSICS",title:"Metaphysics",statement:"BEING / IDENTITY / CAUSALITY / MEANING",description:"Ontology, epistemology, identity, boundaries, causality, time, emergence and relation examine what exists and how knowledge is justified. This reflective layer clarifies the assumptions beneath an architecture without replacing empirical evidence or scientific method.",depth:"05 / METAPHYSICS"},
+    {key:"cybernetics",index:"06 / 16 — CYBERNETICS",title:"Cybernetics",statement:"SENSING / STATE / FEEDBACK / RESPONSE",description:"Cybernetics studies communication, control and feedback in living, mechanical and computational systems. Measurements are validated, state is established, bounded responses are applied and outcomes are checked. Deterministic control, observability and independent safety mechanisms matter at the physical boundary.",depth:"06 / CYBERNETICS"},
+    {key:"computer-science",index:"07 / 16 — COMPUTER SCIENCE",title:"Computer Science",statement:"ALGORITHMS / DATA / COMPUTATION / COMPLEXITY",description:"Algorithms, data structures, formal logic, operating systems, concurrency, databases, networking and distributed systems provide the foundations for reliable computation. Correctness, complexity and reproducibility connect abstract procedures to executable systems.",depth:"07 / COMPUTER SCIENCE"},
+    {key:"it",index:"08 / 16 — IT",title:"IT",statement:"INFRASTRUCTURE / NETWORKS / SERVICES / DATA",description:"Linux systems, networks, identity, storage, virtualisation, services, APIs, databases and observability form the operational substrate. Local-first architecture, explicit configuration, backups, access boundaries and recoverability keep infrastructure understandable and maintainable.",depth:"08 / IT"},
+    {key:"cryptography-web3-digital-twin",index:"09 / 16 — CRYPTOGRAPHY / WEB3 / DIGITAL TWIN",title:"Cryptography / Web3 / Digital Twin",statement:"CRYPTOGRAPHY / DISTRIBUTED TRUST / DIGITAL MODELS",description:"Applied cryptography, hashes, signatures, key management, distributed ledgers, Web3 protocols and digital twins address integrity, provenance and shared state. Security assumptions, custody, consistency and the relationship between a model and its physical counterpart must remain explicit.",depth:"09 / CRYPTOGRAPHY / WEB3 / DIGITAL TWIN"},
+    {key:"ai-ml",index:"10 / 16 — AI / ML",title:"AI / ML",statement:"DATA / TRAINING / EVALUATION / INFERENCE",description:"Statistical learning, neural networks, training, validation, testing, inference, retrieval and model evaluation turn data into bounded estimates and recommendations. Models require provenance, measurable performance, drift monitoring and rollback. AI analyses and advises; it does not bypass deterministic control or safety boundaries.",depth:"10 / AI / ML"},
+    {key:"runtime",index:"11 / 16 — RUNTIME",title:"Runtime",statement:"PROCESS / STATE / SCHEDULING / RECOVERY",description:"Processes, scheduling, memory, configuration, interfaces, queues, telemetry, logging, health checks and recovery govern actual execution. Runtime state must be observable. Versioning, deterministic startup, fault isolation and rollback turn deployment into a controlled process.",depth:"11 / RUNTIME"},
+    {key:"embedded-ot",index:"12 / 16 — EMBEDDED / OT",title:"Embedded / OT",statement:"MCU / FIRMWARE / SENSORS / ACTUATORS",description:"Microcontrollers, firmware, real-time I/O, sensors, actuators, industrial controllers and field networks connect computation to equipment. Watchdogs, signal validation, electrical isolation, fault states and explicit safety interlocks constrain physical action.",depth:"12 / EMBEDDED / OT"},
+    {key:"iot-automation",index:"13 / 16 — IOT / AUTOMATION",title:"IoT / Automation",statement:"SENSORS / TELEMETRY / ORCHESTRATION",description:"Industrial IoT, device identity, telemetry, gateways, protocols, event pipelines and automation connect distributed equipment. Reliable orchestration requires validated measurements, explicit ownership of control, bounded commands, offline behaviour and traceable events.",depth:"13 / IOT / AUTOMATION"},
+    {key:"cps",index:"14 / 16 — CPS",title:"CPS",statement:"SENSORS → STATE → CONTROL → SAFETY → ACTUATORS",description:"CPS integrates sensing, validation, state estimation, deterministic controllers, safety mechanisms, actuators and feedback around a physical process. Hardware, firmware, OT, Linux, networks, data and software must agree on interfaces, timing, ownership and failure states.",depth:"14 / CPS"},
+    {key:"cea-applications",index:"15 / 16 — CEA APPLICATIONS",title:"CEA Applications",statement:"LIGHT / CLIMATE / WATER / NUTRIENTS / PLANT",description:"CEA connects plant physiology with climate, light, water, nutrient delivery, root-zone conditions, sensing, dosing, embedded control and edge infrastructure. The application is the integrated growing environment: biological processes remain central, while engineering makes conditions measurable, controllable and verifiable.",depth:"15 / CEA APPLICATIONS"},
+    {key:"appsec-secops",index:"16 / 16 — APPSEC / SECOPS",title:"AppSec / SecOps",statement:"THREAT MODEL / ASSURANCE / DETECTION / RESPONSE",description:"Application security, secure development, identity and access control, secrets management, hardening, monitoring, incident response and operational security protect the software and infrastructure lifecycle. Security controls must be testable, observable and proportionate to demonstrated risk and impact.",depth:"16 / APPSEC / SECOPS"}
   ];
 
   function setZone(progress) {
@@ -542,6 +527,7 @@
     let pixelRatio = 1;
     let progress = 0;
     let targetProgress = 0;
+    let progressVelocity = 0;
     let frame = 0;
     let lastTelemetry = -1;
     let lastFrameTime = 0;
@@ -623,13 +609,25 @@
     function render(now) {
       if (!running) return;
 
-      // Keep camera interpolation and HTML chapter projection on every display
-      // refresh. Throttle only the expensive fragment-shader draw, not motion.
       const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
       lastFrameTime = now;
-      const follow = reducedMotion.matches ? 1.0 : 1.0 - Math.exp(-dt * 8.0);
-      progress += (targetProgress - progress) * follow;
-      if (Math.abs(targetProgress - progress) < 0.00008) progress = targetProgress;
+      if (reducedMotion.matches) {
+        progress = targetProgress;
+        progressVelocity = 0;
+      } else {
+        const omega = 5.8;
+        const error = progress - targetProgress;
+        const coupled = progressVelocity + omega * error;
+        const decay = Math.exp(-omega * dt);
+        const nextError = (error + coupled * dt) * decay;
+        progressVelocity = (progressVelocity - omega * coupled * dt) * decay;
+        progress = targetProgress + nextError;
+        if (Math.abs(targetProgress - progress) < 0.00005 && Math.abs(progressVelocity) < 0.0005) {
+          progress = targetProgress;
+          progressVelocity = 0;
+        }
+      }
+      progress = clamp(progress, 0, 1);
 
       updateTelemetry();
       updateCamera();
@@ -686,6 +684,8 @@
       cameraUp: [...cameraUp],
       cameraForward: [...cameraForward],
       targetProgress,
+      progressVelocity,
+      cameraDamping: "critically-damped-spring/5.8",
       travelDistance: TRAVEL_DISTANCE,
       canvasWidth: canvas.width,
       canvasHeight: canvas.height,
