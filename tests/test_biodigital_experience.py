@@ -110,6 +110,7 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertIn("assemblyProgress = 1 - smoothstep(230, 420, depth)", self.zones)
         self.assertIn('setThresholdClass(part.element, "is-assembled"', self.zones)
         self.assertIn('setThresholdClass(part.element, "is-revealed"', self.zones)
+        self.assertIn('element.matches("[data-reveal]")', self.zones)
         self.assertIn('assemblyDriver: "world-depth-progress"', self.zones)
         self.assertIn("approach_samples", self.audit)
         self.assertIn("allDetailsRevealed", self.audit)
