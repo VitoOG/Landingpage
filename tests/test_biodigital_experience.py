@@ -89,15 +89,21 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertIn("visiblePanelCount", zones_js)
 
 
-    def test_journey_uses_seven_native_scroll_snap_stops_and_final_focus_stop(self):
-        self.assertEqual(self.html.count('class="journey-stop"'), 7)
+    def test_journey_uses_eight_native_scroll_chapters_and_final_focus_stop(self):
+        self.assertEqual(self.html.count('class="journey-stop"'), 8)
+        self.assertEqual(self.html.count('class="world-panel world-panel--'), 8)
         self.assertIn("scroll-snap-type:y proximity", self.editorial_css)
         self.assertIn("scroll-snap-stop:normal", self.editorial_css)
         self.assertIn("scroll-snap-align:start", self.editorial_css)
+        self.assertIn("height:800vh", self.editorial_css)
+        for key in ("chemistry","physics","biology","mathematics","cybernetics","technology","metaphysics","cosmos"):
+            with self.subTest(key=key):
+                self.assertIn(f'data-zone="{key}"', self.html)
+                self.assertIn(f'key:"{key}"', self.engine)
 
     def test_editorial_content_is_revealed_as_floating_text_not_cards(self):
         for token in (
-            "editorial-fragment", "editorial-term", "editorial-figure",
+            "editorial-opening", "editorial-fragment", "editorial-term", "editorial-figure",
             ".world-panel.is-focused", "translate3d(0,18px,0)",
             ".editorial-title::after", ".editorial-stage::before",
             "stroke-dashoffset:0", ".world-panel__frame", "backdrop-filter:none",
@@ -105,7 +111,15 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.editorial_css)
-        self.assertIn("renderFragments", self.html + (ROOT / "experimental/editorial-composition.js").read_text(encoding="utf-8"))
+        composition = (ROOT / "experimental/editorial-composition.js").read_text(encoding="utf-8")
+        self.assertIn("renderFragments", self.html + composition)
+        for token in ("chemistry","physics","biology","mathematics","cybernetics","technology","metaphysics","cosmos"):
+            with self.subTest(chapter=token):
+                self.assertIn(token, composition)
+        self.assertIn("DISCIPLINE / SUBDOMAINS", composition)
+        self.assertIn("Cormorant+Garamond", self.html)
+        self.assertIn("IBM+Plex+Mono", self.html)
+        self.assertIn("Manrope", self.html)
         self.assertIn("focusDistance = 184.3", self.zones)
         self.assertIn("panel.classList.toggle(\"is-focused\", focused)", self.zones)
         self.assertIn("revealModel: \"layered-assembly\"", self.zones)
@@ -114,7 +128,7 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
     def test_documentation_and_browser_audit_match_the_live_renderer(self):
         self.assertIn("WebGL 2 fragment raymarcher", self.doc)
         self.assertIn("cameraZ(p) = D * p", self.doc)
-        for token in ("WebGL 2", "bioTunnelSnapshot", "0.166667", "0.333333", "0.833333", "scrollSnapType", "reverse"):
+        for token in ("WebGL 2", "bioTunnelSnapshot", "0.142857", "0.285714", "0.571429", "0.857143", "scrollSnapType", "reverse"):
             with self.subTest(token=token):
                 self.assertIn(token, self.audit)
 
