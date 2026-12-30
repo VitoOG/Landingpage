@@ -126,7 +126,10 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertNotIn("filter:blur(var(--focus-blur", self.editorial_css)
 
     def test_documentation_and_browser_audit_match_the_live_renderer(self):
+        self.assertIn("BIO-DIGITAL ORGANIC FUTURISM", self.doc)
         self.assertIn("WebGL 2 fragment raymarcher", self.doc)
+        self.assertIn("Cybernetics: the art of regulation", self.doc)
+        self.assertIn("Cormorant Garamond", self.doc)
         self.assertIn("cameraZ(p) = D * p", self.doc)
         for token in ("WebGL 2", "bioTunnelSnapshot", "0.142857", "0.285714", "0.571429", "0.857143", "scrollSnapType", "reverse"):
             with self.subTest(token=token):
