@@ -130,6 +130,36 @@
     return 1.0 - smoothstep(0.0, width, abs(value));
   }
 
+  vec3 chapterTint(float z) {
+    vec3 palette[7];
+    palette[0] = vec3(1.00, 0.49, 0.13);
+    palette[1] = vec3(0.18, 0.67, 1.00);
+    palette[2] = vec3(0.24, 0.82, 0.39);
+    palette[3] = vec3(0.62, 0.47, 1.00);
+    palette[4] = vec3(0.12, 0.78, 0.69);
+    palette[5] = vec3(0.95, 0.39, 0.70);
+    palette[6] = vec3(0.35, 0.43, 1.00);
+    float phase = clamp(z / 1360.0 * 6.0, 0.0, 6.0);
+    int index = int(min(floor(phase), 5.0));
+    float blend = smoothstep(0.12, 0.88, fract(phase));
+    return mix(palette[index], palette[index + 1], blend);
+  }
+
+  float chapterMotif(float z, float angle, float radial, float vascular, float seam) {
+    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
+    float local = fract(phase);
+    int index = int(min(floor(phase), 5.0));
+    float motifs[7];
+    motifs[0] = smoothBand(sin(angle * 3.0 + z * 0.045), 0.055);
+    motifs[1] = smoothBand(sin(z * 0.082 + radial * 0.58), 0.07);
+    motifs[2] = vascular;
+    motifs[3] = smoothBand(sin(angle * 15.0 + z * 0.065), 0.035);
+    motifs[4] = max(seam, smoothBand(sin(angle * 7.0 + z * 0.12), 0.04));
+    motifs[5] = smoothBand(sin(angle * 5.0 + sin(z * 0.02) * 2.2), 0.045);
+    motifs[6] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0, z * 0.17, radial * 0.8)));
+    return mix(motifs[index], motifs[index + 1], smoothstep(0.18, 0.82, local));
+  }
+
   vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
     vec4 metrics = tunnelMetrics(p);
     vec2 center = tunnelCenter(p.z);
@@ -180,6 +210,13 @@
     color += vec3(0.07, 0.12, 0.09) * fresnel;
     color += vec3(0.20, 0.28, 0.19) * max(isHoop, isRib) * 0.20;
     color += vec3(0.27, 0.31, 0.25) * isBolt * (0.18 + specular * 0.9);
+
+    vec3 theme = chapterTint(p.z);
+    float themeMotif = chapterMotif(p.z, angle, radial, vascularFiber, max(longitudinalSeam, transverseSeam));
+    color = mix(color, color * 0.62 + theme * 0.38, 0.24);
+    color += theme * themeMotif * 0.16;
+    float goldenThread = smoothBand(sin(angle * 2.0 + p.z * 0.022 + sin(p.z * 0.003) * 0.8), 0.045);
+    color += vec3(1.00, 0.59, 0.19) * goldenThread * 0.62;
 
     float channel = smoothBand(sin(angle * 8.0 + 0.22), 0.075);
     color *= 1.0 - channel * 0.18;
@@ -331,43 +368,28 @@
     ];
   }
 
+  const ZONES = [
+    {key:"chemistry",index:"01 / 07 — CHEMISTRY",title:"CHEMISTRY",statement:"MATTER / ELEMENTS / BONDS",description:"Every living system begins as matter. Elements meet, bonds form, and molecules acquire structure. The first architecture is chemical.",depth:"CHEMISTRY / MOLECULAR ORIGIN"},
+    {key:"physics",index:"02 / 07 — PHYSICS",title:"PHYSICS",statement:"ENERGY / FORCE / FIELD",description:"Matter is never still. Energy, light, heat, pressure and flow shape the conditions in which structures can change.",depth:"PHYSICS / ENERGY & FIELDS"},
+    {key:"biology",index:"03 / 07 — BIOLOGY",title:"BIOLOGY",statement:"CELLS / GROWTH / ADAPTATION",description:"Chemistry and physics cross a threshold: matter becomes responsive, self-organising and living.",depth:"BIOLOGY / LIVING SYSTEMS"},
+    {key:"mathematics",index:"04 / 07 — MATHEMATICS",title:"MATHEMATICS",statement:"PATTERN / MEASUREMENT / FEEDBACK",description:"Mathematics gives us a language for patterns, quantities, constraints and feedback.",depth:"MATHEMATICS / MODELS & MEASUREMENT"},
+    {key:"technology",index:"05 / 07 — TECHNOLOGY",title:"TECHNOLOGY",statement:"SENSING / COMPUTATION / INTEGRATION",description:"The physical world becomes observable, computable and connected without losing the constraints of the real process.",depth:"TECHNOLOGY / CYBER-PHYSICAL SYSTEMS"},
+    {key:"metaphysics",index:"06 / 07 — METAPHYSICS",title:"METAPHYSICS",statement:"RELATION / CONTEXT / MEANING",description:"A system is more than a collection of components. Its coherence emerges through relationships, boundaries and responsibility.",depth:"METAPHYSICS / SYSTEM COHERENCE"},
+    {key:"cosmos",index:"07 / 07 — COSMOS",title:"COSMOS",statement:"SCALE / INTERDEPENDENCE / FUTURE",description:"From cell to cultivation environment, from energy and water cycles to planetary systems.",depth:"COSMOS / NESTED SYSTEMS"}
+  ];
+
   function setZone(progress) {
-    let next;
-    if (progress < 0.28) {
-      next = {
-        key: "origin",
-        index: "00 / ENTRY",
-        title: "ORIGIN",
-        statement: "FORM / POTENTIAL / EMERGENCE",
-        description: "A continuous passage into the living system.",
-        depth: "ENTRY FIELD"
-      };
-    } else if (progress < 0.70) {
-      next = {
-        key: "transit",
-        index: "01 / TRANSIT",
-        title: "THRESHOLD",
-        statement: "STRUCTURE / FLOW / TRANSFORMATION",
-        description: "Moving through a connected, evolving space.",
-        depth: "TUNNEL / DEEP FIELD"
-      };
-    } else {
-      next = {
-        key: "philosophy",
-        index: "02 / DEEP FIELD",
-        title: "PHILOSOPHY",
-        statement: "MATTER / ENERGY / INFORMATION",
-        description: "Nature is a system of systems.",
-        depth: "PHILOSOPHY FIELD"
-      };
-    }
+    const index = Math.min(ZONES.length - 1, Math.floor(Math.min(progress, 0.999999) * ZONES.length));
+    const next = ZONES[index];
     if (document.body.dataset.zone === next.key) return;
     document.body.dataset.zone = next.key;
+    document.body.dataset.chapter = String(index + 1);
     zoneIndex.textContent = next.index;
-    zoneTitle.innerHTML = next.title + "<span>.</span>";
+    zoneTitle.textContent = next.title + ".";
     zoneStatement.textContent = next.statement;
     zoneDescription.textContent = next.description;
     depthReadout.textContent = next.depth;
+    document.dispatchEvent(new CustomEvent("bio:zone", {detail:{index,key:next.key,progress}}));
   }
 
   function boot() {
@@ -423,10 +445,12 @@
     const cameraForward = [0, 0, 1];
     let pixelRatio = 1;
     let progress = 0;
+    let targetProgress = 0;
     let frame = 0;
     let lastTelemetry = -1;
     let lastFrameTime = 0;
-    const frameInterval = 1000 / (reducedQualityRenderer ? 12 : integratedGpu ? 30 : 40);
+    let lastRenderTime = 0;
+    const frameInterval = 1000 / (reducedQualityRenderer ? 24 : integratedGpu ? 45 : 60);
     let running = true;
 
     function resize() {
@@ -452,7 +476,11 @@
 
     function updateProgress() {
       const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progress = clamp(window.scrollY / scrollRange, 0, 1);
+      targetProgress = clamp(window.scrollY / scrollRange, 0, 1);
+      window.bioTunnelTargetProgress = targetProgress;
+    }
+
+    function updateTelemetry() {
       window.bioTunnelProgress = progress;
       setZone(progress);
       progressFill.style.width = (progress * 100).toFixed(2) + "%";
@@ -487,6 +515,13 @@
       gl.uniform3fv(uniforms.uCameraRight, cameraRight);
       gl.uniform3fv(uniforms.uCameraUp, cameraUp);
       gl.uniform3fv(uniforms.uCameraForward, cameraForward);
+      window.dispatchEvent(new CustomEvent("bio:camera", {detail:{
+        progress,
+        position:[...cameraPosition],
+        right:[...cameraRight],
+        up:[...cameraUp],
+        forward:[...cameraForward]
+      }}));
     }
 
     function render(now) {
@@ -496,6 +531,12 @@
         return;
       }
       lastFrameTime = now;
+      const dt = lastRenderTime ? Math.min((now - lastRenderTime) / 1000, 0.05) : 1 / 60;
+      lastRenderTime = now;
+      const follow = reducedMotion.matches ? 1.0 : 1.0 - Math.exp(-dt * 10.5);
+      progress += (targetProgress - progress) * follow;
+      if (Math.abs(targetProgress - progress) < 0.00012) progress = targetProgress;
+      updateTelemetry();
       updateCamera();
       gl.uniform1f(uniforms.uTime, reducedMotion.matches ? 0 : now * 0.001);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -520,6 +561,7 @@
         if (frame) window.cancelAnimationFrame(frame);
       } else if (!running && document.body.dataset.renderer !== "fallback") {
         running = true;
+        lastRenderTime = 0;
         frame = window.requestAnimationFrame(render);
       }
     });
@@ -532,6 +574,7 @@
     gl.clearColor(0.005, 0.012, 0.009, 1);
     resize();
     updateProgress();
+    updateTelemetry();
     updateCamera();
     document.body.dataset.renderer = "webgl2";
     window.bioTunnelReady = true;
@@ -542,6 +585,7 @@
       cameraRight: [...cameraRight],
       cameraUp: [...cameraUp],
       cameraForward: [...cameraForward],
+      targetProgress,
       travelDistance: TRAVEL_DISTANCE,
       canvasWidth: canvas.width,
       canvasHeight: canvas.height,
