@@ -33,6 +33,7 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
     def test_static_page_loads_only_the_spatial_runtime(self):
         self.assertIn("gsap@3.15.1/dist/gsap.min.js", self.html)
         self.assertIn("gsap@3.15.1/dist/ScrollTrigger.min.js", self.html)
+        self.assertIn('id="depth-readout"', self.html)
         self.assertIn('src="spatial-engine.js"', self.html)
         self.assertIn('src="scene-controller.js"', self.html)
         for legacy in ("experimental.js", "diagrams.js", "golden-thread.js", "experimental.css", "spatial-world.css"):
