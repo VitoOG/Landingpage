@@ -1,8 +1,8 @@
 # SEO Entity & SMM Architecture
 
-**Document ID:** GGC-WEB-SEO-001  
-**Version:** 1.0.0  
-**Status:** IMPLEMENTED ON WORKING BRANCH / LIVE INDEXING NOT YET VERIFIED  
+**Document ID:** GGC-WEB-SEO-001
+**Version:** 1.0.0
+**Status:** IMPLEMENTED ON WORKING BRANCH / LIVE INDEXING NOT YET VERIFIED
 **Canonical site:** https://vitoog.github.io/Landingpage/
 
 ## 1. Objective
