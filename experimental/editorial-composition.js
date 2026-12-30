@@ -9,17 +9,80 @@ technology:{index:"05",title:"TECHNOLOGY",eyebrow:"COMPUTATION MEETS THE PHYSICA
 metaphysics:{index:"06",title:"METAPHYSICS",eyebrow:"IDENTITY. TRUST. MEANING.",statement:"WHAT MAKES A SYSTEM ONE SYSTEM?",copy:"Metaphysics asks what exists, what identity means and how parts relate to a whole. Alchemy offers a historical language of transformation; here it is a metaphor for the human search to understand and remake matter, not a substitute for chemistry. Modern cryptography approaches trust with mathematics: identity, keys, integrity, proof and verifiable relationships. Information architecture asks how knowledge can retain meaning and provenance.",tags:["METAPHYSICS / ONTOLOGY","ALCHEMY AS SYMBOLIC HISTORY","CRYPTOGRAPHY / TRUST","INFORMATION / PROVENANCE"],note:"FROM TRANSFORMATION TO TRUST",svg:'<svg viewBox="0 0 220 190" role="img" aria-label="Geometric alchemical and cryptographic symbol"><circle class="diagram-orbit" cx="110" cy="92" r="70"/><path class="diagram-geometry" d="M110 18 174 132H46ZM46 52H174L110 166Z"/><circle class="diagram-core" cx="110" cy="92" r="22"/><path class="diagram-lock" d="M101 91V83a9 9 0 0 1 18 0v8m-21 0h24v20H98Z"/><circle class="diagram-nodes" cx="110" cy="18" r="4"/><circle class="diagram-nodes" cx="174" cy="132" r="4"/><circle class="diagram-nodes" cx="46" cy="132" r="4"/></svg>'},
 cosmos:{index:"07",title:"COSMOS",eyebrow:"ONE WORLD. MANY SCALES.",statement:"FROM MATTER TO MEANING. FROM LIFE TO SYSTEMS.",copy:"The disciplines are different lenses on one reality. Chemistry explains composition. Physics explains energy and interaction. Biology explains living organisation. Mathematics makes relationships legible. Computer science and cybernetics build models and feedback systems. Cryptography protects trust. Philosophy asks what the whole means. The work is to connect these perspectives without confusing their boundaries.",tags:["SCIENCE → ENGINEERING","BIOLOGY → CEA / AGTECH","COMPUTATION → CYBER-PHYSICAL SYSTEMS","KNOWLEDGE → EVIDENCE / TRUST"],note:"THE GOLDEN GREENS CROP STORY",timeline:[["2018","Smart-greenhouse research"],["2020","Independent systems R&D"],["31.07.2026","SIA established in Latvia"]],closing:"Golden Greens Crop is the applied centre of this philosophy: understanding and engineering controlled growing environments. The wider practice connects physical processes, hardware, software, infrastructure, data and intelligence. One founder-led systems approach. Distinct projects. A shared way of thinking.",svg:'<svg viewBox="0 0 220 190" role="img" aria-label="Nested orbital systems across scales"><circle class="diagram-orbit" cx="110" cy="94" r="20"/><circle class="diagram-orbit" cx="110" cy="94" r="46"/><circle class="diagram-orbit" cx="110" cy="94" r="72"/><ellipse class="diagram-orbit" cx="110" cy="94" rx="96" ry="36" transform="rotate(-35 110 94)"/><ellipse class="diagram-orbit" cx="110" cy="94" rx="96" ry="36" transform="rotate(35 110 94)"/><circle class="diagram-core" cx="110" cy="94" r="7"/><circle class="diagram-nodes" cx="110" cy="22" r="5"/><circle class="diagram-nodes" cx="174" cy="132" r="4"/><circle class="diagram-nodes" cx="47" cy="57" r="4"/></svg>'}
 };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function render(c){
-const tags=c.tags.map(t=>"<span>"+esc(t)+"</span>").join("");
-const timeline=c.timeline?'<div class="editorial-timeline">'+c.timeline.map(x=>'<div><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small></div>').join("")+"</div>":"";
-const closing=c.closing?'<p class="editorial-closing">'+esc(c.closing)+"</p>":"";
-return '<div class="editorial-head"><span class="editorial-index">'+c.index+' / 07</span><span class="editorial-eyebrow">'+esc(c.eyebrow)+'</span><span class="editorial-wordmark">GGC / BIO-DIGITAL</span></div>'+
-'<div class="editorial-title"><span class="editorial-number">'+c.index+'</span><div><h2>'+c.title+'<i>.</i></h2><p>'+esc(c.statement)+'</p></div></div>'+
-'<div class="editorial-body"><div class="editorial-copy"><p>'+esc(c.copy)+'</p><div class="editorial-tags">'+tags+'</div></div><figure class="editorial-figure">'+c.svg+'<figcaption>'+esc(c.note)+'</figcaption></figure></div>'+
-timeline+closing+'<div class="editorial-footer"><span>THE ARCHITECTURE OF LIFE</span><span>'+c.index+' / 07</span></div>'+
-(c.index==="07"?'<a class="world-panel__link" href="../services/">EXPLORE ENGINEERING SERVICES <span>↗</span></a>':"");
+const esc = value => String(value).replace(/[&<>"]/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
+}[char]));
+
+const sentences = value => String(value)
+  .match(/[^.!?]+[.!?]+|[^.!?]+$/g)
+  ?.map(part => part.trim())
+  .filter(Boolean) || [];
+
+const renderFragments = (value, className) => sentences(value)
+  .map((part, index) => '<p class="' + className + '" data-reveal style="--reveal-order:' + index + '">' + esc(part) + '</p>')
+  .join("");
+
+function render(chapter) {
+  const tags = chapter.tags.map((tag, index) =>
+    '<span class="editorial-term" data-reveal style="--reveal-order:' + index + '">' + esc(tag) + '</span>'
+  ).join("");
+
+  const timeline = chapter.timeline
+    ? '<div class="editorial-timeline" aria-label="Golden Greens Crop milestones">' +
+      chapter.timeline.map((item, index) =>
+        '<div class="editorial-milestone" data-reveal style="--reveal-order:' + index + '">' +
+          '<strong>' + esc(item[0]) + '</strong><small>' + esc(item[1]) + '</small>' +
+        '</div>'
+      ).join("") +
+      '</div>'
+    : "";
+
+  const closing = chapter.closing
+    ? '<div class="editorial-closing">' + renderFragments(chapter.closing, "editorial-fragment") + '</div>'
+    : "";
+
+  const link = chapter.index === "07"
+    ? '<a class="world-panel__link" href="../services/" data-reveal>EXPLORE ENGINEERING SERVICES <span aria-hidden="true">↗</span></a>'
+    : "";
+
+  return [
+    '<div class="editorial-head">',
+      '<span class="editorial-index" data-reveal>' + chapter.index + ' <i>/ 07</i></span>',
+      '<span class="editorial-eyebrow" data-reveal>' + esc(chapter.eyebrow) + '</span>',
+      '<span class="editorial-wordmark" data-reveal>GGC / BIO-DIGITAL</span>',
+    '</div>',
+    '<div class="editorial-title">',
+      '<span class="editorial-number" data-reveal aria-hidden="true">' + chapter.index + '</span>',
+      '<div class="editorial-title-copy">',
+        '<h2 data-reveal>' + chapter.title + '<i>.</i></h2>',
+        '<p class="editorial-statement" data-reveal>' + esc(chapter.statement) + '</p>',
+      '</div>',
+    '</div>',
+    '<div class="editorial-stage">',
+      '<div class="editorial-copy">',
+        '<span class="editorial-copy-label" data-reveal>FIELD NOTES / ' + chapter.index + '</span>',
+        renderFragments(chapter.copy, "editorial-fragment"),
+      '</div>',
+      '<figure class="editorial-figure">',
+        chapter.svg,
+        '<figcaption data-reveal>' + esc(chapter.note) + '</figcaption>',
+      '</figure>',
+    '</div>',
+    '<div class="editorial-meta"><div class="editorial-tags">' + tags + '</div></div>',
+    timeline,
+    closing,
+    link,
+    '<div class="editorial-footer">',
+      '<span data-reveal>THE ARCHITECTURE OF LIFE</span>',
+      '<span data-reveal>' + chapter.index + ' / 07</span>',
+    '</div>'
+  ].join("");
 }
-Object.keys(chapters).forEach(key=>{const target=document.querySelector('.world-panel[data-zone="'+key+'"] .world-panel__frame');if(target)target.innerHTML=render(chapters[key]);});
+
+Object.entries(chapters).forEach(([key, chapter]) => {
+  const target = document.querySelector('.world-panel[data-zone="' + key + '"] .world-panel__frame');
+  if (target) target.innerHTML = render(chapter);
+});
+
 document.documentElement.classList.add("editorial-composition-ready");
 })();
