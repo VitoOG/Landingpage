@@ -41,7 +41,7 @@
     const width = window.innerWidth;
     const height = window.innerHeight;
     const focal = height * 1.12 / 1.03;
-    const zoneIndex = Math.min(panels.length - 1, Math.floor(Math.min(camera.progress, 0.999999) * panels.length));
+    const zoneIndex = Math.round(clamp(camera.progress, 0, 1) * (panels.length - 1));
     currentIndex = zoneIndex;
     const sideOffset = width < 900 ? 0.75 : 4.25;
     const verticalOffset = width < 900 ? 1.25 : 2.7;
