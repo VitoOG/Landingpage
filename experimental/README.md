@@ -45,7 +45,7 @@ The narrative revisits the earlier company philosophy:
 
 The tunnel remains one continuous WebGL 2 world. Its original procedural SDF geometry, camera path, material response, atmospheric scattering, dust and world-space reinforcement structure remain the foundation.
 
-Chapter palettes and subtle spatial motifs transition along world-space Z. A persistent golden filament links the seven visual domains. Text panels are not fixed HUD cards: each has a fixed world-space anchor computed from the tunnel path and camera basis, then projected using the same perspective model as the raymarch camera. Panels approach, scale, pass and recede with the tunnel.
+The world now uses semantic zoom rather than palette-only chapter changes. Each domain interpolates its own tunnel radius, signed-distance surface relief and detail frequency along world-space Z. Molecular nodes and bonds, wavefronts, vascular fibres, mathematical grids, circuit traces, moire lattices and orbital bands alter the actual raymarched shell. Adjacent domain profiles blend continuously, and every shape is derived from world Z so forward and reverse travel are deterministic. A persistent golden filament links the seven visual domains. Text panels are not fixed HUD cards: each has a fixed world-space anchor computed from the tunnel path and camera basis, then projected using the same perspective model as the raymarch camera. All seven anchors are evaluated each frame; near and adjacent panels enter and leave the visibility envelope according to camera depth. Opacity, scale and CSS blur are driven by a shared depth-of-field focus curve, so a panel sharpens as it enters the focal band and defocuses as it recedes.
 
 Scroll input updates a target progress. The camera follows it with time-based exponential damping. The same smoothed progress drives the chapter state, travel telemetry and world-panel projection. Reverse scrolling retraces the same path. Reduced-motion mode removes interpolation and freezes ambient shader time while preserving manual navigation.
 
@@ -53,7 +53,7 @@ Scroll input updates a target progress. The camera follows it with time-based ex
 
 - No external rendering framework, model, font, or image is required for the world itself.
 - WebGL 2 compile/link and context loss handling remain explicit.
-- Renderer frame cadence is adaptive: 24 FPS for software rendering, 45 FPS for integrated GPUs, and 60 FPS for discrete/unknown hardware.
+- Renderer frame cadence is adaptive: 24 FPS / 16 raymarch steps / 180k pixels for software or automated rendering, 45 FPS / 42 steps / 1.1M pixels for integrated GPUs, and 60 FPS / 64 steps / 1.8M pixels for discrete or unknown hardware.
 - The chapter overlay is a DOM projection anchored to world coordinates, not independent page sections.
 - The shader is procedural and is not a physical scan or path-traced material simulation.
 - The local Chromium/SwiftShader audit verifies render pipeline and camera mechanics; it does not certify performance on every physical GPU.
@@ -67,3 +67,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
 git diff --check
 ```
+
+## Semantic zoom profile
+
+The sequence is continuous but intentionally finite: seven semantic stations are connected by one world-space camera path. "Infinite scale" describes the nested-scale concept, not an unbounded navigation range. The tunnel cross-section opens and contracts between stations while its SDF relief and motif frequency change from molecular structures through wave, cell, geometric and semiconductor patterns to abstract lattices and orbital forms. The golden ratio guides the editorial panel composition only; it is not asserted as a universal natural law.
+
+The panel focus model uses camera-to-anchor depth. Panels are legible near the focal band, softened outside it, and hidden outside the forward visibility envelope. The panel state is reversible because its position, scale, opacity and blur are pure functions of the current camera and fixed world anchor.

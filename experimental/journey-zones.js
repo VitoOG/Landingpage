@@ -43,25 +43,23 @@
     const focal = height * 1.12 / 1.03;
     const zoneIndex = Math.min(panels.length - 1, Math.floor(Math.min(camera.progress, 0.999999) * panels.length));
     currentIndex = zoneIndex;
-    let activeSnapshot = null;
+    const sideOffset = width < 900 ? 0.75 : 4.25;
+    const verticalOffset = width < 900 ? 1.25 : 2.7;
+    const scaleFloor = width < 900 ? 0.78 : 0.86;
+    const scaleCeiling = width < 900 ? 0.94 : 1.08;
+    const focusDistance = width < 760 ? 38 : 50;
+    const snapshots = [];
 
+    // Every panel remains a world-space object. The camera's depth determines
+    // both its visibility envelope and its optical focus, including adjacent stations.
     panels.forEach((panel, index) => {
-      if (index !== zoneIndex) {
-        panel.classList.remove("is-visible");
-        panel.style.opacity = "0";
-        panel.setAttribute("aria-hidden", "true");
-        panel.inert = true;
-        return;
-      }
-
       const z = Number(panel.dataset.z);
       const side = Number(panel.dataset.side);
       const basis = basisAt(z);
-      const sideOffset = width < 760 ? 0.75 : 4.25;
       const anchor = [
-        basis.p[0] + basis.right[0] * side * sideOffset + basis.up[0] * 2.7,
-        basis.p[1] + basis.right[1] * side * sideOffset + basis.up[1] * 2.7,
-        basis.p[2] + basis.right[2] * side * sideOffset + basis.up[2] * 2.7
+        basis.p[0] + basis.right[0] * side * sideOffset + basis.up[0] * verticalOffset,
+        basis.p[1] + basis.right[1] * side * sideOffset + basis.up[1] * verticalOffset,
+        basis.p[2] + basis.right[2] * side * sideOffset + basis.up[2] * verticalOffset
       ];
       const delta = [
         anchor[0] - camera.position[0],
@@ -71,29 +69,36 @@
       const depth = dot(delta, camera.forward);
       const horizontal = dot(delta, camera.right);
       const vertical = dot(delta, camera.up);
-      const x = width * 0.5 + horizontal * focal / Math.max(depth, 1);
-      const y = height * 0.5 - vertical * focal / Math.max(depth, 1);
+      const safeDepth = Math.max(depth, 1);
+      const x = width * 0.5 + horizontal * focal / safeDepth;
+      const y = height * 0.5 - vertical * focal / safeDepth;
       const depthFadeIn = smoothstep(7, 23, depth);
-      const depthFadeOut = 1 - smoothstep(188, 254, depth);
-      const scale = width < 760
-        ? clamp(145 / Math.max(depth, 1), 0.88, 1.0)
-        : clamp(145 / Math.max(depth, 1), 0.86, 1.08);
-      const withinView = x > -width * 0.16 && x < width * 1.16 && y > -height * 0.18 && y < height * 1.18;
-      const opacity = withinView ? depthFadeIn * depthFadeOut : 0;
+      const depthFadeOut = 1 - smoothstep(190, 270, depth);
+      const focus = 1 - smoothstep(22, 122, Math.abs(depth - focusDistance));
+      const blur = clamp((1 - focus) * 3.4, 0, 3.4);
+      const scale = clamp(130 / safeDepth, scaleFloor, scaleCeiling);
+      const withinView = x > -width * 0.20 && x < width * 1.20 && y > -height * 0.20 && y < height * 1.20;
+      const opacity = withinView ? depthFadeIn * depthFadeOut * (0.26 + 0.74 * focus) : 0;
       const visible = opacity > 0.025 && depth > 7;
       panel.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) translate(-50%,-50%) scale(" + scale.toFixed(4) + ")";
       panel.style.opacity = opacity.toFixed(4);
+      panel.style.setProperty("--focus-blur", blur.toFixed(2) + "px");
+      panel.style.zIndex = String(Math.max(1, Math.round(1000 - depth)));
       panel.classList.toggle("is-visible", visible);
       panel.setAttribute("aria-hidden", String(!visible));
       panel.inert = !visible;
-      activeSnapshot = {key:zoneKeys[index],depth,x,y,scale,opacity,visible};
+      snapshots[index] = {key:zoneKeys[index],depth,x,y,scale,opacity,focus,blur,visible};
     });
 
     document.body.dataset.worldChapter = String(zoneIndex + 1);
+    const activeSnapshot = snapshots[zoneIndex] || null;
+    const visiblePanelCount = snapshots.filter(snapshot => snapshot && snapshot.visible).length;
     window.bioWorldPanelsSnapshot = () => ({
       activeKey: zoneKeys[currentIndex],
       active: activeSnapshot,
-      panelCount: panels.length
+      panelCount: panels.length,
+      visiblePanelCount,
+      focusModel: "depth-of-field"
     });
   }
 

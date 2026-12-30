@@ -76,11 +76,85 @@
     );
   }
 
+  // Seven semantic scales deform the actual signed-distance world along Z.
+  // Interpolation is world-space deterministic, so reverse travel restores the same geometry.
+  float semanticPhase(float z) {
+    return clamp(z / 1360.0 * 6.0, 0.0, 5.999);
+  }
+
+  float semanticScale(float z) {
+    float values[7];
+    values[0] = 0.68;
+    values[1] = 1.08;
+    values[2] = 0.92;
+    values[3] = 1.32;
+    values[4] = 1.62;
+    values[5] = 1.12;
+    values[6] = 0.58;
+    float phase = semanticPhase(z);
+    int index = int(floor(phase));
+    float blend = smoothstep(0.18, 0.82, fract(phase));
+    return mix(values[index], values[index + 1], blend);
+  }
+
+  float semanticRadius(float z) {
+    float values[7];
+    values[0] = 12.6;
+    values[1] = 14.4;
+    values[2] = 12.0;
+    values[3] = 15.2;
+    values[4] = 13.1;
+    values[5] = 11.8;
+    values[6] = 16.4;
+    float phase = semanticPhase(z);
+    int index = int(floor(phase));
+    float blend = smoothstep(0.18, 0.82, fract(phase));
+    return mix(values[index], values[index + 1], blend);
+  }
+
+  float semanticFeature(int index, float z, float angle) {
+    float angularCell = abs(fract(angle * 1.27323954) - 0.5);
+    float axialCell = abs(fract(z * 0.065) - 0.5);
+    if (index == 0) {
+      return 1.0 - smoothstep(0.07, 0.19, length(vec2(angularCell, axialCell)));
+    }
+    if (index == 1) {
+      return 0.5 + 0.5 * sin(z * 0.078 + angle * 1.1);
+    }
+    if (index == 2) {
+      return 0.5 + 0.5 * sin(angle * 9.0 + z * 0.023);
+    }
+    if (index == 3) {
+      float gridA = 1.0 - smoothstep(0.025, 0.12, abs(fract(angle * 2.228169) - 0.5));
+      float gridB = 1.0 - smoothstep(0.025, 0.12, abs(fract(z * 0.062) - 0.5));
+      return max(gridA, gridB);
+    }
+    if (index == 4) {
+      float traceCell = abs(fract(angle * 2.864789 + floor(z / 18.0) * 0.025) - 0.5);
+      float trace = 1.0 - smoothstep(0.025, 0.095, traceCell);
+      float circuitNode = 1.0 - smoothstep(0.07, 0.18, length(vec2(angularCell * 1.4, axialCell * 1.5)));
+      return max(trace, circuitNode);
+    }
+    if (index == 5) {
+      return 0.5 + 0.5 * sin(angle * 4.0 + z * 0.035);
+    }
+    return 0.5 + 0.5 * sin(angle * 2.0 + z * 0.012);
+  }
+
+  float semanticRelief(float z, float angle) {
+    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
+    int index = int(min(floor(phase), 5.0));
+    float local = smoothstep(0.18, 0.82, fract(phase));
+    float currentFeature = semanticFeature(index, z, angle);
+    float nextFeature = semanticFeature(index + 1, z, angle);
+    return (mix(currentFeature, nextFeature, local) - 0.46) * 0.42;
+  }
+
   float tunnelRadius(float z, float angle) {
     float breathing = 0.48 * sin(z * 0.012) + 0.21 * sin(z * 0.029 + angle * 2.0);
     float organic = 0.42 * sin(angle * 3.0 + z * 0.0065) + 0.18 * cos(angle * 7.0 - z * 0.010);
     float ellipse = 0.42 * cos(angle * 2.0 + z * 0.0018);
-    return 13.15 + breathing + organic + ellipse;
+    return semanticRadius(z) + breathing + organic + ellipse + semanticRelief(z, angle);
   }
 
   vec4 tunnelMetrics(vec3 p) {
@@ -149,14 +223,15 @@
     float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
     float local = fract(phase);
     int index = int(min(floor(phase), 5.0));
+    float scale = semanticScale(z);
     float motifs[7];
-    motifs[0] = smoothBand(sin(angle * 3.0 + z * 0.045), 0.055);
-    motifs[1] = smoothBand(sin(z * 0.082 + radial * 0.58), 0.07);
+    motifs[0] = smoothBand(sin(angle * 3.0 * scale + z * 0.045 * scale), 0.055);
+    motifs[1] = smoothBand(sin(z * 0.082 * scale + radial * 0.58 * scale), 0.07);
     motifs[2] = vascular;
-    motifs[3] = smoothBand(sin(angle * 15.0 + z * 0.065), 0.035);
-    motifs[4] = max(seam, smoothBand(sin(angle * 7.0 + z * 0.12), 0.04));
-    motifs[5] = smoothBand(sin(angle * 5.0 + sin(z * 0.02) * 2.2), 0.045);
-    motifs[6] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0, z * 0.17, radial * 0.8)));
+    motifs[3] = smoothBand(sin(angle * 15.0 * scale + z * 0.065 * scale), 0.035);
+    motifs[4] = max(seam, smoothBand(sin(angle * 7.0 * scale + z * 0.12 * scale), 0.04));
+    motifs[5] = smoothBand(sin(angle * 5.0 * scale + sin(z * 0.02 * scale) * 2.2), 0.045);
+    motifs[6] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0 * scale, z * 0.17 * scale, radial * 0.8)));
     return mix(motifs[index], motifs[index + 1], smoothstep(0.18, 0.82, local));
   }
 
@@ -347,6 +422,15 @@
     return Math.max(min, Math.min(max, value));
   }
 
+  function semanticScaleAtZ(z) {
+    const values = [0.68, 1.08, 0.92, 1.32, 1.62, 1.12, 0.58];
+    const phase = clamp((z / 1360) * 6, 0, 5.999);
+    const index = Math.floor(phase);
+    const t = clamp((phase - index - 0.18) / (0.82 - 0.18), 0, 1);
+    const blend = t * t * (3 - 2 * t);
+    return values[index] + (values[index + 1] - values[index]) * blend;
+  }
+
   function normalize(vector) {
     const length = Math.hypot(vector[0], vector[1], vector[2]) || 1;
     return [vector[0] / length, vector[1] / length, vector[2] / length];
@@ -436,7 +520,7 @@
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
     const integratedGpu = /intel|uhd graphics|mali|powervr|adreno/i.test(String(rendererName));
 
-    const stepBudget = reducedQualityRenderer ? 24 : integratedGpu ? 42 : 64;
+    const stepBudget = reducedQualityRenderer ? 16 : integratedGpu ? 42 : 64;
     gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
@@ -459,7 +543,7 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = reducedQualityRenderer ? 250000 : integratedGpu ? 1100000 : 1800000;
+      const targetPixels = reducedQualityRenderer ? 180000 : integratedGpu ? 1100000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
@@ -595,6 +679,7 @@
       automatedRenderer,
       integratedGpu,
       stepBudget,
+      semanticScale: semanticScaleAtZ(cameraPosition[2]),
       glError: gl.getError()
     });
     renderState.textContent = "WEBGL 2 / ACTIVE";
