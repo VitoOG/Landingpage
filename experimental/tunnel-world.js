@@ -532,7 +532,7 @@
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
     const integratedGpu = /intel|uhd graphics|mali|powervr|adreno/i.test(String(rendererName));
 
-    const stepBudget = reducedQualityRenderer ? 16 : integratedGpu ? 42 : 64;
+    const stepBudget = automatedRenderer ? 10 : softwareRenderer ? 16 : integratedGpu ? 42 : 64;
     gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
@@ -546,7 +546,7 @@
     let lastTelemetry = -1;
     let lastFrameTime = 0;
     let lastRenderTime = 0;
-    const frameInterval = 1000 / (reducedQualityRenderer ? 24 : integratedGpu ? 45 : 60);
+    const frameInterval = 1000 / (automatedRenderer ? 20 : softwareRenderer ? 24 : integratedGpu ? 45 : 60);
     let running = true;
 
     function resize() {
@@ -555,7 +555,7 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = reducedQualityRenderer ? 180000 : integratedGpu ? 1100000 : 1800000;
+      const targetPixels = automatedRenderer ? 112000 : softwareRenderer ? 180000 : integratedGpu ? 1100000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
