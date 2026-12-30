@@ -542,6 +542,7 @@
     let pixelRatio = 1;
     let progress = 0;
     let targetProgress = 0;
+    let progressVelocity = 0;
     let frame = 0;
     let lastTelemetry = -1;
     let lastFrameTime = 0;
@@ -627,9 +628,24 @@
       // refresh. Throttle only the expensive fragment-shader draw, not motion.
       const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
       lastFrameTime = now;
-      const follow = reducedMotion.matches ? 1.0 : 1.0 - Math.exp(-dt * 8.0);
-      progress += (targetProgress - progress) * follow;
-      if (Math.abs(targetProgress - progress) < 0.00008) progress = targetProgress;
+      if (reducedMotion.matches) {
+        progress = targetProgress;
+        progressVelocity = 0;
+      } else {
+        // Exact critically damped spring: smooth acceleration and settling
+        // without the abrupt first-order chase or overshoot on large scroll input.
+        const omega = 5.8;
+        const displacement = progress - targetProgress;
+        const springTerm = progressVelocity + omega * displacement;
+        const decay = Math.exp(-omega * dt);
+        progress = targetProgress + (displacement + springTerm * dt) * decay;
+        progressVelocity = (progressVelocity - omega * springTerm * dt) * decay;
+
+        if (Math.abs(targetProgress - progress) < 0.000035 && Math.abs(progressVelocity) < 0.00018) {
+          progress = targetProgress;
+          progressVelocity = 0;
+        }
+      }
 
       updateTelemetry();
       updateCamera();
@@ -686,6 +702,8 @@
       cameraUp: [...cameraUp],
       cameraForward: [...cameraForward],
       targetProgress,
+      progressVelocity,
+      cameraDamping: "critically-damped-spring/5.8",
       travelDistance: TRAVEL_DISTANCE,
       canvasWidth: canvas.width,
       canvasHeight: canvas.height,
