@@ -610,20 +610,23 @@
 
     function render(now) {
       if (!running) return;
-      if (now - lastFrameTime < frameInterval) {
-        frame = window.requestAnimationFrame(render);
-        return;
-      }
+
+      // Keep camera interpolation and HTML chapter projection on every display
+      // refresh. Throttle only the expensive fragment-shader draw, not motion.
+      const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
       lastFrameTime = now;
-      const dt = lastRenderTime ? Math.min((now - lastRenderTime) / 1000, 0.05) : 1 / 60;
-      lastRenderTime = now;
-      const follow = reducedMotion.matches ? 1.0 : 1.0 - Math.exp(-dt * 10.5);
+      const follow = reducedMotion.matches ? 1.0 : 1.0 - Math.exp(-dt * 8.0);
       progress += (targetProgress - progress) * follow;
-      if (Math.abs(targetProgress - progress) < 0.00012) progress = targetProgress;
+      if (Math.abs(targetProgress - progress) < 0.00008) progress = targetProgress;
+
       updateTelemetry();
       updateCamera();
-      gl.uniform1f(uniforms.uTime, reducedMotion.matches ? 0 : now * 0.001);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      if (!lastRenderTime || now - lastRenderTime >= frameInterval) {
+        lastRenderTime = now;
+        gl.uniform1f(uniforms.uTime, reducedMotion.matches ? 0 : now * 0.001);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
       frame = window.requestAnimationFrame(render);
     }
 
@@ -645,6 +648,7 @@
         if (frame) window.cancelAnimationFrame(frame);
       } else if (!running && document.body.dataset.renderer !== "fallback") {
         running = true;
+        lastFrameTime = 0;
         lastRenderTime = 0;
         frame = window.requestAnimationFrame(render);
       }
