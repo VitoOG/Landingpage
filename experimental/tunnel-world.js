@@ -112,39 +112,42 @@
     return mix(values[index], values[index + 1], blend);
   }
 
+  float semanticFeature(int index, float z, float angle) {
+    float angularCell = abs(fract(angle * 1.27323954) - 0.5);
+    float axialCell = abs(fract(z * 0.065) - 0.5);
+    if (index == 0) {
+      return 1.0 - smoothstep(0.07, 0.19, length(vec2(angularCell, axialCell)));
+    }
+    if (index == 1) {
+      return 0.5 + 0.5 * sin(z * 0.078 + angle * 1.1);
+    }
+    if (index == 2) {
+      return 0.5 + 0.5 * sin(angle * 9.0 + z * 0.023);
+    }
+    if (index == 3) {
+      float gridA = 1.0 - smoothstep(0.025, 0.12, abs(fract(angle * 2.228169) - 0.5));
+      float gridB = 1.0 - smoothstep(0.025, 0.12, abs(fract(z * 0.062) - 0.5));
+      return max(gridA, gridB);
+    }
+    if (index == 4) {
+      float traceCell = abs(fract(angle * 2.864789 + floor(z / 18.0) * 0.025) - 0.5);
+      float trace = 1.0 - smoothstep(0.025, 0.095, traceCell);
+      float circuitNode = 1.0 - smoothstep(0.07, 0.18, length(vec2(angularCell * 1.4, axialCell * 1.5)));
+      return max(trace, circuitNode);
+    }
+    if (index == 5) {
+      return 0.5 + 0.5 * sin(angle * 4.0 + z * 0.035);
+    }
+    return 0.5 + 0.5 * sin(angle * 2.0 + z * 0.012);
+  }
+
   float semanticRelief(float z, float angle) {
     float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
     int index = int(min(floor(phase), 5.0));
     float local = smoothstep(0.18, 0.82, fract(phase));
-
-    // Compact fields keep the SDF affordable on mobile and software renderers.
-    // Seven profiles: molecular nodes, waves, vascular fibres, grids,
-    // circuit traces, moire interference and orbital bands.
-    float angularCell = abs(fract(angle * 1.27323954) - 0.5);
-    float axialCell = abs(fract(z * 0.065) - 0.5);
-    float molecular = 1.0 - smoothstep(0.07, 0.19, length(vec2(angularCell, axialCell)));
-    float wavefront = 0.5 + 0.5 * sin(z * 0.078 + angle * 1.1);
-    float vascular = 0.5 + 0.5 * sin(angle * 9.0 + z * 0.023);
-    float gridA = 1.0 - smoothstep(0.025, 0.12, abs(fract(angle * 2.228169) - 0.5));
-    float gridB = 1.0 - smoothstep(0.025, 0.12, abs(fract(z * 0.062) - 0.5));
-    float mathematical = max(gridA, gridB);
-    float traceCell = abs(fract(angle * 2.864789 + floor(z / 18.0) * 0.025) - 0.5);
-    float trace = 1.0 - smoothstep(0.025, 0.095, traceCell);
-    float circuitNode = 1.0 - smoothstep(0.07, 0.18, length(vec2(angularCell * 1.4, axialCell * 1.5)));
-    float circuit = max(trace, circuitNode);
-    float moire = 0.5 + 0.5 * sin(angle * 4.0 + z * 0.035) * cos(angle * 7.0 - z * 0.022);
-    float orbital = 0.5 + 0.5 * sin(angle * 2.0 + z * 0.012);
-
-    float features[7];
-    features[0] = molecular;
-    features[1] = wavefront;
-    features[2] = vascular;
-    features[3] = mathematical;
-    features[4] = circuit;
-    features[5] = moire;
-    features[6] = orbital;
-    float detail = mix(features[index], features[index + 1], local);
-    return (detail - 0.46) * 0.42;
+    float currentFeature = semanticFeature(index, z, angle);
+    float nextFeature = semanticFeature(index + 1, z, angle);
+    return (mix(currentFeature, nextFeature, local) - 0.46) * 0.42;
   }
 
   float tunnelRadius(float z, float angle) {
