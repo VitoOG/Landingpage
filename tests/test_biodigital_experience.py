@@ -92,19 +92,32 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
     def test_journey_uses_eight_native_scroll_chapters_and_final_focus_stop(self):
         self.assertEqual(self.html.count('class="journey-stop"'), 8)
         self.assertEqual(self.html.count('class="world-panel world-panel--'), 8)
-        self.assertIn("scroll-snap-type:y proximity", self.editorial_css)
-        self.assertIn("scroll-snap-stop:normal", self.editorial_css)
-        self.assertIn("scroll-snap-align:start", self.editorial_css)
+        self.assertIn("scroll-snap-type:none", self.editorial_css)
+        self.assertNotIn("scroll-snap-type:y proximity", self.editorial_css)
+        self.assertNotIn("scroll-snap-stop:normal", self.editorial_css)
+        self.assertNotIn("scroll-snap-align:start", self.editorial_css)
         self.assertIn("height:800vh", self.editorial_css)
         for key in ("chemistry","physics","biology","mathematics","cybernetics","technology","metaphysics","cosmos"):
             with self.subTest(key=key):
                 self.assertIn(f'data-zone="{key}"', self.html)
                 self.assertIn(f'key:"{key}"', self.engine)
 
+    def test_camera_and_composition_are_driven_by_continuous_world_depth(self):
+        self.assertIn("const omega = 5.8", self.engine)
+        self.assertIn("progressVelocity", self.engine)
+        self.assertIn("critically-damped-spring/5.8", self.engine)
+        self.assertIn("scroll-snap-type:none", self.editorial_css)
+        self.assertIn("assemblyProgress = 1 - smoothstep(230, 420, depth)", self.zones)
+        self.assertIn('setThresholdClass(part.element, "is-assembled"', self.zones)
+        self.assertIn('setThresholdClass(part.element, "is-revealed"', self.zones)
+        self.assertIn('assemblyDriver: "world-depth-progress"', self.zones)
+        self.assertIn("approach_samples", self.audit)
+        self.assertIn("allDetailsRevealed", self.audit)
+
     def test_editorial_content_is_revealed_as_floating_text_not_cards(self):
         for token in (
             "editorial-opening", "editorial-fragment", "editorial-term", "editorial-figure",
-            ".world-panel.is-focused", "translate3d(0,18px,0)",
+            ".world-panel.is-focused", "translate3d(0,15px,0)",
             ".editorial-title::after", ".editorial-stage::before",
             "stroke-dashoffset:0", ".world-panel__frame", "backdrop-filter:none",
             "background:transparent", "border:0"
