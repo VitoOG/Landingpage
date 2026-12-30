@@ -134,7 +134,7 @@
       return max(gridA, gridB);
     }
     if (index == 4) {
-      float feedback = smoothBand(sin(angle * 11.0 + z * 0.105), 0.045);
+      float feedback = 1.0 - smoothstep(0.0, 0.045, abs(sin(angle * 11.0 + z * 0.105)));
       float stateNode = 1.0 - smoothstep(0.06, 0.17, length(vec2(angularCell * 1.8, axialCell * 1.2)));
       return max(feedback, stateNode);
     }
