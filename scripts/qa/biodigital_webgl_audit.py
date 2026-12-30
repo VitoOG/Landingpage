@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts" / "biodigital-webgl"
-BASE_PROGRESS = (0.0, 0.25, 0.50, 0.75, 1.0)
+BASE_PROGRESS = (0.0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1.0)
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -50,6 +50,16 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     fallback_detail = page.locator("#renderer-fallback-detail").inner_text()
     require(renderer == "webgl2", f"{name}: WebGL2 renderer did not start ({renderer}: {fallback_detail})")
 
+    snap = page.evaluate("""({
+      type: getComputedStyle(document.documentElement).scrollSnapType,
+      stops: document.querySelectorAll(".journey-stop").length,
+      viewportHeight: innerHeight,
+      scrollHeight: document.documentElement.scrollHeight
+    })""")
+    require("mandatory" in snap["type"], f"{name}: root scroll snapping is not mandatory ({snap})")
+    require(snap["stops"] == 7, f"{name}: seven chapter scroll stops missing ({snap})")
+    require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 6) < 0.02, f"{name}: seven full-screen blocks are not aligned to the scroll range ({snap})")
+
     initial = page.evaluate("window.bioTunnelSnapshot()")
     require("WebGL 2.0" in initial["webglVersion"], f"{name}: unexpected context {initial['webglVersion']}")
     require(initial["canvasWidth"] > 0 and initial["canvasHeight"] > 0, f"{name}: empty drawing buffer")
@@ -67,14 +77,22 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
 
     records = []
     semantic_scales = []
-    expected_titles = {0.0: "CHEMISTRY.", 0.25: "PHYSICS.", 0.5: "MATHEMATICS.", 0.75: "METAPHYSICS.", 1.0: "COSMOS."}
+    expected_titles = {
+        0.0: "CHEMISTRY.",
+        0.166667: "PHYSICS.",
+        0.333333: "BIOLOGY.",
+        0.5: "MATHEMATICS.",
+        0.666667: "TECHNOLOGY.",
+        0.833333: "METAPHYSICS.",
+        1.0: "COSMOS.",
+    }
     for progress in BASE_PROGRESS:
         page.evaluate(
             "p => { const max = document.documentElement.scrollHeight - innerHeight; window.scrollTo(0, max * p); }",
             progress,
         )
         page.wait_for_function(
-            "p => Math.abs(window.bioTunnelProgress - p) < 0.006 && Math.abs(window.bioTunnelSnapshot().cameraPosition[2] - p * 1360) < 1.0",
+            "p => Math.abs(window.bioTunnelProgress - p) < 0.006 && Math.abs(window.bioTunnelSnapshot().cameraPosition[2] - window.bioTunnelProgress * 1360) < 0.5",
             arg=progress,
             timeout=10000,
         )
@@ -96,7 +114,16 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         require(0.50 <= state["semanticScale"] <= 1.70, f"{name} @ {progress:.2f}: semantic scale outside profile")
         require(world_panels["active"]["focus"] >= 0 and world_panels["active"]["focus"] <= 1, f"{name} @ {progress:.2f}: invalid panel focus")
         require(world_panels["active"]["blur"] >= 0, f"{name} @ {progress:.2f}: invalid panel blur")
+        should_be_focused = True
+        require(world_panels["active"]["focused"] is should_be_focused, f"{name} @ {progress:.2f}: panel focus state does not match the snap stop ({world_panels['active']})")
         require(world_panels["visiblePanelCount"] >= 1, f"{name} @ {progress:.2f}: no world panels visible")
+        require(active_panel.locator(".editorial-fragment").count() >= 1, f"{name} @ {progress:.2f}: staggered prose fragments missing")
+        frame_style = active_panel.locator(".world-panel__frame").evaluate("(el) => ({background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,backdrop:getComputedStyle(el).backdropFilter})")
+        require(frame_style["background"] in ("rgba(0, 0, 0, 0)", "transparent") and frame_style["border"] == "0px" and frame_style["backdrop"] == "none", f"{name} @ {progress:.2f}: editorial panel still has card surface ({frame_style})")
+        if should_be_focused:
+            page.wait_for_timeout(900)
+            reveal_opacity = active_panel.locator(".editorial-fragment").first.evaluate("(el) => Number(getComputedStyle(el).opacity)")
+            require(reveal_opacity > 0.95, f"{name} @ {progress:.2f}: text fragments did not finish their reveal ({reveal_opacity})")
         require(state["canvasWidth"] > 0 and state["canvasHeight"] > 0, f"{name} @ {progress:.2f}: invalid canvas size")
         require(abs(vector_length(state["cameraForward"]) - 1.0) < 0.002, f"{name} @ {progress:.2f}: invalid camera direction")
         require(abs(dot(state["cameraForward"], state["cameraRight"])) < 0.002, f"{name} @ {progress:.2f}: camera basis drift")
@@ -105,7 +132,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         screenshot = OUTPUT / f"{name}-p{int(progress * 100):03d}.png"
         page.screenshot(path=str(screenshot), full_page=False)
         semantic_scales.append(state["semanticScale"])
-        records.append({"progress": progress, "camera": state["cameraPosition"], "semanticScale": state["semanticScale"], "title": title, "screenshot": screenshot.name})
+        records.append({"progress": progress, "camera": state["cameraPosition"], "semanticScale": state["semanticScale"], "focused": world_panels["active"]["focused"], "title": title, "screenshot": screenshot.name})
 
     require(max(semantic_scales) - min(semantic_scales) > 0.40, f"{name}: semantic scale profile did not change across stations {semantic_scales}")
     page.evaluate("window.scrollTo(0, 0)")
@@ -118,7 +145,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(not page_errors, f"{name}: page errors: {page_errors}")
     require(not console_errors, f"{name}: console errors: {console_errors}")
     context.close()
-    return {"viewport": {"name": name, "width": width, "height": height}, "initial": initial, "positions": records, "reverse": reverse}
+    return {"viewport": {"name": name, "width": width, "height": height}, "scrollSnap": snap, "initial": initial, "positions": records, "reverse": reverse}
 
 
 def run_reduced_motion(browser, base_url: str) -> dict:

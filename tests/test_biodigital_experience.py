@@ -14,6 +14,8 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = PAGE.read_text(encoding="utf-8")
         cls.css = CSS.read_text(encoding="utf-8")
+        cls.editorial_css = (ROOT / "experimental/editorial-composition.css").read_text(encoding="utf-8")
+        cls.zones = (ROOT / "experimental/journey-zones.js").read_text(encoding="utf-8")
         cls.engine = ENGINE.read_text(encoding="utf-8")
         cls.doc = DOC.read_text(encoding="utf-8")
         cls.audit = AUDIT.read_text(encoding="utf-8")
@@ -87,10 +89,28 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertIn("--focus-blur", zones_js)
         self.assertIn("visiblePanelCount", zones_js)
 
+
+    def test_journey_uses_seven_native_scroll_snap_stops_and_final_focus_stop(self):
+        self.assertEqual(self.html.count('class="journey-stop"'), 7)
+        self.assertIn("scroll-snap-type:y mandatory", self.editorial_css)
+        self.assertIn("scroll-snap-align:start", self.editorial_css)
+
+    def test_editorial_content_is_revealed_as_floating_text_not_cards(self):
+        for token in (
+            "editorial-fragment", "editorial-term", "editorial-figure",
+            ".world-panel.is-focused", "translate3d(0,20px,0)", "backdrop-filter:none",
+            "background:transparent", "border:0"
+        ):
+            with self.subTest(token=token):
+                self.assertIn(token, self.editorial_css)
+        self.assertIn("renderFragments", self.html + (ROOT / "experimental/editorial-composition.js").read_text(encoding="utf-8"))
+        self.assertIn("focusDistance = 184.3", self.zones)
+        self.assertIn("panel.classList.toggle(\"is-focused\", focused)", self.zones)
+
     def test_documentation_and_browser_audit_match_the_live_renderer(self):
         self.assertIn("WebGL 2 fragment raymarcher", self.doc)
         self.assertIn("cameraZ(p) = D * p", self.doc)
-        for token in ("WebGL 2", "bioTunnelSnapshot", "0.25", "0.50", "0.75", "reverse"):
+        for token in ("WebGL 2", "bioTunnelSnapshot", "0.166667", "0.333333", "0.833333", "scrollSnapType", "reverse"):
             with self.subTest(token=token):
                 self.assertIn(token, self.audit)
 

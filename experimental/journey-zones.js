@@ -41,13 +41,13 @@
     const width = window.innerWidth;
     const height = window.innerHeight;
     const focal = height * 1.12 / 1.03;
-    const zoneIndex = Math.min(panels.length - 1, Math.floor(Math.min(camera.progress, 0.999999) * panels.length));
+    const zoneIndex = Math.round(clamp(camera.progress, 0, 1) * (panels.length - 1));
     currentIndex = zoneIndex;
     const sideOffset = width < 900 ? 0.75 : 4.25;
     const verticalOffset = width < 900 ? 1.25 : 2.7;
     const scaleFloor = width < 900 ? 0.78 : 0.86;
     const scaleCeiling = width < 900 ? 0.94 : 1.08;
-    const focusDistance = width < 760 ? 38 : 50;
+    const focusDistance = 184.3;
     const snapshots = [];
 
     // Every panel remains a world-space object. The camera's depth determines
@@ -73,21 +73,23 @@
       const x = width * 0.5 + horizontal * focal / safeDepth;
       const y = height * 0.5 - vertical * focal / safeDepth;
       const depthFadeIn = smoothstep(7, 23, depth);
-      const depthFadeOut = 1 - smoothstep(190, 270, depth);
-      const focus = 1 - smoothstep(22, 122, Math.abs(depth - focusDistance));
-      const blur = clamp((1 - focus) * 3.4, 0, 3.4);
+      const depthFadeOut = 1 - smoothstep(230, 420, depth);
+      const focus = 1 - smoothstep(24, 170, Math.abs(depth - focusDistance));
+      const focused = focus > 0.22;
+      const blur = clamp((1 - focus) * 4.2, 0, 4.2);
       const scale = clamp(130 / safeDepth, scaleFloor, scaleCeiling);
       const withinView = x > -width * 0.20 && x < width * 1.20 && y > -height * 0.20 && y < height * 1.20;
-      const opacity = withinView ? depthFadeIn * depthFadeOut * (0.26 + 0.74 * focus) : 0;
-      const visible = opacity > 0.025 && depth > 7;
+      const opacity = withinView ? depthFadeIn * depthFadeOut * (0.22 + 0.78 * focus) : 0;
+      const visible = opacity > 0.024 && depth > 7;
       panel.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) translate(-50%,-50%) scale(" + scale.toFixed(4) + ")";
       panel.style.opacity = opacity.toFixed(4);
       panel.style.setProperty("--focus-blur", blur.toFixed(2) + "px");
       panel.style.zIndex = String(Math.max(1, Math.round(1000 - depth)));
       panel.classList.toggle("is-visible", visible);
-      panel.setAttribute("aria-hidden", String(!visible));
-      panel.inert = !visible;
-      snapshots[index] = {key:zoneKeys[index],depth,x,y,scale,opacity,focus,blur,visible};
+      panel.classList.toggle("is-focused", focused);
+      panel.setAttribute("aria-hidden", String(!focused));
+      panel.inert = !focused;
+      snapshots[index] = {key:zoneKeys[index],depth,x,y,scale,opacity,focus,blur,visible,focused};
     });
 
     document.body.dataset.worldChapter = String(zoneIndex + 1);
@@ -98,7 +100,9 @@
       active: activeSnapshot,
       panelCount: panels.length,
       visiblePanelCount,
-      focusModel: "depth-of-field"
+      focusModel: "depth-of-field",
+      revealModel: "staggered-text",
+      blockScroll: true
     });
   }
 

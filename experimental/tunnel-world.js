@@ -463,7 +463,7 @@
   ];
 
   function setZone(progress) {
-    const index = Math.min(ZONES.length - 1, Math.floor(Math.min(progress, 0.999999) * ZONES.length));
+    const index = Math.round(clamp(progress, 0, 1) * (ZONES.length - 1));
     const next = ZONES[index];
     if (document.body.dataset.zone === next.key) return;
     document.body.dataset.zone = next.key;
