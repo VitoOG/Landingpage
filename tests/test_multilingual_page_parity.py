@@ -61,7 +61,10 @@ class MultilingualPageParityTests(unittest.TestCase):
                 self.assertEqual(html.count('id="bio-digital"'), 1)
                 self.assertIn(f'href="{href}"><span>{label}</span>', html)
                 self.assertIn('class="bio-bridge-art"', html)
-                self.assertIn('class="button button-primary" href="services/"', html)
+                if route == "ru/index.html":
+                    self.assertIn('class="button button-primary" href="services/#service-a"', html)
+                else:
+                    self.assertIn('class="button button-primary" href="services/"', html)
                 self.assertIn('id="contact"', html)
 
     def test_shared_typography_is_loaded_on_every_home_and_services_page(self):
