@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts" / "biodigital-webgl"
-BASE_PROGRESS = (0.0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1.0)
+BASE_PROGRESS = (0.0, 0.142857, 0.285714, 0.428571, 0.571429, 0.714286, 0.857143, 1.0)
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -58,8 +58,8 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
       scrollHeight: document.documentElement.scrollHeight
     })""")
     require("mandatory" not in snap["type"] and snap["stopBehavior"] == "normal", f"{name}: scroll alignment is forcing or missing ({snap})")
-    require(snap["stops"] == 7, f"{name}: seven chapter scroll stops missing ({snap})")
-    require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 6) < 0.02, f"{name}: seven full-screen blocks are not aligned to the scroll range ({snap})")
+    require(snap["stops"] == 8, f"{name}: eight chapter scroll stops missing ({snap})")
+    require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 7) < 0.02, f"{name}: eight full-screen blocks are not aligned to the scroll range ({snap})")
 
     initial = page.evaluate("window.bioTunnelSnapshot()")
     require("WebGL 2.0" in initial["webglVersion"], f"{name}: unexpected context {initial['webglVersion']}")
@@ -79,13 +79,14 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     records = []
     semantic_scales = []
     expected_titles = {
-        0.0: "CHEMISTRY.",
-        0.166667: "PHYSICS.",
-        0.333333: "BIOLOGY.",
-        0.5: "MATHEMATICS.",
-        0.666667: "TECHNOLOGY.",
-        0.833333: "METAPHYSICS.",
-        1.0: "COSMOS.",
+        0.0: "Chemistry.",
+        0.142857: "Physics.",
+        0.285714: "Biology.",
+        0.428571: "Mathematics.",
+        0.571429: "Cybernetics.",
+        0.714286: "Technology.",
+        0.857143: "Metaphysics.",
+        1.0: "Cosmos.",
     }
     for progress in BASE_PROGRESS:
         page.evaluate(
@@ -101,7 +102,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         title = page.locator("#zone-title").inner_text()
         require(title == expected_titles[progress], f"{name} @ {progress:.2f}: wrong zone title {title!r}")
         world_panels = page.evaluate("window.bioWorldPanelsSnapshot && window.bioWorldPanelsSnapshot()")
-        require(world_panels and world_panels["panelCount"] == 7, f"{name} @ {progress:.2f}: world chapter panels missing")
+        require(world_panels and world_panels["panelCount"] == 8, f"{name} @ {progress:.2f}: world chapter panels missing")
         require(world_panels["activeKey"] == expected_titles[progress].replace(".", "").lower(), f"{name} @ {progress:.2f}: wrong world panel {world_panels}")
         require(world_panels["active"] and world_panels["active"]["visible"], f"{name} @ {progress:.2f}: active panel is not visible in world projection {world_panels}")
         active_panel = page.locator(f".world-panel--{world_panels['activeKey']}")
