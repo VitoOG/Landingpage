@@ -358,7 +358,15 @@ html{
 .world-panel--metaphysics{--panel-accent:#ef9bc8}
 .world-panel--cosmos{--panel-accent:#b8c1ff}
 
-/* The chapter is assembled from structural layers, then its details resolve. */
+/* Camera depth drives a sequence of independently assembled layers. */
+.world-panel__frame{
+  opacity:1;
+  transform:translate3d(0,calc((1 - var(--assembly-progress,0))*24px),0)
+    scale(calc(.975 + var(--assembly-progress,0)*.025));
+  transform-origin:center top;
+  will-change:transform;
+}
+
 .editorial-head,
 .editorial-title,
 .editorial-stage,
@@ -368,26 +376,25 @@ html{
 .world-panel__link,
 .editorial-footer{
   opacity:0;
-  transform:translate3d(0,18px,0) scale(.988);
+  transform:translate3d(0,15px,0) scale(.992);
   transform-origin:center top;
   transition:
-    opacity .62s cubic-bezier(.2,.72,.24,1),
-    transform .82s cubic-bezier(.2,.72,.24,1);
-  transition-delay:calc(var(--assembly-order,0)*88ms + 90ms);
+    opacity .34s cubic-bezier(.2,.72,.24,1),
+    transform .48s cubic-bezier(.2,.72,.24,1);
 }
-.world-panel.is-focused .editorial-head,
-.world-panel.is-focused .editorial-title,
-.world-panel.is-focused .editorial-stage,
-.world-panel.is-focused .editorial-meta,
-.world-panel.is-focused .editorial-timeline,
-.world-panel.is-focused .editorial-closing,
-.world-panel.is-focused .world-panel__link,
-.world-panel.is-focused .editorial-footer{
+.editorial-head.is-assembled,
+.editorial-title.is-assembled,
+.editorial-stage.is-assembled,
+.editorial-meta.is-assembled,
+.editorial-timeline.is-assembled,
+.editorial-closing.is-assembled,
+.world-panel__link.is-assembled,
+.editorial-footer.is-assembled{
   opacity:1;
   transform:translate3d(0,0,0) scale(1);
 }
 
-/* Text fragments resolve after their parent composition has entered place. */
+/* Details are released one by one as the panel crosses its world-depth gates. */
 .editorial-head [data-reveal],
 .editorial-title [data-reveal],
 .editorial-copy-label,
@@ -396,34 +403,28 @@ html{
 .editorial-term,
 .editorial-milestone,
 .editorial-figure figcaption,
-.editorial-closing,
 .editorial-footer [data-reveal],
-.world-panel__link{
+.world-panel__link[data-reveal]{
   opacity:0;
-  transform:translate3d(0,20px,0);
-  filter:blur(7px);
+  transform:translate3d(0,11px,0);
+  filter:none;
   transition:
-    opacity .72s var(--editorial-ease),
-    transform .9s var(--editorial-ease),
-    filter .82s var(--editorial-ease);
-  transition-delay:calc(var(--reveal-order,0)*58ms + 170ms);
+    opacity .28s ease,
+    transform .38s cubic-bezier(.16,1,.3,1);
 }
-.world-panel.is-focused .editorial-head [data-reveal],
-.world-panel.is-focused .editorial-title [data-reveal],
-.world-panel.is-focused .editorial-copy-label,
-.world-panel.is-focused .editorial-opening,
-.world-panel.is-focused .editorial-fragment,
-.world-panel.is-focused .editorial-term,
-.world-panel.is-focused .editorial-milestone,
-.world-panel.is-focused .editorial-figure figcaption,
-.world-panel.is-focused .editorial-closing,
-.world-panel.is-focused .editorial-footer [data-reveal],
-.world-panel.is-focused .world-panel__link{
+[data-reveal].is-revealed{
   opacity:1;
   transform:translate3d(0,0,0);
-  filter:blur(0);
 }
-.world-panel.is-focused .editorial-figure{
+.editorial-figure{
+  opacity:0;
+  transform:translate3d(24px,8px,0) rotateY(-7deg) scale(.9);
+  transform-origin:center center;
+  transition:
+    opacity .42s cubic-bezier(.2,.72,.24,1),
+    transform .56s cubic-bezier(.2,.72,.24,1);
+}
+.editorial-figure.is-assembled{
   opacity:.96;
   transform:translate3d(0,0,0) rotateY(0) scale(1);
 }
@@ -433,12 +434,12 @@ html{
 .editorial-figure svg circle{
   stroke-dasharray:var(--draw-length,500);
   stroke-dashoffset:var(--draw-length,500);
-  transition:stroke-dashoffset 1.25s cubic-bezier(.2,.72,.24,1) .48s;
+  transition:stroke-dashoffset .92s cubic-bezier(.2,.72,.24,1);
 }
-.world-panel.is-focused .editorial-figure svg path,
-.world-panel.is-focused .editorial-figure svg ellipse,
-.world-panel.is-focused .editorial-figure svg rect,
-.world-panel.is-focused .editorial-figure svg circle{
+.editorial-figure.is-assembled svg path,
+.editorial-figure.is-assembled svg ellipse,
+.editorial-figure.is-assembled svg rect,
+.editorial-figure.is-assembled svg circle{
   stroke-dashoffset:0;
 }
 
@@ -450,7 +451,6 @@ html{
   .editorial-fragment{font-size:12px;line-height:1.55}
 }
 @media (max-width:760px){
-  html{scroll-snap-type:y proximity}
   .world-panel{width:min(560px,90vw);max-width:90vw}
   .world-panel__frame{padding:10px 8px}
   .editorial-head{grid-template-columns:auto minmax(0,1fr);gap:8px;padding-bottom:8px;font-size:6px}
@@ -482,25 +482,27 @@ html{
   .editorial-figure svg{max-height:96px}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-snap-type:y proximity}
-  .world-panel *,
-  .world-panel *::before,
-  .world-panel *::after{
-    transition-duration:.01ms!important;
-    transition-delay:0ms!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-  }
-  .world-panel [data-reveal],
-  .world-panel .editorial-opening,
-  .world-panel .editorial-fragment,
-  .world-panel .editorial-term,
-  .world-panel .editorial-milestone,
-  .world-panel .editorial-figure,
-  .world-panel .editorial-figure figcaption,
-  .world-panel .editorial-closing,
-  .world-panel .world-panel__link{
-    filter:none!important;
+  .world-panel__frame,
+  .editorial-head,
+  .editorial-title,
+  .editorial-stage,
+  .editorial-meta,
+  .editorial-timeline,
+  .editorial-closing,
+  .world-panel__link,
+  .editorial-footer,
+  .editorial-figure,
+  .world-panel [data-reveal]{
+    opacity:1!important;
     transform:none!important;
+    filter:none!important;
+    transition:none!important;
+  }
+  .editorial-figure svg path,
+  .editorial-figure svg ellipse,
+  .editorial-figure svg rect,
+  .editorial-figure svg circle{
+    stroke-dashoffset:0!important;
+    transition:none!important;
   }
 }
