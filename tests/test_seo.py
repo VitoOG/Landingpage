@@ -18,4 +18,22 @@ class SeoTests(unittest.TestCase):
   subprocess.run([sys.executable,str(ROOT/"scripts/apply_seo.py"),"--site-root",str(self.root),"--config",str(self.cfg),"--no-backup"],check=True)
   after={str(p.relative_to(self.root)):p.read_bytes() for p in self.root.rglob("*") if p.is_file() and p!=self.cfg}
   self.assertEqual(before,after)
+ def test_schema_org_uses_canonical_property_names(self):
+  import re
+  page=(self.root/"index.html").read_text(encoding="utf-8")
+  match=re.search(r'<script type="application/ld\\+json">(.*?)</script>',page,re.S)
+  self.assertIsNotNone(match)
+  graph=json.loads(match.group(1))["@graph"]
+  person=next(x for x in graph if x.get("@type")=="Person")
+  org=next(x for x in graph if x.get("@type")=="Organization")
+  self.assertIn("jobTitle",person)
+  self.assertIn("alternateName",person)
+  self.assertIn("sameAs",person)
+  self.assertIn("knowsAbout",person)
+  self.assertIn("legalName",org)
+  self.assertIn("foundingDate",org)
+  self.assertIn("alternateName",org)
+  self.assertNotIn("job_title",person)
+  self.assertNotIn("same_as",person)
+  self.assertNotIn("legal_name",org)
 if __name__=="__main__":unittest.main()
