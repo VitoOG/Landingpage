@@ -6,6 +6,8 @@ on:
     paths:
       - "ru/**"
       - "css/ru-conversion.css"
+      - "scripts/qa/ru_conversion_browser_audit.py"
+      - ".github/workflows/ru-conversion-browser-audit.yml"
 
 concurrency:
   group: ru-conversion-browser-${{ github.event.pull_request.number || github.ref }}
@@ -21,18 +23,37 @@ jobs:
     steps:
       - name: Checkout pull request
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine whether the Russian page changed
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git diff --name-only "${BASE_SHA}...${HEAD_SHA}" | grep -Eq '^(ru/|css/ru-conversion\.css$)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Russian page/CSS changed: browser audit will run."
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No Russian page/CSS change: browser audit is not applicable."
+          fi
       - name: Setup Python
+        if: steps.scope.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Playwright
+        if: steps.scope.outputs.run == 'true'
         run: python -m pip install --disable-pip-version-check playwright
       - name: Install Chromium with system dependencies
+        if: steps.scope.outputs.run == 'true'
         run: python -m playwright install --with-deps chromium
       - name: Run desktop and mobile conversion audit
+        if: steps.scope.outputs.run == 'true'
         run: python3 scripts/qa/ru_conversion_browser_audit.py
       - name: Upload screenshots and browser audit report
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ru-conversion-browser-audit
