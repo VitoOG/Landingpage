@@ -57,7 +57,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
       viewportHeight: innerHeight,
       scrollHeight: document.documentElement.scrollHeight
     })""")
-    require("mandatory" not in snap["type"] and snap["stopBehavior"] == "normal", f"{name}: scroll alignment is forcing or missing ({snap})")
+    require(snap["type"] == "none" and snap["stopBehavior"] == "normal", f"{name}: continuous scrolling is not free of snap points ({snap})")
     require(snap["stops"] == 8, f"{name}: eight chapter scroll stops missing ({snap})")
     require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 7) < 0.02, f"{name}: eight full-screen blocks are not aligned to the scroll range ({snap})")
 
@@ -75,6 +75,44 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(abs(vector_length(initial["cameraForward"]) - 1.0) < 0.002, f"{name}: camera forward vector is not normalized")
     require(abs(dot(initial["cameraForward"], initial["cameraRight"])) < 0.002, f"{name}: camera basis is not orthogonal")
     require(abs(dot(initial["cameraForward"], initial["cameraUp"])) < 0.002, f"{name}: camera basis is not orthogonal")
+
+    # Verify that a following chapter assembles progressively as its world-space
+    # anchor approaches the camera, rather than appearing on a binary focus toggle.
+    approach_samples = []
+    for progress in (0.0, 0.045, 0.09):
+        page.evaluate(
+            "p => { const max = document.documentElement.scrollHeight - innerHeight; window.scrollTo(0, max * p); }",
+            progress,
+        )
+        page.wait_for_function(
+            "p => Math.abs(window.bioTunnelProgress - p) < 0.006 && Math.abs(window.bioTunnelSnapshot().cameraPosition[2] - window.bioTunnelProgress * 1360) < 0.5",
+            arg=progress,
+            timeout=10000,
+        )
+        sample = page.evaluate("""() => {
+          const panel = document.querySelector(".world-panel--physics");
+          const progress = Number.parseFloat(getComputedStyle(panel).getPropertyValue("--assembly-progress")) || 0;
+          const groups = [".editorial-head",".editorial-title",".editorial-stage",".editorial-meta",".editorial-footer"];
+          const assembled = groups.filter(selector => {
+            const element = panel.querySelector(selector);
+            return element && element.classList.contains("is-assembled");
+          }).length;
+          const details = Array.from(panel.querySelectorAll("[data-reveal]"));
+          const revealed = details.filter(element => element.classList.contains("is-revealed")).length;
+          return {progress,assembled,revealed,totalDetails:details.length};
+        }""")
+        approach_samples.append(sample)
+        if progress > 0:
+            page.screenshot(path=str(OUTPUT / f"{name}-approach-{int(progress * 1000):03d}.png"))
+    require(
+        approach_samples[0]["progress"] < approach_samples[1]["progress"] < approach_samples[2]["progress"],
+        f"{name}: assembly progress did not increase as the camera approached ({approach_samples})",
+    )
+    require(
+        approach_samples[0]["assembled"] <= approach_samples[1]["assembled"] <= approach_samples[2]["assembled"]
+        and approach_samples[0]["revealed"] <= approach_samples[1]["revealed"] <= approach_samples[2]["revealed"],
+        f"{name}: text/composition parts did not assemble in travel order ({approach_samples})",
+    )
 
     records = []
     semantic_scales = []
@@ -135,10 +173,21 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
                 stage: opacity(".editorial-stage"),
                 meta: opacity(".editorial-meta"),
                 footer: opacity(".editorial-footer"),
-                figure: opacity(".editorial-figure")
+                figure: opacity(".editorial-figure"),
+                assemblyProgress: Number.parseFloat(getComputedStyle(el.parentElement).getPropertyValue("--assembly-progress")) || 0,
+                allGroupsAssembled: [".editorial-head",".editorial-title",".editorial-stage",".editorial-meta",".editorial-footer"]
+                  .every(selector => el.querySelector(selector)?.classList.contains("is-assembled")),
+                allDetailsRevealed: Array.from(el.querySelectorAll("[data-reveal]"))
+                  .every(element => element.classList.contains("is-revealed"))
               };
             }""")
-            require(all(value > 0.94 for value in assembly.values()), f"{name} @ {progress:.2f}: chapter did not assemble as a complete composition ({assembly})")
+            require(
+                all(assembly[key] > 0.94 for key in ("frame","head","title","stage","meta","footer","figure"))
+                and assembly["assemblyProgress"] > 0.98
+                and assembly["allGroupsAssembled"]
+                and assembly["allDetailsRevealed"],
+                f"{name} @ {progress:.2f}: chapter did not complete its depth-driven assembly ({assembly})",
+            )
         require(state["canvasWidth"] > 0 and state["canvasHeight"] > 0, f"{name} @ {progress:.2f}: invalid canvas size")
         require(abs(vector_length(state["cameraForward"]) - 1.0) < 0.002, f"{name} @ {progress:.2f}: invalid camera direction")
         require(abs(dot(state["cameraForward"], state["cameraRight"])) < 0.002, f"{name} @ {progress:.2f}: camera basis drift")
