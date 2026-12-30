@@ -19,7 +19,8 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         cls.audit = AUDIT.read_text(encoding="utf-8")
 
     def test_active_page_has_one_world_canvas_not_layered_scene_planes(self):
-        self.assertIn('<canvas id="world-canvas">', self.html)
+        self.assertRegex(self.html, r'<canvas id="world-canvas"[^>]*>')
+        self.assertEqual(self.html.count('id="world-canvas"'), 1)
         self.assertIn('id="journey"', self.html)
         self.assertNotIn('id="scene-stage"', self.html)
         self.assertNotIn('id="tunnel-svg"', self.html)
