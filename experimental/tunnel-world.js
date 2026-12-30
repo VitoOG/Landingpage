@@ -222,8 +222,13 @@
       float shafts = (beamA * 0.8 + beamB * 0.58) * beamPulse * inAir;
       glowAccum += (hoopGlow * 0.18 + shafts * 0.82) * stepLength * exp(-travel * 0.0038);
 
-      float dustField = noise3(p * vec3(2.2, 2.2, 1.15));
-      float mote = smoothstep(0.76, 0.94, dustField);
+      vec3 dustGrid = p * vec3(1.5, 1.5, 0.62);
+      vec3 dustCell = floor(dustGrid);
+      vec3 dustLocal = fract(dustGrid) - 0.5;
+      float dustSeed = hash31(dustCell);
+      vec3 dustOffset = fract(vec3(dustSeed, dustSeed * 1.217 + 0.31, dustSeed * 1.731 + 0.67)) - 0.5;
+      vec3 dustDelta = dustLocal - dustOffset * 0.56;
+      float mote = exp(-dot(dustDelta, dustDelta) * 78.0) * smoothstep(0.82, 0.98, dustSeed);
       dustAccum += mote * inAir * stepLength * exp(-travel * 0.003) * 0.052;
 
       if (distanceToSurface < 0.028) {
