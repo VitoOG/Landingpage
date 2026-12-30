@@ -77,6 +77,8 @@ class RussianConversionContractTests(unittest.TestCase):
 
     def test_knowledge_arc_preserves_the_full_scientific_to_cps_sequence(self):
         self.assertIn('class="ru-knowledge-arc"', self.html)
+        self.assertIn('aria-describedby="ru-knowledge-description"', self.html)
+        self.assertIn('id="ru-knowledge-description"', self.html)
         node_titles = re.findall(
             r'<strong class="ru-knowledge-node__title">([^<]+)</strong>',
             self.html,
