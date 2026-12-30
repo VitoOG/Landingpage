@@ -197,7 +197,7 @@
     bool hit = false;
     vec3 hitPoint = ro;
 
-    for (int i = 0; i < 84; i++) {
+    for (int i = 0; i < 64; i++) {
       vec3 p = ro + rd * travel;
       vec4 metrics = tunnelMetrics(p);
       float distanceToSurface = min(min(metrics.x, metrics.y), min(metrics.z, metrics.w));
@@ -394,6 +394,11 @@
       "uResolution", "uTime", "uCameraPosition",
       "uCameraRight", "uCameraUp", "uCameraForward"
     ].map(name => [name, gl.getUniformLocation(program, name)]));
+    const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+    const rendererName = debugInfo
+      ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+      : gl.getParameter(gl.RENDERER);
+    const softwareRenderer = /swiftshader|llvmpipe|softpipe|software/i.test(String(rendererName));
 
     const cameraPosition = [0, 0, 0];
     const cameraRight = [1, 0, 0];
@@ -404,7 +409,7 @@
     let frame = 0;
     let lastTelemetry = -1;
     let lastFrameTime = 0;
-    const frameInterval = 1000 / 40;
+    const frameInterval = 1000 / (softwareRenderer ? 12 : 40);
     let running = true;
 
     function resize() {
@@ -413,7 +418,7 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = 1800000;
+      const targetPixels = softwareRenderer ? 250000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
@@ -521,6 +526,8 @@
       canvasWidth: canvas.width,
       canvasHeight: canvas.height,
       webglVersion: gl.getParameter(gl.VERSION),
+      rendererName,
+      softwareRenderer,
       glError: gl.getError()
     });
     renderState.textContent = "WEBGL 2 / ACTIVE";
