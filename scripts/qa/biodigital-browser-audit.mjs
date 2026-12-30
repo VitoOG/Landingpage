@@ -63,6 +63,12 @@ async function state(page) {
       activeOpacity: activeSlide ? opacity(activeSlide) : 0,
       activeInert: activeSlide ? activeSlide.inert : true,
       activeAriaHidden: activeSlide ? activeSlide.getAttribute("aria-hidden") : null,
+      activeNav: document.querySelector(".chapter-nav a.is-active")?.getAttribute("href") || null,
+      activeRail: document.querySelector(".chapter-rail a.is-active")?.getAttribute("href") || null,
+      activeScrollTop: activeSlide ? activeSlide.scrollTop : 0,
+      activeScrollHeight: activeSlide ? activeSlide.scrollHeight : 0,
+      activeClientHeight: activeSlide ? activeSlide.clientHeight : 0,
+      activeOverflowY: activeSlide ? getComputedStyle(activeSlide).overflowY : null,
       ringCount: document.querySelectorAll(".tunnel-ring").length,
       ribCount: document.querySelectorAll(".tunnel-rib").length,
       helixCount: document.querySelectorAll(".tunnel-helix").length,
@@ -125,6 +131,9 @@ async function auditViewport(browser, viewport) {
     await goToProgress(page, progress);
     const current = await state(page);
     assert(current.active === index, viewport.name + ": scene index " + index + " was not activated");
+    const expectedHref = "#" + ["origin","philosophy","biology","engineering","intelligence","integration","research","contact"][index];
+    assert(current.activeNav === expectedHref, viewport.name + ": chapter navigation is out of sync at scene " + index + " (" + current.activeNav + ")");
+    if (viewport.width > 760) assert(current.activeRail === expectedHref, viewport.name + ": chapter rail is out of sync at scene " + index);
     assert(current.activeOpacity > 0.94, viewport.name + ": scene " + index + " did not reach full opacity");
     assert(!current.activeInert && current.activeAriaHidden === "false", viewport.name + ": scene " + index + " is not interactive");
     assert(current.cameraZ >= progress * 6400 - 20 && current.cameraZ <= progress * 6400 + 20, viewport.name + ": tunnel camera is out of sync at scene " + index);
@@ -140,6 +149,28 @@ async function auditViewport(browser, viewport) {
       await page.screenshot({path:shot, fullPage:false});
       screenshots.push(shot);
     }
+  }
+
+  let mobileSceneScroll = null;
+  if (viewport.name === "mobile-390") {
+    await goToProgress(page, 6 / 7);
+    const before = await state(page);
+    const scrollable = before.activeScrollHeight > before.activeClientHeight + 8;
+    assert(scrollable, "mobile-390: long Research scene must expose its full content through plane scrolling");
+    assert(before.activeOverflowY === "auto", "mobile-390: active scene must use native vertical overflow");
+    await page.mouse.move(viewport.width * 0.68, viewport.height * 0.68);
+    await page.mouse.wheel(0, 260);
+    await waitForStableProgress(page);
+    const inner = await state(page);
+    assert(inner.activeScrollTop > 0, "mobile-390: wheel input did not scroll the active scene content");
+    assert(Math.abs(inner.cameraZ - before.cameraZ) < 2, "mobile-390: inner content scroll must not move the camera");
+    await page.locator(".chapter.is-active").evaluate(slide => { slide.scrollTop = slide.scrollHeight; });
+    await page.mouse.wheel(0, 220);
+    await waitForStableProgress(page);
+    const chained = await state(page);
+    assert(chained.progress > before.progress, "mobile-390: page scroll did not resume after active scene content reached its end");
+    assert(chained.cameraZ > before.cameraZ + 10, "mobile-390: camera did not resume after content scroll chaining");
+    mobileSceneScroll = {before, inner, chained};
   }
 
   const transitionChecks = [];
@@ -182,7 +213,7 @@ async function auditViewport(browser, viewport) {
   }
 
   await context.close();
-  return {viewport:start, sceneChecks, transitionChecks, accessibility};
+  return {viewport:start, sceneChecks, transitionChecks, accessibility, mobileSceneScroll};
 }
 
 
