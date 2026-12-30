@@ -510,3 +510,25 @@
   .ru-knowledge-stage__items { margin-top: 10px; }
   .ru-knowledge-arc__principle { grid-template-columns: 1fr; gap: 7px; }
 }
+
+
+/* Progressive editorial reveal. Content stays static when motion is reduced or JS is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-arc__intro,
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage,
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-arc__principle,
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-arc__caption {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 620ms cubic-bezier(.2, .7, .2, 1),
+      transform 620ms cubic-bezier(.2, .7, .2, 1);
+  }
+  .ru-knowledge-arc.is-reveal-ready .is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage:nth-child(2) { transition-delay: 70ms; }
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage:nth-child(3) { transition-delay: 130ms; }
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage:nth-child(4) { transition-delay: 190ms; }
+}
