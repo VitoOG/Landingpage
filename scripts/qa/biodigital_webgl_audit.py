@@ -66,6 +66,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(abs(dot(initial["cameraForward"], initial["cameraUp"])) < 0.002, f"{name}: camera basis is not orthogonal")
 
     records = []
+    semantic_scales = []
     expected_titles = {0.0: "CHEMISTRY.", 0.25: "PHYSICS.", 0.5: "MATHEMATICS.", 0.75: "METAPHYSICS.", 1.0: "COSMOS."}
     for progress in BASE_PROGRESS:
         page.evaluate(
@@ -92,6 +93,10 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         visible_fraction = (visible_width * visible_height) / max(1.0, panel_box["width"] * panel_box["height"])
         require(visible_fraction >= 0.85, f"{name} @ {progress:.2f}: world panel clipped by viewport ({visible_fraction:.1%})")
         require(state["glError"] == 0, f"{name} @ {progress:.2f}: WebGL error {state['glError']}")
+        require(0.50 <= state["semanticScale"] <= 1.70, f"{name} @ {progress:.2f}: semantic scale outside profile")
+        require(world_panels["active"]["focus"] >= 0 and world_panels["active"]["focus"] <= 1, f"{name} @ {progress:.2f}: invalid panel focus")
+        require(world_panels["active"]["blur"] >= 0, f"{name} @ {progress:.2f}: invalid panel blur")
+        require(world_panels["visiblePanelCount"] >= 1, f"{name} @ {progress:.2f}: no world panels visible")
         require(state["canvasWidth"] > 0 and state["canvasHeight"] > 0, f"{name} @ {progress:.2f}: invalid canvas size")
         require(abs(vector_length(state["cameraForward"]) - 1.0) < 0.002, f"{name} @ {progress:.2f}: invalid camera direction")
         require(abs(dot(state["cameraForward"], state["cameraRight"])) < 0.002, f"{name} @ {progress:.2f}: camera basis drift")
@@ -99,8 +104,10 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         require(dimensions["scrollWidth"] <= dimensions["width"] + 1, f"{name} @ {progress:.2f}: horizontal overflow {dimensions}")
         screenshot = OUTPUT / f"{name}-p{int(progress * 100):03d}.png"
         page.screenshot(path=str(screenshot), full_page=False)
-        records.append({"progress": progress, "camera": state["cameraPosition"], "title": title, "screenshot": screenshot.name})
+        semantic_scales.append(state["semanticScale"])
+        records.append({"progress": progress, "camera": state["cameraPosition"], "semanticScale": state["semanticScale"], "title": title, "screenshot": screenshot.name})
 
+    require(max(semantic_scales) - min(semantic_scales) > 0.40, f"{name}: semantic scale profile did not change across stations {semantic_scales}")
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_function("Math.abs(window.bioTunnelSnapshot().cameraPosition[2]) < 0.5", timeout=10000)
     reverse = page.evaluate("window.bioTunnelSnapshot()")
