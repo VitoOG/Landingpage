@@ -32,6 +32,52 @@
     const up = normalize(cross(forward, right));
     return {p, forward, right, up};
   };
+
+  const assemblySelectors = [
+    ".editorial-head",
+    ".editorial-title",
+    ".editorial-stage",
+    ".editorial-meta",
+    ".editorial-timeline",
+    ".editorial-closing",
+    ".world-panel__link",
+    ".editorial-footer"
+  ];
+  const assemblyCache = new WeakMap();
+
+  function getAssemblyProfile(panel) {
+    if (assemblyCache.has(panel)) return assemblyCache.get(panel);
+
+    const groups = [];
+    const revealPieces = [];
+    assemblySelectors.forEach((selector, index) => {
+      const element = panel.querySelector(selector);
+      if (!element) return;
+      const declaredOrder = Number(element.style.getPropertyValue("--assembly-order"));
+      const order = Number.isFinite(declaredOrder) && declaredOrder >= 0 ? declaredOrder : index;
+      const start = 0.025 + order * 0.105;
+      groups.push({element, threshold:start});
+      const details = Array.from(element.querySelectorAll("[data-reveal]"));
+      details.forEach((detail, detailIndex) => {
+        const threshold = Math.min(0.94, start + 0.028 + ((detailIndex + 1) / (details.length + 1)) * 0.065);
+        revealPieces.push({element:detail, threshold});
+      });
+    });
+
+    const figure = panel.querySelector(".editorial-figure");
+    const profile = {groups, revealPieces, figure, figureThreshold:0.43};
+    assemblyCache.set(panel, profile);
+    return profile;
+  }
+
+  function setThresholdClass(element, className, progress, threshold) {
+    if (!element) return;
+    const active = progress >= threshold;
+    if (element.classList.contains(className) !== active) {
+      element.classList.toggle(className, active);
+    }
+  }
+
   const zoneKeys = panels.map(panel => panel.dataset.zone);
   let currentIndex = 0;
   let latestCamera = null;
@@ -50,8 +96,9 @@
     const focusDistance = 184.3;
     const snapshots = [];
 
-    // Every panel remains a world-space object. The camera's depth determines
-    // both its visibility envelope and its optical focus, including adjacent stations.
+    // World position controls not only projection and focus, but the
+    // assembly sequence. Each structural layer resolves at a different
+    // depth threshold as its panel approaches the camera through the tunnel.
     panels.forEach((panel, index) => {
       const z = Number(panel.dataset.z);
       const side = Number(panel.dataset.side);
@@ -76,7 +123,16 @@
       const depthFadeOut = 1 - smoothstep(230, 420, depth);
       const focus = 1 - smoothstep(24, 170, Math.abs(depth - focusDistance));
       const focused = focus > 0.22;
-      const blur = 0;
+      const assemblyProgress = 1 - smoothstep(230, 420, depth);
+      const assemblyText = assemblyProgress.toFixed(4);
+      const profile = getAssemblyProfile(panel);
+      if (panel.style.getPropertyValue("--assembly-progress") !== assemblyText) {
+        panel.style.setProperty("--assembly-progress", assemblyText);
+      }
+      profile.groups.forEach(part => setThresholdClass(part.element, "is-assembled", assemblyProgress, part.threshold));
+      profile.revealPieces.forEach(part => setThresholdClass(part.element, "is-revealed", assemblyProgress, part.threshold));
+      setThresholdClass(profile.figure, "is-assembled", assemblyProgress, profile.figureThreshold);
+
       const scale = clamp(130 / safeDepth, scaleFloor, scaleCeiling);
       const withinView = x > -width * 0.20 && x < width * 1.20 && y > -height * 0.20 && y < height * 1.20;
       const opacity = withinView ? depthFadeIn * depthFadeOut * (0.22 + 0.78 * focus) : 0;
@@ -91,7 +147,7 @@
       if (panel.classList.contains("is-focused") !== focused) panel.classList.toggle("is-focused", focused);
       if (panel.getAttribute("aria-hidden") !== String(!focused)) panel.setAttribute("aria-hidden", String(!focused));
       if (panel.inert !== !focused) panel.inert = !focused;
-      snapshots[index] = {key:zoneKeys[index],depth,x,y,scale,opacity,focus,blur,visible,focused};
+      snapshots[index] = {key:zoneKeys[index],depth,x,y,scale,opacity,focus,blur:0,assemblyProgress,visible,focused};
     });
 
     document.body.dataset.worldChapter = String(zoneIndex + 1);
@@ -103,8 +159,9 @@
       panelCount: panels.length,
       visiblePanelCount,
       focusModel: "depth-of-field",
-revealModel: "layered-assembly",
-      blockScroll: "free-scroll-with-proximity-alignment"
+      revealModel: "depth-driven-layered-assembly",
+      assemblyRange: "world-depth-420-to-230",
+      blockScroll: "free-scroll-no-snap"
     });
   }
 
