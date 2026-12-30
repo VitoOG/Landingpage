@@ -4,6 +4,7 @@ Phase: 01 / continuous world and camera travel
 Route: `/experimental/`
 Renderer: custom WebGL 2 fragment raymarcher (no external rendering framework)
 Camera control: native document scroll mapped directly to world-space Z travel
+Visual direction: BIO-DIGITAL ORGANIC FUTURISM
 
 ## Visual intent
 
