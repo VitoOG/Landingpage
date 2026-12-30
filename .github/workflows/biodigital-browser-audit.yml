@@ -1,4 +1,4 @@
-name: BIO-DIGITAL spatial mechanics audit
+name: BIO-DIGITAL immersive WebGL2 audit
 
 on:
   pull_request:
@@ -6,48 +6,34 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: biodigital-spatial-${{ github.event.pull_request.number || github.ref }}
+  group: biodigital-webgl2-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  spatial-audit:
+  immersive-tunnel-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout pull request
         uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "22"
-      - name: Install browser test dependencies
-        run: |
-          npm init -y
-          npm install --no-audit --no-fund playwright axe-core
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Start local static server
-        run: |
-          python3 -m http.server 8081 --bind 127.0.0.1 > /tmp/biodigital-http.log 2>&1 &
-          for attempt in $(seq 1 30); do
-            if curl --silent --fail http://127.0.0.1:8081/experimental/ > /dev/null; then exit 0; fi
-            sleep 1
-          done
-          cat /tmp/biodigital-http.log
-          exit 1
-      - name: Audit camera travel, tunnel geometry, viewports and WCAG
-        env:
-          BIO_DIGITAL_BASE_URL: http://127.0.0.1:8081
-          BIO_DIGITAL_AUDIT_DIR: artifacts/biodigital-spatial
-        run: node scripts/qa/biodigital-browser-audit.mjs
-      - name: Upload screenshots and browser audit report
+          python-version: "3.12"
+      - name: Install Playwright
+        run: python -m pip install --disable-pip-version-check playwright
+      - name: Install Chromium with system dependencies
+        run: python -m playwright install --with-deps chromium
+      - name: Compile and exercise the real WebGL2 tunnel
+        run: python3 scripts/qa/biodigital_webgl_audit.py
+      - name: Upload screenshots and WebGL audit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: biodigital-spatial-browser-audit
-          path: artifacts/biodigital-spatial/
+          name: biodigital-webgl2-audit
+          path: artifacts/biodigital-webgl/
           if-no-files-found: warn
           retention-days: 14
