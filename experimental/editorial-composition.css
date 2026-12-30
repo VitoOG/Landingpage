@@ -15,7 +15,7 @@ html{
   display:flex;
   flex-direction:column;
   position:relative;
-  height:max(680vh,4800px);
+  height:700vh;
   min-height:0;
 }
 .journey-stop{
@@ -23,15 +23,6 @@ html{
   flex:1 1 0;
   min-height:0;
   scroll-snap-align:start;
-  scroll-snap-stop:always;
-}
-.journey-stop-end{
-  position:absolute;
-  left:0;
-  bottom:0;
-  width:1px;
-  height:1px;
-  scroll-snap-align:end;
   scroll-snap-stop:always;
 }
 
