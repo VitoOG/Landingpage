@@ -1,10 +1,10 @@
 # BIO-DIGITAL — Spatial Mechanics
 
-Phase: 01 / spatial engine + first visual benchmark  
-Route: /experimental/  
-Status: implementation candidate / visual acceptance pending  
-Known-good baseline: a64dffc506d059c735f41a6d317364fecd8f89ae  
-Target: one convincing scroll-driven transition, ORIGIN to PHILOSOPHY  
+Phase: 01 / spatial engine + first visual benchmark
+Route: /experimental/
+Status: implementation candidate / visual acceptance pending
+Known-good baseline: a64dffc506d059c735f41a6d317364fecd8f89ae
+Target: one convincing scroll-driven transition, ORIGIN to PHILOSOPHY
 Visual direction: BIO-DIGITAL ORGANIC FUTURISM
 
 ## Scope boundary
@@ -50,11 +50,11 @@ For this first transition, camera travel is 1,800 px: six tunnel intervals at 30
 
 Let p in [0,1] be normalized ScrollTrigger progress and D=1800 px.
 
-z_out(p) = -D*p  
+z_out(p) = -D*p
 z_in(p) = -D*(1-p)
 
-At p=0: ORIGIN is at z=0; PHILOSOPHY is at z=-1800.  
-At p=0.5: both are at z=-900.  
+At p=0: ORIGIN is at z=0; PHILOSOPHY is at z=-1800.
+At p=0.5: both are at z=-900.
 At p=1: ORIGIN is at z=-1800; PHILOSOPHY is at z=0.
 
 Their visual layers crossfade over the same interval. The SVG tunnel camera moves to D*p, remaining synchronized with the plane transition.
