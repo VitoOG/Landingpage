@@ -159,7 +159,8 @@
       panelCount: panels.length,
       visiblePanelCount,
       focusModel: "depth-of-field",
-      revealModel: "depth-driven-layered-assembly",
+      revealModel: "layered-assembly",
+      assemblyDriver: "world-depth-progress",
       assemblyRange: "world-depth-420-to-230",
       blockScroll: "free-scroll-no-snap"
     });
