@@ -76,11 +76,77 @@
     );
   }
 
+  // Seven semantic scales deform the actual signed-distance world along Z.
+  // Interpolation is world-space deterministic, so reverse travel restores the same geometry.
+  float semanticPhase(float z) {
+    return clamp(z / 1360.0 * 6.0, 0.0, 5.999);
+  }
+
+  float semanticScale(float z) {
+    float values[7];
+    values[0] = 0.68;
+    values[1] = 1.08;
+    values[2] = 0.92;
+    values[3] = 1.32;
+    values[4] = 1.62;
+    values[5] = 1.12;
+    values[6] = 0.58;
+    float phase = semanticPhase(z);
+    int index = int(floor(phase));
+    float blend = smoothstep(0.18, 0.82, fract(phase));
+    return mix(values[index], values[index + 1], blend);
+  }
+
+  float semanticRadius(float z) {
+    float values[7];
+    values[0] = 12.6;
+    values[1] = 14.4;
+    values[2] = 12.0;
+    values[3] = 15.2;
+    values[4] = 13.1;
+    values[5] = 11.8;
+    values[6] = 16.4;
+    float phase = semanticPhase(z);
+    int index = int(floor(phase));
+    float blend = smoothstep(0.18, 0.82, fract(phase));
+    return mix(values[index], values[index + 1], blend);
+  }
+
+  float semanticRelief(float z, float angle) {
+    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
+    int index = int(min(floor(phase), 5.0));
+    float local = smoothstep(0.18, 0.82, fract(phase));
+
+    // Molecular nodes, wavefronts, vascular fibres, mathematical grids,
+    // circuit traces, moire lattices and orbital bands are geometric relief.
+    float molecular = smoothstep(0.72, 0.99, cos(angle * 8.0) * cos(z * 0.105));
+    float wavefront = 0.5 + 0.5 * sin(z * 0.078 + sin(angle * 3.0) * 1.8);
+    float vascular = 0.5 + 0.5 * sin(angle * 9.0 + sin(z * 0.023) * 2.5);
+    float gridA = 1.0 - smoothstep(0.025, 0.12, abs(sin(angle * 14.0)));
+    float gridB = 1.0 - smoothstep(0.025, 0.12, abs(sin(z * 0.062)));
+    float mathematical = max(gridA, gridB);
+    float trace = 1.0 - smoothstep(0.025, 0.095, abs(sin(angle * 18.0 + floor(z / 18.0) * 0.42)));
+    float circuit = max(trace, smoothstep(0.90, 0.99, cos(angle * 6.0) * cos(z * 0.12)));
+    float moire = 0.5 + 0.5 * sin(angle * 4.0 + z * 0.035) * cos(angle * 7.0 - z * 0.022);
+    float orbital = 0.5 + 0.25 * sin(angle * 2.0 + z * 0.010) + 0.25 * sin(z * 0.016 - angle * 3.0);
+
+    float features[7];
+    features[0] = molecular;
+    features[1] = wavefront;
+    features[2] = vascular;
+    features[3] = mathematical;
+    features[4] = circuit;
+    features[5] = moire;
+    features[6] = orbital;
+    float detail = mix(features[index], features[index + 1], local);
+    return (detail - 0.46) * 0.42;
+  }
+
   float tunnelRadius(float z, float angle) {
     float breathing = 0.48 * sin(z * 0.012) + 0.21 * sin(z * 0.029 + angle * 2.0);
     float organic = 0.42 * sin(angle * 3.0 + z * 0.0065) + 0.18 * cos(angle * 7.0 - z * 0.010);
     float ellipse = 0.42 * cos(angle * 2.0 + z * 0.0018);
-    return 13.15 + breathing + organic + ellipse;
+    return semanticRadius(z) + breathing + organic + ellipse + semanticRelief(z, angle);
   }
 
   vec4 tunnelMetrics(vec3 p) {
@@ -149,14 +215,15 @@
     float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
     float local = fract(phase);
     int index = int(min(floor(phase), 5.0));
+    float scale = semanticScale(z);
     float motifs[7];
-    motifs[0] = smoothBand(sin(angle * 3.0 + z * 0.045), 0.055);
-    motifs[1] = smoothBand(sin(z * 0.082 + radial * 0.58), 0.07);
+    motifs[0] = smoothBand(sin(angle * 3.0 * scale + z * 0.045 * scale), 0.055);
+    motifs[1] = smoothBand(sin(z * 0.082 * scale + radial * 0.58 * scale), 0.07);
     motifs[2] = vascular;
-    motifs[3] = smoothBand(sin(angle * 15.0 + z * 0.065), 0.035);
-    motifs[4] = max(seam, smoothBand(sin(angle * 7.0 + z * 0.12), 0.04));
-    motifs[5] = smoothBand(sin(angle * 5.0 + sin(z * 0.02) * 2.2), 0.045);
-    motifs[6] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0, z * 0.17, radial * 0.8)));
+    motifs[3] = smoothBand(sin(angle * 15.0 * scale + z * 0.065 * scale), 0.035);
+    motifs[4] = max(seam, smoothBand(sin(angle * 7.0 * scale + z * 0.12 * scale), 0.04));
+    motifs[5] = smoothBand(sin(angle * 5.0 * scale + sin(z * 0.02 * scale) * 2.2), 0.045);
+    motifs[6] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0 * scale, z * 0.17 * scale, radial * 0.8)));
     return mix(motifs[index], motifs[index + 1], smoothstep(0.18, 0.82, local));
   }
 
@@ -345,6 +412,15 @@
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
+  }
+
+  function semanticScaleAtZ(z) {
+    const values = [0.68, 1.08, 0.92, 1.32, 1.62, 1.12, 0.58];
+    const phase = clamp((z / 1360) * 6, 0, 5.999);
+    const index = Math.floor(phase);
+    const t = clamp((phase - index - 0.18) / (0.82 - 0.18), 0, 1);
+    const blend = t * t * (3 - 2 * t);
+    return values[index] + (values[index + 1] - values[index]) * blend;
   }
 
   function normalize(vector) {
@@ -595,6 +671,7 @@
       automatedRenderer,
       integratedGpu,
       stepBudget,
+      semanticScale: semanticScaleAtZ(cameraPosition[2]),
       glError: gl.getError()
     });
     renderState.textContent = "WEBGL 2 / ACTIVE";
