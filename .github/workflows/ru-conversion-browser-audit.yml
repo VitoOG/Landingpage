@@ -31,12 +31,12 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if git diff --name-only "${BASE_SHA}...${HEAD_SHA}" | grep -Eq '^(ru/|css/ru-conversion\.css$)'; then
+          if git diff --name-only "${BASE_SHA}...${HEAD_SHA}" | grep -Eq '^(ru/|css/ru-conversion\.css$|scripts/qa/ru_conversion_browser_audit\.py$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Russian page/CSS changed: browser audit will run."
+            echo "Russian page/CSS or browser audit code changed: browser audit will run."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "No Russian page/CSS change: browser audit is not applicable."
+            echo "No Russian page/CSS or browser audit code change: browser audit is not applicable."
           fi
       - name: Setup Python
         if: steps.scope.outputs.run == 'true'
