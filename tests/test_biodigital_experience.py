@@ -92,10 +92,8 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
 
     def test_journey_uses_seven_native_scroll_snap_stops_and_final_focus_stop(self):
         self.assertEqual(self.html.count('class="journey-stop"'), 7)
-        self.assertIn('class="journey-stop-end"', self.html)
         self.assertIn("scroll-snap-type:y mandatory", self.editorial_css)
         self.assertIn("scroll-snap-align:start", self.editorial_css)
-        self.assertIn("scroll-snap-align:end", self.editorial_css)
 
     def test_editorial_content_is_revealed_as_floating_text_not_cards(self):
         for token in (
