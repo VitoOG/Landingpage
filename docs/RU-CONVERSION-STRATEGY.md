@@ -228,9 +228,12 @@ Rationale: подходит техническим руководителям, �
 ### Status
 
 - **v1:** merged and deployed; no measured conversion lift.
-- **v2:** candidate branch, not yet deployed.
-- **Visual acceptance:** pending browser evidence at desktop and mobile viewports.
-- **Analytics baseline:** unavailable in repository evidence.
+- **v2 + knowledge arc:** merged into `main` at `022745087d3863c255dabebf01c3fe05742f2d20` and deployed through GitHub Pages.
+- **Visual acceptance:** Chromium browser evidence PASS at 1440 px, 768 px and 390 px. Scroll reveal and reduced-motion behavior PASS.
+- **Regression:** 51 tests PASS; SEO integrity PASS; `git diff --check` PASS.
+- **Analytics baseline:** unavailable in repository evidence. No conversion lift is claimed.
+- **Production artifact:** verified to contain the twelve knowledge nodes in the required order, the Russian hero copy, the scoped CSS and the local reveal script.
+- **Deployment note:** GitHub's built-in Pages build/deploy completed successfully. The additional `Publish static site to GitHub Pages` workflow had a transient `deploy-pages` artifact-metadata lookup failure despite its `github-pages` artifact becoming visible afterward. This did not prevent the built-in Pages deployment.
 
 
 ## 11. Knowledge narrative on the Russian homepage
@@ -252,3 +255,13 @@ The hero lead is buyer-facing and concise. Fixed price, duration, delivery timin
 ### Progressive reveal and accessibility
 
 The four knowledge chapters use a one-time, scroll-triggered reveal. The implementation uses native `IntersectionObserver`, adds no animation library and does not run continuous loops. Without JavaScript, without IntersectionObserver, or when `prefers-reduced-motion: reduce` is active, the complete content remains visible as a static document. Browser QA checks that all four stages reveal and that reduced-motion mode never hides content.
+
+
+## 12. Release record — 2026-12-30
+
+- **Production commit:** `022745087d3863c255dabebf01c3fe05742f2d20`.
+- **Pull request:** #70, merged.
+- **GitHub Pages build/deploy:** SUCCESS.
+- **Published artifact inspection:** PASS. Confirmed `ru/index.html`, `css/ru-conversion.css`, and `js/ru-knowledge-arc.js` in the generated site artifact.
+- **Browser report:** `52789786882`. Desktop, tablet and mobile checks PASS; four stages revealed on desktop and mobile; reduced-motion users retain all content in a static state.
+- **Separate deployment workflow:** an auxiliary deployment action failed once while resolving its Pages artifact metadata. The platform Pages build/deploy succeeded and the generated production artifact was inspected independently.
