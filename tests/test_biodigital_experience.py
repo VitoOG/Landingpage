@@ -45,14 +45,14 @@ class BioDigitalSpatialExperienceTests(unittest.TestCase):
     def test_content_and_existing_interactions_are_restored(self):
         for fragment in (
             "ENGINEERING &amp; R&amp;D", "Root-zone exchange", "DETERMINISTIC",
-            "AI / ADVISORY", "HARDWARE / OT / EDGE / DATA",
-            "HYPOTHESIS", "Golden Thread", "data-detail-panel=",
+            "AI / ADVISORY", "HYPOTHESIS", "Golden Thread", "data-detail-panel=",
             "data-diagram=", "data-golden-stage=", "data-golden-fate="
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, self.html)
         self.assertIn("bio:language", self.diagrams)
         self.assertIn("bio:language", self.golden)
+        self.assertIn("HARDWARE / OT / EDGE / DATA", self.runtime)
         self.assertIn("webglcontextlost", self.runtime)
 
     def test_gsap_scrolltrigger_is_pinned_and_progressive(self):
