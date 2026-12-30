@@ -55,6 +55,16 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(initial["canvasWidth"] > 0 and initial["canvasHeight"] > 0, f"{name}: empty drawing buffer")
     require(initial["glError"] == 0, f"{name}: initial WebGL error {initial['glError']}")
 
+    def vector_length(vector: list[float]) -> float:
+        return sum(component * component for component in vector) ** 0.5
+
+    def dot(left: list[float], right: list[float]) -> float:
+        return sum(a * b for a, b in zip(left, right, strict=True))
+
+    require(abs(vector_length(initial["cameraForward"]) - 1.0) < 0.002, f"{name}: camera forward vector is not normalized")
+    require(abs(dot(initial["cameraForward"], initial["cameraRight"])) < 0.002, f"{name}: camera basis is not orthogonal")
+    require(abs(dot(initial["cameraForward"], initial["cameraUp"])) < 0.002, f"{name}: camera basis is not orthogonal")
+
     records = []
     expected_titles = {0.0: "ORIGIN.", 0.25: "ORIGIN.", 0.5: "THRESHOLD.", 0.75: "PHILOSOPHY.", 1.0: "PHILOSOPHY."}
     for progress in BASE_PROGRESS:
@@ -72,6 +82,8 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         require(title == expected_titles[progress], f"{name} @ {progress:.2f}: wrong zone title {title!r}")
         require(state["glError"] == 0, f"{name} @ {progress:.2f}: WebGL error {state['glError']}")
         require(state["canvasWidth"] > 0 and state["canvasHeight"] > 0, f"{name} @ {progress:.2f}: invalid canvas size")
+        require(abs(vector_length(state["cameraForward"]) - 1.0) < 0.002, f"{name} @ {progress:.2f}: invalid camera direction")
+        require(abs(dot(state["cameraForward"], state["cameraRight"])) < 0.002, f"{name} @ {progress:.2f}: camera basis drift")
         dimensions = page.evaluate("({width: innerWidth, scrollWidth: document.documentElement.scrollWidth})")
         require(dimensions["scrollWidth"] <= dimensions["width"] + 1, f"{name} @ {progress:.2f}: horizontal overflow {dimensions}")
         screenshot = OUTPUT / f"{name}-p{int(progress * 100):03d}.png"
@@ -81,7 +93,10 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_function("Math.abs(window.bioTunnelSnapshot().cameraPosition[2]) < 0.5", timeout=10000)
     reverse = page.evaluate("window.bioTunnelSnapshot()")
-    require(abs(reverse["cameraPosition"][2]) < 0.5, f"{name}: reverse travel did not return to entry")
+    require(
+        max(abs(a - b) for a, b in zip(reverse["cameraPosition"], initial["cameraPosition"], strict=True)) < 0.5,
+        f"{name}: reverse travel did not restore the original 3D camera position",
+    )
     require(not page_errors, f"{name}: page errors: {page_errors}")
     require(not console_errors, f"{name}: console errors: {console_errors}")
     context.close()
