@@ -1,565 +1,192 @@
 <!doctype html>
-<html lang="en" data-language="en">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111619"><meta name="robots" content="noindex,follow">
-<title>GOLDEN GREENS CROP® — Cyber-Physical Systems / Engineering &amp; R&amp;D</title>
-<meta name="description" content="Golden Greens Crop researches, designs and integrates cyber-physical systems across controlled-environment agriculture, embedded control, OT and Linux/Edge infrastructure.">
-<link rel="icon" type="image/svg+xml" href="../assets/brand/golden-greens-crop-mark.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="experimental.css"><link rel="stylesheet" href="spatial-world.css"><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script><script defer src="scene-controller.js"></script><script defer src="spatial-engine.js"></script><script defer src="experimental.js"></script><script defer src="diagrams.js"></script><script defer src="golden-thread.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b0e">
+  <meta name="robots" content="noindex,follow">
+  <title>BIO-DIGITAL — ORIGIN / PHILOSOPHY · Spatial Mechanics</title>
+  <meta name="description" content="BIO-DIGITAL spatial mechanics study: two authored 3D scene planes moving through a continuous organic perspective tunnel.">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/golden-greens-crop-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="spatial-engine.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script defer src="spatial-engine.js"></script>
+  <script defer src="scene-controller.js"></script>
 </head>
-<body data-art-direction="BIO-DIGITAL-ORGANIC-FUTURISM" data-concept="INFINITE-DEPTH">
-<a class="skip-link" href="#main" data-en="Skip to exhibition" data-ru="Перейти к экспозиции">Skip to exhibition</a>
-<div class="world"><canvas id="world-canvas" aria-hidden="true"></canvas>
-  <div class="world-fallback" id="world-fallback" aria-hidden="true">
-    <img data-en-src="../assets/images/seed-origin-study.svg" data-ru-src="../assets/images/seed-origin-study.ru.svg" data-en-alt="" data-ru-alt="" src="../assets/images/seed-origin-study.svg" alt="" loading="eager" decoding="async">
-  </div><div class="world-grain" aria-hidden="true"></div><div class="world-depth-overlay" aria-hidden="true"><span class="depth-ring depth-ring--outer"></span><span class="depth-ring depth-ring--middle"></span><span class="depth-ring depth-ring--inner"></span><span class="depth-axis depth-axis--vertical"></span><span class="depth-axis depth-axis--horizontal"></span></div></div>
-<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
-<div class="world-label" aria-hidden="true"><span id="world-scene">00 / ORIGIN</span><span id="world-coordinate" data-en="BIOLOGY → ENGINEERING → COMPUTATION" data-ru="БИОЛОГИЯ → ИНЖЕНЕРИЯ → ВЫЧИСЛЕНИЯ">BIOLOGY → ENGINEERING → COMPUTATION</span><span id="world-depth">DEPTH / 000%</span><span class="world-camera-readout">CAMERA Z / <b id="camera-readout">0000</b><i id="depth-readout">FAR FIELD</i></span></div>
-
-<header class="exhibition-header">
-  <a class="brand-lockup" href="../">
-    <img src="../assets/brand/golden-greens-crop-mark.svg" width="36" height="36" alt="">
-    <span><span class="wordmark-name">GOLDEN GREENS CROP</span><small class="wordmark-subtitle">ENGINEERING &amp; R&amp;D</small></span>
-  </a>
-  <nav class="chapter-nav" aria-label="Exhibition chapters">
-    <a href="#origin" class="is-active"><span>00</span><b data-en="Origin" data-ru="Исток">Origin</b></a>
-    <a href="#philosophy"><span>01</span><b data-en="Philosophy" data-ru="Философия">Philosophy</b></a>
-    <a href="#biology"><span>02</span><b data-en="Biology" data-ru="Биология">Biology</b></a>
-    <a href="#engineering"><span>03</span><b data-en="Engineering" data-ru="Инженерия">Engineering</b></a>
-    <a href="#intelligence"><span>04</span><b data-en="Intelligence" data-ru="Интеллект">Intelligence</b></a>
-    <a href="#integration"><span>05</span><b data-en="Integration" data-ru="Интеграция">Integration</b></a>
-    <a href="#research"><span>06</span><b data-en="Research" data-ru="Исследования">Research</b></a>
-    <a href="#contact"><span>07</span><b data-en="Contact" data-ru="Контакт">Contact</b></a>
-  </nav>
-  <div class="header-actions">
-    <button id="language-toggle" class="header-tool" type="button" aria-label="RU — Switch language to Russian">RU</button>
-    <button id="motion-toggle" class="header-tool" type="button" aria-pressed="false" aria-label="Pause ambient motion">Ⅱ</button>
-    <a class="return-link" href="../" data-en="MAIN SITE ↗" data-ru="ОСНОВНОЙ САЙТ ↗">MAIN SITE ↗</a>
-  </div>
-</header>
-
-<aside class="chapter-rail" aria-label="Chapter progress">
-  <a href="#origin" class="is-active"><span>00</span><i></i></a><a href="#philosophy"><span>01</span><i></i></a><a href="#biology"><span>02</span><i></i></a><a href="#engineering"><span>03</span><i></i></a><a href="#intelligence"><span>04</span><i></i></a><a href="#integration"><span>05</span><i></i></a><a href="#research"><span>06</span><i></i></a><a href="#contact"><span>07</span><i></i></a>
-</aside>
-
-<main id="main" class="scroll-container" tabindex="-1"><div class="spatial-viewport"><svg id="tunnel-svg" class="tunnel-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g id="tunnel-ribs"></g><g id="tunnel-helices"></g><g id="tunnel-rings"></g><g id="tunnel-particles"></g></svg><div class="scroll-hint" id="scroll-hint" aria-hidden="true"><span></span><b>SCROLL TO MOVE THROUGH THE SYSTEM</b></div><div class="spatial-scene">
-<section class="chapter origin" id="origin" data-scene="0">
-  <div class="origin-meta"><span>GOLDEN GREENS CROP® / SYSTEMS ENGINEERING</span><span>00 / BIOLOGICAL PROCESS → ENGINEERED SYSTEM</span></div>
-  <figure class="origin-artwork">
-    <img data-en-src="../assets/images/seed-origin-study.svg" data-ru-src="../assets/images/seed-origin-study.ru.svg" data-en-alt="Longitudinal schematic of a dicot seed showing seed coat, cotyledons, plumule, embryonic axis, hypocotyl and radicle. Not to scale." data-ru-alt="Схематичный продольный разрез семени двудольного растения: семенная кожура, семядоли, плюмула, зародышевая ось, гипокотиль и корешок. Не в масштабе." src="../assets/images/seed-origin-study.svg" alt="Longitudinal schematic of a dicot seed showing seed coat, cotyledons, plumule, embryonic axis, hypocotyl and radicle. Not to scale.">
-    <figcaption>FIG. 00.1 / DICOT SEED ANATOMY · SCHEMATIC / NOT TO SCALE</figcaption>
-  </figure>
-  <div class="origin-content">
-    <p class="pretitle"><span class="live-pulse"></span><span data-en="CYBER-PHYSICAL SYSTEMS / ENGINEERING &amp; R&amp;D" data-ru="КИБЕРФИЗИЧЕСКИЕ СИСТЕМЫ / ИНЖЕНЕРИЯ И R&amp;D">CYBER-PHYSICAL SYSTEMS / ENGINEERING &amp; R&amp;D</span></p>
-    <h1 class="origin-title"><span>GOLDEN</span><span class="lime">GREENS</span><span class="outline">CROP<sup>®</sup></span></h1>
-    <div class="origin-lower"><span class="origin-index">00 / ORIGIN</span><span class="origin-divider"></span><span class="origin-class">SYSTEMS ENGINEERING</span></div>
-    <p class="origin-thesis" data-html-en="Engineering living<br>and physical systems.<br><em>From process to integrated system.</em>" data-html-ru="Инженерия живых<br>и физических систем.<br><em>От процесса к целостной системе.</em>">Engineering living<br>and physical systems.<br><em>From process to integrated system.</em></p>
-    <p class="origin-brief" data-en="Golden Greens Crop researches, designs and integrates cyber-physical systems across controlled-environment agriculture, embedded control, OT and Linux/Edge infrastructure." data-ru="Golden Greens Crop исследует, проектирует и интегрирует киберфизические системы в области контролируемого растениеводства, embedded-управления, OT и инфраструктуры Linux/Edge.">Golden Greens Crop researches, designs and integrates cyber-physical systems across controlled-environment agriculture, embedded control, OT and Linux/Edge infrastructure.</p>
-    <div class="origin-capabilities" aria-label="Engineering domains"><span>CPS / CPBS</span><span>EMBEDDED &amp; OT</span><span>LINUX / EDGE</span><span>CEA / R&amp;D</span></div>
-    <a class="enter-link" href="#philosophy"><span data-en="ENTER THE EXPERIENCE" data-ru="НАЧАТЬ ПУТЕШЕСТВИЕ">ENTER THE EXPERIENCE</span><i>↓</i></a>
-  </div>
-  <div class="origin-art-caption"><span>FIG. 00.1 — SEED / LONGITUDINAL SECTION</span><span>ORDER → DIFFERENTIATION → GROWTH</span></div>
-  <div class="origin-side-note"><span>BIOLOGY ↔ ENGINEERING</span><span>HARDWARE / SOFTWARE / PROCESS</span><span>DESIGN / INTEGRATION / R&amp;D</span></div>
-  <div class="origin-bottom"><span>GGC® / ENGINEERING &amp; R&amp;D</span><span>PHYSICAL PROCESS → SYSTEM ARCHITECTURE</span><span>00 — 07</span></div>
-</section>
-
-<section class="chapter philosophy" id="philosophy" data-scene="1">
-  <div class="chapter-heading"><span class="chapter-number">01</span><span class="chapter-label">THE FOUNDING IDEA</span><span class="chapter-rule"></span><span class="chapter-name">PHILOSOPHY</span></div>
-  <div class="philosophy-stage">
-    <p class="section-overline" data-en="FROM PHYSICAL REALITY TO SYSTEM MODEL" data-ru="ОТ ФИЗИЧЕСКОЙ РЕАЛЬНОСТИ К МОДЕЛИ СИСТЕМЫ">FROM PHYSICAL REALITY TO SYSTEM MODEL</p>
-    <h2 data-html-en="Start with the process.<br><em>Engineer the interfaces.</em>" data-html-ru="Начинать с процесса.<br><em>Проектировать интерфейсы.</em>">Start with the process.<br><em>Engineer the interfaces.</em></h2>
-    <div class="philosophy-aside"><span class="aside-index">01 / PRINCIPLE</span><p class="lead" data-en="Start with the physical process, not a software diagram. Identify inputs, outputs, boundaries, constraints, failure modes and feedback before selecting sensors, controllers or software." data-ru="Начинаем с физического процесса, а не с программной схемы. Определяем входы, выходы, границы, ограничения, режимы отказа и обратные связи до выбора датчиков, контроллеров и программного обеспечения.">Start with the physical process, not a software diagram. Identify inputs, outputs, boundaries, constraints, failure modes and feedback before selecting sensors, controllers or software.</p><span class="aside-coordinate">PHYSICAL REALITY / FIRST</span></div>
-  </div>
-  <div class="principle-strip"><div><span>01</span><b data-en="OBSERVE" data-ru="НАБЛЮДАТЬ">OBSERVE</b><small data-en="Measure the process" data-ru="Измерить процесс">Measure the process</small></div><div><span>02</span><b data-en="MODEL" data-ru="МОДЕЛИРОВАТЬ">MODEL</b><small data-en="Map boundaries &amp; states" data-ru="Описать границы и состояния">Map boundaries &amp; states</small></div><div><span>03</span><b data-en="ENGINEER" data-ru="ПРОЕКТИРОВАТЬ">ENGINEER</b><small data-en="Specify interfaces" data-ru="Определить интерфейсы">Specify interfaces</small></div></div>
-  <figure class="philosophy-visual" aria-labelledby="philosophy-visual-title philosophy-visual-desc">
-    <svg viewBox="0 0 760 300" role="img" aria-labelledby="philosophy-visual-title philosophy-visual-desc">
-      <title id="philosophy-visual-title">A physical gradient across a selective boundary</title>
-      <desc id="philosophy-visual-desc">A conceptual field diagram shows a concentration gradient, a selective boundary, directional flux and a feedback path. It is not a measured biological process.</desc>
-      <defs>
-        <linearGradient id="gradient-field" x1="0" x2="1"><stop stop-color="#78845A" stop-opacity=".28"/><stop offset=".48" stop-color="#A9BC86" stop-opacity=".09"/><stop offset="1" stop-color="#A4A0FF" stop-opacity=".05"/></linearGradient>
-        <marker id="field-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="none" stroke="#536B49" stroke-width="1.2"/></marker>
-        <marker id="field-arrow-iris" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="none" stroke="#7671B5" stroke-width="1.2"/></marker>
-      </defs>
-      <rect x="34" y="52" width="692" height="184" rx="2" fill="url(#gradient-field)"/>
-      <g fill="none" stroke="#78845A" stroke-opacity=".4">
-        <path d="M44 83C151 52 224 66 302 86S455 118 716 77"/>
-        <path d="M44 112C151 81 224 95 302 115S455 147 716 106"/>
-        <path d="M44 176C151 145 224 159 302 179S455 211 716 170"/>
-        <path d="M44 205C151 174 224 188 302 208S455 240 716 199"/>
-      </g>
-      <g fill="none" stroke="#7671B5" stroke-width="2">
-        <path d="M376 44C358 92 358 195 376 244M394 44C412 92 412 195 394 244"/>
-        <path d="M386 39V250" stroke-dasharray="2 6" opacity=".65"/>
-      </g>
-      <g fill="none" stroke="#536B49" stroke-width="1.6" marker-end="url(#field-arrow)">
-        <path d="M95 125C177 125 236 126 343 126"/>
-        <path d="M95 159C177 159 236 160 343 160"/>
-        <path d="M95 193C177 193 236 194 343 194"/>
-      </g>
-      <g fill="none" stroke="#7671B5" stroke-width="1.5" marker-end="url(#field-arrow-iris)">
-        <path d="M427 143C493 143 535 143 642 143"/>
-      </g>
-      <g fill="#536B49" stroke="#E7E1D4" stroke-width="1">
-        <circle cx="104" cy="125" r="5"/><circle cx="151" cy="159" r="4"/><circle cx="220" cy="193" r="5"/>
-        <circle cx="290" cy="126" r="4"/><circle cx="319" cy="193" r="3"/>
-      </g>
-      <g fill="#7671B5"><circle cx="474" cy="143" r="4"/><circle cx="530" cy="143" r="3"/><circle cx="589" cy="143" r="4"/></g>
-      <g fill="none" stroke="#6B6D9D" stroke-width="1.3" stroke-dasharray="4 6">
-        <path d="M642 78C709 34 731 82 693 101"/>
-        <path d="M693 101C651 124 654 208 710 219"/>
-      </g>
-      <g fill="#151A19" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.1">
-        <text x="44" y="30">GRADIENT / HIGHER CONCENTRATION</text>
-        <text x="413" y="30">SELECTIVE BOUNDARY</text>
-        <text x="573" y="265">FLUX / RESPONSE</text>
-        <text x="44" y="265">SCHEMATIC FIELD · NOT MEASURED DATA</text>
-      </g>
-      <g stroke="#151A19" stroke-opacity=".35"><path d="M34 42H726M34 249H726"/></g>
+<body>
+  <a class="skip-link" href="#scroll-track">Skip spatial scene</a>
+  <div class="viewport" aria-hidden="true">
+    <div class="atmosphere atmosphere--back"></div>
+    <svg id="tunnel-svg" class="tunnel-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <g id="tunnel-ribs"></g><g id="tunnel-helices"></g><g id="tunnel-rings"></g><g id="tunnel-particles"></g>
     </svg>
-    <figcaption>GRADIENT → BOUNDARY → FLUX → RESPONSE / CONCEPTUAL FIELD MODEL</figcaption>
-  </figure>
-</section>
+    <div class="atmosphere atmosphere--front"></div>
+    <div class="vignette"></div>
+  </div>
 
-<section class="chapter biology" id="biology" data-scene="2">
-  <div class="chapter-heading"><span class="chapter-number">02</span><span class="chapter-label">THE BIOLOGICAL LAYER</span><span class="chapter-rule"></span><span class="chapter-name">BIOLOGY</span></div>
-  <div class="biology-composition">
-    <div class="biology-copy"><p class="section-overline" data-en="CONTROLLED-ENVIRONMENT BIOLOGY / ROOT-ZONE INTERFACES" data-ru="БИОЛОГИЯ КОНТРОЛИРУЕМОЙ СРЕДЫ / ИНТЕРФЕЙСЫ КОРНЕВОЙ ЗОНЫ">CONTROLLED-ENVIRONMENT BIOLOGY / ROOT-ZONE INTERFACES</p><h2 data-html-en="Living systems.<br><em>Root-zone exchange.</em>" data-html-ru="Живые системы.<br><em>Обмен в корневой зоне.</em>">Living systems.<br><em>Root-zone exchange.</em></h2><p class="lead" data-en="Plant function depends on coupled exchanges with the environment: light, water, dissolved ions, gases, substrate and microorganisms. Root-zone conditions influence uptake and development. This is a biological systems schematic, not live greenhouse telemetry." data-ru="Функционирование растения зависит от обмена со средой: света, воды, растворённых ионов, газов, субстрата и микроорганизмов. Условия корневой зоны влияют на поглощение веществ и развитие. Это схема биологической системы, а не телеметрия действующей теплицы.">Plant function depends on coupled exchanges with the environment: light, water, dissolved ions, gases, substrate and microorganisms. Root-zone conditions influence uptake and development. This is a biological systems schematic, not live greenhouse telemetry.</p><a class="chapter-link" href="#engineering"><span data-en="FROM BIOLOGY TO ENGINEERING" data-ru="ОТ БИОЛОГИИ К ИНЖЕНЕРИИ">FROM BIOLOGY TO ENGINEERING</span><i>↘</i></a></div>
-    <figure class="root-art">
-      <img class="root-interface-image" data-en-src="../assets/images/root-interface-study.svg" data-ru-src="../assets/images/root-interface-study.ru.svg" data-en-alt="Schematic longitudinal root tip with root-hair zone, elongation zone, apical meristem and root cap, beside a transverse section of root tissues and rhizosphere exchange." data-ru-alt="Схема кончика корня в продольном разрезе: зона корневых волосков, зона растяжения, апикальная меристема и корневой чехлик; рядом показан поперечный срез тканей и обмен с ризосферой." src="../assets/images/root-interface-study.svg" alt="Schematic longitudinal root tip with root-hair zone, elongation zone, apical meristem and root cap, beside a transverse section of root tissues and rhizosphere exchange.">
-      <figcaption><span>FIG. 02.1 / ROOT TIP + TRANSVERSE SECTION</span><span>TISSUE ↔ RHIZOSPHERE ↔ EXCHANGE</span></figcaption>
-      <div class="bio-hotspots" role="group" aria-label="Explore the root system">
-        <button type="button" data-diagram="biology" data-key="root-cap" aria-pressed="true"><span>01</span><b data-en="Root cap" data-ru="Корневой чехлик">Root cap</b></button>
-        <button type="button" data-diagram="biology" data-key="epidermis" aria-pressed="false"><span>02</span><b data-en="Epidermis" data-ru="Эпидермис">Epidermis</b></button>
-        <button type="button" data-diagram="biology" data-key="exudates" aria-pressed="false"><span>03</span><b data-en="Exudates" data-ru="Экссудаты">Exudates</b></button>
-        <button type="button" data-diagram="biology" data-key="rhizosphere" aria-pressed="false"><span>04</span><b data-en="Rhizosphere" data-ru="Ризосфера">Rhizosphere</b></button>
-      </div>
-      <aside class="diagram-detail" data-detail-panel="biology" aria-live="polite"><span>01 / ANATOMY</span><h3 data-detail-title>Root cap</h3><p data-detail-text>The root cap protects the growing root tip and helps the root interact with its immediate surroundings. This drawing is schematic and not to scale.</p></aside>
-    </figure>
-  </div>
-  <div class="biology-foot"><span>PLANT PHYSIOLOGY</span><span>RHIZOSPHERE ECOLOGY</span><span>CEA / CONTROLLED ENVIRONMENTS</span></div>
-</section>
-
-<section class="chapter engineering" id="engineering" data-scene="3">
-  <div class="chapter-heading"><span class="chapter-number">03</span><span class="chapter-label">THE PHYSICAL LAYER</span><span class="chapter-rule"></span><span class="chapter-name">ENGINEERING</span></div>
-  <div class="engineering-head"><p class="section-overline" data-en="CYBER-PHYSICAL SYSTEM DESIGN" data-ru="ПРОЕКТИРОВАНИЕ КИБЕРФИЗИЧЕСКИХ СИСТЕМ">CYBER-PHYSICAL SYSTEM DESIGN</p><h2 data-html-en="From process<br>to <em>control.</em>" data-html-ru="От процесса<br>к <em>управлению.</em>">From process<br>to <em>control.</em></h2><p class="lead" data-en="Specify the process, sensing points, signal validation, controller states, safety interlocks and actuator limits before connecting automation. The drawing is a reference architecture, not a claim of deployed equipment." data-ru="До подключения автоматизации необходимо определить процесс, точки измерения, проверку сигналов, состояния контроллера, блокировки безопасности и пределы исполнительных механизмов. Схема представляет референсную архитектуру, а не утверждение о развёрнутом оборудовании.">Specify the process, sensing points, signal validation, controller states, safety interlocks and actuator limits before connecting automation. The drawing is a reference architecture, not a claim of deployed equipment.</p></div>
-  <div class="translation-ribbon" aria-label="Natural principle translated into engineering">
-    <span data-en="OBSERVED FORM" data-ru="НАБЛЮДАЕМАЯ ФОРМА">OBSERVED FORM</span><i aria-hidden="true">→</i>
-    <span data-en="FUNCTION" data-ru="ФУНКЦИЯ">FUNCTION</span><i aria-hidden="true">→</i>
-    <span data-en="SYSTEM BOUNDARY" data-ru="ГРАНИЦА СИСТЕМЫ">SYSTEM BOUNDARY</span><i aria-hidden="true">→</i>
-    <span data-en="CPS ARCHITECTURE" data-ru="АРХИТЕКТУРА CPS">CPS ARCHITECTURE</span>
-  </div>
-  <div class="blueprint">
-    <div class="blueprint-meta"><span>FIG. 03.1 / SYSTEM INTEGRATION STUDY</span><span>NOT TO SCALE / CONCEPTUAL</span></div>
-    <svg viewBox="0 0 1280 520" role="img" aria-label="Exploded cyber-physical system architecture drawing">
-      <defs><pattern id="bpgrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#A4A0FF" stroke-opacity=".15" stroke-width="1"/></pattern><linearGradient id="bpmetal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#A4A0FF" stop-opacity=".5"/><stop offset="1" stop-color="#A4A0FF" stop-opacity=".05"/></linearGradient></defs>
-      <rect width="1280" height="520" fill="url(#bpgrid)"/>
-      <g stroke="#343A49" stroke-width="1" fill="none"><path d="M70 400L310 258 570 395 326 526Z" opacity=".8"/><path d="M310 258V88L570 225V395"/><path d="M70 400V230L310 88"/><path d="M710 400L950 258 1210 395 966 526Z"/><path d="M950 258V88L1210 225V395"/><path d="M710 400V230L950 88"/><path d="M590 260L680 209 770 260 680 311Z"/><path d="M590 260V335L680 386 770 335V260"/></g>
-      <g stroke="#5C587D" stroke-width="1.2" fill="url(#bpmetal)"><path d="M175 334L309 255 446 333 313 411Z"/><path d="M175 334V267L309 188 446 267V333" fill-opacity=".18"/><path d="M175 267L309 188 446 267 313 345Z" fill-opacity=".3"/><path d="M819 335L950 258 1085 335 954 412Z"/><path d="M819 335V268L950 191 1085 268V335" fill-opacity=".18"/><path d="M819 268L950 191 1085 268 954 345Z" fill-opacity=".3"/></g>
-      <g fill="none" stroke="#A4A0FF" stroke-width="2"><path d="M310 188V109L440 34"/><path d="M950 191V112L1080 38"/><path d="M446 267L540 212 590 240"/><path d="M770 260L819 231 895 275"/><path d="M446 333L540 387 590 360"/><path d="M770 335L819 365 895 321"/></g>
-      <g fill="#111619" stroke="#A4A0FF" stroke-width="1.5"><rect x="268" y="55" width="84" height="50" rx="4"/><rect x="907" y="55" width="84" height="50" rx="4"/><rect x="588" y="196" width="184" height="130" rx="6" fill="#222437"/><rect x="616" y="226" width="128" height="69" rx="3"/></g>
-      <g fill="#C7FF72"><circle cx="290" cy="79" r="4"/><circle cx="307" cy="79" r="4"/><circle cx="324" cy="79" r="4"/><circle cx="929" cy="79" r="4"/><circle cx="946" cy="79" r="4"/><circle cx="963" cy="79" r="4"/></g>
-      <g stroke="#C7FF72" stroke-width="2" fill="none"><path d="M313 345L313 411"/><path d="M954 345L954 412"/><path d="M680 295L680 386"/></g>
-      <g fill="#E7E1D4" font-family="monospace" font-size="12" letter-spacing="1.5"><text x="82" y="55">01 / PHYSICAL PROCESS</text><text x="82" y="73" fill="#7F897F" font-size="9">MATERIAL · ENERGY · ENVIRONMENT</text><text x="865" y="55">04 / EDGE COMPUTE</text><text x="865" y="73" fill="#7F897F" font-size="9">LINUX · DATA · SERVICES</text><text x="605" y="175" fill="#C7FF72">03 / CONTROL</text><text x="622" y="266" font-size="10">DETERMINISTIC</text><text x="622" y="281" font-size="10">STATE MACHINE</text><text x="70" y="482" fill="#A4A0FF">02 / SENSORS &amp; EMBEDDED</text><text x="900" y="482" fill="#A4A0FF">05 / OBSERVABILITY</text></g>
-      <g fill="#A4A0FF"><circle cx="540" cy="212" r="4"/><circle cx="895" cy="275" r="4"/><circle cx="540" cy="387" r="4"/><circle cx="895" cy="321" r="4"/></g>
-      <g stroke="#A4A0FF" fill="none" stroke-dasharray="4 7" opacity=".7"><path d="M680 110V196"/><path d="M352 80L588 224"/><path d="M907 80L772 224"/></g>
-    </svg>
-    <div class="blueprint-footer"><span>SCADA / PLC / CAD / EMBEDDED / LINUX / NETWORKS</span><span>DESIGN → INTEGRATE → VERIFY</span></div>
-  </div>
-  <div class="engineering-contract">
-    <div class="architecture-heading"><span>REFERENCE ARCHITECTURE / DESIGN MODEL</span><span>INTERFACE EXPLORER</span></div>
-    <div class="architecture-path" role="group" aria-label="Explore the reference CPS architecture">
-      <button type="button" data-diagram="engineering" data-key="physical" aria-pressed="true"><span>01</span><b data-en="Physical" data-ru="Физический процесс">Physical</b></button>
-      <button type="button" data-diagram="engineering" data-key="sensors" aria-pressed="false"><span>02</span><b data-en="Sensors" data-ru="Датчики">Sensors</b></button>
-      <button type="button" data-diagram="engineering" data-key="validation" aria-pressed="false"><span>03</span><b data-en="Validation" data-ru="Валидация">Validation</b></button>
-      <button type="button" data-diagram="engineering" data-key="controller" aria-pressed="false"><span>04</span><b data-en="Controller" data-ru="Контроллер">Controller</b></button>
-      <button type="button" data-diagram="engineering" data-key="safety" aria-pressed="false"><span>05</span><b data-en="Safety" data-ru="Безопасность">Safety</b></button>
-      <button type="button" data-diagram="engineering" data-key="actuator" aria-pressed="false"><span>06</span><b data-en="Actuator" data-ru="Исполнительный механизм">Actuator</b></button>
+  <header class="hud">
+    <a class="brand brand-lockup" href="../" aria-label="Golden Greens Crop home">
+      <img src="../assets/brand/golden-greens-crop-mark.svg" width="36" height="36" alt="">
+      <span><span class="wordmark-name">GOLDEN GREENS CROP</span><small class="wordmark-subtitle">BIO-DIGITAL / SPATIAL STUDY</small></span>
+    </a>
+    <div class="hud-readout" role="group" aria-label="Spatial camera status">
+      <span class="hud-scene" id="scene-readout">00 / ORIGIN</span><i aria-hidden="true"></i>
+      <span>CAMERA Z</span><strong id="camera-readout">0000</strong><span class="hud-total">/ 1800</span>
     </div>
-    <aside class="diagram-detail" data-detail-panel="engineering" aria-live="polite"><span>01 / SYSTEM BOUNDARY</span><h3 data-detail-title>Physical process</h3><p data-detail-text>The physical domain contains the process being observed or influenced. Its limits, energy flows and safe operating envelope must be defined before automation is designed.</p></aside>
-  </div>
-  <div class="engineering-foot"><span>CYBER-PHYSICAL SYSTEMS</span><span>INDUSTRIAL IoT / OT</span><span>COMPUTATIONAL DESIGN</span><span>EDGE INFRASTRUCTURE</span></div>
-</section>
+    <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause ambient motion"><span aria-hidden="true">Ⅱ</span></button>
+  </header>
 
-<section class="chapter intelligence" id="intelligence" data-scene="4">
-  <div class="chapter-heading"><span class="chapter-number">04</span><span class="chapter-label">THE COMPUTATIONAL LAYER</span><span class="chapter-rule"></span><span class="chapter-name">INTELLIGENCE</span></div>
-  <div class="intelligence-layout"><div class="intelligence-copy"><p class="section-overline iris-text" data-en="LOCAL-FIRST COMPUTATION / ERICA OS" data-ru="ЛОКАЛЬНЫЕ ВЫЧИСЛЕНИЯ / ERICA OS">LOCAL-FIRST COMPUTATION / ERICA OS</p><h2 data-html-en="AI advises.<br><em>Control stays deterministic.</em>" data-html-ru="AI анализирует.<br><em>Управление остаётся детерминированным.</em>">AI advises.<br><em>Control stays deterministic.</em></h2><p class="lead" data-en="ERICA OS is an evolving local-first software architecture for context management, source-grounded workflows and local inference. AI can analyse, classify and propose; it does not directly command safety-critical actuators." data-ru="ERICA OS — развивающаяся local-first программная архитектура для управления контекстом, работы с проверяемыми источниками и локального инференса. AI может анализировать, классифицировать и предлагать решения, но не управляет напрямую критическими исполнительными механизмами.">ERICA OS is an evolving local-first software architecture for context management, source-grounded workflows and local inference. AI can analyse, classify and propose; it does not directly command safety-critical actuators.</p><p class="intelligence-note" data-en="AI advises. Evidence validates. Deterministic systems decide." data-ru="ИИ советует. Доказательства подтверждают. Детерминированные системы принимают решения.">AI advises. Evidence validates. Deterministic systems decide.</p></div>
-  <figure class="neural-art"><svg viewBox="0 0 760 590" role="img" aria-labelledby="neural-title neural-desc">
-      <title id="neural-title">Cybernetic signal and authority system</title>
-      <desc id="neural-desc">A physical signal passes from measurement through validation and state estimation. AI remains an advisory branch. Deterministic control and independent safety mechanisms retain authority over actuation, with observed feedback returning to the physical process.</desc>
-      <defs>
-        <pattern id="signal-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#E7E1D4" stroke-opacity=".045" stroke-width=".7"/></pattern>
-        <marker id="signal-iris-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#A4A0FF" stroke-width="1.2"/></marker>
-        <marker id="signal-lime-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#C7FF72" stroke-width="1.2"/></marker>
-      </defs>
-      <rect x="14" y="12" width="732" height="548" fill="url(#signal-grid)"/>
-      <g fill="none" stroke="#E7E1D4" stroke-opacity=".36" stroke-width="1">
-        <path d="M55 115H704M55 297H704M55 463H704"/>
-        <path d="M55 103V127M704 103V127M55 285V309M704 285V309M55 451V475M704 451V475"/>
-      </g>
-      <g fill="#111619" stroke="#E7E1D4" stroke-width="1.2">
-        <rect x="72" y="191" width="116" height="76"/>
-        <rect x="234" y="191" width="116" height="76"/>
-        <rect x="396" y="191" width="116" height="76"/>
-        <rect x="558" y="191" width="126" height="76"/>
-      </g>
-      <g fill="#A4A0FF" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.1">
-        <text x="84" y="215" data-en="01 / SENSOR" data-ru="01 / ДАТЧИК">01 / SENSOR</text>
-        <text x="246" y="215" data-en="02 / VALIDATE" data-ru="02 / ПРОВЕРКА">02 / VALIDATE</text>
-        <text x="408" y="215" data-en="03 / STATE" data-ru="03 / СОСТОЯНИЕ">03 / STATE</text>
-        <text x="570" y="215" data-en="04 / CONTROLLER" data-ru="04 / КОНТРОЛЛЕР">04 / CONTROLLER</text>
-      </g>
-      <g fill="#E7E1D4" font-family="Manrope,sans-serif" font-size="13">
-        <text x="84" y="242" data-en="Physical input" data-ru="Физический вход">Physical input</text>
-        <text x="246" y="242" data-en="Quality gate" data-ru="Контроль качества">Quality gate</text>
-        <text x="408" y="242" data-en="Explicit state" data-ru="Явное состояние">Explicit state</text>
-        <text x="570" y="242" data-en="Deterministic" data-ru="Детерминированный">Deterministic</text>
-      </g>
-      <g fill="none" stroke="#A4A0FF" stroke-width="1.8" marker-end="url(#signal-iris-arrow)">
-        <path d="M188 229H226M350 229H388M512 229H550"/>
-      </g>
-      <g fill="none" stroke="#A4A0FF" stroke-width="1.4" stroke-dasharray="4 6" marker-end="url(#signal-iris-arrow)">
-        <path d="M454 191V112H548"/>
-      </g>
-      <rect x="548" y="69" width="136" height="68" fill="#171723" stroke="#A4A0FF" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <g fill="#A4A0FF" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">
-        <text x="560" y="92" data-en="AI / ADVISORY" data-ru="ИИ / СОВЕТУЕТ">AI / ADVISORY</text>
-      </g>
-      <g fill="#E7E1D4" font-family="Manrope,sans-serif" font-size="11">
-        <text x="560" y="116" data-en="Proposal only" data-ru="Только предложение">Proposal only</text>
-      </g>
-      <path d="M616 137V165" fill="none" stroke="#A4A0FF" stroke-width="1.2" stroke-dasharray="2 6"/>
-      <path d="M616 165H512" fill="none" stroke="#A4A0FF" stroke-width="1.2" stroke-dasharray="2 6"/>
-      <g fill="#111619" stroke="#C7FF72" stroke-width="1.2">
-        <rect x="558" y="344" width="126" height="64"/>
-        <rect x="396" y="344" width="116" height="64"/>
-      </g>
-      <g fill="#C7FF72" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">
-        <text x="570" y="368" data-en="05 / SAFETY" data-ru="05 / БЕЗОПАСНОСТЬ">05 / SAFETY</text>
-        <text x="408" y="368" data-en="06 / ACTUATE" data-ru="06 / ИСПОЛНЕНИЕ">06 / ACTUATE</text>
-      </g>
-      <g fill="#E7E1D4" font-family="Manrope,sans-serif" font-size="11">
-        <text x="570" y="390" data-en="Independent limit" data-ru="Независимый предел">Independent limit</text>
-        <text x="408" y="390" data-en="Physical output" data-ru="Физическое воздействие">Physical output</text>
-      </g>
-      <path d="M621 267V322H621V335M558 376H520" fill="none" stroke="#C7FF72" stroke-width="1.8" marker-end="url(#signal-lime-arrow)"/>
-      <path d="M396 376H350V466H130V277" fill="none" stroke="#C7FF72" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#signal-lime-arrow)"/>
-      <g fill="#A9BC86" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1.1">
-        <text x="83" y="444" data-en="OBSERVED RESPONSE / FEEDBACK" data-ru="НАБЛЮДАЕМАЯ РЕАКЦИЯ / ОБРАТНАЯ СВЯЗЬ">OBSERVED RESPONSE / FEEDBACK</text>
-        <text x="83" y="460" data-en="RETURN TO PHYSICAL STATE" data-ru="ВОЗВРАТ К ФИЗИЧЕСКОМУ СОСТОЯНИЮ">RETURN TO PHYSICAL STATE</text>
-      </g>
-      <g fill="#A4A0FF">
-        <circle cx="188" cy="229" r="3"/><circle cx="350" cy="229" r="3"/><circle cx="512" cy="229" r="3"/>
-      </g>
-      <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1">
-        <text x="55" y="530" data-en="SIGNAL → VALIDATION → STATE → CONTROL → SAFETY → ACTUATION → FEEDBACK" data-ru="СИГНАЛ → ВАЛИДАЦИЯ → СОСТОЯНИЕ → УПРАВЛЕНИЕ → БЕЗОПАСНОСТЬ → ИСПОЛНЕНИЕ → ОБРАТНАЯ СВЯЗЬ">SIGNAL → VALIDATION → STATE → CONTROL → SAFETY → ACTUATION → FEEDBACK</text>
-      </g>
-      <path d="M55 505H704" stroke="#E7E1D4" stroke-opacity=".22"/>
-    </svg>
-    <figcaption><span>FIG. 04.1 / CYBERNETIC CONTROL CONTRACT</span><span>AI ADVISORY · SAFETY AUTHORITY REMAINS DETERMINISTIC</span></figcaption></figure></div>
-  <div class="authority-line"><span class="authority-ai">AI / ANALYSE · ADVISE · PROPOSE</span><i></i><span class="authority-control">VALIDATION / DETERMINISTIC CONTROL</span><i></i><span class="authority-safety">SAFETY / ACTUATION</span></div>
-  <div class="authority-contract">
-    <p class="authority-contract-label">AUTHORITY CONTRACT / AI IS ADVISORY</p>
-    <div class="authority-chain" role="group" aria-label="Explore the AI authority boundary">
-      <button type="button" data-diagram="intelligence" data-key="ai" aria-pressed="true"><span>01</span><b>AI</b><small data-en="Advisory" data-ru="Рекомендации">Advisory</small></button>
-      <i aria-hidden="true">→</i>
-      <button type="button" data-diagram="intelligence" data-key="validation" aria-pressed="false"><span>02</span><b data-en="Validation" data-ru="Валидация">Validation</b><small data-en="Evidence gate" data-ru="Проверка доказательств">Evidence gate</small></button>
-      <i aria-hidden="true">→</i>
-      <button type="button" data-diagram="intelligence" data-key="deterministic" aria-pressed="false"><span>03</span><b data-en="Deterministic controller" data-ru="Детерминированный контроллер">Deterministic controller</b><small data-en="Explicit state" data-ru="Явное состояние">Explicit state</small></button>
-      <i aria-hidden="true">→</i>
-      <button type="button" data-diagram="intelligence" data-key="safety" aria-pressed="false"><span>04</span><b data-en="Safety" data-ru="Безопасность">Safety</b><small data-en="Independent boundary" data-ru="Независимая граница">Independent boundary</small></button>
-      <i aria-hidden="true">→</i>
-      <button type="button" data-diagram="intelligence" data-key="actuator" aria-pressed="false"><span>05</span><b data-en="Actuator" data-ru="Исполнительный механизм">Actuator</b><small data-en="Physical output" data-ru="Физическое воздействие">Physical output</small></button>
+  <div class="crosshair" aria-hidden="true"><i></i><b></b><span></span></div>
+  <div class="edge-label edge-label--left" aria-hidden="true">BIO-DIGITAL <span>/</span> ORGANIC FUTURISM</div>
+  <div class="edge-label edge-label--right" aria-hidden="true">SCROLL <span>↓</span> CAMERA TRAVEL</div>
+  <div class="scroll-hint" id="scroll-hint" aria-hidden="true"><span class="scroll-hint-line"></span><span>SCROLL TO MOVE THROUGH SPACE</span></div>
+  <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
+
+  <main id="scroll-track" class="scroll-track" aria-labelledby="spatial-title">
+    <h1 class="sr-only" id="spatial-title">BIO-DIGITAL spatial mechanics: ORIGIN to PHILOSOPHY</h1>
+    <div class="scene-stage" id="scene-stage">
+      <section class="scene-plane scene-plane--origin" id="origin" data-scene="0" aria-labelledby="origin-title">
+        <div class="plane-layer plane-backdrop plane-backdrop--origin" data-depth="-340" aria-hidden="true">
+          <span class="backdrop-coordinate">Z / 0000</span><span class="backdrop-orbit"></span><span class="backdrop-orbit backdrop-orbit--inner"></span>
+          <span class="backdrop-axis backdrop-axis--vertical"></span><span class="backdrop-axis backdrop-axis--horizontal"></span>
+        </div>
+
+        <div class="plane-layer scene-copy scene-copy--origin" data-depth="150">
+          <p class="scene-kicker"><span>00</span> / EMERGENCE</p>
+          <h2 class="scene-title" id="origin-title">ORIGIN<span>.</span></h2>
+          <p class="scene-statement">FORM / POTENTIAL / EMERGENCE</p>
+          <p class="scene-description">A living structure, held in balance.</p>
+          <a class="scene-link" href="#philosophy"><span>ENTER THE SYSTEM</span><i aria-hidden="true">↘</i></a>
+        </div>
+
+        <div class="plane-layer seed-orbit-field" data-depth="-170" aria-hidden="true">
+          <svg viewBox="0 0 1000 820">
+            <defs>
+              <linearGradient id="seedOrbitStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a4a0ff" stop-opacity=".04"/><stop offset=".48" stop-color="#c7ff72" stop-opacity=".52"/><stop offset="1" stop-color="#e7e1d4" stop-opacity=".05"/></linearGradient>
+              <radialGradient id="seedOrbitGlow"><stop offset="0" stop-color="#c7ff72" stop-opacity=".16"/><stop offset="1" stop-color="#c7ff72" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="512" cy="410" rx="374" ry="126" fill="none" stroke="url(#seedOrbitStroke)" stroke-width="1.2" transform="rotate(-24 512 410)" stroke-dasharray="3 9"/>
+            <ellipse cx="512" cy="410" rx="306" ry="204" fill="none" stroke="#a4a0ff" stroke-opacity=".22" stroke-width="1" transform="rotate(58 512 410)"/>
+            <ellipse cx="512" cy="410" rx="420" ry="276" fill="url(#seedOrbitGlow)" opacity=".6"/>
+            <path d="M92 410H918M512 42V775" stroke="#e7e1d4" stroke-opacity=".13" stroke-width="1" stroke-dasharray="2 12"/>
+            <path d="M158 286L214 260M812 560L872 534M268 683L300 660" stroke="#c7ff72" stroke-opacity=".48" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="plane-layer seed-volume" data-depth="100" aria-hidden="true">
+          <svg class="seed-body" viewBox="0 0 900 820">
+            <defs>
+              <radialGradient id="seedShell" cx="34%" cy="24%" r="80%"><stop offset="0" stop-color="#f0f3d9"/><stop offset=".16" stop-color="#b9d78a"/><stop offset=".42" stop-color="#537b4c"/><stop offset=".76" stop-color="#1b3026"/><stop offset="1" stop-color="#0b1714"/></radialGradient>
+              <linearGradient id="cotyledonLeft" x1=".12" y1=".08" x2=".92" y2=".94"><stop offset="0" stop-color="#d9e8a7"/><stop offset=".24" stop-color="#8eae65"/><stop offset=".62" stop-color="#355a3b"/><stop offset="1" stop-color="#12251d"/></linearGradient>
+              <linearGradient id="cotyledonRight" x1=".9" y1=".06" x2=".12" y2=".96"><stop offset="0" stop-color="#c7ff72"/><stop offset=".28" stop-color="#7ea960"/><stop offset=".68" stop-color="#31553a"/><stop offset="1" stop-color="#101e1a"/></linearGradient>
+              <linearGradient id="seedVein" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f3d9" stop-opacity=".72"/><stop offset="1" stop-color="#c7ff72" stop-opacity=".08"/></linearGradient>
+              <radialGradient id="embryoCore"><stop offset="0" stop-color="#f7ffd0"/><stop offset=".22" stop-color="#c7ff72"/><stop offset=".7" stop-color="#6b9751" stop-opacity=".78"/><stop offset="1" stop-color="#1b3026" stop-opacity="0"/></radialGradient>
+              <filter id="seedGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="seedSoftShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="25"/></filter>
+            </defs>
+            <ellipse cx="452" cy="442" rx="228" ry="274" fill="#010504" opacity=".55" filter="url(#seedSoftShadow)"/>
+            <path d="M452 126C590 112 688 238 672 392C657 537 555 646 454 680C349 644 247 531 232 391C214 232 312 119 452 126Z" fill="url(#seedShell)" stroke="#d7e8ad" stroke-opacity=".32" stroke-width="2"/>
+            <path d="M452 204C347 136 256 193 270 316C282 423 367 497 452 549C452 424 452 302 452 204Z" fill="url(#cotyledonLeft)" stroke="#e8f4c5" stroke-opacity=".35" stroke-width="1.5"/>
+            <path d="M452 204C557 136 648 193 634 316C622 423 537 497 452 549C452 424 452 302 452 204Z" fill="url(#cotyledonRight)" stroke="#e8f4c5" stroke-opacity=".42" stroke-width="1.5"/>
+            <path d="M452 218C423 285 422 401 452 548" fill="none" stroke="#ebf5c9" stroke-opacity=".42" stroke-width="2"/>
+            <g fill="none" stroke="url(#seedVein)" stroke-linecap="round">
+              <path d="M449 498C394 432 337 361 296 265" stroke-width="2"/>
+              <path d="M436 464C382 417 341 402 296 393M414 433C379 365 359 316 349 241M387 392C346 356 324 333 304 307" stroke-width="1.5" opacity=".68"/>
+              <path d="M455 498C510 432 567 361 608 265" stroke-width="2"/>
+              <path d="M468 464C522 417 563 402 608 393M490 433C525 365 545 316 555 241M517 392C558 356 580 333 600 307" stroke-width="1.5" opacity=".68"/>
+            </g>
+            <path d="M452 548C441 591 442 625 456 664C466 696 465 727 446 762" fill="none" stroke="#c7ff72" stroke-width="13" stroke-linecap="round" filter="url(#seedGlow)"/>
+            <path d="M452 548C441 591 442 625 456 664C466 696 465 727 446 762" fill="none" stroke="#d9edaa" stroke-width="5" stroke-linecap="round"/>
+            <path d="M448 554C430 592 402 614 377 627M457 601C480 619 497 637 509 661M455 680C426 692 408 712 400 735" fill="none" stroke="#c7ff72" stroke-opacity=".72" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M452 224C435 194 432 161 448 132C463 160 466 191 452 224Z" fill="#c7ff72" fill-opacity=".72"/>
+            <ellipse cx="452" cy="436" rx="56" ry="108" fill="url(#embryoCore)" opacity=".9" filter="url(#seedGlow)"/>
+            <path d="M452 343C428 367 431 405 452 427C474 402 474 369 452 343Z" fill="#e9f8c7" fill-opacity=".86"/>
+            <path d="M452 425C433 450 435 489 455 519C473 487 475 450 452 425Z" fill="#c7ff72" fill-opacity=".82"/>
+            <g fill="none" stroke="#e7e1d4" stroke-opacity=".34" stroke-width="1">
+              <path d="M260 294C232 402 280 532 382 592"/><path d="M644 294C672 402 624 532 522 592"/>
+              <path d="M306 211C352 161 401 145 452 147C503 145 552 161 598 211" stroke-dasharray="2 8"/>
+            </g>
+            <circle cx="452" cy="436" r="8" fill="#f1ffd0" filter="url(#seedGlow)"/>
+          </svg>
+        </div>
+
+        <div class="plane-layer seed-front-light" data-depth="250" aria-hidden="true">
+          <span class="seed-light-core"></span><span class="seed-light-ray seed-light-ray--one"></span><span class="seed-light-ray seed-light-ray--two"></span>
+          <span class="seed-particle seed-particle--one"></span><span class="seed-particle seed-particle--two"></span><span class="seed-particle seed-particle--three"></span>
+        </div>
+        <div class="plane-layer scene-coordinate scene-coordinate--origin" data-depth="40" aria-hidden="true">
+          <span>BOTANICAL FORM / 001</span><span>EMBRYO AXIS <i>↗</i></span><span>CONCEPTUAL STUDY / NOT TO SCALE</span>
+        </div>
+      </section>
+
+      <section class="scene-plane scene-plane--philosophy" id="philosophy" data-scene="1" aria-labelledby="philosophy-title">
+        <div class="plane-layer plane-backdrop plane-backdrop--philosophy" data-depth="-340" aria-hidden="true">
+          <span class="backdrop-coordinate">Z / 1800</span><span class="backdrop-orbit"></span>
+          <span class="backdrop-axis backdrop-axis--vertical"></span><span class="backdrop-axis backdrop-axis--horizontal"></span>
+        </div>
+        <div class="plane-layer scene-copy scene-copy--philosophy" data-depth="160">
+          <p class="scene-kicker"><span>01</span> / LIVING ARCHITECTURE</p>
+          <h2 class="scene-title" id="philosophy-title">PHILOSOPHY<span>.</span></h2>
+          <p class="scene-statement">NATURE IS A SYSTEM<br>OF SYSTEMS.</p>
+          <p class="scene-description">Boundaries. Exchange. Feedback.</p>
+          <a class="scene-link" href="#origin"><span>RETURN TO ORIGIN</span><i aria-hidden="true">↖</i></a>
+        </div>
+        <div class="plane-layer philosophy-orbits" data-depth="-200" aria-hidden="true">
+          <span class="philosophy-orbit philosophy-orbit--matter"></span><span class="philosophy-orbit philosophy-orbit--energy"></span><span class="philosophy-orbit philosophy-orbit--information"></span>
+        </div>
+        <div class="plane-layer philosophy-network" data-depth="-20" aria-hidden="true">
+          <svg viewBox="0 0 1100 820">
+            <defs>
+              <linearGradient id="networkLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7ff72" stop-opacity=".04"/><stop offset=".5" stop-color="#c7ff72" stop-opacity=".8"/><stop offset="1" stop-color="#a4a0ff" stop-opacity=".08"/></linearGradient>
+              <radialGradient id="networkNode"><stop offset="0" stop-color="#efffc9"/><stop offset=".28" stop-color="#c7ff72"/><stop offset="1" stop-color="#c7ff72" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g fill="none" stroke="url(#networkLine)" stroke-width="1.4">
+              <path d="M545 405L304 220L210 468L374 635L545 405L778 188L917 396L736 648L545 405"/>
+              <path d="M304 220L778 188M210 468L917 396M374 635L736 648"/>
+              <path d="M304 220L374 635M778 188L736 648M210 468L545 405L917 396"/>
+              <path d="M430 120C590 180 682 260 780 382C860 481 752 590 620 682" stroke-opacity=".28" stroke-dasharray="3 9"/>
+              <path d="M202 344C350 290 469 278 620 316C759 350 842 470 900 564" stroke-opacity=".3" stroke-dasharray="2 9"/>
+            </g>
+            <g fill="url(#networkNode)">
+              <circle cx="545" cy="405" r="38"/><circle cx="304" cy="220" r="22"/><circle cx="210" cy="468" r="17"/>
+              <circle cx="374" cy="635" r="20"/><circle cx="778" cy="188" r="18"/><circle cx="917" cy="396" r="24"/><circle cx="736" cy="648" r="17"/>
+            </g>
+            <g fill="none" stroke="#e7e1d4" stroke-opacity=".3">
+              <circle cx="545" cy="405" r="76" stroke-dasharray="2 8"/><circle cx="545" cy="405" r="118"/><circle cx="545" cy="405" r="178" stroke-dasharray="1 13"/>
+            </g>
+          </svg>
+        </div>
+        <div class="plane-layer philosophy-core" data-depth="150" aria-hidden="true">
+          <span class="system-core-halo"></span><span class="system-core-shell"></span><span class="system-core-inner"></span><span class="system-core-axis"></span>
+        </div>
+        <div class="plane-layer philosophy-nodes" data-depth="280" aria-hidden="true">
+          <span class="system-node system-node--matter"><i></i><b>MATTER</b></span>
+          <span class="system-node system-node--energy"><i></i><b>ENERGY</b></span>
+          <span class="system-node system-node--information"><i></i><b>INFORMATION</b></span>
+          <span class="system-node system-node--feedback"><i></i><b>FEEDBACK</b></span>
+        </div>
+        <div class="plane-layer scene-coordinate scene-coordinate--philosophy" data-depth="40" aria-hidden="true">
+          <span>RELATIONSHIPS / 002</span><span>OPEN SYSTEM <i>↗</i></span><span>CONCEPTUAL MODEL</span>
+        </div>
+      </section>
     </div>
-    <aside class="diagram-detail" data-detail-panel="intelligence" aria-live="polite"><span>01 / AUTHORITY</span><h3 data-detail-title>AI / Advisory</h3><p data-detail-text>AI may analyse, classify, compare scenarios and propose a candidate action. It has no direct authority to command a safety-critical actuator.</p></aside>
-    <p class="authority-prohibition" data-en="AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR." data-ru="ВЫХОД ИИ НЕ УПРАВЛЯЕТ НАПРЯМУЮ КРИТИЧЕСКИМ ИСПОЛНИТЕЛЬНЫМ МЕХАНИЗМОМ.">AI OUTPUT DOES NOT DIRECTLY DRIVE A SAFETY-CRITICAL ACTUATOR.</p>
-  </div>
-</section>
+  </main>
 
-<section class="chapter integration" id="integration" data-scene="5">
-  <div class="chapter-heading"><span class="chapter-number">05</span><span class="chapter-label">THE CONNECTIVE LAYER</span><span class="chapter-rule"></span><span class="chapter-name">INTEGRATION</span></div>
-  <div class="integration-title"><p class="section-overline" data-en="HARDWARE / FIRMWARE / OT / EDGE / DATA" data-ru="HARDWARE / FIRMWARE / OT / EDGE / DATA">HARDWARE / FIRMWARE / OT / EDGE / DATA</p><h2 data-html-en="One system.<br><em>Every interface matters.</em>" data-html-ru="Единая система.<br><em>Каждый интерфейс важен.</em>">One system.<br><em>Every interface matters.</em></h2><p class="lead" data-en="Integration connects sensors, embedded firmware, power and actuators, networks, Linux/Edge services and data pipelines. Define protocols, timing, state ownership, failure behaviour, observability and recovery at every interface." data-ru="Интеграция объединяет датчики, embedded-прошивки, питание и исполнительные механизмы, сети, Linux/Edge-сервисы и потоки данных. Для каждого интерфейса определяются протоколы, временные параметры, владение состоянием, поведение при отказах, наблюдаемость и восстановление.">Integration connects sensors, embedded firmware, power and actuators, networks, Linux/Edge services and data pipelines. Define protocols, timing, state ownership, failure behaviour, observability and recovery at every interface.</p></div>
-  <div class="integration-river">
-      <svg viewBox="0 0 1400 430" role="img" aria-labelledby="integration-flow-title integration-flow-desc">
-        <title id="integration-flow-title">Three coupled system flows</title>
-        <desc id="integration-flow-desc">Separate but coupled channels show matter transport, energy exchange and information flow across a physical process, living interface, validation boundary and engineered response. The information path includes feedback.</desc>
-        <defs>
-          <pattern id="integration-grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#E7E1D4" stroke-opacity=".04"/></pattern>
-          <marker id="matter-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#C7FF72" stroke-width="1.2"/></marker>
-          <marker id="energy-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#E7E1D4" stroke-width="1.2"/></marker>
-          <marker id="information-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#A4A0FF" stroke-width="1.2"/></marker>
-        </defs>
-        <rect x="18" y="12" width="1364" height="392" fill="url(#integration-grid)"/>
-        <g fill="none" stroke="#E7E1D4" stroke-opacity=".18" stroke-width="1">
-          <path d="M60 92H1340M60 214H1340M60 338H1340"/>
-          <path d="M60 82V102M1340 82V102M60 204V224M1340 204V224M60 328V348M1340 328V348"/>
-          <path d="M355 57V372M690 57V372M1025 57V372" stroke-dasharray="2 7"/>
-        </g>
-
-        <g fill="none" stroke-width="2.2">
-          <path d="M92 124C195 124 250 124 355 124S570 124 690 124S910 124 1025 124S1224 124 1310 124" stroke="#C7FF72" marker-end="url(#matter-arrow)"/>
-          <path d="M92 244C200 244 250 244 355 244S570 244 690 244S910 244 1025 244S1224 244 1310 244" stroke="#E7E1D4" stroke-opacity=".75" marker-end="url(#energy-arrow)"/>
-          <path d="M92 368C200 368 250 368 355 368S570 368 690 368S910 368 1025 368S1224 368 1310 368" stroke="#A4A0FF" marker-end="url(#information-arrow)"/>
-        </g>
-
-        <g fill="#111619" stroke-width="2">
-          <g stroke="#C7FF72"><circle cx="92" cy="124" r="8"/><circle cx="355" cy="124" r="8"/><circle cx="690" cy="124" r="8"/><circle cx="1025" cy="124" r="8"/><circle cx="1310" cy="124" r="8"/></g>
-          <g stroke="#E7E1D4"><circle cx="92" cy="244" r="8"/><circle cx="355" cy="244" r="8"/><circle cx="690" cy="244" r="8"/><circle cx="1025" cy="244" r="8"/><circle cx="1310" cy="244" r="8"/></g>
-          <g stroke="#A4A0FF"><circle cx="92" cy="368" r="8"/><circle cx="355" cy="368" r="8"/><circle cx="690" cy="368" r="8"/><circle cx="1025" cy="368" r="8"/><circle cx="1310" cy="368" r="8"/></g>
-        </g>
-
-        <g fill="#C7FF72" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.2">
-          <text x="72" y="95" data-en="01 / MATTER" data-ru="01 / МАТЕРИЯ">01 / MATTER</text>
-          <text x="72" y="215" data-en="02 / ENERGY" data-ru="02 / ЭНЕРГИЯ">02 / ENERGY</text>
-          <text x="72" y="339" data-en="03 / INFORMATION" data-ru="03 / ИНФОРМАЦИЯ">03 / INFORMATION</text>
-        </g>
-        <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">
-          <text x="355" y="65" text-anchor="middle" data-en="PHYSICAL PROCESS" data-ru="ФИЗИЧЕСКИЙ ПРОЦЕСС">PHYSICAL PROCESS</text>
-          <text x="690" y="65" text-anchor="middle" data-en="LIVING INTERFACE" data-ru="ЖИВОЙ ИНТЕРФЕЙС">LIVING INTERFACE</text>
-          <text x="1025" y="65" text-anchor="middle" data-en="MEASUREMENT / STATE" data-ru="ИЗМЕРЕНИЕ / СОСТОЯНИЕ">MEASUREMENT / STATE</text>
-          <text x="1310" y="65" text-anchor="end" data-en="ENGINEERED RESPONSE" data-ru="ИНЖЕНЕРНАЯ РЕАКЦИЯ">ENGINEERED RESPONSE</text>
-        </g>
-        <g fill="#9BA39E" font-family="Manrope,sans-serif" font-size="11">
-          <text x="355" y="151" text-anchor="middle" data-en="medium · substrate" data-ru="среда · субстрат">medium · substrate</text>
-          <text x="690" y="151" text-anchor="middle" data-en="membrane · tissue" data-ru="мембрана · ткань">membrane · tissue</text>
-          <text x="1025" y="151" text-anchor="middle" data-en="flux · composition" data-ru="поток · состав">flux · composition</text>
-          <text x="1310" y="151" text-anchor="end" data-en="transfer · output" data-ru="перенос · результат">transfer · output</text>
-          <text x="355" y="271" text-anchor="middle" data-en="gradient · potential" data-ru="градиент · потенциал">gradient · potential</text>
-          <text x="690" y="271" text-anchor="middle" data-en="conversion · exchange" data-ru="преобразование · обмен">conversion · exchange</text>
-          <text x="1025" y="271" text-anchor="middle" data-en="load · dissipation" data-ru="нагрузка · рассеяние">load · dissipation</text>
-          <text x="1310" y="271" text-anchor="end" data-en="response · balance" data-ru="реакция · баланс">response · balance</text>
-          <text x="355" y="395" text-anchor="middle" data-en="sensing" data-ru="измерение">sensing</text>
-          <text x="690" y="395" text-anchor="middle" data-en="validation" data-ru="валидация">validation</text>
-          <text x="1025" y="395" text-anchor="middle" data-en="state / control" data-ru="состояние / управление">state / control</text>
-          <text x="1310" y="395" text-anchor="end" data-en="actuation / feedback" data-ru="воздействие / обратная связь">actuation / feedback</text>
-        </g>
-        <g fill="none" stroke="#A4A0FF" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#information-arrow)">
-          <path d="M1300 368C1300 419 98 419 98 378"/>
-          <path d="M815 345V300H1000V345"/>
-        </g>
-        <g fill="#A4A0FF" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1">
-          <text x="700" y="427" text-anchor="middle" data-en="OBSERVED FEEDBACK / CLOSED LOOP" data-ru="НАБЛЮДАЕМАЯ ОБРАТНАЯ СВЯЗЬ / ЗАМКНУТЫЙ КОНТУР">OBSERVED FEEDBACK / CLOSED LOOP</text>
-        </g>
-      </svg>
-      <div class="river-ai"><span>AI / ERICA</span><i></i><small data-en="ADVISORY INPUT · VALIDATED BEFORE USE · NO DIRECT ACTUATION" data-ru="СОВЕТУЮЩИЙ ВХОД · ВАЛИДАЦИЯ ДО ПРИМЕНЕНИЯ · БЕЗ ПРЯМОГО УПРАВЛЕНИЯ">ADVISORY INPUT · VALIDATED BEFORE USE · NO DIRECT ACTUATION</small></div>
-    </div>
-  <div class="integration-stage-explorer">
-    <div class="integration-stage-list" role="group" aria-label="Explore the system integration path">
-      <button type="button" data-diagram="integration" data-key="physical" aria-pressed="true"><span>01</span><b data-en="Physical" data-ru="Физика">Physical</b></button>
-      <button type="button" data-diagram="integration" data-key="sensors" aria-pressed="false"><span>02</span><b data-en="Sensors" data-ru="Датчики">Sensors</b></button>
-      <button type="button" data-diagram="integration" data-key="validation" aria-pressed="false"><span>03</span><b data-en="Validation" data-ru="Валидация">Validation</b></button>
-      <button type="button" data-diagram="integration" data-key="state" aria-pressed="false"><span>04</span><b data-en="State" data-ru="Состояние">State</b></button>
-      <button type="button" data-diagram="integration" data-key="control" aria-pressed="false"><span>05</span><b data-en="Control" data-ru="Управление">Control</b></button>
-      <button type="button" data-diagram="integration" data-key="safety" aria-pressed="false"><span>06</span><b data-en="Safety" data-ru="Безопасность">Safety</b></button>
-      <button type="button" data-diagram="integration" data-key="actuation" aria-pressed="false"><span>07</span><b data-en="Actuation" data-ru="Исполнение">Actuation</b></button>
-      <button type="button" data-diagram="integration" data-key="feedback" aria-pressed="false"><span>08</span><b data-en="Feedback" data-ru="Обратная связь">Feedback</b></button>
-    </div>
-    <aside class="diagram-detail" data-detail-panel="integration" aria-live="polite"><span>01 / PHYSICAL DOMAIN</span><h3 data-detail-title>Physical process</h3><p data-detail-text>The process exists independently of its digital representation. Sensors measure selected properties; they do not replace the physical system.</p></aside>
-  </div>
-  <div class="integration-footer"><span>DETECT</span><i>→</i><span>ISOLATE</span><i>→</i><span>DEGRADE</span><i>→</i><span>RECOVER</span><i>→</i><span>VERIFY</span></div>
-</section>
-
-<section class="chapter research" id="research" data-scene="6">
-  <div class="chapter-heading"><span class="chapter-number">06</span><span class="chapter-label">THE EXPERIMENTAL FRONTIER</span><span class="chapter-rule"></span><span class="chapter-name">RESEARCH</span></div>
-  <div class="research-composition">
-    <div class="research-art golden-thread-art" data-golden-stage="material">
-      <div class="colloid-halo" aria-hidden="true"></div>
-      <svg class="golden-thread-object" viewBox="0 0 760 780" role="img" aria-labelledby="golden-thread-title golden-thread-desc">
-        <title id="golden-thread-title">Golden Thread — colloid, dispersion and root interface</title>
-        <desc id="golden-thread-desc">A three-state schematic distinguishes a colloidal gold droplet, dispersed metallic nanoparticles in a liquid medium, and a root interface with mucilage, cell wall, plasma membrane and cytoplasm. Material paths are possible fates, not measured behaviour or experimental proof.</desc>
-        <defs>
-          <radialGradient id="goldenThreadMaterial" cx="33%" cy="24%" r="74%">
-            <stop stop-color="#FFF1BD"/><stop offset=".16" stop-color="#E7C77F"/><stop offset=".38" stop-color="#B88B43"/><stop offset=".68" stop-color="#614B2D"/><stop offset=".86" stop-color="#1B211B"/><stop offset="1" stop-color="#0E1211"/>
-          </radialGradient>
-          <linearGradient id="goldenThreadEdge" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#FFF0B8" stop-opacity=".85"/><stop offset=".4" stop-color="#D5AA5E" stop-opacity=".12"/><stop offset="1" stop-color="#F0D69B" stop-opacity=".5"/>
-          </linearGradient>
-          <radialGradient id="goldenThreadParticle">
-            <stop stop-color="#FFF1C6"/><stop offset=".38" stop-color="#DBB75E"/><stop offset="1" stop-color="#956D29"/>
-          </radialGradient>
-          <linearGradient id="mediumFill" x1="0" y1="0" x2="0" y2="1">
-            <stop stop-color="#A4A0FF" stop-opacity=".12"/><stop offset="1" stop-color="#A4A0FF" stop-opacity=".025"/>
-          </linearGradient>
-          <linearGradient id="mucilageFill" x1="0" x2="1">
-            <stop stop-color="#C7FF72" stop-opacity=".025"/><stop offset=".5" stop-color="#C7FF72" stop-opacity=".14"/><stop offset="1" stop-color="#C7FF72" stop-opacity=".025"/>
-          </linearGradient>
-          <marker id="gold-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0 0L7 4L0 8" fill="none" stroke="#D6B16C" stroke-width="1.2"/>
-          </marker>
-          <marker id="lime-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0 0L7 4L0 8" fill="none" stroke="#C7FF72" stroke-width="1.2"/>
-          </marker>
-        </defs>
-        <g class="golden-thread-guides" fill="none" stroke="#E7E1D4" stroke-opacity=".16">
-          <path d="M70 100H690M70 680H690"/>
-          <path d="M88 84V696M672 84V696"/>
-          <path d="M380 82V698" stroke-dasharray="2 8"/>
-          <path d="M170 100C170 250 260 360 380 390S590 520 590 680" stroke="#A4A0FF" stroke-opacity=".12"/>
-        </g>
-
-        <!-- STATE 01 / colloidal material as particles dispersed in a liquid droplet. -->
-        <g class="golden-droplet">
-          <path d="M380 52C330 154 164 299 153 448C140 602 246 697 380 697S620 602 607 448C596 299 430 154 380 52Z"
-                fill="url(#mediumFill)" stroke="#A4A0FF" stroke-opacity=".42" stroke-width="1.5"/>
-          <path d="M380 72C338 170 188 306 179 448C170 584 267 674 380 674S590 584 581 448C572 306 422 170 380 72Z"
-                fill="url(#goldenThreadMaterial)" fill-opacity=".72" stroke="url(#goldenThreadEdge)" stroke-width="2"/>
-          <path d="M381 110C418 202 505 312 512 436" fill="none" stroke="#FFF1C6" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
-          <g fill="url(#goldenThreadParticle)" stroke="#F0D69B" stroke-opacity=".48">
-            <circle cx="318" cy="333" r="13"/><circle cx="407" cy="385" r="9"/><circle cx="278" cy="445" r="8"/>
-            <circle cx="462" cy="482" r="12"/><circle cx="367" cy="530" r="6"/><circle cx="500" cy="356" r="5"/>
-            <circle cx="323" cy="584" r="5"/><circle cx="426" cy="250" r="6"/>
-          </g>
-          <g fill="#F0D69B" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.4">
-            <text x="380" y="730" text-anchor="middle" data-en="COLLOID / METALLIC PARTICLES / LIQUID MEDIUM" data-ru="КОЛЛОИД / МЕТАЛЛИЧЕСКИЕ ЧАСТИЦЫ / ЖИДКАЯ СРЕДА">COLLOID / METALLIC PARTICLES / LIQUID MEDIUM</text>
-          </g>
-        </g>
-
-        <!-- STATE 02 / defined dispersion field with a schematic size distribution. -->
-        <g class="golden-particle-field">
-          <rect x="92" y="132" width="576" height="476" rx="3" fill="url(#mediumFill)" stroke="#A4A0FF" stroke-opacity=".65" stroke-width="1.5"/>
-          <path d="M112 182H648M112 540H648" fill="none" stroke="#A4A0FF" stroke-opacity=".22" stroke-dasharray="3 7"/>
-          <g fill="none" stroke="#A4A0FF" stroke-opacity=".38" stroke-width="1">
-            <path d="M142 264C220 214 277 217 356 261S500 315 619 257"/>
-            <path d="M132 354C226 312 293 315 378 356S518 393 627 350"/>
-            <path d="M139 440C231 408 303 407 382 447S514 486 620 435"/>
-          </g>
-          <g fill="url(#goldenThreadParticle)" stroke="#F0D69B" stroke-opacity=".62">
-            <circle cx="177" cy="242" r="5"/><circle cx="246" cy="287" r="8"/><circle cx="327" cy="225" r="6"/>
-            <circle cx="418" cy="280" r="11"/><circle cx="512" cy="233" r="5"/><circle cx="583" cy="292" r="7"/>
-            <circle cx="151" cy="365" r="8"/><circle cx="227" cy="399" r="5"/><circle cx="311" cy="350" r="10"/>
-            <circle cx="390" cy="397" r="6"/><circle cx="480" cy="355" r="8"/><circle cx="567" cy="406" r="5"/>
-            <circle cx="185" cy="476" r="6"/><circle cx="278" cy="490" r="9"/><circle cx="368" cy="457" r="5"/>
-            <circle cx="463" cy="500" r="7"/><circle cx="551" cy="470" r="10"/><circle cx="615" cy="508" r="4"/>
-          </g>
-          <g fill="none" stroke="#D6B16C" stroke-opacity=".62" stroke-width="1.1" stroke-dasharray="3 7" marker-end="url(#gold-arrow)">
-            <path d="M182 257C206 272 220 278 239 284"/>
-            <path d="M420 297C446 312 458 326 474 345"/>
-            <path d="M280 507C309 496 337 484 360 463"/>
-          </g>
-          <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.1">
-            <text x="112" y="160" data-en="DISPERSED PHASE / AuNP" data-ru="ДИСПЕРСНАЯ ФАЗА / AuNP">DISPERSED PHASE / AuNP</text>
-            <text x="648" y="160" text-anchor="end" data-en="AQUEOUS MEDIUM" data-ru="ВОДНАЯ СРЕДА">AQUEOUS MEDIUM</text>
-            <text x="112" y="575" data-en="SCHEMATIC DISTRIBUTION" data-ru="СХЕМАТИЧНОЕ РАСПРЕДЕЛЕНИЕ">SCHEMATIC DISTRIBUTION</text>
-            <text x="648" y="575" text-anchor="end" data-en="NOT A MEASURED SIZE PROFILE" data-ru="НЕ ИЗМЕРЕННЫЙ ПРОФИЛЬ РАЗМЕРОВ">NOT A MEASURED SIZE PROFILE</text>
-          </g>
-          <g fill="none" stroke="#D6B16C" stroke-width="1.2">
-            <path d="M112 624H648"/>
-            <path d="M112 617V631M648 617V631"/>
-          </g>
-        </g>
-
-        <!-- STATE 03 / root-cell interface and distinct possible material fates. -->
-        <g class="golden-root-system" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="94" y="118" width="572" height="506" rx="3" fill="url(#mediumFill)" stroke="#A4A0FF" stroke-opacity=".42" stroke-width="1.4"/>
-          <path d="M248 150C214 209 211 272 228 341C244 407 242 482 220 566" stroke="#C7FF72" stroke-opacity=".6" stroke-width="26"/>
-          <path d="M248 150C214 209 211 272 228 341C244 407 242 482 220 566" stroke="#A9BC86" stroke-opacity=".75" stroke-width="1.6"/>
-          <path d="M281 150C248 209 245 272 262 341C278 407 276 482 254 566" stroke="#E7E1D4" stroke-opacity=".75" stroke-width="9"/>
-          <path d="M298 150C265 209 262 272 279 341C295 407 293 482 271 566" stroke="#A4A0FF" stroke-opacity=".78" stroke-width="2.3"/>
-          <path d="M305 150C272 209 269 272 286 341C302 407 300 482 278 566" stroke="#A4A0FF" stroke-opacity=".35" stroke-width="1"/>
-          <path d="M322 150C289 209 286 272 303 341C319 407 317 482 295 566" stroke="#E7E1D4" stroke-opacity=".2" stroke-width="1"/>
-          <path d="M305 150C289 204 294 269 311 341C328 410 324 480 303 566" stroke="#E7E1D4" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="2 7"/>
-          <path d="M340 150C307 209 304 272 321 341C337 407 335 482 313 566" stroke="#E7E1D4" stroke-opacity=".12" stroke-width="1"/>
-          <path d="M350 150C317 209 314 272 331 341C347 407 345 482 323 566" stroke="#E7E1D4" stroke-opacity=".12" stroke-width="1"/>
-          <g stroke="#D6B16C" stroke-width="1.1" stroke-dasharray="3 6" marker-end="url(#gold-arrow)">
-            <path d="M143 255C177 253 197 263 215 281"/>
-            <path d="M144 412C184 409 205 423 224 444"/>
-          </g>
-          <g fill="#D6B16C" stroke="#F0D69B" stroke-width="1.1">
-            <circle cx="185" cy="211" r="9"/><circle cx="207" cy="320" r="7"/><circle cx="198" cy="472" r="8"/>
-          </g>
-          <g fill="#D6B16C" stroke="#F0D69B" stroke-width="1">
-            <circle cx="345" cy="290" r="5"/><circle cx="380" cy="385" r="5"/>
-          </g>
-          <g fill="#D6B16C" font-family="IBM Plex Mono,monospace" font-size="11">
-            <text x="137" y="184" data-en="AuNP" data-ru="AuNP">AuNP</text>
-            <text x="364" y="278" data-en="Au⁺ / ion" data-ru="Au⁺ / ион">Au⁺ / ion</text>
-          </g>
-          <g stroke="#C7FF72" stroke-width="1.2" stroke-dasharray="3 5" marker-end="url(#lime-arrow)">
-            <path d="M216 535C261 526 290 504 329 477"/>
-          </g>
-          <g fill="#E7E1D4" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">
-            <text x="112" y="144" data-en="RHIZOSPHERE / EXTERNAL MEDIUM" data-ru="РИЗОСФЕРА / ВНЕШНЯЯ СРЕДА">RHIZOSPHERE / EXTERNAL MEDIUM</text>
-            <text x="376" y="183" data-en="MUCILAGE" data-ru="МУЦИЛЯЖ">MUCILAGE</text>
-            <text x="376" y="224" data-en="CELL WALL" data-ru="КЛЕТОЧНАЯ СТЕНКА">CELL WALL</text>
-            <text x="376" y="261" data-en="PLASMA MEMBRANE" data-ru="ПЛАЗМАТИЧЕСКАЯ МЕМБРАНА">PLASMA MEMBRANE</text>
-            <text x="376" y="343" data-en="CYTOPLASM" data-ru="ЦИТОПЛАЗМА">CYTOPLASM</text>
-            <text x="112" y="590" data-en="ROOT-CELL INTERFACE / SCHEMATIC" data-ru="ИНТЕРФЕЙС КОРЕНЬ–КЛЕТКА / СХЕМА">ROOT-CELL INTERFACE / SCHEMATIC</text>
-          </g>
-          <g stroke="#9BA39E" stroke-width="1" stroke-opacity=".6">
-            <path d="M280 179H358"/><path d="M291 219H358"/><path d="M299 256H358"/><path d="M313 339H358"/>
-          </g>
-          <g fill="#C7FF72" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing=".8">
-            <text x="392" y="460" data-en="SURFACE ASSOCIATION" data-ru="ПОВЕРХНОСТНАЯ АССОЦИАЦИЯ">SURFACE ASSOCIATION</text>
-            <text x="392" y="479" data-en="PARTICLE TRANSPORT?" data-ru="ПЕРЕНОС ЧАСТИЦ?">PARTICLE TRANSPORT?</text>
-            <text x="392" y="498" data-en="IONIC UPTAKE?" data-ru="ПОГЛОЩЕНИЕ ИОНОВ?">IONIC UPTAKE?</text>
-          </g>
-          <g fill="#9BA39E" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing=".5">
-            <text x="392" y="520" data-en="SEPARATE FATES / REQUIRE SEPARATE EVIDENCE" data-ru="РАЗНЫЕ СУДЬБЫ / НУЖНЫ РАЗНЫЕ ДОКАЗАТЕЛЬСТВА">SEPARATE FATES / REQUIRE SEPARATE EVIDENCE</text>
-            <text x="392" y="537" data-en="CONCEPTUAL PATHS · NOT OBSERVED DATA" data-ru="КОНЦЕПТУАЛЬНЫЕ ПУТИ · НЕ ДАННЫЕ НАБЛЮДЕНИЙ">CONCEPTUAL PATHS · NOT OBSERVED DATA</text>
-          </g>
-          <path d="M376 444H645" stroke="#E7E1D4" stroke-opacity=".26" stroke-width="1"/>
-        </g>
-      </svg>
-      <span class="research-orbit-label">Au / 79</span>
-      <span class="research-art-caption">THE GOLDEN THREAD<br>MATTER → LIFE → EVIDENCE</span>
-      <span class="golden-stage-caption" id="golden-stage-caption" aria-live="polite">01 / MATERIAL — COLLOIDAL GOLD</span>
-    </div>
-    <div class="research-copy">
-      <p class="section-overline gold-text" data-en="APPLIED R&amp;D / MATERIALS / BIOLOGICAL INTERFACES" data-ru="ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ / МАТЕРИАЛЫ / БИОЛОГИЧЕСКИЕ ИНТЕРФЕЙСЫ">APPLIED R&amp;D / MATERIALS / BIOLOGICAL INTERFACES</p>
-      <h2 data-html-en="Questions first.<br><em>Evidence decides.</em>" data-html-ru="Сначала вопрос.<br><em>Затем доказательства.</em>">Questions first.<br><em>Evidence decides.</em></h2>
-      <p class="lead" data-en="The Golden Thread examines how colloidal gold interacts with plant root interfaces. Particle properties, chemical form, species and experimental conditions determine which pathways are plausible. The visual sequence is conceptual, not an experiment or a validated recovery process." data-ru="Golden Thread исследует взаимодействие коллоидного золота с интерфейсами корней растений. Возможные пути зависят от свойств частиц, химической формы, вида растения и экспериментальных условий. Визуальная последовательность концептуальна и не является экспериментом или подтверждённой технологией извлечения.">The Golden Thread examines how colloidal gold interacts with plant root interfaces. Particle properties, chemical form, species and experimental conditions determine which pathways are plausible. The visual sequence is conceptual, not an experiment or a validated recovery process.</p>
-      <div class="golden-stage-controls" role="group" aria-label="Explore the material transition">
-        <button type="button" data-golden-stage="material" aria-pressed="true"><span>01</span><b data-en="MATERIAL" data-ru="МАТЕРИАЛ">MATERIAL</b></button>
-        <button type="button" data-golden-stage="dispersion" aria-pressed="false"><span>02</span><b data-en="DISPERSION" data-ru="ДИСПЕРСИЯ">DISPERSION</b></button>
-        <button type="button" data-golden-stage="interface" aria-pressed="false"><span>03</span><b data-en="ROOT INTERFACE" data-ru="КОРНЕВОЙ ИНТЕРФЕЙС">ROOT INTERFACE</b></button>
-      </div>
-      <p class="golden-stage-explainer" data-en="Follow the same material through three visual states. The transition is an explanatory model, not a time-resolved experiment." data-ru="Проследите путь одного материала через три визуальных состояния. Переход — пояснительная модель, а не экспериментальная съёмка процесса во времени.">Follow the same material through three visual states. The transition is an explanatory model, not a time-resolved experiment.</p>
-      <div class="research-distinction">
-        <span>01 / SURFACE ASSOCIATION</span>
-        <span>02 / PARTICLE UPTAKE &amp; TRANSPORT</span>
-        <span>03 / IONIC UPTAKE &amp; IN-PLANT FORMATION</span>
-      </div>
-      <div class="research-fates" role="group" aria-label="Possible material fates">
-        <button type="button" data-golden-fate="surface" aria-pressed="true"><span>01</span><b data-en="SURFACE" data-ru="ПОВЕРХНОСТЬ">SURFACE</b></button>
-        <button type="button" data-golden-fate="particle" aria-pressed="false"><span>02</span><b data-en="PARTICLE" data-ru="ЧАСТИЦЫ">PARTICLE</b></button>
-        <button type="button" data-golden-fate="ionic" aria-pressed="false"><span>03</span><b data-en="IONIC" data-ru="ИОННЫЙ ПУТЬ">IONIC</b></button>
-      </div>
-      <p class="research-fate-detail" id="research-fate-detail" aria-live="polite">Gold may remain associated with the outer root surface or material around it. That is retention at an interface — not proof that the plant has internalised the particles.</p>
-      <p class="research-caveat" data-en="A research hypothesis, not a validated recovery process. A colloidal dispersion of metallic nanoparticles is not the same material state as dissolved ionic gold. Surface retention, intact-particle uptake and ionic uptake followed by in-plant formation require separate analytical evidence." data-ru="Это исследовательская гипотеза, а не подтверждённая технология извлечения. Коллоидная дисперсия металлических наночастиц — не то же самое состояние материала, что растворённое ионное золото. Поверхностное удержание, поглощение целых частиц и поглощение ионов с последующим образованием наночастиц требуют раздельных аналитических доказательств.">A research hypothesis, not a validated recovery process. A colloidal dispersion of metallic nanoparticles is not the same material state as dissolved ionic gold. Surface retention, intact-particle uptake and ionic uptake followed by in-plant formation require separate analytical evidence.</p>
-      <div class="research-papers" aria-label="Selected research literature">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/23102049/" target="_blank" rel="noopener noreferrer"><span>2012</span><b>Zhu et al. — Surface charge and gold nanoparticle uptake</b><i>↗</i></a>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/24736522/" target="_blank" rel="noopener noreferrer"><span>2014</span><b>Taylor et al. — Gold uptake and nanoparticle formation</b><i>↗</i></a>
-        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4224293/" target="_blank" rel="noopener noreferrer"><span>2014</span><b>Zhai et al. — Gold transport in woody poplar</b><i>↗</i></a>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/34102370/" target="_blank" rel="noopener noreferrer"><span>2021</span><b>Malejko et al. — Gold speciation in crop plants</b><i>↗</i></a>
-      </div>
-    </div>
-  </div>
-  <div class="research-atlas">
-    <div class="atlas-heading"><span>RESEARCH ATLAS / CURRENT MATURITY</span><span>STATUS IS EVIDENCE-BOUND</span></div>
-    <div class="atlas-entries" role="group" aria-label="Explore research project maturity">
-      <button type="button" data-diagram="research" data-key="cea" aria-pressed="true"><span class="atlas-no">01</span><b>CEA / CPS</b><small data-en="DESIGN / DEVELOPMENT" data-ru="ПРОЕКТИРОВАНИЕ / РАЗРАБОТКА">DESIGN / DEVELOPMENT</small></button>
-      <button type="button" data-diagram="research" data-key="erica" aria-pressed="false"><span class="atlas-no">02</span><b>ERICA OS</b><small data-en="ARCHITECTURE / DEVELOPMENT" data-ru="АРХИТЕКТУРА / РАЗРАБОТКА">ARCHITECTURE / DEVELOPMENT</small></button>
-      <button type="button" data-diagram="research" data-key="spatial" aria-pressed="false"><span class="atlas-no">03</span><b>SPATIAL SYSTEM</b><small data-en="BROWSER DEMO" data-ru="БРАУЗЕРНАЯ ДЕМОНСТРАЦИЯ">BROWSER DEMO</small></button>
-      <button type="button" data-diagram="research" data-key="sep" aria-pressed="false"><span class="atlas-no">04</span><b>SEP</b><small data-en="CONCEPT / DESIGN" data-ru="КОНЦЕПЦИЯ / ПРОЕКТИРОВАНИЕ">CONCEPT / DESIGN</small></button>
-      <button type="button" data-diagram="research" data-key="colloid" aria-pressed="false"><span class="atlas-no">05</span><b>Au / PLANT INTERFACE</b><small data-en="RESEARCH HYPOTHESIS" data-ru="ИССЛЕДОВАТЕЛЬСКАЯ ГИПОТЕЗА">RESEARCH HYPOTHESIS</small></button>
-    </div>
-    <aside class="diagram-detail" data-detail-panel="research" aria-live="polite"><span>01 / STATUS</span><h3 data-detail-title>CEA / CPS</h3><p data-detail-text>System architecture and subsystem development. No greenhouse ownership, complete operating grow cycle or industrial deployment is claimed here.</p></aside>
-  </div>
-  <div class="research-bottom"><span>HYPOTHESIS → METHOD → MEASUREMENT → EVIDENCE</span><span>NO CLAIMS BEFORE VALIDATION</span></div>
-</section>
-
-<section class="chapter contact" id="contact" data-scene="7">
-  <div class="cosmic-context" aria-hidden="true"><img src="../assets/images/cosmic-web-study.svg" alt="" loading="lazy" decoding="async"></div>
-  <div class="chapter-heading"><span class="chapter-number">07</span><span class="chapter-label">THE NEXT CONNECTION</span><span class="chapter-rule"></span><span class="chapter-name">CONTACT</span></div>
-  <div class="contact-emblem" aria-hidden="true"><img data-en-src="../assets/images/seed-origin-study.svg" data-ru-src="../assets/images/seed-origin-study.ru.svg" data-en-alt="" data-ru-alt="" src="../assets/images/seed-origin-study.svg" alt="" loading="lazy" decoding="async"></div>
-  <div class="contact-composition"><div><p class="section-overline dark-overline" data-en="ENGINEERING / SYSTEMS INTEGRATION / APPLIED R&amp;D" data-ru="ИНЖЕНЕРИЯ / СИСТЕМНАЯ ИНТЕГРАЦИЯ / ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ">ENGINEERING / SYSTEMS INTEGRATION / APPLIED R&amp;D</p><h2 data-html-en="Define the problem.<br><em>Engineer the next step.</em>" data-html-ru="Определим задачу.<br><em>Спроектируем следующий шаг.</em>">Define the problem.<br><em>Engineer the next step.</em></h2><p class="lead" data-en="For CPS architecture, embedded and OT integration, Linux/Edge systems, controlled-environment agriculture and applied R&amp;D. Start with the process, constraints and evidence available." data-ru="По вопросам архитектуры CPS, интеграции embedded и OT, систем Linux/Edge, контролируемого растениеводства и прикладных исследований. Начнём с процесса, ограничений и имеющихся доказательств.">For CPS architecture, embedded and OT integration, Linux/Edge systems, controlled-environment agriculture and applied R&amp;D. Start with the process, constraints and evidence available.</p></div>
-  <div class="contact-panel"><img src="../assets/brand/golden-greens-crop-mark.svg" alt="" width="68" height="68"><p class="contact-brand">SIA GOLDEN GREENS CROP®</p><p class="contact-location">LATVIA / EUROPEAN UNION</p><a class="contact-email" href="mailto:viksim1221@gmail.com?subject=Golden%20Greens%20Crop%20-%20Project%20Inquiry">DISCUSS A PROJECT <span>↗</span></a><div class="contact-social"><a href="https://www.linkedin.com/in/viktors-simonenko" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/VitoOG" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="../services/">SERVICE CATALOGUE ↗</a></div></div></div>
-  <div class="final-equation"><span data-en="SEED" data-ru="СЕМЯ">SEED</span><i>→</i><span data-en="DIVERSITY" data-ru="РАЗНООБРАЗИЕ">DIVERSITY</span><i>→</i><span data-en="SYSTEMS" data-ru="СИСТЕМЫ">SYSTEMS</span><i>→</i><span data-en="NEW ORIGIN" data-ru="НОВЫЙ ИСТОК">NEW ORIGIN</span></div>
-<footer class="exhibition-footer"><span>© <span id="year">2026</span> SIA GOLDEN GREENS CROP®</span><span>BIO-DIGITAL / CONCEPT 01</span><a href="#origin" data-en="RETURN TO ORIGIN ↑" data-ru="К ИСТОКУ ↑">RETURN TO ORIGIN ↑</a></footer>
-</section>
-</div></div>
-</main>
-
-</body></html>
+  <script>
+    (() => {
+      const button = document.getElementById("motion-toggle");
+      if (!button) return;
+      button.addEventListener("click", () => {
+        const paused = document.body.classList.toggle("motion-paused");
+        button.setAttribute("aria-pressed", String(paused));
+        button.setAttribute("aria-label", paused ? "Resume ambient motion" : "Pause ambient motion");
+        button.querySelector("span").textContent = paused ? "▶" : "Ⅱ";
+      });
+    })();
+  </script>
+</body>
+</html>
