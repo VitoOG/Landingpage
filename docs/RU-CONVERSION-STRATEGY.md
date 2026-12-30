@@ -247,3 +247,8 @@ The four chapters describe a conceptual relationship from foundational knowledge
 The narrative distinguishes AI/ML as an analytical and advisory layer. Authority over physical action remains with deterministic control and independent safety mechanisms.
 
 The hero lead is buyer-facing and concise. Fixed price, duration, delivery timing and scope limits remain exclusively in the diagnostic offer card and service page; they are not repeated below the hero CTAs.
+
+
+### Progressive reveal and accessibility
+
+The four knowledge chapters use a one-time, scroll-triggered reveal. The implementation uses native `IntersectionObserver`, adds no animation library and does not run continuous loops. Without JavaScript, without IntersectionObserver, or when `prefers-reduced-motion: reduce` is active, the complete content remains visible as a static document. Browser QA checks that all four stages reveal and that reduced-motion mode never hides content.
