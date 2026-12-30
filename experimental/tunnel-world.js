@@ -144,15 +144,17 @@
     float isBolt = 1.0 - smoothstep(min(min(metrics.x, metrics.y), metrics.z) - 0.045, min(min(metrics.x, metrics.y), metrics.z) + 0.045, metrics.w);
     float longitudinalSeam = smoothBand(sin(angle * 22.0), 0.035);
     float transverseSeam = smoothBand(sin(p.z * 0.225), 0.032);
+    float vascularFiber = smoothBand(sin(angle * 10.0 + p.z * 0.038 + sin(p.z * 0.006 + angle * 2.0) * 1.5), 0.065);
+    float capillaryFiber = smoothBand(sin(angle * 25.0 + p.z * 0.071 + sin(angle * 3.0) * 0.9), 0.045);
     float panelWear = noise3(vec3(angle * 18.0, p.z * 0.11, radial * 0.7));
     float fineGrain = noise3(p * vec3(3.7,3.7,1.4));
 
-    vec3 alloyA = vec3(0.012, 0.026, 0.021);
-    vec3 alloyB = vec3(0.045, 0.073, 0.059);
+    vec3 alloyA = vec3(0.018, 0.034, 0.027);
+    vec3 alloyB = vec3(0.062, 0.093, 0.072);
     vec3 albedo = mix(alloyA, alloyB, 0.25 + 0.30 * panelWear + 0.13 * fineGrain);
     albedo *= 1.0 - 0.34 * max(longitudinalSeam, transverseSeam);
 
-    vec3 metal = vec3(0.105, 0.135, 0.119);
+    vec3 metal = vec3(0.125, 0.155, 0.132);
     albedo = mix(albedo, metal, clamp(isHoop * 0.72 + isRib * 0.46, 0.0, 0.84));
 
     vec3 keyDirection = normalize(vec3(-0.35, 0.62, -0.68));
@@ -169,12 +171,14 @@
     float limeEmission = (ringLight * (0.28 + 0.62 * selectedRail) + railLight * 0.7) * lightPulse;
     float irisEmission = ringLight * (0.5 + 0.5 * sin(angle * 3.0 + p.z * 0.007));
 
-    vec3 color = albedo * (0.13 + diffuse * 0.75 + fill);
-    color += vec3(0.42, 0.62, 0.34) * limeEmission * 0.34;
-    color += vec3(0.27, 0.25, 0.65) * irisEmission * 0.12;
+    vec3 color = albedo * (0.18 + diffuse * 0.80 + fill);
+    color += vec3(0.52, 0.72, 0.40) * limeEmission * 0.48;
+    color += vec3(0.32, 0.30, 0.72) * irisEmission * 0.17;
+    color += vec3(0.14, 0.26, 0.14) * vascularFiber * 0.34;
+    color += vec3(0.13, 0.16, 0.34) * capillaryFiber * 0.18;
     color += vec3(0.56, 0.64, 0.53) * specular;
     color += vec3(0.07, 0.12, 0.09) * fresnel;
-    color += vec3(0.17, 0.23, 0.16) * max(isHoop, isRib) * 0.16;
+    color += vec3(0.20, 0.28, 0.19) * max(isHoop, isRib) * 0.20;
     color += vec3(0.27, 0.31, 0.25) * isBolt * (0.18 + specular * 0.9);
 
     float channel = smoothBand(sin(angle * 8.0 + 0.22), 0.075);
@@ -216,11 +220,11 @@
       float beamPulse = 0.42 + 0.58 * pow(max(sin(p.z * 0.011 + 0.6), 0.0), 3.0);
       float inAir = exp(-radial * radial * 0.0065);
       float shafts = (beamA * 0.8 + beamB * 0.58) * beamPulse * inAir;
-      glowAccum += (hoopGlow * 0.14 + shafts * 0.52) * stepLength * exp(-travel * 0.0038);
+      glowAccum += (hoopGlow * 0.18 + shafts * 0.82) * stepLength * exp(-travel * 0.0038);
 
-      vec3 cell = floor(p * vec3(2.2, 2.2, 1.15));
-      float mote = smoothstep(0.993, 1.0, hash31(cell));
-      dustAccum += mote * inAir * stepLength * exp(-travel * 0.003) * 0.018;
+      float dustField = noise3(p * vec3(2.2, 2.2, 1.15));
+      float mote = smoothstep(0.76, 0.94, dustField);
+      dustAccum += mote * inAir * stepLength * exp(-travel * 0.003) * 0.052;
 
       if (distanceToSurface < 0.028) {
         hit = true;
@@ -234,8 +238,8 @@
     vec3 color = vec3(0.0025, 0.007, 0.0055);
     float centerGlow = exp(-dot(uv, uv) * 8.0);
     color += vec3(0.014, 0.032, 0.021) * centerGlow;
-    color += vec3(0.16, 0.29, 0.17) * glowAccum * 0.024;
-    color += vec3(0.52, 0.70, 0.42) * dustAccum;
+    color += vec3(0.19, 0.34, 0.20) * glowAccum * 0.034;
+    color += vec3(0.62, 0.82, 0.50) * dustAccum;
 
     if (hit) {
       color += shadeTunnel(hitPoint, rd, travel);
