@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts" / "biodigital-webgl"
-BASE_PROGRESS = (0.0, 0.142858, 0.285715, 0.428572, 0.571429, 0.714286, 0.857143, 1.0)
+BASE_PROGRESS = (0.0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1.0)
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -53,10 +53,12 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     snap = page.evaluate("""({
       type: getComputedStyle(document.documentElement).scrollSnapType,
       stops: document.querySelectorAll(".journey-stop").length,
-      terminal: !!document.querySelector(".journey-stop-end")
+      viewportHeight: innerHeight,
+      scrollHeight: document.documentElement.scrollHeight
     })""")
     require("mandatory" in snap["type"], f"{name}: root scroll snapping is not mandatory ({snap})")
-    require(snap["stops"] == 7 and snap["terminal"], f"{name}: seven chapter stops or terminal focus stop missing ({snap})")
+    require(snap["stops"] == 7, f"{name}: seven chapter scroll stops missing ({snap})")
+    require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 6) < 0.02, f"{name}: seven full-screen blocks are not aligned to the scroll range ({snap})")
 
     initial = page.evaluate("window.bioTunnelSnapshot()")
     require("WebGL 2.0" in initial["webglVersion"], f"{name}: unexpected context {initial['webglVersion']}")
@@ -77,12 +79,11 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     semantic_scales = []
     expected_titles = {
         0.0: "CHEMISTRY.",
-        0.142858: "PHYSICS.",
-        0.285715: "BIOLOGY.",
-        0.428572: "MATHEMATICS.",
-        0.571429: "TECHNOLOGY.",
-        0.714286: "METAPHYSICS.",
-        0.857143: "COSMOS.",
+        0.166667: "PHYSICS.",
+        0.333333: "BIOLOGY.",
+        0.5: "MATHEMATICS.",
+        0.666667: "TECHNOLOGY.",
+        0.833333: "METAPHYSICS.",
         1.0: "COSMOS.",
     }
     for progress in BASE_PROGRESS:
@@ -113,7 +114,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         require(0.50 <= state["semanticScale"] <= 1.70, f"{name} @ {progress:.2f}: semantic scale outside profile")
         require(world_panels["active"]["focus"] >= 0 and world_panels["active"]["focus"] <= 1, f"{name} @ {progress:.2f}: invalid panel focus")
         require(world_panels["active"]["blur"] >= 0, f"{name} @ {progress:.2f}: invalid panel blur")
-        should_be_focused = progress < 0.86 or progress >= 0.99
+        should_be_focused = True
         require(world_panels["active"]["focused"] is should_be_focused, f"{name} @ {progress:.2f}: panel focus state does not match the snap stop ({world_panels['active']})")
         require(world_panels["visiblePanelCount"] >= 1, f"{name} @ {progress:.2f}: no world panels visible")
         require(active_panel.locator(".editorial-fragment").count() >= 1, f"{name} @ {progress:.2f}: staggered prose fragments missing")
