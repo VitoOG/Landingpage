@@ -57,7 +57,11 @@
       const order = Number.isFinite(declaredOrder) && declaredOrder >= 0 ? declaredOrder : index;
       const start = 0.025 + order * 0.105;
       groups.push({element, threshold:start});
-      const details = Array.from(element.querySelectorAll("[data-reveal]"));
+      // Include the group itself when it is also a reveal target (for
+      // example the final chapter CTA), then append nested reveal fragments.
+      const details = element.matches("[data-reveal]")
+        ? [element, ...element.querySelectorAll("[data-reveal]")]
+        : Array.from(element.querySelectorAll("[data-reveal]"));
       details.forEach((detail, detailIndex) => {
         const threshold = Math.min(0.94, start + 0.028 + ((detailIndex + 1) / (details.length + 1)) * 0.065);
         revealPieces.push({element:detail, threshold});
