@@ -55,7 +55,7 @@ def block(cfg,p,groups):
  if token and p is cfg["site"]["pages"][0]:
   if not re.fullmatch(r"[A-Za-z0-9_=-]+",token): raise ValueError("invalid Google verification token")
   lines.append(f'<meta name="google-site-verification" content="{e(token)}">')
- lines += ['<script type="application/ld+json">',json.dumps(graph(cfg,p,groups),ensure_ascii=False,indent=2).replace("</","<\/"),'</script>',END]
+ lines += ['<script type="application/ld+json">',json.dumps(graph(cfg,p,groups),ensure_ascii=False,indent=2).replace("</","<\\/"),'</script>',END]
  return "\n".join(lines)
 
 def write(path,data,backup,stamp):
