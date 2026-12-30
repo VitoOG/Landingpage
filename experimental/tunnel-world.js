@@ -1,0 +1,524 @@
+(() => {
+  "use strict";
+
+  const canvas = document.getElementById("world-canvas");
+  const journey = document.getElementById("journey");
+  const renderState = document.getElementById("render-state");
+  const travelReadout = document.getElementById("travel-readout");
+  const depthReadout = document.getElementById("depth-readout");
+  const progressFill = document.getElementById("progress-fill");
+  const zoneIndex = document.getElementById("zone-index");
+  const zoneTitle = document.getElementById("zone-title");
+  const zoneStatement = document.getElementById("zone-statement");
+  const zoneDescription = document.getElementById("zone-description");
+  const fallback = document.getElementById("renderer-fallback");
+  const fallbackDetail = document.getElementById("renderer-fallback-detail");
+  const TRAVEL_DISTANCE = 1360;
+  const FAR_CLIP = 310.0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const vertexSource = `#version 300 es
+  in vec2 aPosition;
+  out vec2 vUv;
+  void main() {
+    vUv = aPosition * 0.5 + 0.5;
+    gl_Position = vec4(aPosition, 0.0, 1.0);
+  }`;
+
+  const fragmentSource = `#version 300 es
+  precision highp float;
+  precision highp int;
+
+  in vec2 vUv;
+  out vec4 outColor;
+
+  uniform vec2 uResolution;
+  uniform float uTime;
+  uniform vec3 uCameraPosition;
+  uniform vec3 uCameraRight;
+  uniform vec3 uCameraUp;
+  uniform vec3 uCameraForward;
+
+  const float PI = 3.141592653589793;
+  const float TAU = 6.283185307179586;
+  const float FAR_CLIP = 310.0;
+
+  float hash31(vec3 p) {
+    p = fract(p * 0.1031);
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
+  }
+
+  float noise3(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash31(i);
+    float b = hash31(i + vec3(1.0,0.0,0.0));
+    float c = hash31(i + vec3(0.0,1.0,0.0));
+    float d = hash31(i + vec3(1.0,1.0,0.0));
+    float e = hash31(i + vec3(0.0,0.0,1.0));
+    float f1 = hash31(i + vec3(1.0,0.0,1.0));
+    float g = hash31(i + vec3(0.0,1.0,1.0));
+    float h = hash31(i + vec3(1.0,1.0,1.0));
+    float ab = mix(a,b,f.x);
+    float cd = mix(c,d,f.x);
+    float ef = mix(e,f1,f.x);
+    float gh = mix(g,h,f.x);
+    return mix(mix(ab,cd,f.y),mix(ef,gh,f.y),f.z);
+  }
+
+  vec2 tunnelCenter(float z) {
+    return vec2(
+      1.55 * sin(z * 0.0031) + 0.58 * sin(z * 0.0084 + 0.6),
+      0.92 * sin(z * 0.0026 + 1.1) + 0.34 * cos(z * 0.0072)
+    );
+  }
+
+  float tunnelRadius(float z, float angle) {
+    float breathing = 0.48 * sin(z * 0.012) + 0.21 * sin(z * 0.029 + angle * 2.0);
+    float organic = 0.42 * sin(angle * 3.0 + z * 0.0065) + 0.18 * cos(angle * 7.0 - z * 0.010);
+    float ellipse = 0.42 * cos(angle * 2.0 + z * 0.0018);
+    return 13.15 + breathing + organic + ellipse;
+  }
+
+  vec4 tunnelMetrics(vec3 p) {
+    vec2 center = tunnelCenter(p.z);
+    vec2 q = p.xy - center;
+    float angle = atan(q.y, q.x);
+    float radial = length(q * vec2(1.0, 1.045));
+    float radius = tunnelRadius(p.z, angle);
+    float wall = radius - radial;
+
+    // Reinforcing hoops are cross-sectional surfaces in world coordinates.
+    float hoopPhase = mod(p.z + 14.0, 28.0) - 14.0;
+    float hoop = length(vec2(hoopPhase * 0.94, wall - 0.55)) - 0.22;
+
+    // Longitudinal ribs follow the inner shell and converge in perspective.
+    float ribStep = TAU / 16.0;
+    float nearestRib = round(angle / ribStep) * ribStep;
+    float angularDistance = abs(angle - nearestRib);
+    angularDistance = min(angularDistance, TAU - angularDistance);
+    float ribArc = angularDistance * radial;
+    float rib = length(vec2(ribArc, wall - 0.82)) - 0.13;
+
+    // Repeating fasteners sit just proud of the interior wall.
+    float boltAngle = mod(angle + PI / 12.0, TAU / 12.0) - PI / 12.0;
+    float boltZ = mod(p.z + 6.0, 12.0) - 6.0;
+    float bolt = length(vec3(boltAngle * radial, boltZ, wall - 0.31)) - 0.075;
+
+    return vec4(wall, hoop, rib, bolt);
+  }
+
+  float mapTunnel(vec3 p) {
+    vec4 d = tunnelMetrics(p);
+    return min(min(d.x, d.y), min(d.z, d.w));
+  }
+
+  vec3 calcNormal(vec3 p) {
+    const float e = 0.035;
+    vec2 h = vec2(e, 0.0);
+    return normalize(vec3(
+      mapTunnel(p + h.xyy) - mapTunnel(p - h.xyy),
+      mapTunnel(p + h.yxy) - mapTunnel(p - h.yxy),
+      mapTunnel(p + h.yyx) - mapTunnel(p - h.yyx)
+    ));
+  }
+
+  float smoothBand(float value, float width) {
+    return 1.0 - smoothstep(0.0, width, abs(value));
+  }
+
+  vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
+    vec4 metrics = tunnelMetrics(p);
+    vec2 center = tunnelCenter(p.z);
+    vec2 q = p.xy - center;
+    float angle = atan(q.y, q.x);
+    float radial = length(q);
+    float hoopPhase = mod(p.z + 14.0, 28.0) - 14.0;
+    vec3 normal = calcNormal(p);
+
+    float isHoop = 1.0 - smoothstep(metrics.x - 0.08, metrics.x + 0.08, metrics.y);
+    float isRib = 1.0 - smoothstep(min(metrics.x, metrics.y) - 0.08, min(metrics.x, metrics.y) + 0.08, metrics.z);
+    float isBolt = 1.0 - smoothstep(min(min(metrics.x, metrics.y), metrics.z) - 0.045, min(min(metrics.x, metrics.y), metrics.z) + 0.045, metrics.w);
+    float longitudinalSeam = smoothBand(sin(angle * 22.0), 0.035);
+    float transverseSeam = smoothBand(sin(p.z * 0.225), 0.032);
+    float panelWear = noise3(vec3(angle * 18.0, p.z * 0.11, radial * 0.7));
+    float fineGrain = noise3(p * vec3(3.7,3.7,1.4));
+
+    vec3 alloyA = vec3(0.012, 0.026, 0.021);
+    vec3 alloyB = vec3(0.045, 0.073, 0.059);
+    vec3 albedo = mix(alloyA, alloyB, 0.25 + 0.30 * panelWear + 0.13 * fineGrain);
+    albedo *= 1.0 - 0.34 * max(longitudinalSeam, transverseSeam);
+
+    vec3 metal = vec3(0.105, 0.135, 0.119);
+    albedo = mix(albedo, metal, clamp(isHoop * 0.72 + isRib * 0.46, 0.0, 0.84));
+
+    vec3 keyDirection = normalize(vec3(-0.35, 0.62, -0.68));
+    float diffuse = max(dot(normal, keyDirection), 0.0);
+    float fill = 0.22 + 0.22 * max(dot(normal, -rd), 0.0);
+    vec3 halfVector = normalize(keyDirection - rd);
+    float specular = pow(max(dot(normal, halfVector), 0.0), 34.0) * 0.42;
+    float fresnel = pow(1.0 - max(dot(normal, -rd), 0.0), 3.0);
+
+    float ringLight = exp(-abs(hoopPhase) * 0.24);
+    float selectedRail = 0.5 + 0.5 * cos(angle * 8.0 + 0.4);
+    float railLight = pow(max(selectedRail, 0.0), 18.0);
+    float lightPulse = 0.88 + 0.12 * sin(uTime * 1.1 + p.z * 0.018);
+    float limeEmission = (ringLight * (0.28 + 0.62 * selectedRail) + railLight * 0.7) * lightPulse;
+    float irisEmission = ringLight * (0.5 + 0.5 * sin(angle * 3.0 + p.z * 0.007));
+
+    vec3 color = albedo * (0.13 + diffuse * 0.75 + fill);
+    color += vec3(0.42, 0.62, 0.34) * limeEmission * 0.34;
+    color += vec3(0.27, 0.25, 0.65) * irisEmission * 0.12;
+    color += vec3(0.56, 0.64, 0.53) * specular;
+    color += vec3(0.07, 0.12, 0.09) * fresnel;
+    color += vec3(0.17, 0.23, 0.16) * max(isHoop, isRib) * 0.16;
+    color += vec3(0.27, 0.31, 0.25) * isBolt * (0.18 + specular * 0.9);
+
+    float channel = smoothBand(sin(angle * 8.0 + 0.22), 0.075);
+    color *= 1.0 - channel * 0.18;
+    color += vec3(0.40, 0.56, 0.32) * ringLight * 0.10;
+
+    float fog = exp(-travel * 0.0052);
+    return color * fog;
+  }
+
+  vec3 renderTunnel(vec2 uv) {
+    vec3 rd = normalize(
+      uCameraRight * uv.x * 1.03 +
+      uCameraUp * uv.y * 1.03 +
+      uCameraForward * 1.12
+    );
+    vec3 ro = uCameraPosition;
+    float travel = 0.0;
+    float glowAccum = 0.0;
+    float dustAccum = 0.0;
+    bool hit = false;
+    vec3 hitPoint = ro;
+
+    for (int i = 0; i < 104; i++) {
+      vec3 p = ro + rd * travel;
+      vec4 metrics = tunnelMetrics(p);
+      float distanceToSurface = min(min(metrics.x, metrics.y), min(metrics.z, metrics.w));
+      float stepLength = clamp(distanceToSurface * 0.72, 0.10, 13.0);
+
+      vec2 center = tunnelCenter(p.z);
+      vec2 q = p.xy - center;
+      float angle = atan(q.y, q.x);
+      float radial = length(q);
+      float hoopPhase = mod(p.z + 14.0, 28.0) - 14.0;
+      float hoopGlow = exp(-abs(hoopPhase) * 0.19);
+      float beamA = exp(-pow(abs(atan(sin(angle - 0.72), cos(angle - 0.72))) * 5.2, 2.0));
+      float beamB = exp(-pow(abs(atan(sin(angle + 1.36), cos(angle + 1.36))) * 4.5, 2.0));
+      float beamPulse = 0.42 + 0.58 * pow(max(sin(p.z * 0.011 + 0.6), 0.0), 3.0);
+      float inAir = exp(-radial * radial * 0.0065);
+      float shafts = (beamA * 0.8 + beamB * 0.58) * beamPulse * inAir;
+      glowAccum += (hoopGlow * 0.14 + shafts * 0.52) * stepLength * exp(-travel * 0.0038);
+
+      vec3 cell = floor(p * vec3(2.2, 2.2, 1.15));
+      float mote = smoothstep(0.993, 1.0, hash31(cell));
+      dustAccum += mote * inAir * stepLength * exp(-travel * 0.003) * 0.018;
+
+      if (distanceToSurface < 0.028) {
+        hit = true;
+        hitPoint = p;
+        break;
+      }
+      travel += stepLength;
+      if (travel > FAR_CLIP) break;
+    }
+
+    vec3 color = vec3(0.0025, 0.007, 0.0055);
+    float centerGlow = exp(-dot(uv, uv) * 8.0);
+    color += vec3(0.014, 0.032, 0.021) * centerGlow;
+    color += vec3(0.16, 0.29, 0.17) * glowAccum * 0.024;
+    color += vec3(0.52, 0.70, 0.42) * dustAccum;
+
+    if (hit) {
+      color += shadeTunnel(hitPoint, rd, travel);
+    } else {
+      float distantFalloff = exp(-travel * 0.006);
+      color += vec3(0.10, 0.19, 0.12) * centerGlow * distantFalloff;
+    }
+
+    float lens = 1.0 - smoothstep(0.42, 1.08, length(uv));
+    color += vec3(0.012, 0.024, 0.015) * lens;
+    color = color / (vec3(1.0) + color);
+    color = pow(max(color, vec3(0.0)), vec3(0.92));
+    return color;
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+    vec3 color = renderTunnel(uv);
+    outColor = vec4(color, 1.0);
+  }`;
+
+  function showFallback(message) {
+    document.body.dataset.renderer = "fallback";
+    if (renderState) renderState.textContent = "WEBGL / UNAVAILABLE";
+    if (fallbackDetail) fallbackDetail.textContent = message;
+    if (fallback) fallback.hidden = false;
+    if (canvas) canvas.style.visibility = "hidden";
+    window.bioTunnelReady = false;
+  }
+
+  function compileShader(gl, type, source) {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error("Unable to allocate WebGL shader.");
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const log = gl.getShaderInfoLog(shader) || "Unknown shader compilation error.";
+      gl.deleteShader(shader);
+      throw new Error(log);
+    }
+    return shader;
+  }
+
+  function createProgram(gl) {
+    const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
+    const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
+    const program = gl.createProgram();
+    if (!program) throw new Error("Unable to allocate WebGL program.");
+    gl.attachShader(program, vertex);
+    gl.attachShader(program, fragment);
+    gl.linkProgram(program);
+    gl.deleteShader(vertex);
+    gl.deleteShader(fragment);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const log = gl.getProgramInfoLog(program) || "Unknown WebGL program link error.";
+      gl.deleteProgram(program);
+      throw new Error(log);
+    }
+    return program;
+  }
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function normalize(vector) {
+    const length = Math.hypot(vector[0], vector[1], vector[2]) || 1;
+    return [vector[0] / length, vector[1] / length, vector[2] / length];
+  }
+
+  function cross(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+
+  function samplePath(z) {
+    return [
+      1.55 * Math.sin(z * 0.0031) + 0.58 * Math.sin(z * 0.0084 + 0.6),
+      0.92 * Math.sin(z * 0.0026 + 1.1) + 0.34 * Math.cos(z * 0.0072),
+      z
+    ];
+  }
+
+  function setZone(progress) {
+    let next;
+    if (progress < 0.28) {
+      next = {
+        key: "origin",
+        index: "00 / ENTRY",
+        title: "ORIGIN",
+        statement: "FORM / POTENTIAL / EMERGENCE",
+        description: "A continuous passage into the living system.",
+        depth: "ENTRY FIELD"
+      };
+    } else if (progress < 0.70) {
+      next = {
+        key: "transit",
+        index: "01 / TRANSIT",
+        title: "THRESHOLD",
+        statement: "STRUCTURE / FLOW / TRANSFORMATION",
+        description: "Moving through a connected, evolving space.",
+        depth: "TUNNEL / DEEP FIELD"
+      };
+    } else {
+      next = {
+        key: "philosophy",
+        index: "02 / DEEP FIELD",
+        title: "PHILOSOPHY",
+        statement: "MATTER / ENERGY / INFORMATION",
+        description: "Nature is a system of systems.",
+        depth: "PHILOSOPHY FIELD"
+      };
+    }
+    if (document.body.dataset.zone === next.key) return;
+    document.body.dataset.zone = next.key;
+    zoneIndex.textContent = next.index;
+    zoneTitle.innerHTML = next.title + "<span>.</span>";
+    zoneStatement.textContent = next.statement;
+    zoneDescription.textContent = next.description;
+    depthReadout.textContent = next.depth;
+  }
+
+  function boot() {
+    if (!canvas || !journey) return;
+    const gl = canvas.getContext("webgl2", {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: false
+    });
+    if (!gl) {
+      showFallback("WebGL 2 is not available in this browser or graphics context.");
+      return;
+    }
+
+    let program;
+    try {
+      program = createProgram(gl);
+    } catch (error) {
+      showFallback("The 3D shader could not initialize: " + error.message);
+      return;
+    }
+
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.useProgram(program);
+    const positionLocation = gl.getAttribLocation(program, "aPosition");
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const uniforms = Object.fromEntries([
+      "uResolution", "uTime", "uCameraPosition",
+      "uCameraRight", "uCameraUp", "uCameraForward"
+    ].map(name => [name, gl.getUniformLocation(program, name)]));
+
+    const cameraPosition = [0, 0, 0];
+    const cameraRight = [1, 0, 0];
+    const cameraUp = [0, 1, 0];
+    const cameraForward = [0, 0, 1];
+    let pixelRatio = 1;
+    let progress = 0;
+    let frame = 0;
+    let lastTelemetry = -1;
+    let running = true;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width));
+      const height = Math.max(1, Math.round(rect.height));
+      const mobile = window.innerWidth < 760;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.12 : 1.5);
+      const renderWidth = Math.max(1, Math.round(width * pixelRatio));
+      const renderHeight = Math.max(1, Math.round(height * pixelRatio));
+      if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
+        canvas.width = renderWidth;
+        canvas.height = renderHeight;
+      }
+      gl.viewport(0, 0, renderWidth, renderHeight);
+      gl.uniform2f(uniforms.uResolution, renderWidth, renderHeight);
+    }
+
+    function updateProgress() {
+      const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress = clamp(window.scrollY / scrollRange, 0, 1);
+      window.bioTunnelProgress = progress;
+      setZone(progress);
+      progressFill.style.width = (progress * 100).toFixed(2) + "%";
+      const distance = Math.round(progress * TRAVEL_DISTANCE);
+      if (distance !== lastTelemetry) {
+        travelReadout.textContent = String(distance).padStart(4, "0");
+        lastTelemetry = distance;
+      }
+      const hint = document.getElementById("scroll-hint");
+      if (hint) hint.textContent = progress > 0.025 ? "SCROLL TO CONTINUE THE JOURNEY" : "SCROLL TO MOVE FORWARD";
+    }
+
+    function updateCamera() {
+      const z = progress * TRAVEL_DISTANCE;
+      const current = samplePath(z);
+      const ahead = samplePath(z + 8.0);
+      const forward = normalize([
+        ahead[0] - current[0],
+        ahead[1] - current[1],
+        ahead[2] - current[2]
+      ]);
+      const worldUp = [0, 1, 0];
+      const right = normalize(cross(worldUp, forward));
+      const up = normalize(cross(forward, right));
+      cameraPosition[0] = current[0];
+      cameraPosition[1] = current[1];
+      cameraPosition[2] = current[2];
+      cameraRight.splice(0, 3, ...right);
+      cameraUp.splice(0, 3, ...up);
+      cameraForward.splice(0, 3, ...forward);
+      gl.uniform3fv(uniforms.uCameraPosition, cameraPosition);
+      gl.uniform3fv(uniforms.uCameraRight, cameraRight);
+      gl.uniform3fv(uniforms.uCameraUp, cameraUp);
+      gl.uniform3fv(uniforms.uCameraForward, cameraForward);
+    }
+
+    function render(now) {
+      if (!running) return;
+      updateCamera();
+      gl.uniform1f(uniforms.uTime, reducedMotion.matches ? 0 : now * 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      frame = window.requestAnimationFrame(render);
+    }
+
+    function handleContextLost(event) {
+      event.preventDefault();
+      running = false;
+      window.bioTunnelReady = false;
+      if (frame) window.cancelAnimationFrame(frame);
+      showFallback("The WebGL context was lost. Reload the page to restore the 3D tunnel.");
+    }
+
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("pageshow", updateProgress);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        running = false;
+        if (frame) window.cancelAnimationFrame(frame);
+      } else if (!running && document.body.dataset.renderer !== "fallback") {
+        running = true;
+        frame = window.requestAnimationFrame(render);
+      }
+    });
+    reducedMotion.addEventListener?.("change", () => {
+      if (reducedMotion.matches) gl.uniform1f(uniforms.uTime, 0);
+    });
+
+    gl.disable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    gl.clearColor(0.005, 0.012, 0.009, 1);
+    resize();
+    updateProgress();
+    updateCamera();
+    document.body.dataset.renderer = "webgl2";
+    window.bioTunnelReady = true;
+    window.bioTunnelSnapshot = () => ({
+      renderer: document.body.dataset.renderer,
+      progress,
+      cameraPosition: [...cameraPosition],
+      travelDistance: TRAVEL_DISTANCE,
+      canvasWidth: canvas.width,
+      canvasHeight: canvas.height,
+      webglVersion: gl.getParameter(gl.VERSION),
+      glError: gl.getError()
+    });
+    renderState.textContent = "WEBGL 2 / ACTIVE";
+    frame = window.requestAnimationFrame(render);
+  }
+
+  try {
+    boot();
+  } catch (error) {
+    showFallback("Renderer initialization failed: " + error.message);
+    console.error("BIO-DIGITAL tunnel renderer failed:", error);
+  }
+})();
