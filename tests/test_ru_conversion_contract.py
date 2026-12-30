@@ -86,8 +86,14 @@ class RussianConversionContractTests(unittest.TestCase):
 
     def test_faq_addresses_scope_access_and_delivery_objections(self):
         self.assertIn('class="ru-faq-grid"', self.html)
-        faq_start = self.html.index('class="ru-faq-grid"')
-        faq = self.html[faq_start:]
+        header_end = self.html.index("</header>")
+        contact_start = self.html.index('<div class="section-shell contact-inner">')
+        faq_start = self.html.index('<div class="ru-faq-grid">')
+        contact_end = self.html.index("</section>", self.html.index('id="contact"'))
+        self.assertGreater(faq_start, header_end)
+        self.assertGreater(faq_start, contact_start)
+        self.assertLess(faq_start, contact_end)
+        faq = self.html[faq_start:contact_end]
         self.assertEqual(faq.count("<details>"), 4)
         for marker in (
             "Диагностика вносит изменения в действующую систему?",
