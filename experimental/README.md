@@ -47,15 +47,15 @@ Typography uses the same family as the main site:
 
 Each chapter opens with a short literary statement, then unfolds into a substantive explanation and a compact taxonomy of its subdomains. The opening line is intentionally expressive. The explanatory copy remains technically grounded. The SVG figure is a conceptual illustration, not live measurement data.
 
-The frame, masthead, title, prose, vector figure, subdomain index and chronology assemble in a controlled sequence. Each structural layer has its own transition. The text resolves after the composition has entered its focal position. SVG paths are animated using measured geometry lengths.
+The frame, masthead, title, prose, vector figure, subdomain index and chronology assemble progressively while the camera approaches each world-space panel. Structural layers and individual text fragments are released at separate depth thresholds across the 420-to-230 world-unit approach band. SVG paths draw in after the figure enters the composition. The reveal reverses with camera travel instead of replaying as a fixed timer sequence.
 
 ## Spatial and interaction model
 
 - Renderer: custom **WebGL 2 fragment raymarcher** over one continuous procedural signed-distance world.
 - Eight semantic stations are placed along one reversible camera path from Z=0 to Z=1360.
 - Camera distance invariant: `cameraZ(p) = D * p`, where `D = 1360` and `p` is the interpolated scroll progress.
-- The document contains eight equal chapter intervals. Native proximity alignment preserves continuous wheel, trackpad and touch scrolling without mandatory snap locks.
-- The camera follows scroll progress with time-based damping. Camera interpolation and world-panel projection update on each display refresh. Only the expensive fragment-shader draw is throttled to the device render budget.
+- The document contains eight equal chapter intervals. Native wheel, trackpad and touch scrolling remain free of scroll snapping and forced chapter stops.
+- A critically damped second-order camera spring follows native scroll input without first-order snapping or overshoot. Camera interpolation and depth-based panel assembly update on each display refresh. Only the expensive fragment-shader draw is throttled to the device render budget.
 - Tunnel radius, semantic relief, motif frequency and colour interpolate across the eight stations. All chapter geometry is derived from world-space position so reverse travel restores the same scene.
 - The world-space text panels are projected from fixed anchors. Their position, scale, visibility and focus state are deterministic functions of the camera and anchor.
 - Reduced-motion mode preserves navigation and readable content while suppressing decorative transitions and ambient shader time.
