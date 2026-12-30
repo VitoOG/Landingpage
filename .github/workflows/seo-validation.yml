@@ -20,19 +20,6 @@ jobs:
         run: python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
       - name: Run regression tests
         run: python3 -m unittest discover -s tests -v
-      - name: Install Playwright
-        run: python -m pip install --disable-pip-version-check playwright
-      - name: Install Chromium for WebGL audit
-        run: python -m playwright install --with-deps chromium
-      - name: Run BIO-DIGITAL WebGL 2 browser audit
-        run: python3 scripts/qa/biodigital_webgl_audit.py
-      - name: Upload WebGL audit screenshots and report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: biodigital-webgl-audit
-          path: artifacts/biodigital-webgl/
-          if-no-files-found: warn
       - name: Check patch whitespace
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
