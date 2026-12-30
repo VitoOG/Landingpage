@@ -39,7 +39,7 @@ class RussianConversionContractTests(unittest.TestCase):
             self.html,
         )
         self.assertIn('href="mailto:viksim1221@gmail.com?subject=', self.html)
-        self.assertIn("hardware-, Industrial IoT- и R&amp;D-командами", self.html)
+        self.assertIn("технологическими компаниями и R&amp;D-командами", self.html)
         self.assertNotIn('class="hero-offer-note', self.html)
         self.assertNotIn("Первый шаг — фиксированная диагностика", self.html)
         self.assertIn("Начинаем с анализа существующих интерфейсов и ограничений", self.html)
