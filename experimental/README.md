@@ -13,7 +13,7 @@ The tunnel is the environment, not a decorative background and not an SVG illust
 ## Rendering model
 
 - One WebGL 2 canvas fills the viewport.
-- A procedural signed-distance field defines the interior shell, circumferential reinforcement hoops at 56-world-unit intervals, longitudinal ribs and repeating fasteners in world coordinates. Hoop phase is offset so the initial camera does not sit inside a ring plane; the first reinforcement remains ahead in perspective.
+- A procedural signed-distance field defines the interior shell, circumferential reinforcement hoops at 48-world-unit intervals, longitudinal ribs and repeating fasteners in world coordinates. Hoop phase is offset so the initial camera does not sit inside a ring plane; the first reinforcement remains ahead in perspective.
 - Surface shading includes layered alloy response, procedural wear, panel seams, metallic highlights, emissive service rails and distance fog.
 - Raymarch integration adds local light scattering and suspended dust to create depth cues through the open volume.
 - The tunnel radius varies with axial distance and azimuth; its centerline bends smoothly. Camera position and camera basis are sampled from the same analytic centerline.
