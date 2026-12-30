@@ -75,7 +75,7 @@ async function state(page) {
       scrollTrigger: !!window.ScrollTrigger,
       sceneTransforms: slides.map(slide => getComputedStyle(slide).transform),
       sceneOpacities: slides.map(opacity),
-      sceneFit: slides.map(slide => Number.parseFloat(getComputedStyle(slide).scale || "1"))
+      sceneFit: slides.map(slide => Number.parseFloat(slide.style.getPropertyValue("--spatial-fit") || "1"))
     };
   });
 }
