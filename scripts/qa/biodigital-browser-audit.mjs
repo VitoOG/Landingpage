@@ -3,165 +3,304 @@ import axe from "axe-core";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const baseUrl=process.env.BIO_DIGITAL_BASE_URL||"http://127.0.0.1:8081";
-const outputDir=process.env.BIO_DIGITAL_AUDIT_DIR||"artifacts/biodigital-spatial";
-await fs.mkdir(outputDir,{recursive:true});
-const viewports=[
-{name:"desktop-1920",width:1920,height:1080},
-{name:"desktop-1440",width:1440,height:900},
-{name:"laptop-1366",width:1366,height:768},
-{name:"tablet-768",width:768,height:1024},
-{name:"mobile-390",width:390,height:844},
-{name:"mobile-360",width:360,height:800},
-{name:"mobile-320",width:320,height:640}
+const baseUrl = process.env.BIO_DIGITAL_BASE_URL || "http://127.0.0.1:8081";
+const outputDir = process.env.BIO_DIGITAL_AUDIT_DIR || "artifacts/biodigital-spatial";
+await fs.mkdir(outputDir, {recursive:true});
+
+const viewports = [
+  {name:"desktop-1920", width:1920, height:1080},
+  {name:"desktop-1440", width:1440, height:900},
+  {name:"laptop-1366", width:1366, height:768},
+  {name:"tablet-768", width:768, height:1024},
+  {name:"mobile-390", width:390, height:844},
+  {name:"mobile-360", width:360, height:800},
+  {name:"mobile-320", width:320, height:640}
 ];
-const failures=[],warnings=[],records=[],screenshots=[],pageErrors=[],consoleErrors=[],contexts=new Map();
-function fail(s){failures.push(s)}
-function warn(s){warnings.push(s)}
-async function contextFor(v,reduced=false){
- const key=v.name+(reduced?"-reduced":"");
- if(!contexts.has(key))contexts.set(key,await browser.newContext({
-  viewport:{width:v.width,height:v.height},deviceScaleFactor:1,
-  isMobile:v.width<=760,hasTouch:v.width<=760,reducedMotion:reduced?"reduce":"no-preference"
- }));
- return contexts.get(key);
-}
-async function inspectPage(page,v){
- await page.goto(baseUrl+"/experimental/",{waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.querySelectorAll(".tunnel-ring").length===40&&document.querySelectorAll(".tunnel-rib").length===16);
- const start=await page.evaluate(()=>({
-  width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
-  scrollHeight:document.documentElement.scrollHeight,
-  rings:document.querySelectorAll(".tunnel-ring").length,
-  ribs:document.querySelectorAll(".tunnel-rib").length,
-  helices:document.querySelectorAll(".tunnel-helix").length,
-  particles:document.querySelectorAll(".tunnel-particle").length,
-  visibleRings:Number(document.documentElement.dataset.visibleRings),
-  legacyCanvas:!!document.querySelector("#world-canvas"),
-  legacyChapters:document.querySelectorAll(".chapter").length,
-  cameraZ:document.documentElement.dataset.cameraZ
- }));
- if(start.scrollWidth>v.width+1)fail(v.name+": horizontal overflow "+start.scrollWidth+" > "+v.width);
- if(start.rings!==40)fail(v.name+": expected 40 cross-sections, got "+start.rings);
- if(start.ribs!==16)fail(v.name+": expected 16 longitudinal rails, got "+start.ribs);
- if(start.helices!==4)fail(v.name+": expected four helical rails, got "+start.helices);
- if(start.particles<50)fail(v.name+": insufficient depth particles "+start.particles);
- if(start.visibleRings<20)fail(v.name+": far field contains too few visible rings "+start.visibleRings);
- if(start.legacyCanvas||start.legacyChapters)fail(v.name+": legacy exhibition implementation is loaded");
- if(start.scrollHeight<v.height*6)fail(v.name+": camera travel runway is too short");
- const startShot=path.join(outputDir,v.name+"-start.png");
- await page.screenshot({path:startShot});screenshots.push(startShot);
+const failures = [];
+const warnings = [];
+const records = [];
+const screenshots = [];
+const pageErrors = [];
+const consoleErrors = [];
 
- const maxScroll=await page.evaluate(()=>Math.max(1,document.documentElement.scrollHeight-window.innerHeight));
- await page.evaluate(max=>window.scrollTo(0,max*(280/6400)),maxScroll);
- await page.waitForTimeout(100);
- const approach=await page.evaluate(()=>({
-  cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings),
-  firstRingVisible:document.documentElement.dataset.firstRingVisible==="true"
- }));
- if(Math.abs(approach.cameraZ-280)>2)fail(v.name+": portal approach camera coordinate is incorrect ("+approach.cameraZ+")");
- if(!approach.firstRingVisible)fail(v.name+": first portal disappeared before threshold crossing");
- if(v.name==="desktop-1440"||v.name==="mobile-390"){
-  const crossingApproach=path.join(outputDir,v.name+"-crossing-approach.png");
-  await page.screenshot({path:crossingApproach});screenshots.push(crossingApproach);
- }
+function fail(message) { failures.push(message); }
+function warn(message) { warnings.push(message); }
+function assert(condition, message) { if (!condition) fail(message); }
 
- await page.evaluate(max=>window.scrollTo(0,max*(320/6400)),maxScroll);
- await page.waitForTimeout(100);
- const crossing=await page.evaluate(()=>({
-  cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings),
-  firstRingVisible:document.documentElement.dataset.firstRingVisible==="true",
-  nextRingVisible:document.documentElement.dataset.nextRingVisible==="true"
- }));
- if(Math.abs(crossing.cameraZ-320)>2)fail(v.name+": portal crossing camera coordinate is incorrect ("+crossing.cameraZ+")");
- if(crossing.firstRingVisible)fail(v.name+": near portal remained visible after crossing the camera");
- if(!crossing.nextRingVisible)fail(v.name+": next portal did not remain visible after crossing");
- if(crossing.visibleRings<10)fail(v.name+": tunnel did not retain enough geometry after crossing");
- if(v.name==="desktop-1440"||v.name==="mobile-390"){
-  const crossingExit=path.join(outputDir,v.name+"-crossing-exit.png");
-  await page.screenshot({path:crossingExit});screenshots.push(crossingExit);
- }
+async function waitForStableProgress(page) {
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await page.waitForTimeout(90);
+}
 
- await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight*.5));
- await page.waitForTimeout(100);
- const middle=await page.evaluate(()=>({
-  cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings),
-  progress:document.querySelector("#progress").getBoundingClientRect().width
- }));
- if(middle.cameraZ<2500)fail(v.name+": camera translation below expected mid-travel");
- if(middle.visibleRings<12)fail(v.name+": tunnel collapses before middle travel ("+middle.visibleRings+" rings)");
- if(middle.progress<v.width*.45)fail(v.name+": progress bar did not advance");
- const middleShot=path.join(outputDir,v.name+"-middle.png");
- await page.screenshot({path:middleShot});screenshots.push(middleShot);
- await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
- await page.waitForTimeout(100);
- const end=await page.evaluate(()=>({
-  cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings),
-  progress:document.querySelector("#progress").getBoundingClientRect().width
- }));
- if(end.cameraZ<6300)fail(v.name+": camera did not reach exit travel coordinate");
- if(end.visibleRings<10)fail(v.name+": tunnel disappears at end field ("+end.visibleRings+" rings)");
- if(end.progress<v.width-3)fail(v.name+": progress did not reach 100%");
- const endShot=path.join(outputDir,v.name+"-end.png");
- await page.screenshot({path:endShot});screenshots.push(endShot);
- return {viewport:v,start,crossing:{approach,crossing},middle,end};
+async function goToProgress(page, progress) {
+  const target = await page.evaluate((p) => {
+    const trigger = window.ScrollTrigger && window.ScrollTrigger.getById("bio-spatial-scroll");
+    if (!trigger) return null;
+    return trigger.start + (trigger.end - trigger.start) * p;
+  }, progress);
+  if (target === null) throw new Error("ScrollTrigger bio-spatial-scroll was not created");
+  await page.evaluate(y => {
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+  }, target);
+  await waitForStableProgress(page);
 }
-async function axeCheck(page){
- await page.addScriptTag({content:axe.source});
- const result=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
- const violations=result.violations.map(v=>({
-  id:v.id,impact:v.impact,help:v.help,
-  nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))
- }));
- const severe=violations.filter(v=>v.impact==="critical"||v.impact==="serious");
- if(severe.length)fail("desktop: "+severe.length+" serious/critical accessibility violations");
- if(violations.length)warn("desktop: "+violations.length+" accessibility findings");
- return {passes:result.passes.length,violations};
+
+async function state(page) {
+  return page.evaluate(() => {
+    const slides = [...document.querySelectorAll(".spatial-scene > .chapter")];
+    const active = Number(document.documentElement.dataset.activeScene);
+    const activeSlide = slides[active];
+    const opacity = (slide) => Number.parseFloat(getComputedStyle(slide).opacity || "0");
+    const cameraZ = Number(document.documentElement.dataset.cameraZ || "NaN");
+    return {
+      mode: window.bioSpatialMode,
+      ready: window.bioSpatialReady,
+      progress: Number(window.bioSpatialProgress || 0),
+      cameraZ,
+      active,
+      slideCount: slides.length,
+      activeOpacity: activeSlide ? opacity(activeSlide) : 0,
+      activeInert: activeSlide ? activeSlide.inert : true,
+      activeAriaHidden: activeSlide ? activeSlide.getAttribute("aria-hidden") : null,
+      activeNav: document.querySelector(".chapter-nav a.is-active")?.getAttribute("href") || null,
+      activeRail: document.querySelector(".chapter-rail a.is-active")?.getAttribute("href") || null,
+      activeScrollTop: activeSlide ? activeSlide.scrollTop : 0,
+      activeScrollHeight: activeSlide ? activeSlide.scrollHeight : 0,
+      activeClientHeight: activeSlide ? activeSlide.clientHeight : 0,
+      activeOverflowY: activeSlide ? getComputedStyle(activeSlide).overflowY : null,
+      ringCount: document.querySelectorAll(".tunnel-ring").length,
+      ribCount: document.querySelectorAll(".tunnel-rib").length,
+      helixCount: document.querySelectorAll(".tunnel-helix").length,
+      particleCount: document.querySelectorAll(".tunnel-particle").length,
+      scrollWidth: document.documentElement.scrollWidth,
+      viewportWidth: innerWidth,
+      scrollHeight: document.documentElement.scrollHeight,
+      viewportHeight: innerHeight,
+      gsapVersion: window.gsap && window.gsap.version,
+      scrollTrigger: !!window.ScrollTrigger,
+      sceneTransforms: slides.map(slide => getComputedStyle(slide).transform),
+      sceneOpacities: slides.map(opacity),
+      sceneFit: slides.map(slide => Number.parseFloat(slide.style.getPropertyValue("--spatial-fit") || "1"))
+    };
+  });
 }
-const browser=await chromium.launch({headless:true,args:["--use-gl=swiftshader","--enable-webgl","--ignore-gpu-blocklist"]});
-try{
- for(const v of viewports){
-  const page=await (await contextFor(v)).newPage();
-  page.setDefaultTimeout(15000);
-  page.on("pageerror",e=>pageErrors.push(v.name+": "+String(e)));
-  page.on("console",m=>{if(m.type()==="error")consoleErrors.push(v.name+": "+m.text())});
-  records.push(await inspectPage(page,v));
-  if(v.name==="desktop-1440")records.push({accessibility:await axeCheck(page)});
-  await page.close();
- }
- const mobile=viewports.find(v=>v.name==="mobile-390");
- const reduced=await (await contextFor(mobile,true)).newPage();
- await reduced.goto(baseUrl+"/experimental/",{waitUntil:"domcontentloaded"});
- await reduced.waitForFunction(()=>document.querySelectorAll(".tunnel-ring").length===40);
- await reduced.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight*.5));
- await reduced.waitForTimeout(100);
- const reducedState=await reduced.evaluate(()=>({
-  cameraZ:Number(document.documentElement.dataset.cameraZ),
-  visibleRings:Number(document.documentElement.dataset.visibleRings)
- }));
- if(reducedState.cameraZ!==0)fail("reduced motion: camera must remain stationary");
- if(reducedState.visibleRings<20)fail("reduced motion: tunnel geometry must remain visible");
- records.push({reducedMotion:reducedState});
- await reduced.close();
- pageErrors.forEach(e=>fail("browser error: "+e));
- consoleErrors.forEach(e=>warn("console error: "+e));
- const report={generatedAt:new Date().toISOString(),baseUrl,viewports,records,screenshots,pageErrors,consoleErrors,warnings,failures,result:failures.length?"FAIL":"PASS"};
- await fs.writeFile(path.join(outputDir,"report.json"),JSON.stringify(report,null,2));
- await fs.writeFile(path.join(outputDir,"summary.md"),[
- "# BIO-DIGITAL Perspective Camera Audit","",
- "Result: **"+report.result+"**","",
- "Failures: "+failures.length,"Warnings: "+warnings.length,"Screenshots: "+screenshots.length,"",
- "## Failures",...(failures.length?failures.map(x=>"- "+x):["- None"]),"",
- "## Warnings",...(warnings.length?warnings.map(x=>"- "+x):["- None"]),"",
- "Full measurements and accessibility findings are in report.json."
- ].join("\n"));
- console.log(JSON.stringify({result:report.result,failures,warnings,screenshots:screenshots.length,pageErrors:pageErrors.length}));
- if(failures.length)process.exitCode=1;
-}finally{
- await Promise.all([...contexts.values()].map(c=>c.close().catch(()=>undefined)));
- await browser.close();
+
+async function auditViewport(browser, viewport) {
+  const context = await browser.newContext({
+    viewport: {width:viewport.width, height:viewport.height},
+    deviceScaleFactor: 1,
+    isMobile: viewport.width <= 760,
+    hasTouch: viewport.width <= 760,
+    reducedMotion: "no-preference"
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(20000);
+  page.on("pageerror", error => pageErrors.push(viewport.name + ": " + String(error)));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(viewport.name + ": " + message.text());
+  });
+
+  await page.goto(baseUrl + "/experimental/", {waitUntil:"domcontentloaded"});
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});
+  await page.waitForFunction(() => window.bioSpatialReady === true);
+  await page.waitForFunction(() => document.querySelectorAll(".tunnel-ring").length === 40);
+  await waitForStableProgress(page);
+
+  const start = await state(page);
+  assert(start.mode === "3d-scroll", viewport.name + ": GSAP 3D mode did not activate");
+  assert(start.gsapVersion === "3.15.1", viewport.name + ": expected GSAP 3.15.1, got " + start.gsapVersion);
+  assert(start.scrollTrigger, viewport.name + ": ScrollTrigger is unavailable");
+  assert(start.slideCount === 8, viewport.name + ": expected eight semantic scenes");
+  assert(start.active === 0, viewport.name + ": initial scene is not ORIGIN");
+  assert(start.activeOpacity > 0.95, viewport.name + ": ORIGIN is not fully visible at start");
+  assert(!start.activeInert && start.activeAriaHidden === "false", viewport.name + ": active scene is not accessible");
+  assert(start.ringCount === 40 && start.ribCount === 16 && start.helixCount === 4, viewport.name + ": tunnel geometry count mismatch");
+  assert(start.particleCount === 56, viewport.name + ": tunnel particle count mismatch");
+  assert(start.scrollWidth <= viewport.width + 1, viewport.name + ": horizontal overflow " + start.scrollWidth + " > " + viewport.width);
+  assert(start.sceneFit.every(value => value >= 0.71 && value <= 1.001), viewport.name + ": a scene requires excessive fit scaling");
+  assert(start.sceneTransforms.some(value => value !== "none"), viewport.name + ": 3D transforms are missing");
+
+  const startShot = path.join(outputDir, viewport.name + "-start.png");
+  await page.screenshot({path:startShot, fullPage:false});
+  screenshots.push(startShot);
+
+  const sceneChecks = [];
+  for (let index = 0; index < 8; index += 1) {
+    const progress = index / 7;
+    await goToProgress(page, progress);
+    const current = await state(page);
+    assert(current.active === index, viewport.name + ": scene index " + index + " was not activated");
+    const expectedHref = "#" + ["origin","philosophy","biology","engineering","intelligence","integration","research","contact"][index];
+    assert(current.activeNav === expectedHref, viewport.name + ": chapter navigation is out of sync at scene " + index + " (" + current.activeNav + ")");
+    if (viewport.width > 760) assert(current.activeRail === expectedHref, viewport.name + ": chapter rail is out of sync at scene " + index);
+    assert(current.activeOpacity > 0.94, viewport.name + ": scene " + index + " did not reach full opacity");
+    assert(!current.activeInert && current.activeAriaHidden === "false", viewport.name + ": scene " + index + " is not interactive");
+    assert(current.cameraZ >= progress * 6400 - 20 && current.cameraZ <= progress * 6400 + 20, viewport.name + ": tunnel camera is out of sync at scene " + index);
+    assert(current.scrollWidth <= viewport.width + 1, viewport.name + ": horizontal overflow at scene " + index);
+    const otherStates = await page.locator(".spatial-scene > .chapter").evaluateAll((slides, activeIndex) =>
+      slides.every((slide, i) => i === activeIndex || (slide.inert && slide.getAttribute("aria-hidden") === "true")),
+      index
+    );
+    assert(otherStates, viewport.name + ": inactive scenes remain keyboard-accessible");
+    sceneChecks.push({index, progress, cameraZ:current.cameraZ, opacity:current.activeOpacity, fit:current.sceneFit[index]});
+    if (viewport.name === "desktop-1440" || viewport.name === "mobile-390") {
+      const shot = path.join(outputDir, viewport.name + "-scene-" + index + ".png");
+      await page.screenshot({path:shot, fullPage:false});
+      screenshots.push(shot);
+    }
+  }
+
+  let mobileSceneScroll = null;
+  if (viewport.name === "mobile-390") {
+    await goToProgress(page, 6 / 7);
+    const before = await state(page);
+    const scrollable = before.activeScrollHeight > before.activeClientHeight + 8;
+    assert(scrollable, "mobile-390: long Research scene must expose its full content through plane scrolling");
+    assert(before.activeOverflowY === "auto", "mobile-390: active scene must use native vertical overflow");
+    await page.mouse.move(viewport.width * 0.68, viewport.height * 0.68);
+    await page.mouse.wheel(0, 260);
+    await waitForStableProgress(page);
+    const inner = await state(page);
+    assert(inner.activeScrollTop > 0, "mobile-390: wheel input did not scroll the active scene content");
+    assert(Math.abs(inner.cameraZ - before.cameraZ) < 2, "mobile-390: inner content scroll must not move the camera");
+    await page.locator(".chapter.is-active").evaluate(slide => { slide.scrollTop = slide.scrollHeight; });
+    await page.mouse.wheel(0, 220);
+    await waitForStableProgress(page);
+    const chained = await state(page);
+    assert(chained.progress > before.progress, "mobile-390: page scroll did not resume after active scene content reached its end");
+    assert(chained.cameraZ > before.cameraZ + 10, "mobile-390: camera did not resume after content scroll chaining");
+    mobileSceneScroll = {before, inner, chained};
+  }
+
+  const transitionChecks = [];
+  for (let index = 0; index < 7; index += 1) {
+    const progress = (index + 0.5) / 7;
+    await goToProgress(page, progress);
+    const current = await state(page);
+    const outgoing = current.sceneOpacities[index];
+    const incoming = current.sceneOpacities[index + 1];
+    assert(outgoing > 0.20 && outgoing < 0.80, viewport.name + ": outgoing scene did not fade during transition " + index);
+    assert(incoming > 0.20 && incoming < 0.80, viewport.name + ": incoming scene did not fade during transition " + index);
+    assert(Math.abs(current.cameraZ - progress * 6400) < 24, viewport.name + ": SVG camera and CSS planes lost sync during transition " + index);
+    transitionChecks.push({index, outgoing, incoming, cameraZ:current.cameraZ});
+    if (viewport.name === "desktop-1440" && index === 0) {
+      const shot = path.join(outputDir, viewport.name + "-origin-philosophy-midpoint.png");
+      await page.screenshot({path:shot, fullPage:false});
+      screenshots.push(shot);
+    }
+  }
+
+  let accessibility = null;
+  if (viewport.name === "desktop-1440") {
+    await goToProgress(page, 0);
+    await page.addScriptTag({content:axe.source});
+    accessibility = await page.evaluate(async () => {
+      const result = await window.axe.run(document, {
+        runOnly: {type:"tag", values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}
+      });
+      return {
+        passes: result.passes.length,
+        violations: result.violations.map(item => ({
+          id:item.id, impact:item.impact, help:item.help,
+          nodes:item.nodes.map(node => ({target:node.target, summary:node.failureSummary}))
+        }))
+      };
+    });
+    const severe = accessibility.violations.filter(item => item.impact === "critical" || item.impact === "serious");
+    assert(severe.length === 0, "desktop-1440: serious/critical accessibility violations: " + severe.map(v => v.id).join(", "));
+    if (accessibility.violations.length) warn("desktop-1440: " + accessibility.violations.length + " non-serious axe findings");
+  }
+
+  await context.close();
+  return {viewport:start, sceneChecks, transitionChecks, accessibility, mobileSceneScroll};
+}
+
+
+async function auditCdnFallback(browser) {
+  const context = await browser.newContext({
+    viewport:{width:390,height:844}, deviceScaleFactor:1,
+    isMobile:true, hasTouch:true, reducedMotion:"no-preference"
+  });
+  await context.route("https://cdn.jsdelivr.net/**", route => route.abort());
+  const page = await context.newPage();
+  page.on("pageerror", error => pageErrors.push("cdn-fallback: " + String(error)));
+  await page.goto(baseUrl + "/experimental/", {waitUntil:"domcontentloaded"});
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});
+  await page.waitForFunction(() => window.bioSpatialReady === true);
+  const initial = await state(page);
+  assert(initial.mode === "static", "CDN failure: static fallback must activate");
+  assert(initial.slideCount === 8, "CDN failure: all eight scenes must remain available");
+  assert(initial.active === 0, "CDN failure: initial scene state is incorrect");
+  const accessible = await page.locator(".chapter").evaluateAll(slides =>
+    slides.every(slide => !slide.inert && slide.getAttribute("aria-hidden") === "false")
+  );
+  assert(accessible, "CDN failure: all scenes must remain keyboard-accessible");
+  const shot = path.join(outputDir, "mobile-390-cdn-fallback.png");
+  await page.screenshot({path:shot, fullPage:false});
+  screenshots.push(shot);
+  await context.close();
+  return {initial, accessible};
+}
+
+async function auditReducedMotion(browser) {
+  const context = await browser.newContext({
+    viewport:{width:390,height:844}, deviceScaleFactor:1,
+    isMobile:true, hasTouch:true, reducedMotion:"reduce"
+  });
+  const page = await context.newPage();
+  page.on("pageerror", error => pageErrors.push("reduced-motion: " + String(error)));
+  await page.goto(baseUrl + "/experimental/", {waitUntil:"domcontentloaded"});
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});
+  await page.waitForFunction(() => window.bioSpatialReady === true);
+  const initial = await state(page);
+  assert(initial.mode === "static", "reduced motion: spatial 3D mode must be disabled");
+  assert(initial.slideCount === 8, "reduced motion: all eight scenes must remain in the document");
+  assert(initial.active === 0, "reduced motion: initial scene state is incorrect");
+  const accessible = await page.locator(".chapter").evaluateAll(slides =>
+    slides.every(slide => !slide.inert && slide.getAttribute("aria-hidden") === "false")
+  );
+  assert(accessible, "reduced motion: static scenes must remain accessible");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.5));
+  await waitForStableProgress(page);
+  const middle = await state(page);
+  assert(middle.cameraZ === 0, "reduced motion: SVG camera must remain stationary");
+  assert(middle.scrollWidth <= 391, "reduced motion: horizontal overflow");
+  const shot = path.join(outputDir, "mobile-390-reduced-motion.png");
+  await page.screenshot({path:shot, fullPage:false});
+  screenshots.push(shot);
+  await context.close();
+  return {initial, middle, accessible};
+}
+
+const browser = await chromium.launch({headless:true,args:["--use-gl=swiftshader","--enable-webgl","--ignore-gpu-blocklist"]});
+try {
+  for (const viewport of viewports) {
+    records.push(await auditViewport(browser, viewport));
+  }
+  records.push({reducedMotion: await auditReducedMotion(browser)});
+  records.push({cdnFallback: await auditCdnFallback(browser)});
+  pageErrors.forEach(message => fail("browser error: " + message));
+  consoleErrors.forEach(message => warn("console error: " + message));
+
+  const report = {
+    generatedAt:new Date().toISOString(), baseUrl, viewports, records,
+    screenshots, pageErrors, consoleErrors, warnings, failures,
+    result:failures.length ? "FAIL" : "PASS"
+  };
+  await fs.writeFile(path.join(outputDir,"report.json"), JSON.stringify(report,null,2));
+  await fs.writeFile(path.join(outputDir,"summary.md"), [
+    "# BIO-DIGITAL CSS 3D / GSAP / SVG spatial audit", "",
+    "Result: **" + report.result + "**", "",
+    "Failures: " + failures.length,
+    "Warnings: " + warnings.length,
+    "Screenshots: " + screenshots.length, "",
+    "## Failures", ...(failures.length ? failures.map(value => "- " + value) : ["- None"]), "",
+    "## Warnings", ...(warnings.length ? warnings.map(value => "- " + value) : ["- None"]), "",
+    "Full measurements and accessibility findings are in report.json."
+  ].join("\n"));
+  console.log(JSON.stringify({result:report.result, failures, warnings, screenshots:screenshots.length, pageErrors:pageErrors.length}));
+  if (failures.length) process.exitCode = 1;
+} finally {
+  await browser.close();
 }

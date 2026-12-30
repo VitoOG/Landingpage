@@ -34,7 +34,7 @@ The supplied SVG in `assets/brand/` is the canonical Golden Greens Crop brand ma
 
 - **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, plus the separate EN/RU interactive exhibition.
 - **CSS:** shared design tokens, base styles, layout, components, responsive rules, and page-scoped commercial Services styling.
-- **JavaScript:** vanilla JavaScript for mobile navigation and footer year. The commercial Services pages use static HTML and prefilled mailto templates.
+- **JavaScript:** vanilla JavaScript for navigation, language switching, diagrams and interaction. The /experimental/ exhibition uses pinned GSAP 3.15.1 / ScrollTrigger for scroll-linked CSS 3D scene planes and a synchronized SVG tunnel, with the existing HTML/CSS diagrams and research interactions. The WebGL canvas remains intentionally disabled in the current prototype. The commercial Services pages use static HTML and prefilled mailto templates.
 - **Legacy catalogue data:** `data/catalog.en.json`, `data/catalog.ru.json`, `data/catalog.es.json` and `data/catalog.fr.json` retain the historical 33-offer dataset. These files are not loaded by the current commercial Services pages.
 - **SEO:** `seo/site-config.json` is the authoritative source for route metadata and person / organization identity. Python scripts generate and validate managed metadata, `robots.txt` and `sitemap.xml`.
 - **Assets:** the supplied SVG brand mark and a reserved location for publication-safe project images.

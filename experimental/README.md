@@ -1,59 +1,63 @@
-# BIO-DIGITAL — Spatial Mechanics
+# BIO-DIGITAL — Continuous Spatial Exhibition
 
-**Phase:** 01 / spatial engine
-**Status:** implementation prototype, pending visual acceptance
 **Route:** /experimental/
-**Content state:** intentionally empty
-**Visual direction:** BIO-DIGITAL ORGANIC FUTURISM (unchanged)
+**Status:** integrated spatial implementation candidate / visual acceptance required
+**Content:** eight semantic EN/RU exhibition scenes
+**Visual direction:** BIO-DIGITAL ORGANIC FUTURISM
+**Architecture:** static HTML / CSS / Vanilla JavaScript / SVG / WebGL / GSAP ScrollTrigger
 
-## Current objective
+## Active architecture
 
-Build and validate the spatial movement system before placing any exhibition information inside it.
+The route is one eight-scene spatial exhibition, not an empty camera prototype and not eight unrelated landing-page sections.
 
-The page is not currently an eight-chapter exhibition. It is a camera viewport and a continuous tunnel. Do not restore chapter cards, explanatory copy, diagrams, translations, or content-specific animations until the spatial mechanics have passed visual review.
+- **Document content:** eight semantic HTML scenes in index.html; all important copy, diagrams, controls and evidence labels remain in the DOM.
+- **Scroll runway:** #main provides eight viewport-length stages; seven transitions map to native document scroll.
+- **Scene planes:** CSS 3D uses one perspective viewport and transform-style: preserve-3d. Each scene is a plane whose Z position is controlled by one GSAP timeline.
+- **Camera controller:** GSAP 3.15.1 + ScrollTrigger are pinned to an exact CDN version. scrub:true binds the timeline directly to scroll progress. No second smooth-scroll runtime is used.
+- **Continuous tunnel:** the SVG engine retains 40 projected cross-sections, 16 longitudinal ribs, 4 helical rails and 56 deterministic particles. It consumes the same normalized progress as the CSS scene timeline.
+- **Internal parallax:** authored scene layers are assigned explicit positive/negative depth offsets with CSS individual transforms; they do not replace the parent camera movement.
+- **Background research layer:** existing HTML/CSS artwork, SVG diagrams and Golden Thread controls remain active. The WebGL canvas is intentionally disabled by the current runtime (`webglReady = false`); this integration does not claim or depend on an active WebGL renderer.
+- **Interactions:** EN/RU language control, chapter navigation, root-interface hotspots, CPS diagram controls, Golden Thread stage/fate controls and project/contact links remain semantic HTML.
 
-## Spatial architecture
+## Camera model
 
-- **Viewport:** one fixed screen-space viewport with an SVG geometry surface.
-- **Camera:** one scroll-derived Z coordinate. Normalized scroll progress maps to a 6,400 px camera travel distance.
-- **Perspective projection:** each world-space cross-section is projected into the viewport using `scale = focalLength / (focalLength + distanceAhead)`. The camera therefore approaches the same physical cross-sections; it does not scale whole page sections.
-- **Cross-sections:** 40 organic SVG contours distributed along Z. First contour: 340 px ahead of the initial camera; interval: 300 px.
-- **Longitudinal structure:** 16 continuous rails connect the sequence of projected cross-sections.
-- **Helical structure:** 4 independent rails add a secondary twisting depth cue.
-- **Depth field:** 56 deterministic particles are distributed through near, middle and far distances and projected by the same camera model.
-- **Clipping:** cross-sections behind the camera near plane are removed from the projected view. A far clip bounds the rendered geometry. This prevents objects from crossing the perspective singularity and expanding across the viewport.
-- **Scheduler:** scroll, resize, page-show and visibility events request a single animation frame. There is no perpetual render loop.
+For eight scenes there are seven equal scroll intervals. The active plane approaches the camera from negative Z while the previous plane recedes:
 
-Each organic cross-section is precomputed as 64 normalized points. On camera updates the engine recalculates only perspective-projected screen coordinates and updates SVG path data for rings, longitudinal rails, helical rails and particles.
+- Current plane: z = 0 to -D
+- Incoming plane: z = -D to 0
+- D is viewport-dependent and recalculated on refresh.
+- Both planes animate simultaneously, with linear opacity and depth interpolation.
+- The nearest scene becomes the active keyboard/pointer target. Inactive scenes are inert, aria-hidden and pointer-events:none.
+- Scene links map to the corresponding ScrollTrigger position.
 
-## Rendering and performance boundary
+One normalized progress value drives CSS 3D scene-plane transforms, SVG tunnel camera position, WebGL scene/travel uniforms, readout and progress state.
 
-The current engine uses SVG path geometry and a deterministic perspective projection. It does not load the previous WebGL ray marcher, legacy chapter scripts, IntersectionObserver reveal effects, GSAP or another animation runtime.
+## Reliability and fallback
 
-World-space cross-section profiles are precomputed at initialization. Geometry is rebuilt only when viewport dimensions change. Scroll updates perform bounded projection work for 40 cross-sections, 20 continuous rails and 56 particles. The renderer updates only in response to scroll or viewport lifecycle events.
+- prefers-reduced-motion: reduce disables the 3D plane transition and keeps all eight scenes in normal document flow.
+- If the GSAP CDN or ScrollTrigger cannot load, the page falls back to the same accessible static HTML experience; no empty shell is shown.
+- The tunnel camera remains stationary for reduced motion.
+- Native document scrolling and browser history remain intact.
+- ScrollTrigger refreshes after viewport changes, font readiness and image decoding.
+- On narrow screens the eight chapter links are presented in a two-row navigation grid. The active chapter plane uses native vertical overflow at full text scale; scrolling its content does not move the camera until the plane reaches its end, after which native scroll chaining resumes the page timeline. The newly active plane resets to its top.
+- No perpetual SVG render loop; geometry is redrawn on scroll and viewport lifecycle events.
 
-prefers-reduced-motion keeps the camera stationary while retaining the spatial geometry. Mobile viewports use the same normalized model without increasing the number of projected objects.
+## Verification
 
-## Acceptance gates
+Run from the repository root:
 
-1. **Geometry:** the tunnel must read as one connected space, not isolated portal outlines.
-2. **Camera:** slow scrolling must produce continuous forward travel through successive contours without section-like jumps.
-3. **Passage:** a near contour must grow in perspective, cross the viewport boundary and disappear behind the camera while the next contour remains visible.
-4. **Depth:** longitudinal rails and near / middle / far particles must show distinct apparent movement from perspective.
-5. **Continuity:** longitudinal and helical rails must remain connected to successive cross-sections through the whole travel range.
-6. **Responsive behaviour:** desktop, tablet and narrow mobile viewports must preserve the tunnel composition without horizontal overflow.
-7. **Performance:** no continuous render loop; no avoidable large-area blur or excessive per-element animation.
-8. **Accessibility:** reduced-motion mode, semantic landmarks, focusable skip navigation and sufficient HUD contrast.
+    python3 -m unittest discover -s tests -v
+    python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
+    git diff --check
 
-The browser audit captures start, middle and end frames for seven viewport sizes. On desktop and mobile it also captures the near-portal approach and near-plane exit to verify that one ring grows into the viewport, is clipped after camera passage, and leaves the next ring visible. It checks camera travel, visible cross-sections at the end of the travel range, geometry counts, overflow and reduced-motion behaviour. A passing automated audit does not replace visual acceptance on actual desktop and mobile devices.
+The BIO-DIGITAL spatial mechanics audit starts a local static server, loads the route in Chromium, checks all seven transitions at seven viewport sizes, verifies the tunnel and 3D camera stay synchronized, tests reduced-motion fallback and performs an axe scan.
 
-## Deferred work
+Automated success is not artistic acceptance. Actual screenshots still require visual review at desktop and mobile sizes, followed by manual keyboard, touch, screen-reader, contrast and real-device GPU review.
 
-Only after visual acceptance:
+## Preserved content boundaries
 
-- define the spatial composition of the eight future content zones;
-- place scene-specific visual objects at explicit world coordinates;
-- attach informational modules to the spatial planes;
-- restore content, diagrams and translations without changing the camera contract.
-
-Legacy exhibition assets remain in the repository as historical material, but the active page entrypoint does not load them.
+- ERICA OS is described as an evolving local-first research and engineering environment, not a production-ready operating system.
+- CPS authority remains AI advisory -> validation -> deterministic controller -> safety -> actuator.
+- Conceptual and schematic diagrams are not live telemetry or deployed installations.
+- Golden Thread remains a research hypothesis, not a validated plant-based gold-recovery process.
+- The route remains noindex,follow until separate approval.
