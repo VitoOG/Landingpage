@@ -200,7 +200,20 @@ def main() -> None:
             page.screenshot(path=str(ARTIFACTS / "ru-mobile-nav-open.png"), full_page=False)
             page.locator(".nav-toggle").click()
 
+            # Exercise each knowledge stage on mobile before capturing full-page evidence.
+            page.locator(".ru-knowledge-arc__intro").scroll_into_view_if_needed()
+            page.wait_for_timeout(700)
+            for stage in page.locator(".ru-knowledge-stage").all():
+                stage.scroll_into_view_if_needed()
+                page.wait_for_timeout(220)
+            page.wait_for_timeout(700)
+            mobile_revealed = page.locator(".ru-knowledge-stage.is-revealed").count()
+            if mobile_revealed != 4:
+                failures.append("knowledge stages did not reveal on mobile")
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(250)
             page.screenshot(path=str(ARTIFACTS / "ru-mobile.png"), full_page=True)
+            page.locator(".site-header").evaluate("(node) => { node.style.position = 'static'; }")
             page.locator(".ru-knowledge-arc").screenshot(path=str(ARTIFACTS / "ru-knowledge-arc-mobile.png"))
             page.screenshot(path=str(ARTIFACTS / "ru-mobile-hero.png"), full_page=False)
 
@@ -239,6 +252,7 @@ def main() -> None:
             report["checks"]["knowledge_arc"] = knowledge_nodes
             report["checks"]["knowledge_reveal"] = {
                 "desktop_revealed_stages": desktop_revealed,
+                "mobile_revealed_stages": mobile_revealed,
                 "reduced_motion": reduced_motion_state,
             }
             report["checks"]["faq_disclosure"] = "passed" if not failures else "see failures"
