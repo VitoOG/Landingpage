@@ -34,6 +34,7 @@ class BioDigitalSpatialMechanicsTests(unittest.TestCase):
         self.assertIn("gsap@3.15.1/dist/gsap.min.js", self.html)
         self.assertIn("gsap@3.15.1/dist/ScrollTrigger.min.js", self.html)
         self.assertIn('id="depth-readout"', self.html)
+        self.assertNotIn('aria-label="GOLDEN GREENS CROP"', self.html)
         self.assertIn('src="spatial-engine.js"', self.html)
         self.assertIn('src="scene-controller.js"', self.html)
         for legacy in ("experimental.js", "diagrams.js", "golden-thread.js", "experimental.css", "spatial-world.css"):
