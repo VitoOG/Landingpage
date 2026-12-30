@@ -1,0 +1,341 @@
+/* Russian homepage conversion layer. Scoped to ru/index.html only. */
+.ru-diagnostic-card {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  padding: clamp(22px, 2.5vw, 32px);
+  border-color: var(--color-border-strong);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgb(185 213 142 / 13%), transparent 34%),
+    linear-gradient(145deg, #202a1d 0%, #171e15 58%, #111710 100%);
+}
+.ru-diagnostic-card::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-accent-strong), rgb(185 213 142 / 12%));
+  content: "";
+  pointer-events: none;
+}
+.ru-diagnostic-card__top,
+.ru-diagnostic-card__head,
+.ru-diagnostic-card__facts,
+.ru-diagnostic-card__flow,
+.ru-diagnostic-card__outputs,
+.ru-diagnostic-card__bottom {
+  position: relative;
+  z-index: 1;
+}
+.ru-diagnostic-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+.ru-diagnostic-card__code { color: var(--color-muted); white-space: nowrap; }
+.ru-diagnostic-card__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding-block: 22px 18px;
+}
+.ru-diagnostic-card__head h2 {
+  max-width: 390px;
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(27px, 2.8vw, 38px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+.ru-diagnostic-card__head p {
+  margin: 10px 0 0;
+  color: var(--color-text-soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.ru-diagnostic-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+.ru-diagnostic-card__price strong {
+  color: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-size: clamp(42px, 4vw, 58px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .9;
+  white-space: nowrap;
+}
+.ru-diagnostic-card__price small {
+  margin-top: 7px;
+  color: var(--color-muted);
+  font-size: 8px;
+  line-height: 1.4;
+  text-align: right;
+}
+.ru-diagnostic-card__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--color-border);
+  list-style: none;
+}
+.ru-diagnostic-card__facts li { min-width: 0; }
+.ru-diagnostic-card__facts strong {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.ru-diagnostic-card__facts span {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+.ru-diagnostic-card__flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 17px;
+}
+.ru-diagnostic-card__flow span {
+  position: relative;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid #46563b;
+  border-radius: 4px;
+  background: rgb(9 13 9 / 36%);
+  color: var(--color-text-soft);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.35;
+  text-align: center;
+}
+.ru-diagnostic-card__flow span:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  color: var(--color-accent);
+  content: "→";
+  transform: translateY(-50%);
+}
+.ru-diagnostic-card__outputs { margin-top: 20px; }
+.ru-diagnostic-card__label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+.ru-diagnostic-card__outputs ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ru-diagnostic-card__outputs li {
+  position: relative;
+  min-width: 0;
+  padding-left: 13px;
+  color: var(--color-text-soft);
+  font-size: 10px;
+  line-height: 1.55;
+}
+.ru-diagnostic-card__outputs li::before {
+  position: absolute;
+  top: .65em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: "";
+}
+.ru-diagnostic-card__bottom {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.ru-diagnostic-card__bottom .button { width: 100%; }
+.ru-diagnostic-card__bottom p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.ru-diagnostic-card__bottom a:focus-visible,
+.ru-faq-grid summary:focus-visible { outline: 2px solid var(--color-accent-strong); outline-offset: 4px; }
+
+.ru-model-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 54px);
+  margin-top: 56px;
+  padding: clamp(22px, 3.2vw, 38px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 4% 8%, rgb(185 213 142 / 7%), transparent 42%),
+    rgb(18 23 17 / 62%);
+}
+.ru-model-copy h3 {
+  max-width: 440px;
+  margin: 15px 0 12px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.ru-model-copy p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ru-model-copy .ru-model-boundary {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 10px;
+}
+.ru-model-visual {
+  width: 100%;
+  min-width: 0;
+  padding: 17px;
+  box-shadow: none;
+}
+.ru-model-visual .system-diagram { padding-block: 14px; }
+.ru-model-visual .visual-caption {
+  flex-wrap: wrap;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.ru-faq-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: 26px 54px;
+  padding-top: 35px;
+  border-top: 1px solid var(--color-border);
+}
+.ru-faq-intro h3 {
+  max-width: 360px;
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 39px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.02;
+}
+.ru-faq-intro p {
+  max-width: 360px;
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.ru-faq-list { border-top: 1px solid var(--color-border); }
+.ru-faq-list details { border-bottom: 1px solid var(--color-border); }
+.ru-faq-list summary {
+  position: relative;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 28px 13px 0;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+}
+.ru-faq-list summary::-webkit-details-marker { display: none; }
+.ru-faq-list summary::after {
+  position: absolute;
+  right: 2px;
+  color: var(--color-accent);
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 400;
+}
+.ru-faq-list details[open] summary::after { content: "−"; }
+.ru-faq-list details p {
+  max-width: 720px;
+  margin: 0;
+  padding: 0 24px 18px 0;
+  color: var(--color-text-soft);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+@media (max-width: 1080px) {
+  .ru-model-panel { grid-template-columns: 1fr; }
+  .ru-model-copy h3, .ru-model-copy p { max-width: 760px; }
+  .ru-faq-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 760px) {
+  .ru-diagnostic-card { padding: 20px 17px; }
+  .ru-diagnostic-card__head { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+  .ru-diagnostic-card__head h2 { font-size: clamp(26px, 7vw, 34px); }
+  .ru-diagnostic-card__price strong { font-size: 43px; }
+  .ru-diagnostic-card__facts { gap: 6px; }
+  .ru-diagnostic-card__facts strong { font-size: 13px; }
+  .ru-diagnostic-card__facts span { font-size: 8px; }
+  .ru-model-panel { margin-top: 38px; padding: 18px 14px; }
+  .ru-model-visual { padding: 13px; }
+}
+@media (max-width: 480px) {
+  .ru-diagnostic-card__top { flex-wrap: wrap; font-size: 7px; }
+  .ru-diagnostic-card__head { grid-template-columns: 1fr; align-items: start; }
+  .ru-diagnostic-card__price { align-items: flex-start; }
+  .ru-diagnostic-card__price small { text-align: left; }
+  .ru-diagnostic-card__facts span { font-size: 8px; }
+  .ru-diagnostic-card__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ru-diagnostic-card__flow span:not(:last-child)::after { display: none; }
+  .ru-diagnostic-card__outputs ul { grid-template-columns: 1fr; }
+  .ru-model-panel { gap: 22px; }
+  .ru-model-visual .system-diagram { grid-template-columns: minmax(0, 1fr) 112px; gap: 7px; }
+  .ru-model-visual .system-node { gap: 6px; padding: 7px 6px; }
+  .ru-model-visual .system-node strong { font-size: 9px; }
+  .ru-model-visual .system-node small { font-size: 7px; }
+  .ru-model-visual .advisory-node { padding: 8px 7px; }
+  .ru-model-visual .advisory-node p,
+  .ru-model-visual .advisory-node small { font-size: 8px; }
+}

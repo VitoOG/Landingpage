@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "ru/index.html"
 SEO = ROOT / "seo/site-config.json"
+RU_CSS = ROOT / "css/ru-conversion.css"
 
 
 class Links(HTMLParser):
@@ -26,29 +27,54 @@ class RussianConversionContractTests(unittest.TestCase):
         cls.config = json.loads(SEO.read_text(encoding="utf-8"))
         cls.links = Links()
         cls.links.feed(cls.html)
+        cls.css = RU_CSS.read_text(encoding="utf-8")
 
-    def test_hero_explains_problem_and_routes_to_services(self):
+    def test_hero_explains_problem_and_routes_to_fixed_scope_diagnostic(self):
         self.assertIn(
             "Когда оборудование и ПО не работают как единая система.",
             self.html,
         )
         self.assertIn(
-            '<a class="button button-primary" href="services/">Посмотреть услуги и стоимость',
+            '<a class="button button-primary" href="services/#service-a">Начать с диагностики · €400',
             self.html,
         )
         self.assertIn('href="mailto:viksim1221@gmail.com?subject=', self.html)
+        self.assertIn("hardware-, Industrial IoT- и R&amp;D-командами", self.html)
 
-    def test_fixed_diagnostic_is_visible_with_its_actual_limits(self):
-        self.assertIn('class="hero-offer-note section-summary"', self.html)
-        self.assertIn("один путь «устройство → сервис»", self.html)
-        self.assertIn("только чтение", self.html)
-        self.assertIn("до 6 часов", self.html)
-        self.assertIn("€400 плюс применимые налоги", self.html)
-        self.assertIn("3 рабочих дней после получения согласованных материалов", self.html)
+    def test_diagnostic_card_discloses_price_scope_timing_outputs_and_exclusions(self):
+        start = self.html.index('class="hero-visual ru-diagnostic-card"')
+        end = self.html.index("</div>", self.html.index('class="ru-diagnostic-card__bottom"', start))
+        card = self.html[start:end]
+        for marker in (
+            "Диагностика интеграции систем",
+            "€400",
+            "плюс применимые налоги",
+            "Один определённый путь от устройства до сервиса",
+            "до 6 часов",
+            "3 рабочих дня",
+            "Карта контекста системы и интерфейсов",
+            "Проверка требований и интеграции",
+            "реестр рисков",
+            "Целевая архитектура и приоритеты верификации",
+            "Только чтение",
+            "Без изменений в production",
+            "гарантированного устранения проблемы",
+        ):
+            self.assertIn(marker, card)
+        self.assertIn('href="services/#service-a"', card)
 
-    def test_contact_cta_describes_mailto_behavior_and_service_route(self):
-        self.assertIn("Кнопка откроет подготовленный черновик письма", self.html)
-        self.assertIn("Открыть шаблон письма", self.html)
+    def test_architecture_model_is_preserved_below_scope_not_used_as_offer_card(self):
+        self.assertIn('class="ru-model-panel"', self.html)
+        self.assertIn("ru-model-visual", self.html)
+        self.assertEqual(self.html.count('class="system-diagram"'), 1)
+        self.assertLess(self.html.index('class="ru-model-panel"'), self.html.index('id="method"'))
+        self.assertIn("не готовый продукт или внедрённую систему", self.html)
+
+    def test_contact_cta_explains_mailto_behavior_and_sets_next_step(self):
+        self.assertIn('<h2 id="contact-title">Начните с одного пути интеграции.</h2>', self.html)
+        self.assertIn("Кнопка откроет черновик письма", self.html)
+        self.assertIn("вы сможете дополнить его и отправить сами", self.html)
+        self.assertIn("Описать инженерную задачу", self.html)
         self.assertIn('href="services/#service-a"', self.html)
         mailto_links = [
             item.get("href", "")
@@ -57,6 +83,39 @@ class RussianConversionContractTests(unittest.TestCase):
         ]
         self.assertGreaterEqual(len(mailto_links), 2)
         self.assertTrue(all("subject=" in href and "body=" in href for href in mailto_links))
+
+    def test_faq_addresses_scope_access_and_delivery_objections(self):
+        self.assertIn('class="ru-faq-grid"', self.html)
+        header_end = self.html.index("</header>")
+        contact_start = self.html.index('<div class="section-shell contact-inner">')
+        faq_start = self.html.index('<div class="ru-faq-grid">')
+        contact_end = self.html.index("</section>", self.html.index('id="contact"'))
+        self.assertGreater(faq_start, header_end)
+        self.assertGreater(faq_start, contact_start)
+        self.assertLess(faq_start, contact_end)
+        faq = self.html[faq_start:contact_end]
+        self.assertEqual(faq.count("<details>"), 4)
+        for marker in (
+            "Диагностика вносит изменения в действующую систему?",
+            "Можно проверить несколько устройств или интеграционных путей?",
+            "Диагностика гарантирует устранение проблемы?",
+            "Что подготовить для первого обсуждения?",
+            "анализ в режиме только чтения",
+            "один определённый путь от устройства до сервиса",
+            "Исправление и внедрение",
+        ):
+            self.assertIn(marker, faq)
+
+    def test_russian_conversion_css_is_scoped_and_responsive(self):
+        self.assertIn('href="../css/ru-conversion.css"', self.html)
+        for selector in (
+            ".ru-diagnostic-card",
+            ".ru-model-panel",
+            ".ru-faq-grid",
+            "@media (max-width: 760px)",
+            "@media (max-width: 480px)",
+        ):
+            self.assertIn(selector, self.css)
 
     def test_generated_russian_metadata_matches_authoritative_config(self):
         page = next(
