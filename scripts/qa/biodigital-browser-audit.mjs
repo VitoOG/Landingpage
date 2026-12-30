@@ -39,7 +39,10 @@ async function goToProgress(page, progress) {
     return trigger.start + (trigger.end - trigger.start) * p;
   }, progress);
   if (target === null) throw new Error("ScrollTrigger bio-spatial-scroll was not created");
-  await page.evaluate(y => window.scrollTo(0, y), target);
+  await page.evaluate(y => {
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+  }, target);
   await waitForStableProgress(page);
 }
 
@@ -93,6 +96,7 @@ async function auditViewport(browser, viewport) {
   });
 
   await page.goto(baseUrl + "/experimental/", {waitUntil:"domcontentloaded"});
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});
   await page.waitForFunction(() => window.bioSpatialReady === true);
   await page.waitForFunction(() => document.querySelectorAll(".tunnel-ring").length === 40);
   await waitForStableProgress(page);
@@ -181,6 +185,33 @@ async function auditViewport(browser, viewport) {
   return {viewport:start, sceneChecks, transitionChecks, accessibility};
 }
 
+
+async function auditCdnFallback(browser) {
+  const context = await browser.newContext({
+    viewport:{width:390,height:844}, deviceScaleFactor:1,
+    isMobile:true, hasTouch:true, reducedMotion:"no-preference"
+  });
+  await context.route("https://cdn.jsdelivr.net/**", route => route.abort());
+  const page = await context.newPage();
+  page.on("pageerror", error => pageErrors.push("cdn-fallback: " + String(error)));
+  await page.goto(baseUrl + "/experimental/", {waitUntil:"domcontentloaded"});
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});
+  await page.waitForFunction(() => window.bioSpatialReady === true);
+  const initial = await state(page);
+  assert(initial.mode === "static", "CDN failure: static fallback must activate");
+  assert(initial.slideCount === 8, "CDN failure: all eight scenes must remain available");
+  assert(initial.active === 0, "CDN failure: initial scene state is incorrect");
+  const accessible = await page.locator(".chapter").evaluateAll(slides =>
+    slides.every(slide => !slide.inert && slide.getAttribute("aria-hidden") === "false")
+  );
+  assert(accessible, "CDN failure: all scenes must remain keyboard-accessible");
+  const shot = path.join(outputDir, "mobile-390-cdn-fallback.png");
+  await page.screenshot({path:shot, fullPage:false});
+  screenshots.push(shot);
+  await context.close();
+  return {initial, accessible};
+}
+
 async function auditReducedMotion(browser) {
   const context = await browser.newContext({
     viewport:{width:390,height:844}, deviceScaleFactor:1,
@@ -189,6 +220,7 @@ async function auditReducedMotion(browser) {
   const page = await context.newPage();
   page.on("pageerror", error => pageErrors.push("reduced-motion: " + String(error)));
   await page.goto(baseUrl + "/experimental/", {waitUntil:"domcontentloaded"});
+  await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});
   await page.waitForFunction(() => window.bioSpatialReady === true);
   const initial = await state(page);
   assert(initial.mode === "static", "reduced motion: spatial 3D mode must be disabled");
@@ -216,6 +248,7 @@ try {
     records.push(await auditViewport(browser, viewport));
   }
   records.push({reducedMotion: await auditReducedMotion(browser)});
+  records.push({cdnFallback: await auditCdnFallback(browser)});
   pageErrors.forEach(message => fail("browser error: " + message));
   consoleErrors.forEach(message => warn("console error: " + message));
 
