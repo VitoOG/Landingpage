@@ -25,8 +25,8 @@ for lang in LANGS:
     service_root = "../" if lang == "en" else f"../../{lang}/"
     service_experimental = "../experimental/" if lang == "en" else "../../experimental/"
     PAGES[home] = {
-        "language": lang, "labels": LABELS[lang],
-        "hrefs": ["#profile", "#scope", "services/", home_experimental, "#work", "#method", "#contact"],
+        "language": lang, "labels": (LABELS[lang][:2] + ["Expertise"] + LABELS[lang][2:]) if lang == "en" else LABELS[lang],
+        "hrefs": ["#profile", "#scope"] + (["expertise/"] if lang == "en" else []) + ["services/", home_experimental, "#work", "#method", "#contact"],
         "language_hrefs": {target: ("./" if target == lang else
             (f"{target}/" if lang == "en" else ("../" if target == "en" else f"../{target}/"))) for target in LANGS},
         "is_services": False,

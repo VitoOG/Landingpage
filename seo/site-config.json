@@ -10,8 +10,8 @@
         "locale": "en_US",
         "translation_group": "home",
         "schema_type": "WebPage",
-        "title": "Golden Greens Crop | Systems Architect & Integration Engineer",
-        "description": "Independent systems architect and integration engineer in Latvia. Cyber-physical systems, embedded and edge infrastructure, industrial integration, and CEA / AgTech R&D."
+        "title": "Viktors Simonenko | Systems Architect & Integration Engineer | Golden Greens Crop",
+        "description": "Viktors Simonenko is a Systems Architect and Integration Engineer in Latvia, working across cyber-physical systems, CPS/CPBS, embedded Linux, OT/IT integration, CEA, hydroponics and AgTech R&D."
       },
       {
         "path": "services/index.html",
@@ -122,6 +122,56 @@
         "schema_type": "CollectionPage",
         "title": "Usługi inżynierskie | Golden Greens Crop",
         "description": "Diagnostyka integracji systemów o stałym zakresie oraz indywidualne projekty integracji danych przemysłowych IoT / OT–IT i oprzyrządowania CEA / AgTech."
+      },
+      {
+        "path": "expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Expertise | CPS, Systems Integration, CEA & Linux | Viktors Simonenko",
+        "description": "Engineering focus areas of Viktors Simonenko: systems architecture and integration, cyber-physical systems, CEA and hydroponics, embedded Linux, edge infrastructure, and AI/ML/DL research."
+      },
+      {
+        "path": "expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/cyber-physical-systems/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Cyber-Physical Systems Engineering (CPS / CPBS) | Viktors Simonenko",
+        "description": "Cyber-physical systems architecture and integration across hardware, firmware, sensors, networks, Linux edge systems, deterministic control, safety and cyber-physical biological systems."
+      },
+      {
+        "path": "expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/cea-agtech/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "CEA, Hydroponics & AgTech Systems Engineering | Golden Greens Crop",
+        "description": "Controlled-environment agriculture and hydroponics R&D: instrumentation, sensing, nutrient systems, environmental monitoring, automation and cyber-physical biological systems."
+      },
+      {
+        "path": "expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/embedded-linux-edge/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Embedded Linux, Arch Linux & Edge Systems Integration | Viktors Simonenko",
+        "description": "Embedded Linux and edge systems engineering, including Arch Linux infrastructure, hardware and firmware integration, networking, observability, local-first services and OT/IT boundaries."
+      },
+      {
+        "path": "expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/ai-ml-dl-systems/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "AI, Machine Learning & Deep Learning Systems Research | Viktors Simonenko",
+        "description": "Systems integration and research across artificial intelligence, machine learning and deep learning, with emphasis on local-first infrastructure, evaluation, reproducibility and safe separation from physical control."
       }
     ]
   },
@@ -132,22 +182,35 @@
       "VitoOG"
     ],
     "job_title": "Systems Architect & Integration Engineer",
-    "description": "Independent systems architect and integration engineer working across cyber-physical systems, embedded and edge computing, OT/IT integration, industrial systems, CEA / AgTech R&D, and reliability engineering.",
+    "description": "Independent Systems Architect and Systems Integration Engineer in Latvia. Works across cyber-physical systems (CPS), cyber-physical biological systems (CPBS), embedded hardware and firmware, Linux and edge infrastructure, OT/IT integration, deterministic control architecture, CEA and AgTech R&D, and applied AI/ML/DL systems research.",
     "same_as": [
       "https://github.com/VitoOG",
       "https://www.linkedin.com/in/viktors-simonenko"
     ],
     "knows_about": [
-      "Cyber-physical systems engineering",
-      "Systems architecture and integration",
-      "Embedded systems and firmware",
+      "Systems architecture",
+      "Systems integration engineering",
+      "Cyber-physical systems (CPS)",
+      "Cyber-physical biological systems (CPBS)",
+      "Cybernetics and control systems engineering",
+      "Hardware, firmware and embedded systems integration",
+      "Embedded Linux",
+      "Arch Linux",
+      "Linux systems engineering",
       "Edge computing and local-first infrastructure",
-      "Operational technology and information technology integration",
-      "Industrial automation and data integration",
-      "Deterministic control architecture",
-      "Infrastructure security and DevSecOps",
-      "Controlled-environment agriculture",
-      "Reliability, fault isolation, and recovery engineering"
+      "Operational technology (OT) and information technology (IT) integration",
+      "Industrial IoT and automation",
+      "Deterministic control architecture and safety engineering",
+      "Controlled-environment agriculture (CEA)",
+      "Hydroponics and precision growing systems",
+      "Agricultural technology (AgTech)",
+      "Cyber-physical biological systems for controlled-environment agriculture",
+      "Machine learning (ML)",
+      "Deep learning (DL)",
+      "AI systems research and integration",
+      "DevSecOps and infrastructure security",
+      "Reliability, fault isolation and recovery engineering",
+      "Fourth Industrial Revolution (4IR) and Industry 4.0"
     ]
   },
   "organization": {
@@ -155,10 +218,14 @@
     "legal_name": "SIA \"Golden Greens Crop\"",
     "founding_date": "2026-07-31",
     "registration_number": "40203766342",
-    "description": "A Latvia-registered R&D company established to develop and validate cyber-physical systems.",
+    "description": "Latvia-registered R&D company associated with Golden Greens engineering and controlled-environment agriculture initiatives. Public project and service pages distinguish company activity from the founder’s independent research and other project identities.",
     "same_as": [
       "https://www.firmas.lv/lv/uznemumi/golden-greens-crop/40203766342",
       "https://company.lursoft.lv/lv/golden-greens-crop"
+    ],
+    "alternate_name": [
+      "Golden Greens",
+      "GGC LAB"
     ]
   }
 }

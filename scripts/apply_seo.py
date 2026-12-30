@@ -38,11 +38,11 @@ def graph(cfg,p,groups):
  person=cfg["person"]; org=cfg["organization"]
  page={"@type":p["schema_type"],"@id":p["canonical_url"]+"#webpage","url":p["canonical_url"],"name":p["title"],"description":p["description"],"inLanguage":p["language"],"isPartOf":{"@id":wid},"about":[{"@id":pid},{"@id":oid}]}
  if p["schema_type"]=="WebPage": page["mainEntity"]={"@id":pid}
+ person_schema={"@type":"Person","@id":pid,"name":person["name"],"alternateName":person.get("alternate_name",[]),"jobTitle":person["job_title"],"description":person["description"],"sameAs":person.get("same_as",[]),"knowsAbout":person.get("knows_about",[]),"url":base,"affiliation":{"@id":oid}}
+ org_schema={"@type":"Organization","@id":oid,"name":org["name"],"legalName":org["legal_name"],"foundingDate":org["founding_date"],"description":org["description"],"sameAs":org.get("same_as",[]),"alternateName":org.get("alternate_name",[]),"identifier":{"@type":"PropertyValue","propertyID":"Latvian Enterprise Registration Number","value":org["registration_number"]},"founder":{"@id":pid}}
  return {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":wid,"url":base,"name":"Golden Greens Crop","inLanguage":sorted({x["language"] for x in groups[p["translation_group"]]}),"publisher":{"@id":pid}},
- page,
- {"@type":"Person","@id":pid,**person,"url":base,"affiliation":{"@id":oid}},
- {"@type":"Organization","@id":oid,**org,"identifier":{"@type":"PropertyValue","propertyID":"Latvian Enterprise Registration Number","value":org["registration_number"]},"founder":{"@id":pid}}
+ page, person_schema, org_schema
  ]}
 
 def block(cfg,p,groups):
@@ -55,7 +55,7 @@ def block(cfg,p,groups):
  if token and p is cfg["site"]["pages"][0]:
   if not re.fullmatch(r"[A-Za-z0-9_=-]+",token): raise ValueError("invalid Google verification token")
   lines.append(f'<meta name="google-site-verification" content="{e(token)}">')
- lines += ['<script type="application/ld+json">',json.dumps(graph(cfg,p,groups),ensure_ascii=False,indent=2).replace("</","<\/"),'</script>',END]
+ lines += ['<script type="application/ld+json">',json.dumps(graph(cfg,p,groups),ensure_ascii=False,indent=2).replace("</","<\\/"),'</script>',END]
  return "\n".join(lines)
 
 def write(path,data,backup,stamp):

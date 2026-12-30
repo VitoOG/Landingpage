@@ -120,4 +120,29 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://vitoog.github.io/Landingpage/pl/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitoog.github.io/Landingpage/services/"/>
   </url>
+  <url>
+    <loc>https://vitoog.github.io/Landingpage/expertise/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitoog.github.io/Landingpage/expertise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitoog.github.io/Landingpage/expertise/"/>
+  </url>
+  <url>
+    <loc>https://vitoog.github.io/Landingpage/expertise/cyber-physical-systems/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitoog.github.io/Landingpage/expertise/cyber-physical-systems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitoog.github.io/Landingpage/expertise/cyber-physical-systems/"/>
+  </url>
+  <url>
+    <loc>https://vitoog.github.io/Landingpage/expertise/cea-agtech/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitoog.github.io/Landingpage/expertise/cea-agtech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitoog.github.io/Landingpage/expertise/cea-agtech/"/>
+  </url>
+  <url>
+    <loc>https://vitoog.github.io/Landingpage/expertise/embedded-linux-edge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitoog.github.io/Landingpage/expertise/embedded-linux-edge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitoog.github.io/Landingpage/expertise/embedded-linux-edge/"/>
+  </url>
+  <url>
+    <loc>https://vitoog.github.io/Landingpage/expertise/ai-ml-dl-systems/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitoog.github.io/Landingpage/expertise/ai-ml-dl-systems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitoog.github.io/Landingpage/expertise/ai-ml-dl-systems/"/>
+  </url>
 </urlset>

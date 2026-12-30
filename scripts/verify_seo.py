@@ -49,6 +49,15 @@ def main():
    for t in ("WebSite","Person","Organization",p["schema_type"]):
     if t not in types:errors.append("schema missing "+t+" "+p["path"])
    if "ProfilePage" in types:errors.append("unexpected ProfilePage "+p["path"])
+   person=types.get("Person",{});org=types.get("Organization",{})
+   for key in ("alternateName","jobTitle","sameAs","knowsAbout"):
+    if key not in person:errors.append("Person schema missing "+key+" "+p["path"])
+   for key in ("legalName","foundingDate","sameAs","alternateName"):
+    if key not in org:errors.append("Organization schema missing "+key+" "+p["path"])
+   for key in ("alternate_name","job_title","same_as","knows_about"):
+    if key in person:errors.append("invalid snake_case Person property "+key+" "+p["path"])
+   for key in ("legal_name","founding_date","same_as","alternate_name"):
+    if key in org:errors.append("invalid snake_case Organization property "+key+" "+p["path"])
   except Exception as e:errors.append("invalid JSON-LD "+p["path"]+": "+str(e))
  robots=(root/"robots.txt")
  if not robots.is_file() or "Sitemap: "+base+"sitemap.xml" not in robots.read_text():errors.append("robots.txt missing or sitemap mismatch")
