@@ -38,6 +38,7 @@
   uniform vec3 uCameraRight;
   uniform vec3 uCameraUp;
   uniform vec3 uCameraForward;
+  uniform int uMaxSteps;
 
   const float PI = 3.141592653589793;
   const float TAU = 6.283185307179586;
@@ -198,6 +199,7 @@
     vec3 hitPoint = ro;
 
     for (int i = 0; i < 64; i++) {
+      if (i >= uMaxSteps) break;
       vec3 p = ro + rd * travel;
       vec4 metrics = tunnelMetrics(p);
       float distanceToSurface = min(min(metrics.x, metrics.y), min(metrics.z, metrics.w));
@@ -392,7 +394,7 @@
 
     const uniforms = Object.fromEntries([
       "uResolution", "uTime", "uCameraPosition",
-      "uCameraRight", "uCameraUp", "uCameraForward"
+      "uCameraRight", "uCameraUp", "uCameraForward", "uMaxSteps"
     ].map(name => [name, gl.getUniformLocation(program, name)]));
     const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
     const rendererName = debugInfo
@@ -401,6 +403,9 @@
     const softwareRenderer = /swiftshader|llvmpipe|softpipe|software/i.test(String(rendererName));
     const automatedRenderer = navigator.webdriver === true;
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
+
+    const stepBudget = reducedQualityRenderer ? 24 : 64;
+    gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
     const cameraRight = [1, 0, 0];
@@ -534,6 +539,7 @@
       rendererName,
       softwareRenderer,
       automatedRenderer,
+      stepBudget,
       glError: gl.getError()
     });
     renderState.textContent = "WEBGL 2 / ACTIVE";
