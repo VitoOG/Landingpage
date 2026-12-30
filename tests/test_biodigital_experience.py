@@ -39,7 +39,7 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         for token in (
             "tunnelCenter(float z)", "tunnelRadius(float z, float angle)",
             "float hoop", "float rib", "float bolt", "mapTunnel(vec3 p)",
-            "calcNormal(vec3 p)", "mod(p.z, 56.0) - 28.0", "shadeTunnel", "glowAccum", "dustAccum"
+            "calcNormal(vec3 p)", "mod(p.z, 48.0) - 24.0", "shadeTunnel", "glowAccum", "dustAccum"
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.engine)
