@@ -38,14 +38,15 @@ async function readState(page){
   return page.evaluate(()=>{
     const origin=document.getElementById("origin"),philosophy=document.getElementById("philosophy");
     const opacity=selector=>Number.parseFloat(getComputedStyle(document.querySelector(selector)).opacity);
+    const readZ=element=>window.gsap?Number(window.gsap.getProperty(element,"z")):0;
     return {
       mode:window.bioSpatialMode,ready:window.bioSpatialReady,
       progress:Number(window.bioSpatialProgress||0),
       cameraZ:Number(document.documentElement.dataset.cameraZ||"0"),
       targetCameraZ:Number(document.documentElement.dataset.cameraTargetZ||"0"),
       activeScene:Number(document.documentElement.dataset.activeScene),
-      zOrigin:Number(window.gsap.getProperty(origin,"z")),
-      zPhilosophy:Number(window.gsap.getProperty(philosophy,"z")),
+      zOrigin:readZ(origin),
+      zPhilosophy:readZ(philosophy),
       originOpacity:opacity("#origin .scene-copy"),
       philosophyOpacity:opacity("#philosophy .scene-copy"),
       originInert:origin.inert,philosophyInert:philosophy.inert,
