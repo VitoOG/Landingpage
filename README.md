@@ -18,9 +18,9 @@ A static multilingual engineering and R&D website for the Golden Greens Crop bra
 | `/fr/services/` | French Services | `fr/services/index.html` |
 | `/lv/services/` | Latvian Services | `lv/services/index.html` |
 | `/pl/services/` | Polish Services | `pl/services/index.html` |
-| `/experimental/` | Spatial mechanics prototype: ORIGIN → PHILOSOPHY | `experimental/index.html` |
+| `/experimental/` | Immersive WebGL 2 tunnel study | `experimental/index.html` |
 
-The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The `/experimental/` route is a separate, intentionally content-light spatial mechanics prototype. Its current benchmark contains only the ORIGIN → PHILOSOPHY transition; it is not an eight-chapter exhibition and is not represented as localized into ES, FR, LV or PL.
+The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The `/experimental/` route is a separate, unlocalized WebGL 2 experience. It renders a continuous procedural 3D tunnel and maps native document scrolling directly to a world-space camera journey.
 
 ## Identity and content boundaries
 
@@ -32,9 +32,9 @@ The supplied SVG in `assets/brand/` is the canonical Golden Greens Crop brand ma
 
 ## Architecture
 
-- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, plus the separate EN/RU interactive exhibition.
+- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, plus a separate immersive WebGL 2 tunnel experience.
 - **CSS:** shared design tokens, base styles, layout, components, responsive rules, and page-scoped commercial Services styling.
-- **JavaScript:** vanilla JavaScript for navigation, language switching, diagrams and interaction. The `/experimental/` prototype uses pinned GSAP 3.15.1 / ScrollTrigger to move two CSS 3D scene planes through one perspective stage, synchronized to the existing SVG tunnel. It intentionally does not load exhibition content, legacy chapter scripts or a WebGL renderer. The commercial Services pages use static HTML and prefilled mailto templates.
+- **JavaScript:** vanilla JavaScript for navigation, language switching, diagrams and interaction. The `/experimental/` route uses a self-contained WebGL 2 raymarcher to render a world-space tunnel with procedural surface geometry, reinforcement hoops, longitudinal ribs, emissive lighting and volumetric depth cues. Native scroll progress drives the camera position deterministically; the renderer has explicit shader, WebGL and context-loss handling. No external 3D runtime or model is required. The commercial Services pages use static HTML and prefilled mailto templates.
 - **Legacy catalogue data:** `data/catalog.en.json`, `data/catalog.ru.json`, `data/catalog.es.json` and `data/catalog.fr.json` retain the historical 33-offer dataset. These files are not loaded by the current commercial Services pages.
 - **SEO:** `seo/site-config.json` is the authoritative source for route metadata and person / organization identity. Python scripts generate and validate managed metadata, `robots.txt` and `sitemap.xml`.
 - **Assets:** the supplied SVG brand mark and a reserved location for publication-safe project images.
@@ -73,7 +73,7 @@ Run from the repository root:
 python3 -m http.server 8081 --bind 127.0.0.1
 ```
 
-Open any of the six profile routes (`/`, `/ru/`, `/es/`, `/fr/`, `/lv/`, `/pl/`) or their matching `/services/` routes. The separate `/experimental/` spatial prototype currently demonstrates ORIGIN → PHILOSOPHY.
+Open any of the six profile routes (`/`, `/ru/`, `/es/`, `/fr/`, `/lv/`, `/pl/`) or their matching `/services/` routes. The separate `/experimental/` route opens the continuous WebGL 2 tunnel journey.
 
 To regenerate SEO output intentionally:
 

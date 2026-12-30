@@ -1,94 +1,80 @@
-import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "experimental/index.html"
-CSS = ROOT / "experimental/spatial-engine.css"
-ENGINE = ROOT / "experimental/spatial-engine.js"
-CONTROLLER = ROOT / "experimental/scene-controller.js"
-AUDIT = ROOT / "scripts/qa/biodigital-browser-audit.mjs"
+CSS = ROOT / "experimental/tunnel-world.css"
+ENGINE = ROOT / "experimental/tunnel-world.js"
 DOC = ROOT / "experimental/README.md"
+AUDIT = ROOT / "scripts/qa/biodigital_webgl_audit.py"
 
 
-class BioDigitalSpatialMechanicsTests(unittest.TestCase):
+class BioDigitalImmersiveTunnelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = PAGE.read_text(encoding="utf-8")
         cls.css = CSS.read_text(encoding="utf-8")
         cls.engine = ENGINE.read_text(encoding="utf-8")
-        cls.controller = CONTROLLER.read_text(encoding="utf-8")
-        cls.audit = AUDIT.read_text(encoding="utf-8")
         cls.doc = DOC.read_text(encoding="utf-8")
+        cls.audit = AUDIT.read_text(encoding="utf-8")
 
-    def test_active_page_contains_only_the_two_benchmark_planes(self):
-        scenes = re.findall(r'<section\b[^>]*class="scene-plane[^"]*"[^>]*id="([^"]+)"', self.html)
-        self.assertEqual(scenes, ["origin", "philosophy"])
-        self.assertIn('id="scene-stage"', self.html)
-        self.assertIn('id="scroll-track"', self.html)
-        for legacy in ("Golden Thread", "data-diagram=", "research-composition", "chapter-nav", "biology-composition", "services catalogue"):
-            with self.subTest(legacy=legacy):
-                self.assertNotIn(legacy, self.html)
+    def test_active_page_has_one_world_canvas_not_layered_scene_planes(self):
+        self.assertIn('<canvas id="world-canvas">', self.html)
+        self.assertIn('id="journey"', self.html)
+        self.assertNotIn('id="scene-stage"', self.html)
+        self.assertNotIn('id="tunnel-svg"', self.html)
+        self.assertNotIn('class="scene-plane', self.html)
 
-    def test_static_page_loads_only_the_spatial_runtime(self):
-        self.assertIn("gsap@3.15.1/dist/gsap.min.js", self.html)
-        self.assertIn("gsap@3.15.1/dist/ScrollTrigger.min.js", self.html)
-        self.assertIn('id="depth-readout"', self.html)
-        self.assertNotIn('aria-label="GOLDEN GREENS CROP"', self.html)
-        self.assertIn('src="spatial-engine.js"', self.html)
-        self.assertIn('src="scene-controller.js"', self.html)
-        for legacy in ("experimental.js", "diagrams.js", "golden-thread.js", "experimental.css", "spatial-world.css"):
-            with self.subTest(legacy=legacy):
-                self.assertNotIn(legacy, self.html)
+    def test_renderer_is_self_contained_webgl2_without_remote_runtime(self):
+        self.assertIn('getContext("webgl2"', self.engine)
+        self.assertIn("compileShader", self.engine)
+        self.assertIn("createProgram", self.engine)
+        self.assertIn("gl.drawArrays(gl.TRIANGLES, 0, 3)", self.engine)
+        self.assertNotIn("gsap", self.html.lower())
+        self.assertNotIn("ScrollTrigger", self.html)
+        self.assertNotIn("cdn.jsdelivr.net", self.html + self.engine)
+        self.assertNotIn("three.module.js", self.html + self.engine)
 
-    def test_outgoing_and_incoming_planes_use_the_requested_z_model(self):
-        self.assertIn("const DEPTH=1800", self.controller)
-        self.assertIn("z:-DEPTH", self.controller)
-        self.assertIn("scrub:true", self.controller)
-        self.assertIn('id:"biodigital-origin-philosophy"', self.controller)
-        self.assertIn("window.bioSpatialProgress=progress", self.controller)
-
-    def test_visual_layers_fade_without_flattening_the_scene_plane(self):
-        self.assertIn('querySelectorAll(".plane-layer")', self.controller)
-        self.assertIn("timeline.to(originLayers,{autoAlpha:0,duration:1},0)", self.controller)
-        self.assertIn("timeline.to(philosophyLayers,{autoAlpha:1,duration:1},0)", self.controller)
-        self.assertIn("transform-style:preserve-3d", self.css)
-        self.assertIn("data-depth=", self.html)
-        self.assertIn('setProperty("--layer-z",depth+"px")', self.controller)
-
-    def test_one_shared_progress_moves_tunnel_camera(self):
-        self.assertIn("const travelDistance=1800", self.engine)
-        self.assertIn("Number(window.bioSpatialProgress)", self.engine)
-        self.assertIn("document.addEventListener('bio:progress',requestRender)", self.engine)
-        for token in ("ringCount=40", "ribCount=16", "helixCount=4", "i<56", "nearClip", "farClip"):
+    def test_tunnel_is_world_space_geometry_with_depth_features(self):
+        for token in (
+            "tunnelCenter(float z)", "tunnelRadius(float z, float angle)",
+            "float hoop", "float rib", "float bolt", "mapTunnel(vec3 p)",
+            "calcNormal(vec3 p)", "mod(p.z, 48.0) - 24.0", "shadeTunnel", "glowAccum", "dustAccum"
+        ):
             with self.subTest(token=token):
                 self.assertIn(token, self.engine)
 
-    def test_no_webgl_or_legacy_chapter_engine_is_loaded(self):
-        self.assertNotIn("world-canvas", self.html)
-        self.assertNotIn("getContext('webgl'", self.controller)
-        self.assertNotIn("IntersectionObserver", self.controller)
-        self.assertNotIn("Lenis", self.html)
-        self.assertNotIn("pin:", self.controller)
+    def test_native_scroll_drives_camera_position_directly_and_reversibly(self):
+        self.assertIn("const TRAVEL_DISTANCE = 1360", self.engine)
+        self.assertIn("window.scrollY / scrollRange", self.engine)
+        self.assertIn("const z = progress * TRAVEL_DISTANCE", self.engine)
+        self.assertIn("samplePath(z + 8.0)", self.engine)
+        self.assertIn("cameraForward: [...cameraForward]", self.engine)
+        self.assertIn("cameraRight: [...cameraRight]", self.engine)
+        self.assertNotIn("scrollTo(", self.engine)
+        self.assertNotIn("requestIdleCallback", self.engine)
 
-    def test_fallbacks_preserve_both_compositions(self):
-        self.assertIn("prefers-reduced-motion: reduce", self.controller)
-        self.assertIn("staticMode", self.controller)
-        self.assertIn('setAttribute("aria-hidden","false")', self.controller)
-        self.assertIn("body.spatial-enhanced .scroll-track", self.css)
-        self.assertIn("@media(prefers-reduced-motion:reduce)", self.css)
+    def test_renderer_has_explicit_fallback_context_loss_and_reduced_motion_paths(self):
+        self.assertIn('getContext("webgl2"', self.engine)
+        self.assertIn("showFallback", self.engine)
+        self.assertIn('"webglcontextlost"', self.engine)
+        self.assertIn("reducedMotion.matches ? 0", self.engine)
+        self.assertIn('id="renderer-fallback"', self.html)
 
-    def test_browser_audit_covers_real_z_positions_midpoint_and_fallbacks(self):
-        for token in ("desktop-1440", "mobile-390", "zOrigin", "zPhilosophy", "midpoint",
-                      "cameraZ", "reduced-motion", "cdn-fallback", "horizontal overflow",
-                      "axe.run", "scene-plane"):
+    def test_hud_and_zone_content_are_semantic_and_responsive(self):
+        self.assertIn('aria-labelledby="page-title"', self.html)
+        self.assertIn('aria-live="polite"', self.html)
+        self.assertIn('id="travel-readout"', self.html)
+        self.assertIn('id="progress-fill"', self.html)
+        self.assertIn("@media (max-width: 760px)", self.css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
+
+    def test_documentation_and_browser_audit_match_the_live_renderer(self):
+        self.assertIn("WebGL 2 fragment raymarcher", self.doc)
+        self.assertIn("cameraZ(p) = D * p", self.doc)
+        for token in ("WebGL 2", "bioTunnelSnapshot", "0.25", "0.50", "0.75", "reverse"):
             with self.subTest(token=token):
                 self.assertIn(token, self.audit)
-
-    def test_documentation_keeps_eight_scene_content_deferred(self):
-        self.assertIn("not an eight-chapter exhibition", self.doc)
-        self.assertIn("ORIGIN to PHILOSOPHY", self.doc)
-        self.assertIn("visual acceptance", self.doc.lower())
 
 
 if __name__ == "__main__":

@@ -3,190 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070b0e">
+  <meta name="theme-color" content="#050a08">
   <meta name="robots" content="noindex,follow">
-  <title>BIO-DIGITAL — ORIGIN / PHILOSOPHY · Spatial Mechanics</title>
-  <meta name="description" content="BIO-DIGITAL spatial mechanics study: two authored 3D scene planes moving through a continuous organic perspective tunnel.">
+  <title>BIO-DIGITAL — Immersive Tunnel Study</title>
+  <meta name="description" content="A real-time WebGL2 journey through a procedural, illuminated three-dimensional tunnel. Scroll to travel through space.">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/golden-greens-crop-mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="spatial-engine.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
-  <script defer src="spatial-engine.js"></script>
-  <script defer src="scene-controller.js"></script>
+  <link rel="stylesheet" href="tunnel-world.css">
+  <script defer src="tunnel-world.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#scroll-track">Skip spatial scene</a>
-  <div class="viewport" aria-hidden="true">
-    <div class="atmosphere atmosphere--back"></div>
-    <svg id="tunnel-svg" class="tunnel-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
-      <g id="tunnel-ribs"></g><g id="tunnel-helices"></g><g id="tunnel-rings"></g><g id="tunnel-particles"></g>
-    </svg>
-    <div class="atmosphere atmosphere--front"></div>
-    <div class="vignette"></div>
+  <div class="world" aria-hidden="true">
+    <canvas id="world-canvas"></canvas>
+    <div class="world-vignette"></div>
+    <div class="world-grain"></div>
   </div>
 
   <header class="hud">
-    <a class="brand brand-lockup" href="../">
-      <img src="../assets/brand/golden-greens-crop-mark.svg" width="36" height="36" alt="">
-      <span><span class="wordmark-name">GOLDEN GREENS CROP</span><small class="wordmark-subtitle">BIO-DIGITAL / SPATIAL STUDY</small></span>
+    <a class="brand" href="../" aria-label="Golden Greens Crop home">
+      <img src="../assets/brand/golden-greens-crop-mark.svg" width="34" height="34" alt="">
+      <span class="brand-copy">
+        <span class="wordmark-name">GOLDEN GREENS CROP</span>
+        <small>BIO-DIGITAL / IMMERSIVE STUDY</small>
+      </span>
     </a>
-    <div class="hud-readout" role="group" aria-label="Spatial camera status">
-      <span class="hud-scene" id="scene-readout">00 / ORIGIN</span><i aria-hidden="true"></i>
-      <span>CAMERA Z</span><strong id="camera-readout">0000</strong><span class="hud-total">/ 1800</span><span id="depth-readout" class="hud-depth">FAR FIELD</span>
+    <div class="telemetry" aria-label="Camera telemetry">
+      <span class="telemetry-state"><i></i><b id="render-state">WEBGL / INITIALIZING</b></span>
+      <span class="telemetry-separator"></span>
+      <span>TRAVEL</span>
+      <strong id="travel-readout">0000</strong>
+      <span class="telemetry-unit">/ 1360</span>
+      <span class="telemetry-depth" id="depth-readout">ENTRY FIELD</span>
     </div>
-    <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause ambient motion"><span aria-hidden="true">Ⅱ</span></button>
   </header>
 
-  <div class="crosshair" aria-hidden="true"><i></i><b></b><span></span></div>
-  <div class="edge-label edge-label--left" aria-hidden="true">BIO-DIGITAL <span>/</span> ORGANIC FUTURISM</div>
-  <div class="edge-label edge-label--right" aria-hidden="true">SCROLL <span>↓</span> CAMERA TRAVEL</div>
-  <div class="scroll-hint" id="scroll-hint" aria-hidden="true"><span class="scroll-hint-line"></span><span>SCROLL TO MOVE THROUGH SPACE</span></div>
-  <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
-
-  <main id="scroll-track" class="scroll-track" aria-labelledby="spatial-title">
-    <h1 class="sr-only" id="spatial-title">BIO-DIGITAL spatial mechanics: ORIGIN to PHILOSOPHY</h1>
-    <div class="scene-stage" id="scene-stage">
-      <section class="scene-plane scene-plane--origin" id="origin" data-scene="0" aria-labelledby="origin-title">
-        <div class="plane-layer plane-backdrop plane-backdrop--origin" data-depth="-340" aria-hidden="true">
-          <span class="backdrop-coordinate">Z / 0000</span><span class="backdrop-orbit"></span><span class="backdrop-orbit backdrop-orbit--inner"></span>
-          <span class="backdrop-axis backdrop-axis--vertical"></span><span class="backdrop-axis backdrop-axis--horizontal"></span>
-        </div>
-
-        <div class="plane-layer scene-copy scene-copy--origin" data-depth="55">
-          <p class="scene-kicker"><span>00</span> / EMERGENCE</p>
-          <h2 class="scene-title" id="origin-title">ORIGIN<span>.</span></h2>
-          <p class="scene-statement">FORM / POTENTIAL / EMERGENCE</p>
-          <p class="scene-description">A living structure, held in balance.</p>
-          <a class="scene-link" href="#philosophy"><span>ENTER THE SYSTEM</span><i aria-hidden="true">↘</i></a>
-        </div>
-
-        <div class="plane-layer seed-orbit-field" data-depth="-170" aria-hidden="true">
-          <svg viewBox="0 0 1000 820">
-            <defs>
-              <linearGradient id="seedOrbitStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a4a0ff" stop-opacity=".04"/><stop offset=".48" stop-color="#c7ff72" stop-opacity=".52"/><stop offset="1" stop-color="#e7e1d4" stop-opacity=".05"/></linearGradient>
-              <radialGradient id="seedOrbitGlow"><stop offset="0" stop-color="#c7ff72" stop-opacity=".16"/><stop offset="1" stop-color="#c7ff72" stop-opacity="0"/></radialGradient>
-            </defs>
-            <ellipse cx="512" cy="410" rx="374" ry="126" fill="none" stroke="url(#seedOrbitStroke)" stroke-width="1.2" transform="rotate(-24 512 410)" stroke-dasharray="3 9"/>
-            <ellipse cx="512" cy="410" rx="306" ry="204" fill="none" stroke="#a4a0ff" stroke-opacity=".22" stroke-width="1" transform="rotate(58 512 410)"/>
-            <ellipse cx="512" cy="410" rx="420" ry="276" fill="url(#seedOrbitGlow)" opacity=".6"/>
-            <path d="M92 410H918M512 42V775" stroke="#e7e1d4" stroke-opacity=".13" stroke-width="1" stroke-dasharray="2 12"/>
-            <path d="M158 286L214 260M812 560L872 534M268 683L300 660" stroke="#c7ff72" stroke-opacity=".48" stroke-width="1.5"/>
-          </svg>
-        </div>
-
-        <div class="plane-layer seed-volume" data-depth="100" aria-hidden="true">
-          <svg class="seed-body" viewBox="0 0 900 820">
-            <defs>
-              <radialGradient id="seedShell" cx="34%" cy="24%" r="80%"><stop offset="0" stop-color="#f0f3d9"/><stop offset=".16" stop-color="#b9d78a"/><stop offset=".42" stop-color="#537b4c"/><stop offset=".76" stop-color="#1b3026"/><stop offset="1" stop-color="#0b1714"/></radialGradient>
-              <linearGradient id="cotyledonLeft" x1=".12" y1=".08" x2=".92" y2=".94"><stop offset="0" stop-color="#d9e8a7"/><stop offset=".24" stop-color="#8eae65"/><stop offset=".62" stop-color="#355a3b"/><stop offset="1" stop-color="#12251d"/></linearGradient>
-              <linearGradient id="cotyledonRight" x1=".9" y1=".06" x2=".12" y2=".96"><stop offset="0" stop-color="#c7ff72"/><stop offset=".28" stop-color="#7ea960"/><stop offset=".68" stop-color="#31553a"/><stop offset="1" stop-color="#101e1a"/></linearGradient>
-              <linearGradient id="seedVein" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f3d9" stop-opacity=".72"/><stop offset="1" stop-color="#c7ff72" stop-opacity=".08"/></linearGradient>
-              <radialGradient id="embryoCore"><stop offset="0" stop-color="#f7ffd0"/><stop offset=".22" stop-color="#c7ff72"/><stop offset=".7" stop-color="#6b9751" stop-opacity=".78"/><stop offset="1" stop-color="#1b3026" stop-opacity="0"/></radialGradient>
-              <filter id="seedGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="seedSoftShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="25"/></filter>
-            </defs>
-            <ellipse cx="452" cy="442" rx="228" ry="274" fill="#010504" opacity=".55" filter="url(#seedSoftShadow)"/>
-            <path d="M452 126C590 112 688 238 672 392C657 537 555 646 454 680C349 644 247 531 232 391C214 232 312 119 452 126Z" fill="url(#seedShell)" stroke="#d7e8ad" stroke-opacity=".32" stroke-width="2"/>
-            <path d="M452 204C347 136 256 193 270 316C282 423 367 497 452 549C452 424 452 302 452 204Z" fill="url(#cotyledonLeft)" stroke="#e8f4c5" stroke-opacity=".35" stroke-width="1.5"/>
-            <path d="M452 204C557 136 648 193 634 316C622 423 537 497 452 549C452 424 452 302 452 204Z" fill="url(#cotyledonRight)" stroke="#e8f4c5" stroke-opacity=".42" stroke-width="1.5"/>
-            <path d="M452 218C423 285 422 401 452 548" fill="none" stroke="#ebf5c9" stroke-opacity=".42" stroke-width="2"/>
-            <g fill="none" stroke="url(#seedVein)" stroke-linecap="round">
-              <path d="M449 498C394 432 337 361 296 265" stroke-width="2"/>
-              <path d="M436 464C382 417 341 402 296 393M414 433C379 365 359 316 349 241M387 392C346 356 324 333 304 307" stroke-width="1.5" opacity=".68"/>
-              <path d="M455 498C510 432 567 361 608 265" stroke-width="2"/>
-              <path d="M468 464C522 417 563 402 608 393M490 433C525 365 545 316 555 241M517 392C558 356 580 333 600 307" stroke-width="1.5" opacity=".68"/>
-            </g>
-            <path d="M452 548C441 591 442 625 456 664C466 696 465 727 446 762" fill="none" stroke="#c7ff72" stroke-width="13" stroke-linecap="round" filter="url(#seedGlow)"/>
-            <path d="M452 548C441 591 442 625 456 664C466 696 465 727 446 762" fill="none" stroke="#d9edaa" stroke-width="5" stroke-linecap="round"/>
-            <path d="M448 554C430 592 402 614 377 627M457 601C480 619 497 637 509 661M455 680C426 692 408 712 400 735" fill="none" stroke="#c7ff72" stroke-opacity=".72" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M452 224C435 194 432 161 448 132C463 160 466 191 452 224Z" fill="#c7ff72" fill-opacity=".72"/>
-            <ellipse cx="452" cy="436" rx="56" ry="108" fill="url(#embryoCore)" opacity=".9" filter="url(#seedGlow)"/>
-            <path d="M452 343C428 367 431 405 452 427C474 402 474 369 452 343Z" fill="#e9f8c7" fill-opacity=".86"/>
-            <path d="M452 425C433 450 435 489 455 519C473 487 475 450 452 425Z" fill="#c7ff72" fill-opacity=".82"/>
-            <g fill="none" stroke="#e7e1d4" stroke-opacity=".34" stroke-width="1">
-              <path d="M260 294C232 402 280 532 382 592"/><path d="M644 294C672 402 624 532 522 592"/>
-              <path d="M306 211C352 161 401 145 452 147C503 145 552 161 598 211" stroke-dasharray="2 8"/>
-            </g>
-            <circle cx="452" cy="436" r="8" fill="#f1ffd0" filter="url(#seedGlow)"/>
-          </svg>
-        </div>
-
-        <div class="plane-layer seed-front-light" data-depth="250" aria-hidden="true">
-          <span class="seed-light-core"></span><span class="seed-light-ray seed-light-ray--one"></span><span class="seed-light-ray seed-light-ray--two"></span>
-          <span class="seed-particle seed-particle--one"></span><span class="seed-particle seed-particle--two"></span><span class="seed-particle seed-particle--three"></span>
-        </div>
-        <div class="plane-layer scene-coordinate scene-coordinate--origin" data-depth="40" aria-hidden="true">
-          <span>BOTANICAL FORM / 001</span><span>EMBRYO AXIS <i>↗</i></span><span>CONCEPTUAL STUDY / NOT TO SCALE</span>
-        </div>
-      </section>
-
-      <section class="scene-plane scene-plane--philosophy" id="philosophy" data-scene="1" aria-labelledby="philosophy-title">
-        <div class="plane-layer plane-backdrop plane-backdrop--philosophy" data-depth="-340" aria-hidden="true">
-          <span class="backdrop-coordinate">Z / 1800</span><span class="backdrop-orbit"></span>
-          <span class="backdrop-axis backdrop-axis--vertical"></span><span class="backdrop-axis backdrop-axis--horizontal"></span>
-        </div>
-        <div class="plane-layer scene-copy scene-copy--philosophy" data-depth="65">
-          <p class="scene-kicker"><span>01</span> / LIVING ARCHITECTURE</p>
-          <h2 class="scene-title" id="philosophy-title">PHILOSOPHY<span>.</span></h2>
-          <p class="scene-statement">NATURE IS A SYSTEM<br>OF SYSTEMS.</p>
-          <p class="scene-description">Boundaries. Exchange. Feedback.</p>
-          <a class="scene-link" href="#origin"><span>RETURN TO ORIGIN</span><i aria-hidden="true">↖</i></a>
-        </div>
-        <div class="plane-layer philosophy-orbits" data-depth="-200" aria-hidden="true">
-          <span class="philosophy-orbit philosophy-orbit--matter"></span><span class="philosophy-orbit philosophy-orbit--energy"></span><span class="philosophy-orbit philosophy-orbit--information"></span>
-        </div>
-        <div class="plane-layer philosophy-network" data-depth="-20" aria-hidden="true">
-          <svg viewBox="0 0 1100 820">
-            <defs>
-              <linearGradient id="networkLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7ff72" stop-opacity=".04"/><stop offset=".5" stop-color="#c7ff72" stop-opacity=".8"/><stop offset="1" stop-color="#a4a0ff" stop-opacity=".08"/></linearGradient>
-              <radialGradient id="networkNode"><stop offset="0" stop-color="#efffc9"/><stop offset=".28" stop-color="#c7ff72"/><stop offset="1" stop-color="#c7ff72" stop-opacity="0"/></radialGradient>
-            </defs>
-            <g fill="none" stroke="url(#networkLine)" stroke-width="1.4">
-              <path d="M545 405L304 220L210 468L374 635L545 405L778 188L917 396L736 648L545 405"/>
-              <path d="M304 220L778 188M210 468L917 396M374 635L736 648"/>
-              <path d="M304 220L374 635M778 188L736 648M210 468L545 405L917 396"/>
-              <path d="M430 120C590 180 682 260 780 382C860 481 752 590 620 682" stroke-opacity=".28" stroke-dasharray="3 9"/>
-              <path d="M202 344C350 290 469 278 620 316C759 350 842 470 900 564" stroke-opacity=".3" stroke-dasharray="2 9"/>
-            </g>
-            <g fill="url(#networkNode)">
-              <circle cx="545" cy="405" r="38"/><circle cx="304" cy="220" r="22"/><circle cx="210" cy="468" r="17"/>
-              <circle cx="374" cy="635" r="20"/><circle cx="778" cy="188" r="18"/><circle cx="917" cy="396" r="24"/><circle cx="736" cy="648" r="17"/>
-            </g>
-            <g fill="none" stroke="#e7e1d4" stroke-opacity=".3">
-              <circle cx="545" cy="405" r="76" stroke-dasharray="2 8"/><circle cx="545" cy="405" r="118"/><circle cx="545" cy="405" r="178" stroke-dasharray="1 13"/>
-            </g>
-          </svg>
-        </div>
-        <div class="plane-layer philosophy-core" data-depth="150" aria-hidden="true">
-          <span class="system-core-halo"></span><span class="system-core-shell"></span><span class="system-core-inner"></span><span class="system-core-axis"></span>
-        </div>
-        <div class="plane-layer philosophy-nodes" data-depth="280" aria-hidden="true">
-          <span class="system-node system-node--matter"><i></i><b>MATTER</b></span>
-          <span class="system-node system-node--energy"><i></i><b>ENERGY</b></span>
-          <span class="system-node system-node--information"><i></i><b>INFORMATION</b></span>
-          <span class="system-node system-node--feedback"><i></i><b>FEEDBACK</b></span>
-        </div>
-        <div class="plane-layer scene-coordinate scene-coordinate--philosophy" data-depth="40" aria-hidden="true">
-          <span>RELATIONSHIPS / 002</span><span>OPEN SYSTEM <i>↗</i></span><span>CONCEPTUAL MODEL</span>
-        </div>
-      </section>
-    </div>
+  <main id="journey" class="journey-track" aria-labelledby="page-title">
+    <h1 id="page-title" class="sr-only">BIO-DIGITAL: a continuous journey through a three-dimensional tunnel</h1>
+    <section class="zone-copy" aria-live="polite" aria-atomic="true">
+      <p class="zone-index" id="zone-index">00 / ENTRY</p>
+      <h2 class="zone-title" id="zone-title">ORIGIN<span>.</span></h2>
+      <p class="zone-statement" id="zone-statement">FORM / POTENTIAL / EMERGENCE</p>
+      <p class="zone-description" id="zone-description">A continuous passage into the living system.</p>
+    </section>
   </main>
 
-  <script>
-    (() => {
-      const button = document.getElementById("motion-toggle");
-      if (!button) return;
-      button.addEventListener("click", () => {
-        const paused = document.body.classList.toggle("motion-paused");
-        button.setAttribute("aria-pressed", String(paused));
-        button.setAttribute("aria-label", paused ? "Resume ambient motion" : "Pause ambient motion");
-        button.querySelector("span").textContent = paused ? "▶" : "Ⅱ";
-      });
-    })();
-  </script>
+  <div class="edge-mark edge-mark--left" aria-hidden="true">BIO-DIGITAL <span>/</span> ORGANIC FUTURISM</div>
+  <div class="edge-mark edge-mark--right" aria-hidden="true">SCROLL <span>↓</span> TRAVEL THROUGH SPACE</div>
+  <div class="center-reticle" aria-hidden="true"><i></i><b></b><span></span></div>
+  <div class="scroll-hud" aria-hidden="true">
+    <span class="scroll-line"></span>
+    <span id="scroll-hint">SCROLL TO MOVE FORWARD</span>
+    <span class="scroll-line"></span>
+  </div>
+  <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+
+  <div id="renderer-fallback" class="renderer-fallback" role="status" hidden>
+    <strong>3D RENDERER UNAVAILABLE</strong>
+    <span id="renderer-fallback-detail">This experience requires WebGL 2.</span>
+  </div>
 </body>
 </html>
