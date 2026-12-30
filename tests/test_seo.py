@@ -21,7 +21,7 @@ class SeoTests(unittest.TestCase):
  def test_schema_org_uses_canonical_property_names(self):
   import re
   page=(self.root/"index.html").read_text(encoding="utf-8")
-  match=re.search(r'<script type="application/ld\\+json">(.*?)</script>',page,re.S)
+  match=re.search(r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
   self.assertIsNotNone(match)
   graph=json.loads(match.group(1))["@graph"]
   person=next(x for x in graph if x.get("@type")=="Person")
