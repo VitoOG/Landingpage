@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "ru/index.html"
 SEO = ROOT / "seo/site-config.json"
 RU_CSS = ROOT / "css/ru-conversion.css"
+RU_JS = ROOT / "js/ru-knowledge-arc.js"
 
 
 class Links(HTMLParser):
@@ -28,6 +29,7 @@ class RussianConversionContractTests(unittest.TestCase):
         cls.links = Links()
         cls.links.feed(cls.html)
         cls.css = RU_CSS.read_text(encoding="utf-8")
+        cls.js = RU_JS.read_text(encoding="utf-8")
 
     def test_hero_explains_problem_and_routes_to_fixed_scope_diagnostic(self):
         self.assertIn(
@@ -91,6 +93,14 @@ class RussianConversionContractTests(unittest.TestCase):
         self.assertIn("AI/ML выполняет аналитическую и рекомендательную функцию", self.html)
         self.assertIn("детерминированным контроллером", self.html)
 
+    def test_knowledge_arc_reveal_uses_progressive_enhancement_and_respects_reduced_motion(self):
+        self.assertIn('src="../js/ru-knowledge-arc.js" defer', self.html)
+        self.assertIn("IntersectionObserver", self.js)
+        self.assertIn('prefers-reduced-motion: reduce', self.js)
+        self.assertIn("is-revealed", self.js)
+        self.assertIn("@media (prefers-reduced-motion: no-preference)", self.css)
+        self.assertIn("translate3d(0, 14px, 0)", self.css)
+
     def test_contact_cta_explains_mailto_behavior_and_sets_next_step(self):
         self.assertIn('<h2 id="contact-title">Начните с одного пути интеграции.</h2>', self.html)
         self.assertIn("Кнопка откроет черновик письма", self.html)
@@ -135,6 +145,7 @@ class RussianConversionContractTests(unittest.TestCase):
             ".ru-faq-grid",
             ".ru-knowledge-arc",
             ".ru-knowledge-arc__stages",
+            "@media (prefers-reduced-motion: no-preference)",
             "@media (max-width: 980px)",
             "@media (max-width: 560px)",
             "@media (max-width: 760px)",
