@@ -11,7 +11,7 @@
         "translation_group": "home",
         "schema_type": "WebPage",
         "title": "Viktors Simonenko | Systems Architect & Integration Engineer | Golden Greens Crop",
-        "description": "Viktors Simonenko is a Systems Architect and Integration Engineer in Latvia, working across cyber-physical systems, CPS/CPBS, embedded Linux, OT/IT integration, CEA, hydroponics and AgTech R&D."
+        "description": "Systems architecture and integration in Latvia: cyber-physical systems (CPS), embedded systems, Linux / edge, industrial IoT, OT/IT integration and CEA / AgTech R&D. Fixed-scope integration diagnostic: €400."
       },
       {
         "path": "services/index.html",
@@ -50,8 +50,8 @@
         "locale": "es_ES",
         "translation_group": "home",
         "schema_type": "AboutPage",
-        "title": "Golden Greens Crop | Arquitectura de sistemas e integración ciberfísica",
-        "description": "Ingeniero independiente en Letonia. Arquitectura e integración de sistemas ciberfísicos, electrónica, sistemas embebidos, Linux y edge, automatización e I+D en CEA / AgTech."
+        "title": "Golden Greens Crop | Arquitectura de sistemas e integración CPS",
+        "description": "Arquitectura e integración de sistemas ciberfísicos en Letonia: CPS, sistemas embebidos, Linux / edge, IoT industrial, OT/IT y CEA / AgTech. Diagnóstico de integración con alcance fijo: 400 €."
       },
       {
         "path": "es/services/index.html",
@@ -70,8 +70,8 @@
         "locale": "fr_FR",
         "translation_group": "home",
         "schema_type": "AboutPage",
-        "title": "Golden Greens Crop | Architecture de systèmes et intégration cyberphysique",
-        "description": "Ingénieur indépendant en Lettonie. Architecture et intégration de systèmes cyberphysiques, électronique, systèmes embarqués, Linux et edge, automatisation et R&D en CEA / AgTech."
+        "title": "Golden Greens Crop | Architecture système et intégration CPS",
+        "description": "Architecture et intégration de systèmes cyberphysiques en Lettonie : CPS, systèmes embarqués, Linux / edge, IoT industriel, intégration OT/IT et R&D CEA / AgTech. Diagnostic à périmètre fixe : 400 €."
       },
       {
         "path": "fr/services/index.html",
@@ -90,8 +90,8 @@
         "locale": "lv_LV",
         "translation_group": "home",
         "schema_type": "AboutPage",
-        "title": "Golden Greens Crop | Sistēmu arhitekts un integrators",
-        "description": "Neatkarīgs sistēmu arhitekts un integrators Latvijā. Kiberfizikālās sistēmas, iegultās un edge platformas, rūpnieciskā integrācija un CEA / AgTech pētniecība un izstrāde."
+        "title": "Golden Greens Crop | Sistēmu arhitektūra un CPS integrācija",
+        "description": "Sistēmu arhitektūra un integrācija Latvijā: kiberfizikālās sistēmas (CPS), iegultās sistēmas, Linux / edge, rūpnieciskais IoT, OT/IT un CEA / AgTech pētniecība un izstrāde. Fiksēta tvēruma diagnostika: 400 €."
       },
       {
         "path": "lv/services/index.html",
@@ -110,8 +110,8 @@
         "locale": "pl_PL",
         "translation_group": "home",
         "schema_type": "AboutPage",
-        "title": "Golden Greens Crop | Architekt systemów i integrator",
-        "description": "Niezależny architekt systemów i integrator na Łotwie. Systemy cyberfizyczne, systemy wbudowane i edge, integracja przemysłowa oraz prace B+R w CEA / AgTech."
+        "title": "Golden Greens Crop | Architektura systemów i integracja CPS",
+        "description": "Architektura i integracja systemów cyberfizycznych na Łotwie: CPS, systemy wbudowane, Linux / edge, przemysłowy IoT, integracja OT/IT oraz prace B+R w CEA / AgTech. Diagnostyka integracji o stałym zakresie: 400 €."
       },
       {
         "path": "pl/services/index.html",
