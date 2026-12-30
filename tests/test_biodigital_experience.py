@@ -110,7 +110,7 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
     def test_documentation_and_browser_audit_match_the_live_renderer(self):
         self.assertIn("WebGL 2 fragment raymarcher", self.doc)
         self.assertIn("cameraZ(p) = D * p", self.doc)
-        for token in ("WebGL 2", "bioTunnelSnapshot", "0.142858", "0.285715", "0.857143", "scrollSnapType", "reverse"):
+        for token in ("WebGL 2", "bioTunnelSnapshot", "0.166667", "0.333333", "0.833333", "scrollSnapType", "reverse"):
             with self.subTest(token=token):
                 self.assertIn(token, self.audit)
 
