@@ -1,71 +1,66 @@
-# BIO-DIGITAL — The Architecture of Life
+# BIO-DIGITAL: Eight Disciplines, One Living System
 
-Design language: **BIO-DIGITAL ORGANIC FUTURISM**. The experience treats nature as a system of systems and translates scientific decomposition into spatial engineering imagery.
+BIO-DIGITAL is an immersive editorial journey through the foundations, methods and instruments used to understand living and engineered systems. It is not a sequence of unrelated subject cards. It is one connected argument, revealed as the camera travels through a continuous WebGL world.
 
-Phase: 02 / seven thematic zones inside one continuous tunnel
-Route: `/experimental/`
-Renderer: custom WebGL 2 fragment raymarcher
-Camera control: scroll target with time-based camera damping; deterministic, reversible and reduced-motion aware
+## Narrative architecture
 
-Camera distance invariant: `cameraZ(p) = D * p`, with `D = 1360` and `p` representing the interpolated camera progress. Scroll establishes the target progress; the render loop approaches it smoothly, and the camera returns to the same world coordinate when settled.
-World content: seven perspective-projected editorial compositions anchored at fixed world-space stations
-Scroll navigation: seven full-height chapter intervals with native proximity alignment
-Composition: the frame, masthead, title, copy, vector diagram, metadata, timeline and footer assemble in ordered layers; reduced-motion removes their transitions
+The sequence moves from physical existence toward systems understanding:
 
-## Narrative
+1. **Chemistry: the grammar of matter.** Atomic and molecular structure, inorganic and organic chemistry, biochemistry, electrochemistry, solution chemistry, pH, electrical conductivity and nutrient formulation. The story begins with composition, bonds and the material conditions of life.
+2. **Physics: the conditions of change.** Mechanics, thermodynamics, heat transfer, optics, photonics, electromagnetism, fluid mechanics and aerodynamics. Matter moves, exchanges energy and responds to fields. Light, water, heat and air become measurable parts of a growing environment.
+3. **Biology: when matter becomes life.** Cell biology, microbiology, plant physiology, photosynthesis, metabolism, transpiration, root-zone relations, ecology and crop steering. The plant is treated as a living organism, not as a passive machine.
+4. **Mathematics: the language of relation.** Algebra, geometry, calculus, linear algebra, statistics, probability, numerical methods, optimisation and system modelling. Mathematics makes relationships measurable while keeping models distinct from reality.
+5. **Cybernetics: the art of regulation.** Control theory, feedback, state machines, system identification, signal and information theory, observability and resilience. A system senses, validates, estimates state, responds within defined limits and measures the result.
+6. **Technology: thought made tangible.** Electronics, semiconductors, embedded systems, firmware, sensors, actuators, Linux, edge computing, networks, OT/IT integration, Industrial IoT, software, data and applied AI. Technology provides the interfaces through which models and decisions meet physical processes.
+7. **Metaphysics: the question beneath the model.** Ontology, epistemology, identity, boundaries, causality, time, emergence, relation, knowledge and meaning. This is the philosophical lens of the journey, not a substitute for scientific method or an empirical engineering discipline.
+8. **Cosmos: the architecture of interdependence.** Nested scales, living environments, resource cycles, knowledge, people and engineered systems. The disciplines converge without losing their individual boundaries.
 
-The journey follows one persistent golden droplet through seven layers of increasing complexity:
+The progression is intentional: matter has properties; physical laws describe its behaviour; living systems emerge through organised processes; mathematics makes relations legible; cybernetics explains regulation through feedback; technology creates physical and digital interfaces; metaphysics asks what makes a whole coherent; the cosmos widens the view to interdependence across scale.
 
-1. **Chemistry** — matter, elements, molecular structure and bonds.
-2. **Physics** — energy, force, light, heat, pressure and fields.
-3. **Biology** — cells, growth, adaptation and controlled-environment agriculture.
-4. **Mathematics** — measurement, patterns, models, constraints and feedback.
-5. **Technology** — sensing, embedded systems, deterministic controllers, OT/IT, Linux/edge, software, data and advisory intelligence.
-6. **Metaphysics** — context, relationships, coherence, meaning and responsibility. This is a philosophical reflection, not a scientific measurement domain.
-7. **Cosmos** — scale, interdependence, resource cycles and nested systems.
+## The Golden Greens Crop story
 
-The order is intentional: chemistry and physics establish the conditions for life before the journey reaches biology. Mathematics explains how observations become models. Technology connects real processes to measured and computational representations. The final chapters widen the frame from components to coherent systems and planetary context.
+The final chapter connects this intellectual journey to an applied engineering practice.
 
-## Golden Greens Crop story
+Golden Greens Crop is the company and applied CEA/AgTech domain. Its work concerns controlled growing environments and the integration of biological processes with sensing, embedded hardware, firmware, deterministic control, safety boundaries, Linux and edge infrastructure, networks, data and intelligent tools.
 
-The experience positions Golden Greens Crop as a founder-led engineering and applied R&D practice, not as a generic software company or a conventional grower. Its applied centre is CEA/AgTech. Its engineering method is systems architecture and integration across biological processes, sensors, embedded systems, deterministic control boundaries, Linux/edge infrastructure, software, data and intelligent tools.
+The engineering method begins with the physical process. Sensors acquire signals. Measurements are validated. System state is established. Deterministic controllers execute bounded logic. Independent safety mechanisms retain authority over actuation. The system observes the result and closes the feedback loop. AI and other non-deterministic intelligence can analyse, model and recommend, but do not directly control physical actuators.
 
-The founder's "full-stack" capability is explained as cross-domain integration of a real system, rather than a list of unrelated technologies. The work begins with the physical process and follows its interfaces through sensing, validation, state, control, infrastructure and feedback. AI can analyse and advise; physical actuation remains behind validated deterministic control and safety boundaries.
+The historical thread is kept explicit:
+- 2018: smart-greenhouse research began.
+- 2020: independent systems R&D began.
+- 31 July 2026: SIA Golden Greens Crop was established in Latvia.
 
-Historical milestones are kept distinct: early smart-greenhouse research from 2018; independent systems R&D from April 2020; SIA Golden Greens Crop registered in Latvia on 31 July 2026. No commissioned production greenhouse, measured crop result, certification, manufacturing status, production deployment or commercial outcome is claimed.
+ERICA OS and Algorithmic Seed are shown as separate research directions in the wider intelligence and systems practice. They are not represented as products of the company or as production-ready deployments.
 
-The final COSMOS station closes with a short, evidence-aligned company timeline: smart-greenhouse research (2018), independent systems R&D (2020), and SIA Golden Greens Crop established in Latvia on 31 July 2026. A persistent gold droplet emblem develops through the seven stations, while the tunnel's golden filament maintains visual continuity.
+No commissioned production greenhouse, validated full cultivation cycle, certification, manufacturing status or commercial deployment is claimed.
 
-The narrative revisits the earlier company philosophy:
+## Visual and typographic direction
 
-- **THE ARCHITECTURE OF LIFE.**
-- **NOT JUST GROWING. UNDERSTANDING.**
-- Living systems are networks of matter, energy, information and time.
-- From matter to meaning.
+The visual language follows the Golden Greens identity: a dark mineral field, restrained chlorophyll green and gold as the continuous visual thread.
 
-## Spatial composition
+Typography uses the same family as the main site:
+- **Cormorant Garamond** for discipline titles and literary opening lines.
+- **Manrope** for explanatory prose and readable long-form copy.
+- **IBM Plex Mono** for subdomain taxonomies, coordinates and technical annotations.
 
-The tunnel remains one continuous WebGL 2 world. Its original procedural SDF geometry, camera path, material response, atmospheric scattering, dust and world-space reinforcement structure remain the foundation.
+Each chapter opens with a short literary statement, then unfolds into a substantive explanation and a compact taxonomy of its subdomains. The opening line is intentionally expressive. The explanatory copy remains technically grounded. The SVG figure is a conceptual illustration, not live measurement data.
 
-The world now uses semantic zoom rather than palette-only chapter changes. Each domain interpolates its own tunnel radius, signed-distance surface relief and detail frequency along world-space Z. Molecular nodes and bonds, wavefronts, vascular fibres, mathematical grids, circuit traces, moire lattices and orbital bands alter the actual raymarched shell. Adjacent domain profiles blend continuously, and every shape is derived from world Z so forward and reverse travel are deterministic. A persistent golden filament links the seven visual domains. Text is composed as open typography, not as bordered cards. The large chapter index and title establish hierarchy; short prose fragments, topic terms, the vector figure and the final chronology occupy one unboxed editorial field. Each sentence is a separate reveal fragment. As the world-space anchor enters the focal band, the chapter frame resolves first, then its masthead, title, copy and diagram, followed by metadata and closing details. SVG geometry draws from measured path lengths. The result is a composition assembled from its constituent layers, not a prebuilt card fading into view.
+The frame, masthead, title, prose, vector figure, subdomain index and chronology assemble in a controlled sequence. Each structural layer has its own transition. The text resolves after the composition has entered its focal position. SVG paths are animated using measured geometry lengths.
 
-The document track is seven viewport-heights tall, with seven equal chapter intervals. Scroll alignment uses native proximity snapping rather than mandatory stops, so normal wheel, touch and trackpad input remains continuous instead of being forced into abrupt jumps. The camera traverses the same continuous world path from Z=0 to Z=1360 across those intervals. Each panel anchor is aligned to the focal plane at its corresponding chapter position, including COSMOS at the end of the journey.
+## Spatial and interaction model
 
-Scroll input updates a target progress. The camera follows it with time-based exponential damping. The same smoothed progress drives the chapter state and travel telemetry. Camera interpolation and world-panel projection update on each display refresh; only the expensive fragment-shader draw is throttled to the device's render budget. Reverse scrolling retraces the same path. Reduced-motion mode removes interpolation and freezes ambient shader time while preserving manual navigation.
+- One continuous WebGL 2 tunnel uses a procedural signed-distance field renderer.
+- Eight semantic stations are placed along one reversible camera path from Z=0 to Z=1360.
+- The document contains eight equal chapter intervals. Native proximity alignment preserves continuous wheel, trackpad and touch scrolling without mandatory snap locks.
+- The camera follows scroll progress with time-based damping. Camera interpolation and world-panel projection update on each display refresh. Only the expensive fragment-shader draw is throttled to the device render budget.
+- Tunnel radius, semantic relief, motif frequency and colour interpolate across the eight stations. All chapter geometry is derived from world-space position so reverse travel restores the same scene.
+- The world-space text panels are projected from fixed anchors. Their position, scale, visibility and focus state are deterministic functions of the camera and anchor.
+- Reduced-motion mode preserves navigation and readable content while suppressing decorative transitions and ambient shader time.
+- WebGL 2 compilation, context loss and renderer fallback remain explicit.
 
-## Reliability and limitations
+## Verification
 
-- No external rendering framework, model, font, or image is required for the world itself.
-- WebGL 2 compile/link and context loss handling remain explicit.
-- Renderer frame cadence is adaptive: 24 FPS / 16 raymarch steps / 180k pixels for software or automated rendering, 45 FPS / 42 steps / 1.1M pixels for integrated GPUs, and 60 FPS / 64 steps / 1.8M pixels for discrete or unknown hardware.
-- Chapter content remains DOM-based and accessible, projected from world coordinates rather than fixed as conventional page cards.
-- Root scrolling uses seven proximity-aligned chapter intervals. Keyboard, touch, wheel and trackpad input retain continuous native scroll behavior.
-- Each chapter assembles in sequence when its world-space anchor enters the camera focus envelope. Reduced-motion mode keeps the content readable while removing the animated transitions.
-- The shader is procedural and is not a physical scan or path-traced material simulation.
-- The local Chromium/SwiftShader audit verifies render pipeline and camera mechanics; it does not certify performance on every physical GPU.
-- Final human visual acceptance should include the target desktop browser and a real mobile device.
-
-Run from repository root:
+Run from the repository root:
 
 ```bash
 python3 scripts/qa/biodigital_webgl_audit.py
@@ -74,14 +69,6 @@ python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
 git diff --check
 ```
 
-## Semantic zoom profile
+The Chromium audit checks all eight chapter stations on desktop, tablet and mobile, including camera reversibility, focus state, completed editorial assembly, horizontal overflow, reduced-motion behaviour and the no-WebGL fallback.
 
-The sequence is continuous but intentionally finite: seven semantic stations are connected by one world-space camera path. "Infinite scale" describes the nested-scale concept, not an unbounded navigation range. The tunnel cross-section opens and contracts between stations while its SDF relief and motif frequency change from molecular structures through wave, cell, geometric and semiconductor patterns to abstract lattices and orbital forms. The golden ratio guides the editorial panel composition only; it is not asserted as a universal natural law.
-
-The panel focus model uses camera-to-anchor depth. Panels are legible near the focal band and fade outside it, then hide beyond the forward visibility envelope. The panel state is reversible because its position, scale, opacity and focus state are pure functions of the current camera and fixed world anchor.
-
-## Editorial interaction
-
-Each world-space panel is intentionally unboxed. The hierarchy is typographic: a small chapter index, a large title, a short thesis, progressive sentence fragments, an open vector figure and a compact subject index. Text fragments are separate DOM paragraphs so they can be animated independently without splitting words into expensive per-character nodes.
-
-The focus state is a deterministic function of camera-to-anchor depth. Entering focus activates a layered assembly: a fine frame line draws in, structural regions settle into place, text fragments resolve, and the vector diagram traces its geometry. Leaving focus reverses the presentation and removes the panel from the accessibility tree until it is readable again. Native proximity alignment provides seven chapter intervals without locking the user to each stop. The renderer still receives the continuous scroll target, so the 3D camera does not jump between scenes.
+The audit uses Chromium with SwiftShader. It validates rendering and interaction logic but does not certify performance on every physical GPU. Final visual acceptance should also be performed in the target desktop browser and on a real mobile device.
