@@ -14,7 +14,7 @@
   const fallback = document.getElementById("renderer-fallback");
   const fallbackDetail = document.getElementById("renderer-fallback-detail");
   const TRAVEL_DISTANCE = 1360;
-  const FAR_CLIP = 310.0;
+  const FAR_CLIP = 244.0;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const vertexSource = `#version 300 es
@@ -41,7 +41,7 @@
 
   const float PI = 3.141592653589793;
   const float TAU = 6.283185307179586;
-  const float FAR_CLIP = 310.0;
+  const float FAR_CLIP = 244.0;
 
   float hash31(vec3 p) {
     p = fract(p * 0.1031);
@@ -197,7 +197,7 @@
     bool hit = false;
     vec3 hitPoint = ro;
 
-    for (int i = 0; i < 104; i++) {
+    for (int i = 0; i < 84; i++) {
       vec3 p = ro + rd * travel;
       vec4 metrics = tunnelMetrics(p);
       float distanceToSurface = min(min(metrics.x, metrics.y), min(metrics.z, metrics.w));
@@ -403,6 +403,8 @@
     let progress = 0;
     let frame = 0;
     let lastTelemetry = -1;
+    let lastFrameTime = 0;
+    const frameInterval = 1000 / 40;
     let running = true;
 
     function resize() {
@@ -410,7 +412,12 @@
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
-      pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.12 : 1.5);
+      pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
+      const targetPixels = 1800000;
+      const requestedPixels = width * height * pixelRatio * pixelRatio;
+      if (requestedPixels > targetPixels) {
+        pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
+      }
       const renderWidth = Math.max(1, Math.round(width * pixelRatio));
       const renderHeight = Math.max(1, Math.round(height * pixelRatio));
       if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
@@ -462,6 +469,11 @@
 
     function render(now) {
       if (!running) return;
+      if (now - lastFrameTime < frameInterval) {
+        frame = window.requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = now;
       updateCamera();
       gl.uniform1f(uniforms.uTime, reducedMotion.matches ? 0 : now * 0.001);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
