@@ -6,8 +6,6 @@ on:
     paths:
       - "ru/**"
       - "css/ru-conversion.css"
-      - "scripts/qa/ru_conversion_browser_audit.py"
-      - ".github/workflows/ru-conversion-browser-audit.yml"
 
 concurrency:
   group: ru-conversion-browser-${{ github.event.pull_request.number || github.ref }}
