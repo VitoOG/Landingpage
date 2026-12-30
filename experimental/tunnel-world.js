@@ -92,7 +92,7 @@
     float wall = radius - radial;
 
     // Reinforcing hoops are cross-sectional surfaces in world coordinates.
-    float hoopPhase = mod(p.z + 14.0, 28.0) - 14.0;
+    float hoopPhase = mod(p.z, 56.0) - 28.0;
     float hoop = length(vec2(hoopPhase * 0.94, wall - 0.55)) - 0.22;
 
     // Longitudinal ribs follow the inner shell and converge in perspective.
@@ -136,7 +136,7 @@
     vec2 q = p.xy - center;
     float angle = atan(q.y, q.x);
     float radial = length(q);
-    float hoopPhase = mod(p.z + 14.0, 28.0) - 14.0;
+    float hoopPhase = mod(p.z, 56.0) - 28.0;
     vec3 normal = calcNormal(p);
 
     float isHoop = 1.0 - smoothstep(metrics.x - 0.08, metrics.x + 0.08, metrics.y);
@@ -209,8 +209,8 @@
       vec2 q = p.xy - center;
       float angle = atan(q.y, q.x);
       float radial = length(q);
-      float hoopPhase = mod(p.z + 14.0, 28.0) - 14.0;
-      float hoopGlow = exp(-abs(hoopPhase) * 0.19);
+      float hoopPhase = mod(p.z, 56.0) - 28.0;
+      float hoopGlow = exp(-abs(hoopPhase) * 0.12);
       float beamA = exp(-pow(abs(atan(sin(angle - 0.72), cos(angle - 0.72))) * 5.2, 2.0));
       float beamB = exp(-pow(abs(atan(sin(angle + 1.36), cos(angle + 1.36))) * 4.5, 2.0));
       float beamPulse = 0.42 + 0.58 * pow(max(sin(p.z * 0.011 + 0.6), 0.0), 3.0);
