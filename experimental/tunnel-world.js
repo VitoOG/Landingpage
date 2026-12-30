@@ -520,7 +520,7 @@
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
     const integratedGpu = /intel|uhd graphics|mali|powervr|adreno/i.test(String(rendererName));
 
-    const stepBudget = reducedQualityRenderer ? 24 : integratedGpu ? 42 : 64;
+    const stepBudget = reducedQualityRenderer ? 16 : integratedGpu ? 42 : 64;
     gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
@@ -543,7 +543,7 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = reducedQualityRenderer ? 250000 : integratedGpu ? 1100000 : 1800000;
+      const targetPixels = reducedQualityRenderer ? 180000 : integratedGpu ? 1100000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
