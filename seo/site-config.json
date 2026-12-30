@@ -122,6 +122,56 @@
         "schema_type": "CollectionPage",
         "title": "Usługi inżynierskie | Golden Greens Crop",
         "description": "Diagnostyka integracji systemów o stałym zakresie oraz indywidualne projekty integracji danych przemysłowych IoT / OT–IT i oprzyrządowania CEA / AgTech."
+      },
+      {
+        "path": "expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Expertise | CPS, Systems Integration, CEA & Linux | Viktors Simonenko",
+        "description": "Engineering focus areas of Viktors Simonenko: systems architecture and integration, cyber-physical systems, CEA and hydroponics, embedded Linux, edge infrastructure, and AI/ML/DL research."
+      },
+      {
+        "path": "expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/cyber-physical-systems/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Cyber-Physical Systems Engineering (CPS / CPBS) | Viktors Simonenko",
+        "description": "Cyber-physical systems architecture and integration across hardware, firmware, sensors, networks, Linux edge systems, deterministic control, safety and cyber-physical biological systems."
+      },
+      {
+        "path": "expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/cea-agtech/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "CEA, Hydroponics & AgTech Systems Engineering | Golden Greens Crop",
+        "description": "Controlled-environment agriculture and hydroponics R&D: instrumentation, sensing, nutrient systems, environmental monitoring, automation and cyber-physical biological systems."
+      },
+      {
+        "path": "expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/embedded-linux-edge/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Embedded Linux, Arch Linux & Edge Systems Integration | Viktors Simonenko",
+        "description": "Embedded Linux and edge systems engineering, including Arch Linux infrastructure, hardware and firmware integration, networking, observability, local-first services and OT/IT boundaries."
+      },
+      {
+        "path": "expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/expertise/ai-ml-dl-systems/",
+        "language": "en",
+        "locale": "en_US",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "AI, Machine Learning & Deep Learning Systems Research | Viktors Simonenko",
+        "description": "Systems integration and research across artificial intelligence, machine learning and deep learning, with emphasis on local-first infrastructure, evaluation, reproducibility and safe separation from physical control."
       }
     ]
   },
