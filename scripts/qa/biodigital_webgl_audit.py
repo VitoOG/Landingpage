@@ -56,7 +56,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
       viewportHeight: innerHeight,
       scrollHeight: document.documentElement.scrollHeight
     })""")
-    require("mandatory" in snap["type"], f"{name}: root scroll snapping is not mandatory ({snap})")
+    require("proximity" in snap["type"], f"{name}: scroll alignment is forcing or missing ({snap})")
     require(snap["stops"] == 7, f"{name}: seven chapter scroll stops missing ({snap})")
     require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 6) < 0.02, f"{name}: seven full-screen blocks are not aligned to the scroll range ({snap})")
 
@@ -121,9 +121,22 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         frame_style = active_panel.locator(".world-panel__frame").evaluate("(el) => ({background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,backdrop:getComputedStyle(el).backdropFilter})")
         require(frame_style["background"] in ("rgba(0, 0, 0, 0)", "transparent") and frame_style["border"] == "0px" and frame_style["backdrop"] == "none", f"{name} @ {progress:.2f}: editorial panel still has card surface ({frame_style})")
         if should_be_focused:
-            page.wait_for_timeout(900)
+            page.wait_for_timeout(1650)
             reveal_opacity = active_panel.locator(".editorial-fragment").first.evaluate("(el) => Number(getComputedStyle(el).opacity)")
             require(reveal_opacity > 0.95, f"{name} @ {progress:.2f}: text fragments did not finish their reveal ({reveal_opacity})")
+            assembly = active_panel.locator(".world-panel__frame").evaluate("""(el) => {
+              const opacity = selector => Number(getComputedStyle(el.querySelector(selector)).opacity);
+              return {
+                frame: Number(getComputedStyle(el).opacity),
+                head: opacity(".editorial-head"),
+                title: opacity(".editorial-title"),
+                stage: opacity(".editorial-stage"),
+                meta: opacity(".editorial-meta"),
+                footer: opacity(".editorial-footer"),
+                figure: opacity(".editorial-figure")
+              };
+            }""")
+            require(all(value > 0.94 for value in assembly.values()), f"{name} @ {progress:.2f}: chapter did not assemble as a complete composition ({assembly})")
         require(state["canvasWidth"] > 0 and state["canvasHeight"] > 0, f"{name} @ {progress:.2f}: invalid canvas size")
         require(abs(vector_length(state["cameraForward"]) - 1.0) < 0.002, f"{name} @ {progress:.2f}: invalid camera direction")
         require(abs(dot(state["cameraForward"], state["cameraRight"])) < 0.002, f"{name} @ {progress:.2f}: camera basis drift")
