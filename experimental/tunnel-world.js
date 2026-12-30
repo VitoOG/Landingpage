@@ -403,8 +403,9 @@
     const softwareRenderer = /swiftshader|llvmpipe|softpipe|software/i.test(String(rendererName));
     const automatedRenderer = navigator.webdriver === true;
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
+    const integratedGpu = /intel|uhd graphics|mali|powervr|adreno/i.test(String(rendererName));
 
-    const stepBudget = reducedQualityRenderer ? 24 : 64;
+    const stepBudget = reducedQualityRenderer ? 24 : integratedGpu ? 42 : 64;
     gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
@@ -416,7 +417,7 @@
     let frame = 0;
     let lastTelemetry = -1;
     let lastFrameTime = 0;
-    const frameInterval = 1000 / (reducedQualityRenderer ? 12 : 40);
+    const frameInterval = 1000 / (reducedQualityRenderer ? 12 : integratedGpu ? 30 : 40);
     let running = true;
 
     function resize() {
@@ -425,7 +426,7 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = reducedQualityRenderer ? 250000 : 1800000;
+      const targetPixels = reducedQualityRenderer ? 250000 : integratedGpu ? 1100000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
@@ -539,6 +540,7 @@
       rendererName,
       softwareRenderer,
       automatedRenderer,
+      integratedGpu,
       stepBudget,
       glError: gl.getError()
     });
