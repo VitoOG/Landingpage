@@ -399,6 +399,8 @@
       ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
       : gl.getParameter(gl.RENDERER);
     const softwareRenderer = /swiftshader|llvmpipe|softpipe|software/i.test(String(rendererName));
+    const automatedRenderer = navigator.webdriver === true;
+    const reducedQualityRenderer = softwareRenderer || automatedRenderer;
 
     const cameraPosition = [0, 0, 0];
     const cameraRight = [1, 0, 0];
@@ -409,7 +411,7 @@
     let frame = 0;
     let lastTelemetry = -1;
     let lastFrameTime = 0;
-    const frameInterval = 1000 / (softwareRenderer ? 12 : 40);
+    const frameInterval = 1000 / (reducedQualityRenderer ? 12 : 40);
     let running = true;
 
     function resize() {
@@ -418,7 +420,7 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = softwareRenderer ? 250000 : 1800000;
+      const targetPixels = reducedQualityRenderer ? 250000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
@@ -528,6 +530,7 @@
       webglVersion: gl.getParameter(gl.VERSION),
       rendererName,
       softwareRenderer,
+      automatedRenderer,
       glError: gl.getError()
     });
     renderState.textContent = "WEBGL 2 / ACTIVE";
