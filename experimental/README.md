@@ -53,6 +53,7 @@ The frame, masthead, title, prose, vector figure, subdomain index and chronology
 
 - Renderer: custom **WebGL 2 fragment raymarcher** over one continuous procedural signed-distance world.
 - Eight semantic stations are placed along one reversible camera path from Z=0 to Z=1360.
+- Camera distance invariant: `cameraZ(p) = D * p`, where `D = 1360` and `p` is the interpolated scroll progress.
 - The document contains eight equal chapter intervals. Native proximity alignment preserves continuous wheel, trackpad and touch scrolling without mandatory snap locks.
 - The camera follows scroll progress with time-based damping. Camera interpolation and world-panel projection update on each display refresh. Only the expensive fragment-shader draw is throttled to the device render budget.
 - Tunnel radius, semantic relief, motif frequency and colour interpolate across the eight stations. All chapter geometry is derived from world-space position so reverse travel restores the same scene.
