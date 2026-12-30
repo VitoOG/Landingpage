@@ -5,11 +5,11 @@
   --editorial-ease:cubic-bezier(.16,1,.3,1);
 }
 
-/* Seven full-height chapters remain aligned without forcing abrupt scroll snaps. */
+/* Native wheel, trackpad and touch scrolling remain continuous. */
 html{
-  scroll-snap-type:y proximity;
+  scroll-snap-type:none;
   scroll-padding-block:0;
-  overscroll-behavior-y:contain;
+  overscroll-behavior-y:auto;
 }
 .journey-track{
   display:flex;
@@ -22,8 +22,6 @@ html{
   display:block;
   flex:1 1 0;
   min-height:0;
-  scroll-snap-align:start;
-  scroll-snap-stop:normal;
 }
 
 /* Panels remain projected in world space, but no longer render as cards. */
