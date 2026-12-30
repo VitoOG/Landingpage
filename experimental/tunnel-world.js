@@ -116,7 +116,7 @@
     return mix(values[index], values[index + 1], blend);
   }
 
-  float semanticFeature(int index, float z, float angle)  float semanticFeature(int index, float z, float angle) {
+  float semanticFeature(int index, float z, float angle) {
     float angularCell = abs(fract(angle * 1.27323954) - 0.5);
     float axialCell = abs(fract(z * 0.065) - 0.5);
     if (index == 0) {
@@ -150,7 +150,7 @@
     return 0.5 + 0.5 * sin(angle * 2.0 + z * 0.012);
   }
 
-  float semanticRelief(float z, float angle)  float semanticRelief(float z, float angle) {
+  float semanticRelief(float z, float angle) {
     float phase = clamp(z / 1360.0 * 8.0, 0.0, 7.999);
     int index = int(min(floor(phase), 6.0));
     float local = smoothstep(0.18, 0.82, fract(phase));
