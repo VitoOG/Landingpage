@@ -9,7 +9,7 @@ Camera control: scroll target with time-based camera damping; deterministic, rev
 
 Camera distance invariant: `cameraZ(p) = D * p`, with `D = 1360` and `p` representing the interpolated camera progress. Scroll establishes the target progress; the render loop approaches it smoothly, and the camera returns to the same world coordinate when settled.
 World content: seven perspective-projected editorial compositions anchored at fixed world-space stations
-Scroll navigation: seven mandatory native scroll-snap chapter stops plus a terminal focus stop
+Scroll navigation: seven mandatory native scroll-snap chapter stops, one viewport per domain
 Text reveal: staggered sentence and topic fragments enter with camera depth focus; reduced-motion removes reveal transitions
 
 ## Narrative
@@ -49,7 +49,7 @@ The tunnel remains one continuous WebGL 2 world. Its original procedural SDF geo
 
 The world now uses semantic zoom rather than palette-only chapter changes. Each domain interpolates its own tunnel radius, signed-distance surface relief and detail frequency along world-space Z. Molecular nodes and bonds, wavefronts, vascular fibres, mathematical grids, circuit traces, moire lattices and orbital bands alter the actual raymarched shell. Adjacent domain profiles blend continuously, and every shape is derived from world Z so forward and reverse travel are deterministic. A persistent golden filament links the seven visual domains. Text is composed as open typography, not as bordered cards. The large chapter index and title establish hierarchy; short prose fragments, topic terms, the vector figure and the final chronology occupy one unboxed editorial field. Each sentence is a separate reveal fragment. As the world-space anchor enters the focal band, the fragments rise into view with a short stagger, while the SVG diagram gains opacity and draws into place.
 
-Scrolling is block-wise. Seven native document snap stops correspond to the seven domain stations; a separate terminal snap point places COSMOS directly in the final focal plane. This keeps the camera continuous between stations while making each chapter a deliberate reading stop. The first six panels align to their block stops; the final COSMOS panel reaches focus at the terminal stop.
+Scrolling is block-wise. The document track is seven viewport-heights tall and contains seven equal snap stops, one per domain. The camera traverses the same continuous world path from Z=0 to Z=1360 across those seven stops. Each panel anchor is aligned to the focal plane at its corresponding stop, including COSMOS at the end of the journey.
 
 Scroll input updates a target progress. The camera follows it with time-based exponential damping. The same smoothed progress drives the chapter state, travel telemetry and world-panel projection. Reverse scrolling retraces the same path. Reduced-motion mode removes interpolation and freezes ambient shader time while preserving manual navigation.
 
@@ -59,7 +59,7 @@ Scroll input updates a target progress. The camera follows it with time-based ex
 - WebGL 2 compile/link and context loss handling remain explicit.
 - Renderer frame cadence is adaptive: 24 FPS / 16 raymarch steps / 180k pixels for software or automated rendering, 45 FPS / 42 steps / 1.1M pixels for integrated GPUs, and 60 FPS / 64 steps / 1.8M pixels for discrete or unknown hardware.
 - Chapter content remains DOM-based and accessible, projected from world coordinates rather than fixed as conventional page cards.
-- Root scrolling uses mandatory snap stops for each chapter and a terminal focus point; keyboard, touch and wheel scrolling use the browser's native scroll behavior.
+- Root scrolling uses seven mandatory snap stops, one for each chapter; keyboard, touch and wheel scrolling use the browser's native scroll behavior.
 - Sentence fragments and subject terms reveal in sequence when their panel enters the camera focus envelope. Reduced-motion mode suppresses the text and SVG reveal transitions.
 - The shader is procedural and is not a physical scan or path-traced material simulation.
 - The local Chromium/SwiftShader audit verifies render pipeline and camera mechanics; it does not certify performance on every physical GPU.
