@@ -20,9 +20,20 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   function setSceneAccess(index, enhanced) {
+    const changed = activeIndex !== index;
     activeIndex = index;
     window.bioSpatialSceneIndex = index;
     root.dataset.activeScene = String(index);
+    const activeHref = "#" + sceneIds[index];
+    document.querySelectorAll(".chapter-nav a,.chapter-rail a").forEach((link) => {
+      const current = link.getAttribute("href") === activeHref;
+      link.classList.toggle("is-active", current);
+      if (current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    if (changed && enhanced && window.matchMedia("(max-width: 700px)").matches) {
+      slides[index].scrollTop = 0;
+    }
     slides.forEach((slide, i) => {
       const active = enhanced ? i === index : true;
       slide.inert = !active;
@@ -72,6 +83,10 @@
 
   function fitScene(slide) {
     slide.style.setProperty("--spatial-fit", "1");
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      slide.style.setProperty("--spatial-fit", "1");
+      return;
+    }
     const contentHeight = Math.max(slide.scrollHeight, Math.ceil(slide.getBoundingClientRect().height));
     const availableHeight = Math.max(320, window.innerHeight - 28);
     const fit = Math.min(1, availableHeight / Math.max(1, contentHeight));
