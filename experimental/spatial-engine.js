@@ -7,9 +7,9 @@
   const particleLayer=document.getElementById('tunnel-particles');
   const readout=document.getElementById('camera-readout');
   const depthReadout=document.getElementById('depth-readout');
-  const progressBar=document.getElementById('progress');
+  const progressBar=document.getElementById('scroll-progress-bar')||document.getElementById('progress');
   const hint=document.getElementById('scroll-hint');
-  const track=document.getElementById('scroll-track');
+  const track=document.getElementById('scroll-track')||document.getElementById('main');
   if(!svg||!ribLayer||!helixLayer||!ringLayer||!particleLayer||!track)return;
 
   const NS='http://www.w3.org/2000/svg';
@@ -174,13 +174,13 @@
   function render(){
     raf=0;
     const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-    const progress=clamp(window.scrollY/maxScroll,0,1);
+    const progress=clamp(Number.isFinite(window.bioSpatialProgress)?window.bioSpatialProgress:window.scrollY/maxScroll,0,1);
     const cameraZ=reduced?0:progress*travelDistance;
     updateGeometry(cameraZ);
-    readout.textContent=String(Math.round(cameraZ)).padStart(4,'0');
-    depthReadout.textContent=progress<.12?'FAR FIELD':progress<.82?'TUNNEL / THRESHOLD':'DEEP FIELD';
-    progressBar.style.width=(progress*100).toFixed(2)+'%';
-    hint.style.opacity=progress>.025?'0':'1';
+    if(readout)readout.textContent=String(Math.round(cameraZ)).padStart(4,'0');
+    if(depthReadout)depthReadout.textContent=progress<.12?'FAR FIELD':progress<.82?'TUNNEL / THRESHOLD':'DEEP FIELD';
+    if(progressBar)progressBar.style.width=(progress*100).toFixed(2)+'%';
+    if(hint)hint.style.opacity=progress>.025?'0':'1';
     document.documentElement.dataset.cameraZ=cameraZ.toFixed(1);
     document.documentElement.dataset.cameraProgress=progress.toFixed(3);
   }
@@ -196,6 +196,7 @@
   build();
   const initial=dimensions();lastWidth=initial.width;lastHeight=initial.height;
   window.addEventListener('scroll',requestRender,{passive:true});
+  document.addEventListener('bio:progress',requestRender);
   window.addEventListener('resize',onResize,{passive:true});
   window.addEventListener('pageshow',requestRender);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRender();});

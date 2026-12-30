@@ -254,13 +254,13 @@
   document.querySelectorAll(".chapter-nav a,.chapter-rail a").forEach(a=>a.classList.toggle("is-active",a.getAttribute("href")==="#"+targetId));
   if(paused||reduced)renderStatic();
  }
- const sceneObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)activateScene(entry.target.dataset.scene);}),{rootMargin:"-42% 0px -42% 0px",threshold:0});
- document.querySelectorAll("[data-scene]").forEach(section=>sceneObserver.observe(section));
+ document.addEventListener("bio:scene",event=>activateScene(event.detail.index));
+ if(Number.isInteger(window.bioSpatialSceneIndex))activateScene(window.bioSpatialSceneIndex);
  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.12});
  document.querySelectorAll(".chapter-heading,.origin-content,.origin-art-caption,.origin-side-note,.philosophy-stage,.principle-strip,.biology-copy,.root-art,.biology-foot,.engineering-head,.blueprint,.engineering-foot,.intelligence-copy,.neural-art,.authority-line,.integration-title,.integration-river,.integration-footer,.research-art,.research-copy,.research-bottom,.contact-composition,.final-equation").forEach(el=>{el.setAttribute("data-reveal","");revealObserver.observe(el);});
  function updateProgress(){
   const max=document.documentElement.scrollHeight-window.innerHeight;
-  travelProgress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  travelProgress=Number.isFinite(window.bioSpatialProgress)?Math.min(1,Math.max(0,window.bioSpatialProgress)):(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0);
   const progressPercent=Math.round(travelProgress*100);
   if(depthLabel)depthLabel.textContent="DEPTH / "+String(progressPercent).padStart(3,"0")+"%";
   const visualProgress=paused||reduced?0:travelProgress;
@@ -269,10 +269,10 @@
   progressBar.style.width=(travelProgress*100).toFixed(2)+"%";
   if(paused||reduced)renderStatic();
  }
- window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
+ document.addEventListener("bio:progress",updateProgress);updateProgress();
  if(finePointer)window.addEventListener("pointermove",e=>{lastPointer=[e.clientX/window.innerWidth,1-e.clientY/window.innerHeight];});
  window.addEventListener("resize",()=>{resize();if(gl&&(paused||reduced))renderStatic();});
- motionButton.addEventListener("click",()=>{paused=!paused;body.classList.toggle("motion-paused",paused);motionButton.textContent=paused?"▶":"Ⅱ";motionButton.setAttribute("aria-pressed",String(paused));motionButton.setAttribute("aria-label",paused?"Resume motion":"Pause motion");updateProgress();if(paused)stop();else start();});
+ motionButton.addEventListener("click",()=>{paused=!paused;body.classList.toggle("motion-paused",paused);motionButton.textContent=paused?"▶":"Ⅱ";motionButton.setAttribute("aria-pressed",String(paused));motionButton.setAttribute("aria-label",paused?"Resume ambient motion":"Pause ambient motion");updateProgress();if(paused)stop();else start();});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(!paused&&!reduced)start();else renderStatic();});
  document.getElementById("year").textContent=String(new Date().getFullYear());
  setLanguage("en");resize();if(webglReady){if(reduced)renderStatic();else start();}
