@@ -16,7 +16,7 @@ The route is one eight-scene spatial exhibition, not an empty camera prototype a
 - **Camera controller:** GSAP 3.15.1 + ScrollTrigger are pinned to an exact CDN version. scrub:true binds the timeline directly to scroll progress. No second smooth-scroll runtime is used.
 - **Continuous tunnel:** the SVG engine retains 40 projected cross-sections, 16 longitudinal ribs, 4 helical rails and 56 deterministic particles. It consumes the same normalized progress as the CSS scene timeline.
 - **Internal parallax:** authored scene layers are assigned explicit positive/negative depth offsets with CSS individual transforms; they do not replace the parent camera movement.
-- **Background research layer:** the existing WebGL renderer remains the scene-specific ambient/focal layer. Its scene state is synchronized to the active semantic chapter.
+- **Background research layer:** existing HTML/CSS artwork, SVG diagrams and Golden Thread controls remain active. The WebGL canvas is intentionally disabled by the current runtime (`webglReady = false`); this integration does not claim or depend on an active WebGL renderer.
 - **Interactions:** EN/RU language control, chapter navigation, root-interface hotspots, CPS diagram controls, Golden Thread stage/fate controls and project/contact links remain semantic HTML.
 
 ## Camera model
@@ -39,6 +39,7 @@ One normalized progress value drives CSS 3D scene-plane transforms, SVG tunnel c
 - The tunnel camera remains stationary for reduced motion.
 - Native document scrolling and browser history remain intact.
 - ScrollTrigger refreshes after viewport changes, font readiness and image decoding.
+- On narrow screens the eight chapter links are presented in a two-row navigation grid. The active chapter plane uses native vertical overflow at full text scale; scrolling its content does not move the camera until the plane reaches its end, after which native scroll chaining resumes the page timeline. The newly active plane resets to its top.
 - No perpetual SVG render loop; geometry is redrawn on scroll and viewport lifecycle events.
 
 ## Verification
