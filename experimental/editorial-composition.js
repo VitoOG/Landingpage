@@ -184,13 +184,13 @@ function render(chapter) {
     ? '<div class="editorial-closing" style="--assembly-order:5">' + renderFragments(chapter.closing, "editorial-fragment") + '</div>'
     : "";
 
-  const link = chapter.index === "07"
+  const link = chapter.index === "08"
     ? '<a class="world-panel__link" style="--assembly-order:6" href="../services/" data-reveal>EXPLORE ENGINEERING SERVICES <span aria-hidden="true">↗</span></a>'
     : "";
 
   return [
     '<div class="editorial-head" style="--assembly-order:0">',
-      '<span class="editorial-index" data-reveal>' + chapter.index + ' <i>/ 07</i></span>',
+      '<span class="editorial-index" data-reveal>' + chapter.index + ' <i>/ 08</i></span>',
       '<span class="editorial-eyebrow" data-reveal>' + esc(chapter.eyebrow) + '</span>',
       '<span class="editorial-wordmark" data-reveal>GGC / BIO-DIGITAL</span>',
     '</div>',
@@ -218,7 +218,7 @@ function render(chapter) {
     link,
     '<div class="editorial-footer" style="--assembly-order:7">',
       '<span data-reveal>THE ARCHITECTURE OF LIFE</span>',
-      '<span data-reveal>' + chapter.index + ' / 07</span>',
+      '<span data-reveal>' + chapter.index + ' / 08</span>',
     '</div>'
   ].join("");
 }
