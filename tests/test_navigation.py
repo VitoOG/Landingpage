@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("en", "ru", "es", "fr", "lv", "pl")
 LABELS = {
-    "en": ["Profile", "Scope", "Services", "Experimental", "Selected work", "Method", "Contact"],
+    "en": ["Profile", "Scope", "Expertise", "Services", "Experimental", "Selected work", "Method", "Contact"],
     "ru": ["Профиль", "Области работы", "Услуги", "Experimental", "Проекты", "Метод", "Контакт"],
     "es": ["Perfil", "Áreas de trabajo", "Servicios", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
     "fr": ["Profil", "Domaines d’intervention", "Services", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
