@@ -65,7 +65,7 @@ class RussianConversionContractTests(unittest.TestCase):
 
     def test_architecture_model_is_preserved_below_scope_not_used_as_offer_card(self):
         self.assertIn('class="ru-model-panel"', self.html)
-        self.assertIn('class="ru-model-visual"', self.html)
+        self.assertRegex(self.html, r'class="[^"]*\\bru-model-visual\\b[^"]*"')
         self.assertEqual(self.html.count('class="system-diagram"'), 1)
         self.assertLess(self.html.index('class="ru-model-panel"'), self.html.index('id="method"'))
         self.assertIn("не готовый продукт или внедрённую систему", self.html)
