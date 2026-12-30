@@ -81,6 +81,8 @@ class BioDigitalSpatialExperienceTests(unittest.TestCase):
     def test_scene_accessibility_and_navigation_are_managed(self):
         self.assertIn("slide.inert = !active", self.controller)
         self.assertIn('slide.setAttribute("aria-hidden", String(!active))', self.controller)
+        self.assertIn('aria-current", "location"', self.controller)
+        self.assertIn('slides[index].scrollTop = 0;', self.controller)
         self.assertIn('link.getAttribute("href").slice(1)', self.controller)
         self.assertIn('window.scrollTo({top: targetY, behavior: "smooth"})', self.controller)
         self.assertIn('aria-label="Exhibition chapters"', self.html)
@@ -98,12 +100,15 @@ class BioDigitalSpatialExperienceTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", self.engine)
         self.assertIn("prefers-reduced-motion", self.world_css)
         self.assertIn("transform-style:preserve-3d", self.world_css)
+        self.assertIn("overflow-y:auto", self.world_css)
+        self.assertIn("grid-template-columns:repeat(4", self.world_css)
 
     def test_browser_audit_covers_all_chapters_transitions_and_responsive_modes(self):
         for fragment in (
             "bioSpatialReady", "dataset.activeScene", "scene-",
             "midpoint", "reduced motion", "desktop-1440", "mobile-390",
-            "tunnel-ring", "axe.run", "horizontal overflow"
+            "tunnel-ring", "axe.run", "horizontal overflow",
+            "chapter navigation is out of sync", "page scroll did not resume"
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, self.audit)
