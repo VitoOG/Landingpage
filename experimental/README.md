@@ -1,9 +1,13 @@
 # BIO-DIGITAL — The Architecture of Life
 
+Design language: **BIO-DIGITAL ORGANIC FUTURISM**. The experience treats nature as a system of systems and translates scientific decomposition into spatial engineering imagery.
+
 Phase: 02 / seven thematic zones inside one continuous tunnel
 Route: `/experimental/`
 Renderer: custom WebGL 2 fragment raymarcher
 Camera control: scroll target with time-based camera damping; deterministic, reversible and reduced-motion aware
+
+Camera distance invariant: `cameraZ(p) = D * p`, with `D = 1360` and `p` representing the interpolated camera progress. Scroll establishes the target progress; the render loop approaches it smoothly, and the camera returns to the same world coordinate when settled.
 World content: seven perspective-projected chapter panels anchored at fixed world-space stations
 
 ## Narrative
