@@ -66,7 +66,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(abs(dot(initial["cameraForward"], initial["cameraUp"])) < 0.002, f"{name}: camera basis is not orthogonal")
 
     records = []
-    expected_titles = {0.0: "ORIGIN.", 0.25: "ORIGIN.", 0.5: "THRESHOLD.", 0.75: "PHILOSOPHY.", 1.0: "PHILOSOPHY."}
+    expected_titles = {0.0: "CHEMISTRY.", 0.25: "PHYSICS.", 0.5: "MATHEMATICS.", 0.75: "METAPHYSICS.", 1.0: "COSMOS."}
     for progress in BASE_PROGRESS:
         page.evaluate(
             "p => { const max = document.documentElement.scrollHeight - innerHeight; window.scrollTo(0, max * p); }",
@@ -80,6 +80,17 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         state = page.evaluate("window.bioTunnelSnapshot()")
         title = page.locator("#zone-title").inner_text()
         require(title == expected_titles[progress], f"{name} @ {progress:.2f}: wrong zone title {title!r}")
+        world_panels = page.evaluate("window.bioWorldPanelsSnapshot && window.bioWorldPanelsSnapshot()")
+        require(world_panels and world_panels["panelCount"] == 7, f"{name} @ {progress:.2f}: world chapter panels missing")
+        require(world_panels["activeKey"] == expected_titles[progress].replace(".", "").lower(), f"{name} @ {progress:.2f}: wrong world panel {world_panels}")
+        require(world_panels["active"] and world_panels["active"]["visible"], f"{name} @ {progress:.2f}: active panel is not visible in world projection {world_panels}")
+        active_panel = page.locator(f".world-panel--{world_panels['activeKey']}")
+        panel_box = active_panel.bounding_box()
+        require(panel_box is not None, f"{name} @ {progress:.2f}: active panel has no layout box")
+        visible_width = max(0.0, min(width, panel_box["x"] + panel_box["width"]) - max(0.0, panel_box["x"]))
+        visible_height = max(0.0, min(height, panel_box["y"] + panel_box["height"]) - max(0.0, panel_box["y"]))
+        visible_fraction = (visible_width * visible_height) / max(1.0, panel_box["width"] * panel_box["height"])
+        require(visible_fraction >= 0.85, f"{name} @ {progress:.2f}: world panel clipped by viewport ({visible_fraction:.1%})")
         require(state["glError"] == 0, f"{name} @ {progress:.2f}: WebGL error {state['glError']}")
         require(state["canvasWidth"] > 0 and state["canvasHeight"] > 0, f"{name} @ {progress:.2f}: invalid canvas size")
         require(abs(vector_length(state["cameraForward"]) - 1.0) < 0.002, f"{name} @ {progress:.2f}: invalid camera direction")

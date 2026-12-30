@@ -5,17 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050a08">
   <meta name="robots" content="noindex,follow">
-  <title>BIO-DIGITAL — Immersive Tunnel Study</title>
-  <meta name="description" content="A real-time WebGL2 journey through a procedural, illuminated three-dimensional tunnel. Scroll to travel through space.">
+  <title>BIO-DIGITAL — The Architecture of Life</title>
+  <meta name="description" content="An immersive WebGL2 journey from chemistry and physics to biology, mathematics, technology, metaphysics and cosmos. Scroll to travel through a continuous world.">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/golden-greens-crop-mark.svg">
   <link rel="stylesheet" href="tunnel-world.css">
+  <link rel="stylesheet" href="journey-zones.css">
+  <script defer src="journey-zones.js"></script>
   <script defer src="tunnel-world.js"></script>
 </head>
 <body>
-  <div class="world" aria-hidden="true">
-    <canvas id="world-canvas"></canvas>
-    <div class="world-vignette"></div>
-    <div class="world-grain"></div>
+  <div class="world" aria-label="Immersive three-dimensional journey">
+    <canvas id="world-canvas" aria-hidden="true"></canvas>
+    <div class="world-vignette" aria-hidden="true"></div>
+    <div class="world-grain" aria-hidden="true"></div>
+<div id="world-panels" class="world-panels" aria-label="Spatial chapter panels">
+  <article id="chapter-chemistry" class="world-panel world-panel--chemistry" data-zone="chemistry" data-z="184.3" data-side="-1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>01 / 07</span><span class="world-panel__domain">CHEMISTRY</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">Au</span><div><p class="world-panel__kicker">THE FIRST ARCHITECTURE</p><h2>CHEMISTRY<i>.</i></h2></div></div>
+      <p class="world-panel__statement">MATTER BECOMES STRUCTURE</p>
+      <p class="world-panel__copy">Before there is a cell, there is a molecular world. The golden droplet begins as matter: distinct elements, precise relationships, and the potential to become something more.</p>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 01</span></div>
+    </div>
+  </article>
+  <article id="chapter-physics" class="world-panel world-panel--physics" data-zone="physics" data-z="378.6" data-side="1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>02 / 07</span><span class="world-panel__domain">PHYSICS</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">E</span><div><p class="world-panel__kicker">THE WORLD IN MOTION</p><h2>PHYSICS<i>.</i></h2></div></div>
+      <p class="world-panel__statement">ENERGY GIVES FORM DYNAMICS</p>
+      <p class="world-panel__copy">Matter moves through forces and fields. Light transfers energy. Heat, pressure and fluid motion create constraints. Understanding the physical world means understanding how change happens.</p>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 02</span></div>
+    </div>
+  </article>
+  <article id="chapter-biology" class="world-panel world-panel--biology" data-zone="biology" data-z="572.9" data-side="-1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>03 / 07</span><span class="world-panel__domain">BIOLOGY</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">BIO</span><div><p class="world-panel__kicker">MATTER BECOMES LIFE</p><h2>BIOLOGY<i>.</i></h2></div></div>
+      <p class="world-panel__statement">LIGHT / WATER / AIR / MINERALS</p>
+      <p class="world-panel__copy">Life emerges through relationships between cells, water, minerals, light, air and time. Here the journey becomes applied: controlled-environment agriculture connects biological processes with engineered conditions.</p>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 03</span></div>
+    </div>
+  </article>
+  <article id="chapter-mathematics" class="world-panel world-panel--mathematics" data-zone="mathematics" data-z="767.1" data-side="1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>04 / 07</span><span class="world-panel__domain">MATHEMATICS</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">∑</span><div><p class="world-panel__kicker">MAKE THE INVISIBLE LEGIBLE</p><h2>MATHEMATICS<i>.</i></h2></div></div>
+      <p class="world-panel__statement">OBSERVE / QUANTIFY / MODEL</p>
+      <p class="world-panel__copy">Mathematics gives us a language for patterns, quantities, constraints and feedback. We turn observations into models, calculations and testable expectations, while keeping assumptions separate from measured reality.</p>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 04</span></div>
+    </div>
+  </article>
+  <article id="chapter-technology" class="world-panel world-panel--technology" data-zone="technology" data-z="961.4" data-side="-1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>05 / 07</span><span class="world-panel__domain">TECHNOLOGY</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">IO</span><div><p class="world-panel__kicker">FROM PHYSICAL TO DIGITAL</p><h2>TECHNOLOGY<i>.</i></h2></div></div>
+      <p class="world-panel__statement">HARDWARE ↔ SOFTWARE ↔ PROCESS</p>
+      <p class="world-panel__copy">Sensors observe physical states. Embedded systems acquire signals. Controllers, networks, Linux and edge services, software, data and intelligent tools connect the layers. This is full-stack systems integration: from the physical process to the digital architecture and back. AI can analyse and advise; deterministic control retains authority over actuation.</p>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 05</span></div>
+    </div>
+  </article>
+  <article id="chapter-metaphysics" class="world-panel world-panel--metaphysics" data-zone="metaphysics" data-z="1155.7" data-side="1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>06 / 07</span><span class="world-panel__domain">METAPHYSICS</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">∞</span><div><p class="world-panel__kicker">BEYOND THE COMPONENTS</p><h2>METAPHYSICS<i>.</i></h2></div></div>
+      <p class="world-panel__statement">PARTS / RELATIONSHIPS / WHOLE</p>
+      <p class="world-panel__copy">This is the reflective layer of the journey: what makes a system coherent, and what responsibilities follow from shaping it? Meaning is not a sensor reading. It emerges through context, relationships, purpose and the choices made by people.</p>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 06</span></div>
+    </div>
+  </article>
+  <article id="chapter-cosmos" class="world-panel world-panel--cosmos" data-zone="cosmos" data-z="1380" data-side="-1" aria-hidden="true" inert>
+    <div class="world-panel__frame">
+      <div class="world-panel__top"><span>07 / 07</span><span class="world-panel__domain">COSMOS</span></div>
+      <div class="world-panel__heading"><span class="world-panel__glyph">✦</span><div><p class="world-panel__kicker">THE ARCHITECTURE OF LIFE</p><h2>COSMOS<i>.</i></h2></div></div>
+      <p class="world-panel__statement">FROM THE CELL TO THE LIVING ENVIRONMENT</p>
+      <p class="world-panel__copy">From the scale of a cell to a cultivation environment, from water and energy cycles to planetary systems, every layer is connected. Golden Greens Crop grew from one practical question: how can a living process be understood and engineered as one coherent system?</p>
+      <div class="world-panel__timeline" aria-label="Golden Greens Crop milestones">
+        <div><strong>2018</strong><small>Smart-greenhouse research</small></div>
+        <div><strong>2020</strong><small>Independent systems R&amp;D</small></div>
+        <div><strong>31.07.2026</strong><small>SIA established in Latvia</small></div>
+      </div>
+      <p class="world-panel__copy world-panel__copy--closing">CEA/AgTech is the applied centre. Systems architecture is the method: connecting biology, physical processes, sensing, embedded control, edge infrastructure, data and intelligence into systems that can be understood and verified.</p>
+      <a class="world-panel__link" href="../services/">EXPLORE ENGINEERING SERVICES <span>↗</span></a>
+      <div class="world-panel__footer"><span>GOLDEN GREENS CROP</span><span>WORLD / 07</span></div>
+    </div>
+  </article>
+</div>
   </div>
 
   <header class="hud">
@@ -38,12 +112,21 @@
 
   <main id="journey" class="journey-track" aria-labelledby="page-title">
     <h1 id="page-title" class="sr-only">BIO-DIGITAL: a continuous journey through a three-dimensional tunnel</h1>
-    <section class="zone-copy" aria-live="polite" aria-atomic="true">
-      <p class="zone-index" id="zone-index">00 / ENTRY</p>
-      <h2 class="zone-title" id="zone-title">ORIGIN<span>.</span></h2>
-      <p class="zone-statement" id="zone-statement">FORM / POTENTIAL / EMERGENCE</p>
-      <p class="zone-description" id="zone-description">A continuous passage into the living system.</p>
+    <section class="sr-only" aria-live="polite" aria-atomic="true">
+      <p class="zone-index" id="zone-index">01 / 07 — CHEMISTRY</p>
+      <h2 class="zone-title" id="zone-title">CHEMISTRY</h2>
+      <p class="zone-statement" id="zone-statement">MATTER / ELEMENTS / BONDS</p>
+      <p class="zone-description" id="zone-description">Every living system begins as matter.</p>
     </section>
+    <nav class="sr-only" aria-label="Journey chapters">
+      <a href="#chapter-chemistry" data-progress="0">CHEMISTRY</a>
+      <a href="#chapter-physics" data-progress="0.142858">PHYSICS</a>
+      <a href="#chapter-biology" data-progress="0.285715">BIOLOGY</a>
+      <a href="#chapter-mathematics" data-progress="0.428572">MATHEMATICS</a>
+      <a href="#chapter-technology" data-progress="0.571429">TECHNOLOGY</a>
+      <a href="#chapter-metaphysics" data-progress="0.714286">METAPHYSICS</a>
+      <a href="#chapter-cosmos" data-progress="0.857143">COSMOS</a>
+    </nav>
   </main>
 
   <div class="edge-mark edge-mark--left" aria-hidden="true">BIO-DIGITAL <span>/</span> ORGANIC FUTURISM</div>

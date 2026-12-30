@@ -1,55 +1,69 @@
-# BIO-DIGITAL — Immersive Tunnel
+# BIO-DIGITAL — The Architecture of Life
 
-Phase: 01 / continuous world and camera travel
+Design language: **BIO-DIGITAL ORGANIC FUTURISM**. The experience treats nature as a system of systems and translates scientific decomposition into spatial engineering imagery.
+
+Phase: 02 / seven thematic zones inside one continuous tunnel
 Route: `/experimental/`
-Renderer: custom WebGL 2 fragment raymarcher (no external rendering framework)
-Camera control: native document scroll mapped directly to world-space Z travel
-Visual direction: BIO-DIGITAL ORGANIC FUTURISM
+Renderer: custom WebGL 2 fragment raymarcher
+Camera control: scroll target with time-based camera damping; deterministic, reversible and reduced-motion aware
 
-## Visual intent
+Camera distance invariant: `cameraZ(p) = D * p`, with `D = 1360` and `p` representing the interpolated camera progress. Scroll establishes the target progress; the render loop approaches it smoothly, and the camera returns to the same world coordinate when settled.
+World content: seven perspective-projected chapter panels anchored at fixed world-space stations
 
-The tunnel is the environment, not a decorative background and not an SVG illustration. The viewer starts inside a continuous passage and travels forward through it. The tunnel remains present at every scroll position. There are no scene-plane swaps, crossfades between unrelated compositions, or fake camera motion over a static graphic.
+## Narrative
 
-## Rendering model
+The journey follows one persistent golden droplet through seven layers of increasing complexity:
 
-- One WebGL 2 canvas fills the viewport.
-- A procedural signed-distance field defines the interior shell, circumferential reinforcement hoops at 48-world-unit intervals, longitudinal ribs and repeating fasteners in world coordinates. Hoop phase is offset so the initial camera does not sit inside a ring plane; the first reinforcement remains ahead in perspective.
-- Surface shading includes layered alloy response, procedural wear, panel seams, metallic highlights, emissive service rails and distance fog.
-- Raymarch integration adds local light scattering and suspended dust to create depth cues through the open volume.
-- The tunnel radius varies with axial distance and azimuth; its centerline bends smoothly. Camera position and camera basis are sampled from the same analytic centerline.
-- The renderer is self-contained. No Three.js, GSAP, CDN module, external model or image asset is needed for the 3D world.
+1. **Chemistry** — matter, elements, molecular structure and bonds.
+2. **Physics** — energy, force, light, heat, pressure and fields.
+3. **Biology** — cells, growth, adaptation and controlled-environment agriculture.
+4. **Mathematics** — measurement, patterns, models, constraints and feedback.
+5. **Technology** — sensing, embedded systems, deterministic controllers, OT/IT, Linux/edge, software, data and advisory intelligence.
+6. **Metaphysics** — context, relationships, coherence, meaning and responsibility. This is a philosophical reflection, not a scientific measurement domain.
+7. **Cosmos** — scale, interdependence, resource cycles and nested systems.
 
-This is a procedural real-time 3D study, not a scan of a physical tunnel. Materials, lighting and geometry are synthesized in the shader. It does not claim physically measured reflectance or path-traced global illumination.
+The order is intentional: chemistry and physics establish the conditions for life before the journey reaches biology. Mathematics explains how observations become models. Technology connects real processes to measured and computational representations. The final chapters widen the frame from components to coherent systems and planetary context.
 
-## Camera / scroll contract
+## Golden Greens Crop story
 
-Let `p` be normalized native scroll progress in `[0, 1]` and `D = 1360` world units.
+The experience positions Golden Greens Crop as a founder-led engineering and applied R&D practice, not as a generic software company or a conventional grower. Its applied centre is CEA/AgTech. Its engineering method is systems architecture and integration across biological processes, sensors, embedded systems, deterministic control boundaries, Linux/edge infrastructure, software, data and intelligent tools.
 
-`cameraZ(p) = D * p`
+The founder's "full-stack" capability is explained as cross-domain integration of a real system, rather than a list of unrelated technologies. The work begins with the physical process and follows its interfaces through sensing, validation, state, control, infrastructure and feedback. AI can analyse and advise; physical actuation remains behind validated deterministic control and safety boundaries.
 
-The camera position follows the tunnel centerline and its look direction follows the local tangent. The camera has no inertial lag, wheel interception, snap, or hidden auto-scroll. Scrolling backward retraces the same world coordinates. Scroll progress, displayed travel distance, and camera position are derived from the same value.
+Historical milestones are kept distinct: early smart-greenhouse research from 2018; independent systems R&D from April 2020; SIA Golden Greens Crop registered in Latvia on 31 July 2026. No commissioned production greenhouse, measured crop result, certification, manufacturing status, production deployment or commercial outcome is claimed.
 
-## Reliability
+The final COSMOS station closes with a short, evidence-aligned company timeline: smart-greenhouse research (2018), independent systems R&D (2020), and SIA Golden Greens Crop established in Latvia on 31 July 2026. A persistent gold droplet emblem develops through the seven stations, while the tunnel's golden filament maintains visual continuity.
 
-- WebGL 2 is checked before shader compilation.
-- Shader compilation and program linking are checked explicitly; the renderer reports an actionable fallback instead of leaving a misleading static screen.
-- The render resolution is capped by device-pixel ratio to control GPU load.
-- The animation loop pauses while the document is hidden.
-- `prefers-reduced-motion` freezes ambient light variation; user-controlled scroll remains deterministic.
-- WebGL context loss is surfaced in the HUD with a reload instruction.
-- The page has no external rendering runtime or model dependency.
+The narrative revisits the earlier company philosophy:
 
-## Verification
+- **THE ARCHITECTURE OF LIFE.**
+- **NOT JUST GROWING. UNDERSTANDING.**
+- Living systems are networks of matter, energy, information and time.
+- From matter to meaning.
 
-Run from the repository root:
+## Spatial composition
+
+The tunnel remains one continuous WebGL 2 world. Its original procedural SDF geometry, camera path, material response, atmospheric scattering, dust and world-space reinforcement structure remain the foundation.
+
+Chapter palettes and subtle spatial motifs transition along world-space Z. A persistent golden filament links the seven visual domains. Text panels are not fixed HUD cards: each has a fixed world-space anchor computed from the tunnel path and camera basis, then projected using the same perspective model as the raymarch camera. Panels approach, scale, pass and recede with the tunnel.
+
+Scroll input updates a target progress. The camera follows it with time-based exponential damping. The same smoothed progress drives the chapter state, travel telemetry and world-panel projection. Reverse scrolling retraces the same path. Reduced-motion mode removes interpolation and freezes ambient shader time while preserving manual navigation.
+
+## Reliability and limitations
+
+- No external rendering framework, model, font, or image is required for the world itself.
+- WebGL 2 compile/link and context loss handling remain explicit.
+- Renderer frame cadence is adaptive: 24 FPS for software rendering, 45 FPS for integrated GPUs, and 60 FPS for discrete/unknown hardware.
+- The chapter overlay is a DOM projection anchored to world coordinates, not independent page sections.
+- The shader is procedural and is not a physical scan or path-traced material simulation.
+- The local Chromium/SwiftShader audit verifies render pipeline and camera mechanics; it does not certify performance on every physical GPU.
+- Final human visual acceptance should include the target desktop browser and a real mobile device.
+
+Run from repository root:
 
 ```bash
-python3 -m unittest discover -s tests -v
 python3 scripts/qa/biodigital_webgl_audit.py
+python3 -m unittest discover -s tests -v
 python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
 git diff --check
 ```
-
-The WebGL audit launches Chromium with SwiftShader, verifies a real WebGL 2 context and successful shader program, inspects camera world coordinates at 0%, 25%, 50%, 75% and 100%, checks reverse travel and responsive overflow, and saves browser screenshots.
-
-Automated rendering checks confirm that the WebGL pipeline runs and the camera mapping is deterministic. They do not replace human visual acceptance on a physical GPU and a real mobile device.
