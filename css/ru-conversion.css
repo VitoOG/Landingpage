@@ -1,4 +1,4 @@
-/* Russian homepage conversion layer. Scoped to ru/index.html only. */
+/* Shared multilingual homepage conversion components. Used by all six language routes. */
 .ru-diagnostic-card {
   position: relative;
   display: flex;
