@@ -1,5 +1,7 @@
 # BIO-DIGITAL: Eight Disciplines, One Living System
 
+Design language: **BIO-DIGITAL ORGANIC FUTURISM**.
+
 BIO-DIGITAL is an immersive editorial journey through the foundations, methods and instruments used to understand living and engineered systems. It is not a sequence of unrelated subject cards. It is one connected argument, revealed as the camera travels through a continuous WebGL world.
 
 ## Narrative architecture
@@ -49,7 +51,7 @@ The frame, masthead, title, prose, vector figure, subdomain index and chronology
 
 ## Spatial and interaction model
 
-- One continuous WebGL 2 tunnel uses a procedural signed-distance field renderer.
+- Renderer: custom **WebGL 2 fragment raymarcher** over one continuous procedural signed-distance world.
 - Eight semantic stations are placed along one reversible camera path from Z=0 to Z=1360.
 - The document contains eight equal chapter intervals. Native proximity alignment preserves continuous wheel, trackpad and touch scrolling without mandatory snap locks.
 - The camera follows scroll progress with time-based damping. Camera interpolation and world-panel projection update on each display refresh. Only the expensive fragment-shader draw is throttled to the device render budget.
