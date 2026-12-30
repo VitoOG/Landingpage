@@ -117,7 +117,7 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
     def test_editorial_content_is_revealed_as_floating_text_not_cards(self):
         for token in (
             "editorial-opening", "editorial-fragment", "editorial-term", "editorial-figure",
-            ".world-panel.is-focused", "translate3d(0,15px,0)",
+            ".editorial-title.is-assembled", "translate3d(0,15px,0)",
             ".editorial-title::after", ".editorial-stage::before",
             "stroke-dashoffset:0", ".world-panel__frame", "backdrop-filter:none",
             "background:transparent", "border:0"
