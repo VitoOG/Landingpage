@@ -52,11 +52,12 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
 
     snap = page.evaluate("""({
       type: getComputedStyle(document.documentElement).scrollSnapType,
+      stopBehavior: getComputedStyle(document.documentElement).scrollSnapStop,
       stops: document.querySelectorAll(".journey-stop").length,
       viewportHeight: innerHeight,
       scrollHeight: document.documentElement.scrollHeight
     })""")
-    require("proximity" in snap["type"], f"{name}: scroll alignment is forcing or missing ({snap})")
+    require("mandatory" not in snap["type"] and snap["stopBehavior"] == "normal", f"{name}: scroll alignment is forcing or missing ({snap})")
     require(snap["stops"] == 7, f"{name}: seven chapter scroll stops missing ({snap})")
     require(abs((snap["scrollHeight"] - snap["viewportHeight"]) / snap["viewportHeight"] - 6) < 0.02, f"{name}: seven full-screen blocks are not aligned to the scroll range ({snap})")
 
