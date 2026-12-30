@@ -57,7 +57,7 @@
       const z = Number(panel.dataset.z);
       const side = Number(panel.dataset.side);
       const basis = basisAt(z);
-      const sideOffset = width < 760 ? 1.25 : 4.25;
+      const sideOffset = width < 760 ? 0.75 : 4.25;
       const anchor = [
         basis.p[0] + basis.right[0] * side * sideOffset + basis.up[0] * 2.7,
         basis.p[1] + basis.right[1] * side * sideOffset + basis.up[1] * 2.7,
@@ -75,7 +75,9 @@
       const y = height * 0.5 - vertical * focal / Math.max(depth, 1);
       const depthFadeIn = smoothstep(7, 23, depth);
       const depthFadeOut = 1 - smoothstep(188, 254, depth);
-      const scale = clamp(91 / Math.max(depth, 1), 0.54, 1.08);
+      const scale = width < 760
+        ? clamp(145 / Math.max(depth, 1), 0.88, 1.0)
+        : clamp(145 / Math.max(depth, 1), 0.86, 1.08);
       const withinView = x > -width * 0.16 && x < width * 1.16 && y > -height * 0.18 && y < height * 1.18;
       const opacity = withinView ? depthFadeIn * depthFadeOut : 0;
       const visible = opacity > 0.025 && depth > 7;
