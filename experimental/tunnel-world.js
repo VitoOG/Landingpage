@@ -139,7 +139,7 @@
     palette[4] = vec3(0.12, 0.78, 0.69);
     palette[5] = vec3(0.95, 0.39, 0.70);
     palette[6] = vec3(0.35, 0.43, 1.00);
-    float phase = clamp(z / 1360.0 * 6.0, 0.0, 6.0);
+    float phase = clamp(z / 1360.0 * 6.0, 0.0, 5.999);
     int index = int(min(floor(phase), 5.0));
     float blend = smoothstep(0.12, 0.88, fract(phase));
     return mix(palette[index], palette[index + 1], blend);
