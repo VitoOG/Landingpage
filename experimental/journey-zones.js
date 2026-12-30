@@ -95,6 +95,15 @@
     });
   }
 
+  document.querySelectorAll('nav[aria-label="Journey chapters"] a[data-progress]').forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const progress = clamp(Number(link.dataset.progress) || 0, 0, 1);
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:maxScroll * progress, behavior:reduce ? "auto" : "smooth"});
+    });
+  });
   window.addEventListener("bio:camera", event => project(event.detail));
   window.addEventListener("resize", () => { if (latestCamera) project(latestCamera); }, {passive:true});
   window.bioWorldPanelsReady = true;
