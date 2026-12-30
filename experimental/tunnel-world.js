@@ -638,8 +638,10 @@
         const displacement = progress - targetProgress;
         const springTerm = progressVelocity + omega * displacement;
         const decay = Math.exp(-omega * dt);
-        progress = targetProgress + (displacement + springTerm * dt) * decay;
-        progressVelocity = (progressVelocity - omega * springTerm * dt) * decay;
+        const nextProgress = targetProgress + (displacement + springTerm * dt) * decay;
+        const nextVelocity = (progressVelocity - omega * springTerm * dt) * decay;
+        progress = clamp(nextProgress, 0, 1);
+        progressVelocity = progress === nextProgress ? nextVelocity : 0;
 
         if (Math.abs(targetProgress - progress) < 0.000035 && Math.abs(progressVelocity) < 0.00018) {
           progress = targetProgress;
