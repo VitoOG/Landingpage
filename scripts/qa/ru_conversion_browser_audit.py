@@ -72,6 +72,21 @@ def main() -> None:
             hero_cta = page.locator(".hero-actions a.button-primary").get_attribute("href")
             card_cta = page.locator(".ru-diagnostic-card__bottom a").get_attribute("href")
             mailto_links = page.locator('a[href^="mailto:"]').count()
+            knowledge_nodes = page.locator(".ru-knowledge-node__title").all_text_contents()
+            expected_knowledge_nodes = [
+                "Математика", "Физика", "Химия", "Биология", "Кибернетика",
+                "Информация и знания", "Вычисления", "AI/ML", "Runtime",
+                "Embedded/OT", "CPS", "CEA Applications",
+            ]
+            if knowledge_nodes != expected_knowledge_nodes:
+                failures.append("knowledge arc order or content is incorrect")
+            if page.locator(".hero-offer-note").count():
+                failures.append("duplicated diagnostic note remains below hero actions")
+            desktop_stage_columns = page.locator(".ru-knowledge-arc__stages").evaluate(
+                "(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length"
+            )
+            if desktop_stage_columns != 4:
+                failures.append("knowledge arc does not show four desktop stages")
 
             if "Когда оборудование и ПО не работают" not in hero_title:
                 failures.append("new problem-led headline is missing")
@@ -117,6 +132,22 @@ def main() -> None:
                 failures.append("FAQ disclosure did not open")
             page.screenshot(path=str(ARTIFACTS / "ru-faq-open.png"), full_page=False)
 
+            # Tablet viewport: verify the four narrative stages reflow into two columns.
+            page.set_viewport_size({"width": 768, "height": 1024})
+            page.goto(base_url + ROUTE, wait_until="domcontentloaded")
+            page.wait_for_timeout(250)
+            tablet_metrics = page.evaluate(
+                """() => ({
+                  viewport: window.innerWidth,
+                  document: document.documentElement.scrollWidth,
+                  stageColumns: getComputedStyle(document.querySelector('.ru-knowledge-arc__stages')).gridTemplateColumns.split(' ').length
+                })"""
+            )
+            if tablet_metrics["document"] > tablet_metrics["viewport"]:
+                failures.append("tablet layout has horizontal overflow")
+            if tablet_metrics["stageColumns"] != 2:
+                failures.append("knowledge arc does not reflow to two tablet columns")
+
             # Mobile viewport: verify reflow, touch navigation and card bounds.
             page.set_viewport_size({"width": 390, "height": 844})
             page.goto(base_url + ROUTE, wait_until="domcontentloaded")
@@ -153,6 +184,7 @@ def main() -> None:
             page.locator(".nav-toggle").click()
 
             page.screenshot(path=str(ARTIFACTS / "ru-mobile.png"), full_page=True)
+            page.locator(".ru-knowledge-arc").screenshot(path=str(ARTIFACTS / "ru-knowledge-arc-mobile.png"))
             page.screenshot(path=str(ARTIFACTS / "ru-mobile-hero.png"), full_page=False)
 
             if page_errors:
@@ -168,7 +200,9 @@ def main() -> None:
                 "mailto_links": mailto_links,
             }
             report["checks"]["desktop"] = desktop_metrics
+            report["checks"]["tablet"] = tablet_metrics
             report["checks"]["mobile"] = mobile_metrics
+            report["checks"]["knowledge_arc"] = knowledge_nodes
             report["checks"]["faq_disclosure"] = "passed" if not failures else "see failures"
             report["page_errors"] = page_errors
             browser.close()
