@@ -40,7 +40,8 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         for token in (
             "tunnelCenter(float z)", "tunnelRadius(float z, float angle)",
             "float hoop", "float rib", "float bolt", "mapTunnel(vec3 p)",
-            "calcNormal(vec3 p)", "mod(p.z, 48.0) - 24.0", "shadeTunnel", "glowAccum", "dustAccum"
+            "calcNormal(vec3 p)", "mod(p.z, 48.0) - 24.0", "shadeTunnel", "glowAccum", "dustAccum",
+            "semanticScale(float z)", "semanticRadius(float z)", "semanticRelief(float z, float angle)"
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.engine)
@@ -54,6 +55,18 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertIn("cameraRight: [...cameraRight]", self.engine)
         self.assertNotIn("scrollTo(", self.engine)
         self.assertNotIn("requestIdleCallback", self.engine)
+
+
+    def test_semantic_zoom_changes_world_scale_and_surface_geometry(self):
+        for token in (
+            "float semanticScale(float z)",
+            "float semanticRadius(float z)",
+            "float semanticRelief(float z, float angle)",
+            "semanticScale: semanticScaleAtZ(cameraPosition[2])",
+            "return semanticRadius(z) + breathing + organic + ellipse + semanticRelief(z, angle);",
+        ):
+            with self.subTest(token=token):
+                self.assertIn(token, self.engine)
 
     def test_renderer_has_explicit_fallback_context_loss_and_reduced_motion_paths(self):
         self.assertIn('getContext("webgl2"', self.engine)
@@ -69,6 +82,10 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertIn('id="progress-fill"', self.html)
         self.assertIn("@media (max-width: 760px)", self.css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
+        zones_js = (ROOT / "experimental/journey-zones.js").read_text(encoding="utf-8")
+        self.assertIn("focusDistance", zones_js)
+        self.assertIn("--focus-blur", zones_js)
+        self.assertIn("visiblePanelCount", zones_js)
 
     def test_documentation_and_browser_audit_match_the_live_renderer(self):
         self.assertIn("WebGL 2 fragment raymarcher", self.doc)
