@@ -3,7 +3,7 @@
 const chapters = {
   "chemistry": {
     "index": "01",
-    "title": "CHEMISTRY",
+    "title": "Chemistry",
     "eyebrow": "THE GRAMMAR OF MATTER",
     "statement": "COMPOSITION / BONDS / TRANSFORMATION",
     "opening": "Before a living cell, there is a world of elements in relation.",
@@ -20,7 +20,7 @@ const chapters = {
   },
   "physics": {
     "index": "02",
-    "title": "PHYSICS",
+    "title": "Physics",
     "eyebrow": "THE CONDITIONS OF CHANGE",
     "statement": "ENERGY / FORCE / FIELD / FLOW",
     "opening": "Matter does not merely exist. It moves, exchanges energy and responds to fields.",
@@ -37,7 +37,7 @@ const chapters = {
   },
   "biology": {
     "index": "03",
-    "title": "BIOLOGY",
+    "title": "Biology",
     "eyebrow": "WHEN MATTER BECOMES LIFE",
     "statement": "CELL / METABOLISM / ADAPTATION",
     "opening": "At a certain complexity, chemistry becomes a process that can sustain itself.",
@@ -54,7 +54,7 @@ const chapters = {
   },
   "mathematics": {
     "index": "04",
-    "title": "MATHEMATICS",
+    "title": "Mathematics",
     "eyebrow": "THE LANGUAGE OF RELATION",
     "statement": "PATTERN / QUANTITY / MODEL / PROOF",
     "opening": "To understand change, we must learn to describe relationships.",
@@ -71,7 +71,7 @@ const chapters = {
   },
   "cybernetics": {
     "index": "05",
-    "title": "CYBERNETICS",
+    "title": "Cybernetics",
     "eyebrow": "THE ART OF REGULATION",
     "statement": "SENSING / STATE / FEEDBACK / RESPONSE",
     "opening": "A system endures by sensing the difference between what is and what should be.",
@@ -88,7 +88,7 @@ const chapters = {
   },
   "technology": {
     "index": "06",
-    "title": "TECHNOLOGY",
+    "title": "Technology",
     "eyebrow": "THOUGHT MADE TANGIBLE",
     "statement": "HARDWARE / FIRMWARE / EDGE / INTEGRATION",
     "opening": "An idea becomes engineering when it meets the resistance of the real world.",
@@ -105,7 +105,7 @@ const chapters = {
   },
   "metaphysics": {
     "index": "07",
-    "title": "METAPHYSICS",
+    "title": "Metaphysics",
     "eyebrow": "THE QUESTION BENEATH THE MODEL",
     "statement": "BEING / IDENTITY / CAUSALITY / MEANING",
     "opening": "Before drawing a boundary around a system, we must ask what makes it one.",
@@ -122,7 +122,7 @@ const chapters = {
   },
   "cosmos": {
     "index": "08",
-    "title": "COSMOS",
+    "title": "Cosmos",
     "eyebrow": "THE ARCHITECTURE OF INTERDEPENDENCE",
     "statement": "LIFE / SYSTEMS / SCALE / FUTURE",
     "opening": "The whole is not a final object. It is a web of relations across scale.",
