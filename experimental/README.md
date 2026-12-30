@@ -32,6 +32,8 @@ The founder's "full-stack" capability is explained as cross-domain integration o
 
 Historical milestones are kept distinct: early smart-greenhouse research from 2018; independent systems R&D from April 2020; SIA Golden Greens Crop registered in Latvia on 31 July 2026. No commissioned production greenhouse, measured crop result, certification, manufacturing status, production deployment or commercial outcome is claimed.
 
+The final COSMOS station closes with a short, evidence-aligned company timeline: smart-greenhouse research (2018), independent systems R&D (2020), and SIA Golden Greens Crop established in Latvia on 31 July 2026. A persistent gold droplet emblem develops through the seven stations, while the tunnel's golden filament maintains visual continuity.
+
 The narrative revisits the earlier company philosophy:
 
 - **THE ARCHITECTURE OF LIFE.**
