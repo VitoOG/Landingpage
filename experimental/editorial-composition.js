@@ -28,7 +28,7 @@ function render(chapter) {
   ).join("");
 
   const timeline = chapter.timeline
-    ? '<div class="editorial-timeline" aria-label="Golden Greens Crop milestones">' +
+    ? '<div class="editorial-timeline" style="--assembly-order:4" aria-label="Golden Greens Crop milestones">' +
       chapter.timeline.map((item, index) =>
         '<div class="editorial-milestone" data-reveal style="--reveal-order:' + index + '">' +
           '<strong>' + esc(item[0]) + '</strong><small>' + esc(item[1]) + '</small>' +
@@ -38,27 +38,27 @@ function render(chapter) {
     : "";
 
   const closing = chapter.closing
-    ? '<div class="editorial-closing">' + renderFragments(chapter.closing, "editorial-fragment") + '</div>'
+    ? '<div class="editorial-closing" style="--assembly-order:5">' + renderFragments(chapter.closing, "editorial-fragment") + '</div>'
     : "";
 
   const link = chapter.index === "07"
-    ? '<a class="world-panel__link" href="../services/" data-reveal>EXPLORE ENGINEERING SERVICES <span aria-hidden="true">↗</span></a>'
+    ? '<a class="world-panel__link" style="--assembly-order:6" href="../services/" data-reveal>EXPLORE ENGINEERING SERVICES <span aria-hidden="true">↗</span></a>'
     : "";
 
   return [
-    '<div class="editorial-head">',
+    '<div class="editorial-head" style="--assembly-order:0">',
       '<span class="editorial-index" data-reveal>' + chapter.index + ' <i>/ 07</i></span>',
       '<span class="editorial-eyebrow" data-reveal>' + esc(chapter.eyebrow) + '</span>',
       '<span class="editorial-wordmark" data-reveal>GGC / BIO-DIGITAL</span>',
     '</div>',
-    '<div class="editorial-title">',
+    '<div class="editorial-title" style="--assembly-order:1">',
       '<span class="editorial-number" data-reveal aria-hidden="true">' + chapter.index + '</span>',
       '<div class="editorial-title-copy">',
         '<h2 data-reveal>' + chapter.title + '<i>.</i></h2>',
         '<p class="editorial-statement" data-reveal>' + esc(chapter.statement) + '</p>',
       '</div>',
     '</div>',
-    '<div class="editorial-stage">',
+    '<div class="editorial-stage" style="--assembly-order:2">',
       '<div class="editorial-copy">',
         '<span class="editorial-copy-label" data-reveal>FIELD NOTES / ' + chapter.index + '</span>',
         renderFragments(chapter.copy, "editorial-fragment"),
@@ -68,11 +68,11 @@ function render(chapter) {
         '<figcaption data-reveal>' + esc(chapter.note) + '</figcaption>',
       '</figure>',
     '</div>',
-    '<div class="editorial-meta"><div class="editorial-tags">' + tags + '</div></div>',
+    '<div class="editorial-meta" style="--assembly-order:3"><div class="editorial-tags">' + tags + '</div></div>',
     timeline,
     closing,
     link,
-    '<div class="editorial-footer">',
+    '<div class="editorial-footer" style="--assembly-order:7">',
       '<span data-reveal>THE ARCHITECTURE OF LIFE</span>',
       '<span data-reveal>' + chapter.index + ' / 07</span>',
     '</div>'
@@ -81,7 +81,19 @@ function render(chapter) {
 
 Object.entries(chapters).forEach(([key, chapter]) => {
   const target = document.querySelector('.world-panel[data-zone="' + key + '"] .world-panel__frame');
-  if (target) target.innerHTML = render(chapter);
+  if (target) {
+    target.innerHTML = render(chapter);
+    target.querySelectorAll(".editorial-figure svg path,.editorial-figure svg ellipse,.editorial-figure svg rect,.editorial-figure svg circle").forEach(shape => {
+      try {
+        const length = shape.getTotalLength();
+        if (Number.isFinite(length) && length > 0) {
+          shape.style.setProperty("--draw-length", String(length));
+        }
+      } catch (_error) {
+        /* Keep the static vector visible if geometry measurement is unavailable. */
+      }
+    });
+  }
 });
 
 document.documentElement.classList.add("editorial-composition-ready");
