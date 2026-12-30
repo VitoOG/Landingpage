@@ -246,7 +246,7 @@
     return mix(motifs[index], motifs[index + 1], smoothstep(0.18, 0.82, local));
   }
 
-  vec3 shadeTunnel  vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
+  vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
     vec4 metrics = tunnelMetrics(p);
     vec2 center = tunnelCenter(p.z);
     vec2 q = p.xy - center;
@@ -474,7 +474,7 @@
     {key:"cosmos",index:"08 / 08 — COSMOS",title:"Cosmos",statement:"LIFE / SYSTEMS / SCALE / FUTURE",description:"A cell belongs to a plant, a plant to an ecosystem, and every engineered environment to wider flows of energy, water, knowledge and people.",depth:"COSMOS / NESTED SYSTEMS"}
   ];
 
-  function setZone  function setZone(progress) {
+  function setZone(progress) {
     const index = Math.round(clamp(progress, 0, 1) * (ZONES.length - 1));
     const next = ZONES[index];
     if (document.body.dataset.zone === next.key) return;
