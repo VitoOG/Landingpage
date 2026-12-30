@@ -49,6 +49,8 @@ class BioDigitalImmersiveTunnelTests(unittest.TestCase):
         self.assertIn("window.scrollY / scrollRange", self.engine)
         self.assertIn("const z = progress * TRAVEL_DISTANCE", self.engine)
         self.assertIn("samplePath(z + 8.0)", self.engine)
+        self.assertIn("cameraForward: [...cameraForward]", self.engine)
+        self.assertIn("cameraRight: [...cameraRight]", self.engine)
         self.assertNotIn("scrollTo(", self.engine)
         self.assertNotIn("requestIdleCallback", self.engine)
 
