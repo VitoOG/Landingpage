@@ -40,6 +40,9 @@ class RussianConversionContractTests(unittest.TestCase):
         )
         self.assertIn('href="mailto:viksim1221@gmail.com?subject=', self.html)
         self.assertIn("hardware-, Industrial IoT- и R&amp;D-командами", self.html)
+        self.assertNotIn('class="hero-offer-note', self.html)
+        self.assertNotIn("Первый шаг — фиксированная диагностика", self.html)
+        self.assertIn("Начинаем с анализа существующих интерфейсов и ограничений", self.html)
 
     def test_diagnostic_card_discloses_price_scope_timing_outputs_and_exclusions(self):
         start = self.html.index('class="hero-visual ru-diagnostic-card"')
@@ -69,6 +72,24 @@ class RussianConversionContractTests(unittest.TestCase):
         self.assertEqual(self.html.count('class="system-diagram"'), 1)
         self.assertLess(self.html.index('class="ru-model-panel"'), self.html.index('id="method"'))
         self.assertIn("не готовый продукт или внедрённую систему", self.html)
+
+    def test_knowledge_arc_preserves_the_full_scientific_to_cps_sequence(self):
+        self.assertIn('class="ru-knowledge-arc"', self.html)
+        node_titles = re.findall(
+            r'<strong class="ru-knowledge-node__title">([^<]+)</strong>',
+            self.html,
+        )
+        self.assertEqual(
+            node_titles,
+            [
+                "Математика", "Физика", "Химия", "Биология", "Кибернетика",
+                "Информация и знания", "Вычисления", "AI/ML", "Runtime",
+                "Embedded/OT", "CPS", "CEA Applications",
+            ],
+        )
+        self.assertEqual(self.html.count('class="ru-knowledge-stage"'), 4)
+        self.assertIn("AI/ML выполняет аналитическую и рекомендательную функцию", self.html)
+        self.assertIn("детерминированным контроллером", self.html)
 
     def test_contact_cta_explains_mailto_behavior_and_sets_next_step(self):
         self.assertIn('<h2 id="contact-title">Начните с одного пути интеграции.</h2>', self.html)
@@ -112,6 +133,10 @@ class RussianConversionContractTests(unittest.TestCase):
             ".ru-diagnostic-card",
             ".ru-model-panel",
             ".ru-faq-grid",
+            ".ru-knowledge-arc",
+            ".ru-knowledge-arc__stages",
+            "@media (max-width: 980px)",
+            "@media (max-width: 560px)",
             "@media (max-width: 760px)",
             "@media (max-width: 480px)",
         ):
