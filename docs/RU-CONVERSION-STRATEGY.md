@@ -231,3 +231,24 @@ Rationale: подходит техническим руководителям, �
 - **v2:** candidate branch, not yet deployed.
 - **Visual acceptance:** pending browser evidence at desktop and mobile viewports.
 - **Analytics baseline:** unavailable in repository evidence.
+
+
+## 11. Knowledge narrative on the Russian homepage
+
+The Russian homepage contains an editorial knowledge arc inside the engineering-scope section. It preserves the exact intended order:
+
+1. Mathematics → Physics → Chemistry.
+2. Biology → Cybernetics.
+3. Information and knowledge → Computations → AI/ML.
+4. Runtime → Embedded/OT → CPS → CEA Applications.
+
+The four chapters describe a conceptual relationship from foundational knowledge to living-system understanding, information processing and physical implementation. This is explicitly labelled as a conceptual map, not a strict causal pipeline.
+
+The narrative distinguishes AI/ML as an analytical and advisory layer. Authority over physical action remains with deterministic control and independent safety mechanisms.
+
+The hero lead is buyer-facing and concise. Fixed price, duration, delivery timing and scope limits remain exclusively in the diagnostic offer card and service page; they are not repeated below the hero CTAs.
+
+
+### Progressive reveal and accessibility
+
+The four knowledge chapters use a one-time, scroll-triggered reveal. The implementation uses native `IntersectionObserver`, adds no animation library and does not run continuous loops. Without JavaScript, without IntersectionObserver, or when `prefers-reduced-motion: reduce` is active, the complete content remains visible as a static document. Browser QA checks that all four stages reveal and that reduced-motion mode never hides content.

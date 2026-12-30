@@ -339,3 +339,196 @@
   .ru-model-visual .advisory-node p,
   .ru-model-visual .advisory-node small { font-size: 8px; }
 }
+
+
+/* Russian knowledge narrative: foundations -> living systems -> computation -> CPS / CEA. */
+.ru-knowledge-arc {
+  margin-top: clamp(46px, 6vw, 82px);
+  padding-block: clamp(28px, 4vw, 48px) clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.ru-knowledge-arc__intro {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(22px, 4vw, 58px);
+  align-items: end;
+}
+.ru-knowledge-arc__intro h3 {
+  max-width: 470px;
+  margin: 13px 0 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.1vw, 54px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: .96;
+}
+.ru-knowledge-arc__intro > p {
+  max-width: 690px;
+  margin: 0 0 2px;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  line-height: 1.85;
+}
+.ru-knowledge-arc__stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  margin: clamp(30px, 4vw, 46px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ru-knowledge-stage {
+  position: relative;
+  min-width: 0;
+  padding: 17px 0 8px;
+  border-top: 1px solid var(--color-border-strong);
+}
+.ru-knowledge-stage:not(:last-child)::after {
+  position: absolute;
+  top: 12px;
+  right: 4px;
+  color: var(--color-accent);
+  content: "→";
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+}
+.ru-knowledge-stage__head {
+  min-height: 106px;
+  padding-right: 22px;
+}
+.ru-knowledge-stage__index {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.ru-knowledge-stage__head h4 {
+  margin: 14px 0 5px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.04;
+}
+.ru-knowledge-stage__head p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.ru-knowledge-stage__items {
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(83 100 72 / 55%);
+  list-style: none;
+}
+.ru-knowledge-stage__items > li {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  gap: 7px;
+  min-width: 0;
+  padding: 11px 0 10px;
+  border-bottom: 1px solid rgb(48 58 45 / 72%);
+}
+.ru-knowledge-stage__items > li > span {
+  padding-top: 2px;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.ru-knowledge-node__title {
+  display: block;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ru-knowledge-stage__items small {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.ru-knowledge-arc__principle {
+  display: grid;
+  grid-template-columns: minmax(130px, .34fr) minmax(0, 1fr);
+  gap: 14px 28px;
+  align-items: baseline;
+  margin-top: 24px;
+  padding-top: 17px;
+  border-top: 1px solid var(--color-border);
+}
+.ru-knowledge-arc__principle > span {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.ru-knowledge-arc__principle p {
+  max-width: 780px;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.ru-knowledge-arc__caption {
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .025em;
+  line-height: 1.6;
+}
+@media (max-width: 980px) {
+  .ru-knowledge-arc__stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .ru-knowledge-stage__head { min-height: 92px; }
+  .ru-knowledge-stage:nth-child(2)::after { display: none; }
+}
+@media (max-width: 760px) {
+  .ru-knowledge-arc { margin-top: 40px; }
+  .ru-knowledge-arc__intro { grid-template-columns: 1fr; gap: 16px; }
+  .ru-knowledge-arc__intro h3 { max-width: 650px; font-size: clamp(35px, 9vw, 48px); }
+  .ru-knowledge-arc__intro > p { font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .ru-knowledge-arc { padding-block: 25px 22px; }
+  .ru-knowledge-arc__stages { grid-template-columns: 1fr; gap: 20px; margin-top: 26px; }
+  .ru-knowledge-stage { padding: 13px 0 5px; }
+  .ru-knowledge-stage:not(:last-child)::after {
+    top: auto; right: 5px; bottom: -19px; content: "↓"; font-size: 17px;
+  }
+  .ru-knowledge-stage:nth-child(2)::after { display: block; }
+  .ru-knowledge-stage__head { min-height: 0; padding-right: 22px; }
+  .ru-knowledge-stage__head h4 { margin-top: 9px; font-size: 24px; }
+  .ru-knowledge-stage__items { margin-top: 10px; }
+  .ru-knowledge-arc__principle { grid-template-columns: 1fr; gap: 7px; }
+}
+
+
+/* Progressive editorial reveal. Content stays static when motion is reduced or JS is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-arc__intro,
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage,
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-arc__principle,
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-arc__caption {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 620ms cubic-bezier(.2, .7, .2, 1),
+      transform 620ms cubic-bezier(.2, .7, .2, 1);
+  }
+  .ru-knowledge-arc.is-reveal-ready .is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage:nth-child(2) { transition-delay: 70ms; }
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage:nth-child(3) { transition-delay: 130ms; }
+  .ru-knowledge-arc.is-reveal-ready .ru-knowledge-stage:nth-child(4) { transition-delay: 190ms; }
+}

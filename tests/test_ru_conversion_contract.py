@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "ru/index.html"
 SEO = ROOT / "seo/site-config.json"
 RU_CSS = ROOT / "css/ru-conversion.css"
+RU_JS = ROOT / "js/ru-knowledge-arc.js"
 
 
 class Links(HTMLParser):
@@ -28,6 +29,7 @@ class RussianConversionContractTests(unittest.TestCase):
         cls.links = Links()
         cls.links.feed(cls.html)
         cls.css = RU_CSS.read_text(encoding="utf-8")
+        cls.js = RU_JS.read_text(encoding="utf-8")
 
     def test_hero_explains_problem_and_routes_to_fixed_scope_diagnostic(self):
         self.assertIn(
@@ -39,7 +41,10 @@ class RussianConversionContractTests(unittest.TestCase):
             self.html,
         )
         self.assertIn('href="mailto:viksim1221@gmail.com?subject=', self.html)
-        self.assertIn("hardware-, Industrial IoT- и R&amp;D-командами", self.html)
+        self.assertIn("технологическими компаниями и R&amp;D-командами", self.html)
+        self.assertNotIn('class="hero-offer-note', self.html)
+        self.assertNotIn("Первый шаг — фиксированная диагностика", self.html)
+        self.assertIn("Начинаем с анализа существующих интерфейсов и ограничений", self.html)
 
     def test_diagnostic_card_discloses_price_scope_timing_outputs_and_exclusions(self):
         start = self.html.index('class="hero-visual ru-diagnostic-card"')
@@ -69,6 +74,34 @@ class RussianConversionContractTests(unittest.TestCase):
         self.assertEqual(self.html.count('class="system-diagram"'), 1)
         self.assertLess(self.html.index('class="ru-model-panel"'), self.html.index('id="method"'))
         self.assertIn("не готовый продукт или внедрённую систему", self.html)
+
+    def test_knowledge_arc_preserves_the_full_scientific_to_cps_sequence(self):
+        self.assertIn('class="ru-knowledge-arc"', self.html)
+        self.assertIn('aria-describedby="ru-knowledge-description"', self.html)
+        self.assertIn('id="ru-knowledge-description"', self.html)
+        node_titles = re.findall(
+            r'<strong class="ru-knowledge-node__title">([^<]+)</strong>',
+            self.html,
+        )
+        self.assertEqual(
+            node_titles,
+            [
+                "Математика", "Физика", "Химия", "Биология", "Кибернетика",
+                "Информация и знания", "Вычисления", "AI/ML", "Runtime",
+                "Embedded/OT", "CPS", "CEA Applications",
+            ],
+        )
+        self.assertEqual(self.html.count('class="ru-knowledge-stage"'), 4)
+        self.assertIn("AI/ML выполняет аналитическую и рекомендательную функцию", self.html)
+        self.assertIn("детерминированным контроллером", self.html)
+
+    def test_knowledge_arc_reveal_uses_progressive_enhancement_and_respects_reduced_motion(self):
+        self.assertIn('src="../js/ru-knowledge-arc.js" defer', self.html)
+        self.assertIn("IntersectionObserver", self.js)
+        self.assertIn('prefers-reduced-motion: reduce', self.js)
+        self.assertIn("is-revealed", self.js)
+        self.assertIn("@media (prefers-reduced-motion: no-preference)", self.css)
+        self.assertIn("translate3d(0, 14px, 0)", self.css)
 
     def test_contact_cta_explains_mailto_behavior_and_sets_next_step(self):
         self.assertIn('<h2 id="contact-title">Начните с одного пути интеграции.</h2>', self.html)
@@ -112,6 +145,11 @@ class RussianConversionContractTests(unittest.TestCase):
             ".ru-diagnostic-card",
             ".ru-model-panel",
             ".ru-faq-grid",
+            ".ru-knowledge-arc",
+            ".ru-knowledge-arc__stages",
+            "@media (prefers-reduced-motion: no-preference)",
+            "@media (max-width: 980px)",
+            "@media (max-width: 560px)",
             "@media (max-width: 760px)",
             "@media (max-width: 480px)",
         ):

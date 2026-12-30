@@ -72,6 +72,21 @@ def main() -> None:
             hero_cta = page.locator(".hero-actions a.button-primary").get_attribute("href")
             card_cta = page.locator(".ru-diagnostic-card__bottom a").get_attribute("href")
             mailto_links = page.locator('a[href^="mailto:"]').count()
+            knowledge_nodes = page.locator(".ru-knowledge-node__title").all_text_contents()
+            expected_knowledge_nodes = [
+                "Математика", "Физика", "Химия", "Биология", "Кибернетика",
+                "Информация и знания", "Вычисления", "AI/ML", "Runtime",
+                "Embedded/OT", "CPS", "CEA Applications",
+            ]
+            if knowledge_nodes != expected_knowledge_nodes:
+                failures.append("knowledge arc order or content is incorrect")
+            if page.locator(".hero-offer-note").count():
+                failures.append("duplicated diagnostic note remains below hero actions")
+            desktop_stage_columns = page.locator(".ru-knowledge-arc__stages").evaluate(
+                "(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length"
+            )
+            if desktop_stage_columns != 4:
+                failures.append("knowledge arc does not show four desktop stages")
 
             if "Когда оборудование и ПО не работают" not in hero_title:
                 failures.append("new problem-led headline is missing")
@@ -94,6 +109,20 @@ def main() -> None:
             )
             if desktop_metrics["document"] > desktop_metrics["viewport"]:
                 failures.append("desktop layout has horizontal overflow")
+
+            # Scroll through the knowledge arc to exercise each one-time reveal.
+            page.locator(".ru-knowledge-arc__intro").scroll_into_view_if_needed()
+            page.wait_for_timeout(700)
+            for stage in page.locator(".ru-knowledge-stage").all():
+                stage.scroll_into_view_if_needed()
+                page.wait_for_timeout(180)
+            page.wait_for_timeout(700)
+            desktop_revealed = page.locator(".ru-knowledge-stage.is-revealed").count()
+            if desktop_revealed != 4:
+                failures.append("knowledge stages did not reveal on scroll")
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(250)
+
             page.screenshot(path=str(ARTIFACTS / "ru-desktop.png"), full_page=True)
             page.screenshot(path=str(ARTIFACTS / "ru-desktop-hero.png"), full_page=False)
 
@@ -117,6 +146,22 @@ def main() -> None:
                 failures.append("FAQ disclosure did not open")
             page.screenshot(path=str(ARTIFACTS / "ru-faq-open.png"), full_page=False)
 
+            # Tablet viewport: verify the four narrative stages reflow into two columns.
+            page.set_viewport_size({"width": 768, "height": 1024})
+            page.goto(base_url + ROUTE, wait_until="domcontentloaded")
+            page.wait_for_timeout(250)
+            tablet_metrics = page.evaluate(
+                """() => ({
+                  viewport: window.innerWidth,
+                  document: document.documentElement.scrollWidth,
+                  stageColumns: getComputedStyle(document.querySelector('.ru-knowledge-arc__stages')).gridTemplateColumns.split(' ').length
+                })"""
+            )
+            if tablet_metrics["document"] > tablet_metrics["viewport"]:
+                failures.append("tablet layout has horizontal overflow")
+            if tablet_metrics["stageColumns"] != 2:
+                failures.append("knowledge arc does not reflow to two tablet columns")
+
             # Mobile viewport: verify reflow, touch navigation and card bounds.
             page.set_viewport_size({"width": 390, "height": 844})
             page.goto(base_url + ROUTE, wait_until="domcontentloaded")
@@ -126,6 +171,7 @@ def main() -> None:
                   viewport: window.innerWidth,
                   document: document.documentElement.scrollWidth,
                   body: document.body.scrollWidth,
+                  knowledgeColumns: getComputedStyle(document.querySelector('.ru-knowledge-arc__stages')).gridTemplateColumns.split(' ').length,
                   card: document.querySelector('.ru-diagnostic-card')?.getBoundingClientRect().toJSON(),
                   navToggleVisible: (() => {
                     const el = document.querySelector('.nav-toggle');
@@ -135,6 +181,8 @@ def main() -> None:
             )
             if mobile_metrics["document"] > mobile_metrics["viewport"]:
                 failures.append("mobile layout has horizontal overflow")
+            if mobile_metrics["knowledgeColumns"] != 1:
+                failures.append("knowledge arc does not reflow to one mobile column")
             card_bounds = mobile_metrics.get("card") or {}
             if card_bounds and (
                 card_bounds.get("left", 0) < -1
@@ -152,8 +200,39 @@ def main() -> None:
             page.screenshot(path=str(ARTIFACTS / "ru-mobile-nav-open.png"), full_page=False)
             page.locator(".nav-toggle").click()
 
+            # Exercise each knowledge stage on mobile before capturing full-page evidence.
+            page.locator(".ru-knowledge-arc__intro").scroll_into_view_if_needed()
+            page.wait_for_timeout(700)
+            for stage in page.locator(".ru-knowledge-stage").all():
+                stage.scroll_into_view_if_needed()
+                page.wait_for_timeout(220)
+            page.wait_for_timeout(700)
+            mobile_revealed = page.locator(".ru-knowledge-stage.is-revealed").count()
+            if mobile_revealed != 4:
+                failures.append("knowledge stages did not reveal on mobile")
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(250)
             page.screenshot(path=str(ARTIFACTS / "ru-mobile.png"), full_page=True)
+            page.locator(".site-header").evaluate("(node) => { node.style.position = 'static'; }")
+            page.locator(".ru-knowledge-arc").screenshot(path=str(ARTIFACTS / "ru-knowledge-arc-mobile.png"))
             page.screenshot(path=str(ARTIFACTS / "ru-mobile-hero.png"), full_page=False)
+
+            # Reduced-motion users receive the complete static narrative with no hidden states.
+            reduced_page = context.new_page()
+            reduced_page.emulate_media(reduced_motion="reduce")
+            reduced_page.goto(base_url + ROUTE, wait_until="domcontentloaded")
+            reduced_page.wait_for_timeout(250)
+            reduced_motion_state = reduced_page.locator(".ru-knowledge-arc").evaluate(
+                """node => ({
+                  revealEnabled: node.classList.contains("is-reveal-ready"),
+                  allStagesVisible: [...node.querySelectorAll(".ru-knowledge-stage")].every(
+                    stage => Number.parseFloat(getComputedStyle(stage).opacity) >= 0.99
+                  )
+                })"""
+            )
+            if reduced_motion_state["revealEnabled"] or not reduced_motion_state["allStagesVisible"]:
+                failures.append("reduced-motion preference does not preserve a static visible narrative")
+            reduced_page.close()
 
             if page_errors:
                 failures.extend(f"browser page error: {error}" for error in page_errors)
@@ -168,7 +247,14 @@ def main() -> None:
                 "mailto_links": mailto_links,
             }
             report["checks"]["desktop"] = desktop_metrics
+            report["checks"]["tablet"] = tablet_metrics
             report["checks"]["mobile"] = mobile_metrics
+            report["checks"]["knowledge_arc"] = knowledge_nodes
+            report["checks"]["knowledge_reveal"] = {
+                "desktop_revealed_stages": desktop_revealed,
+                "mobile_revealed_stages": mobile_revealed,
+                "reduced_motion": reduced_motion_state,
+            }
             report["checks"]["faq_disclosure"] = "passed" if not failures else "see failures"
             report["page_errors"] = page_errors
             browser.close()
