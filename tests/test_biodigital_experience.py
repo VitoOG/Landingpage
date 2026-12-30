@@ -101,7 +101,7 @@ class BioDigitalSpatialExperienceTests(unittest.TestCase):
 
     def test_browser_audit_covers_all_chapters_transitions_and_responsive_modes(self):
         for fragment in (
-            "bioSpatialReady", "bioSpatialSceneIndex", "scene-",
+            "bioSpatialReady", "dataset.activeScene", "scene-",
             "midpoint", "reduced motion", "desktop-1440", "mobile-390",
             "tunnel-ring", "axe.run", "horizontal overflow"
         ):
