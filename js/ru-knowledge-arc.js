@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const arc = document.querySelector(".ru-knowledge-arc");
+  const arc = document.querySelector(".ru-knowledge-arc"); // Shared multilingual knowledge map.
   if (!arc || !("IntersectionObserver" in window)) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
