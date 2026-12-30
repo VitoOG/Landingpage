@@ -78,41 +78,45 @@
 
   // Seven semantic scales deform the actual signed-distance world along Z.
   // Interpolation is world-space deterministic, so reverse travel restores the same geometry.
+  // Eight world-space semantic stations: matter, energy, life, abstraction,
+  // regulation, technology, ontology and nested systems.
   float semanticPhase(float z) {
-    return clamp(z / 1360.0 * 6.0, 0.0, 5.999);
+    return clamp(z / 1360.0 * 7.0, 0.0, 6.999);
   }
 
   float semanticScale(float z) {
-    float values[7];
-    values[0] = 0.68;
+    float values[8];
+    values[0] = 0.72;
     values[1] = 1.08;
-    values[2] = 0.92;
-    values[3] = 1.32;
-    values[4] = 1.62;
-    values[5] = 1.12;
-    values[6] = 0.58;
+    values[2] = 0.96;
+    values[3] = 1.26;
+    values[4] = 1.48;
+    values[5] = 1.62;
+    values[6] = 1.14;
+    values[7] = 0.58;
     float phase = semanticPhase(z);
-    int index = int(floor(phase));
+    int index = int(min(floor(phase), 6.0));
     float blend = smoothstep(0.18, 0.82, fract(phase));
     return mix(values[index], values[index + 1], blend);
   }
 
   float semanticRadius(float z) {
-    float values[7];
-    values[0] = 12.6;
+    float values[8];
+    values[0] = 12.4;
     values[1] = 14.4;
     values[2] = 12.0;
     values[3] = 15.2;
-    values[4] = 13.1;
-    values[5] = 11.8;
-    values[6] = 16.4;
+    values[4] = 13.8;
+    values[5] = 13.1;
+    values[6] = 11.8;
+    values[7] = 16.4;
     float phase = semanticPhase(z);
-    int index = int(floor(phase));
+    int index = int(min(floor(phase), 6.0));
     float blend = smoothstep(0.18, 0.82, fract(phase));
     return mix(values[index], values[index + 1], blend);
   }
 
-  float semanticFeature(int index, float z, float angle) {
+  float semanticFeature(int index, float z, float angle)  float semanticFeature(int index, float z, float angle) {
     float angularCell = abs(fract(angle * 1.27323954) - 0.5);
     float axialCell = abs(fract(z * 0.065) - 0.5);
     if (index == 0) {
@@ -130,20 +134,25 @@
       return max(gridA, gridB);
     }
     if (index == 4) {
+      float feedback = smoothBand(sin(angle * 11.0 + z * 0.105), 0.045);
+      float stateNode = 1.0 - smoothstep(0.06, 0.17, length(vec2(angularCell * 1.8, axialCell * 1.2)));
+      return max(feedback, stateNode);
+    }
+    if (index == 5) {
       float traceCell = abs(fract(angle * 2.864789 + floor(z / 18.0) * 0.025) - 0.5);
       float trace = 1.0 - smoothstep(0.025, 0.095, traceCell);
       float circuitNode = 1.0 - smoothstep(0.07, 0.18, length(vec2(angularCell * 1.4, axialCell * 1.5)));
       return max(trace, circuitNode);
     }
-    if (index == 5) {
+    if (index == 6) {
       return 0.5 + 0.5 * sin(angle * 4.0 + z * 0.035);
     }
     return 0.5 + 0.5 * sin(angle * 2.0 + z * 0.012);
   }
 
-  float semanticRelief(float z, float angle) {
-    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
-    int index = int(min(floor(phase), 5.0));
+  float semanticRelief(float z, float angle)  float semanticRelief(float z, float angle) {
+    float phase = clamp(z / 1360.0 * 8.0, 0.0, 7.999);
+    int index = int(min(floor(phase), 6.0));
     float local = smoothstep(0.18, 0.82, fract(phase));
     float currentFeature = semanticFeature(index, z, angle);
     float nextFeature = semanticFeature(index + 1, z, angle);
@@ -205,16 +214,17 @@
   }
 
   vec3 chapterTint(float z) {
-    vec3 palette[7];
-    palette[0] = vec3(1.00, 0.49, 0.13);
-    palette[1] = vec3(0.18, 0.67, 1.00);
-    palette[2] = vec3(0.24, 0.82, 0.39);
-    palette[3] = vec3(0.62, 0.47, 1.00);
-    palette[4] = vec3(0.12, 0.78, 0.69);
-    palette[5] = vec3(0.95, 0.39, 0.70);
-    palette[6] = vec3(0.35, 0.43, 1.00);
-    float phase = clamp(z / 1360.0 * 6.0, 0.0, 5.999);
-    int index = int(min(floor(phase), 5.0));
+    vec3 palette[8];
+    palette[0] = vec3(1.00, 0.72, 0.25);
+    palette[1] = vec3(0.38, 0.70, 0.94);
+    palette[2] = vec3(0.38, 0.78, 0.43);
+    palette[3] = vec3(0.64, 0.55, 0.91);
+    palette[4] = vec3(0.72, 0.82, 0.42);
+    palette[5] = vec3(0.24, 0.72, 0.65);
+    palette[6] = vec3(0.85, 0.55, 0.70);
+    palette[7] = vec3(0.62, 0.70, 0.95);
+    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
+    int index = int(min(floor(phase), 6.0));
     float blend = smoothstep(0.12, 0.88, fract(phase));
     return mix(palette[index], palette[index + 1], blend);
   }
@@ -222,20 +232,21 @@
   float chapterMotif(float z, float angle, float radial, float vascular, float seam) {
     float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
     float local = fract(phase);
-    int index = int(min(floor(phase), 5.0));
+    int index = int(min(floor(phase), 6.0));
     float scale = semanticScale(z);
-    float motifs[7];
+    float motifs[8];
     motifs[0] = smoothBand(sin(angle * 3.0 * scale + z * 0.045 * scale), 0.055);
     motifs[1] = smoothBand(sin(z * 0.082 * scale + radial * 0.58 * scale), 0.07);
     motifs[2] = vascular;
     motifs[3] = smoothBand(sin(angle * 15.0 * scale + z * 0.065 * scale), 0.035);
-    motifs[4] = max(seam, smoothBand(sin(angle * 7.0 * scale + z * 0.12 * scale), 0.04));
-    motifs[5] = smoothBand(sin(angle * 5.0 * scale + sin(z * 0.02 * scale) * 2.2), 0.045);
-    motifs[6] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0 * scale, z * 0.17 * scale, radial * 0.8)));
+    motifs[4] = max(seam, smoothBand(sin(angle * 11.0 * scale + z * 0.12 * scale), 0.04));
+    motifs[5] = max(seam, smoothBand(sin(angle * 7.0 * scale + z * 0.12 * scale), 0.04));
+    motifs[6] = smoothBand(sin(angle * 5.0 * scale + sin(z * 0.02 * scale) * 2.2), 0.045);
+    motifs[7] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0 * scale, z * 0.17 * scale, radial * 0.8)));
     return mix(motifs[index], motifs[index + 1], smoothstep(0.18, 0.82, local));
   }
 
-  vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
+  vec3 shadeTunnel  vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
     vec4 metrics = tunnelMetrics(p);
     vec2 center = tunnelCenter(p.z);
     vec2 q = p.xy - center;
@@ -423,9 +434,9 @@
   }
 
   function semanticScaleAtZ(z) {
-    const values = [0.68, 1.08, 0.92, 1.32, 1.62, 1.12, 0.58];
-    const phase = clamp((z / 1360) * 6, 0, 5.999);
-    const index = Math.floor(phase);
+    const values = [0.72, 1.08, 0.96, 1.26, 1.48, 1.62, 1.14, 0.58];
+    const phase = clamp((z / 1360) * 7, 0, 6.999);
+    const index = Math.min(Math.floor(phase), 6);
     const t = clamp((phase - index - 0.18) / (0.82 - 0.18), 0, 1);
     const blend = t * t * (3 - 2 * t);
     return values[index] + (values[index + 1] - values[index]) * blend;
@@ -453,16 +464,17 @@
   }
 
   const ZONES = [
-    {key:"chemistry",index:"01 / 07 — CHEMISTRY",title:"CHEMISTRY",statement:"MATTER / ELEMENTS / BONDS",description:"Every living system begins as matter. Elements meet, bonds form, and molecules acquire structure. The first architecture is chemical.",depth:"CHEMISTRY / MOLECULAR ORIGIN"},
-    {key:"physics",index:"02 / 07 — PHYSICS",title:"PHYSICS",statement:"ENERGY / FORCE / FIELD",description:"Matter is never still. Energy, light, heat, pressure and flow shape the conditions in which structures can change.",depth:"PHYSICS / ENERGY & FIELDS"},
-    {key:"biology",index:"03 / 07 — BIOLOGY",title:"BIOLOGY",statement:"CELLS / GROWTH / ADAPTATION",description:"Chemistry and physics cross a threshold: matter becomes responsive, self-organising and living.",depth:"BIOLOGY / LIVING SYSTEMS"},
-    {key:"mathematics",index:"04 / 07 — MATHEMATICS",title:"MATHEMATICS",statement:"PATTERN / MEASUREMENT / FEEDBACK",description:"Mathematics gives us a language for patterns, quantities, constraints and feedback.",depth:"MATHEMATICS / MODELS & MEASUREMENT"},
-    {key:"technology",index:"05 / 07 — TECHNOLOGY",title:"TECHNOLOGY",statement:"SENSING / COMPUTATION / INTEGRATION",description:"The physical world becomes observable, computable and connected without losing the constraints of the real process.",depth:"TECHNOLOGY / CYBER-PHYSICAL SYSTEMS"},
-    {key:"metaphysics",index:"06 / 07 — METAPHYSICS",title:"METAPHYSICS",statement:"RELATION / CONTEXT / MEANING",description:"A system is more than a collection of components. Its coherence emerges through relationships, boundaries and responsibility.",depth:"METAPHYSICS / SYSTEM COHERENCE"},
-    {key:"cosmos",index:"07 / 07 — COSMOS",title:"COSMOS",statement:"SCALE / INTERDEPENDENCE / FUTURE",description:"From cell to cultivation environment, from energy and water cycles to planetary systems.",depth:"COSMOS / NESTED SYSTEMS"}
+    {key:"chemistry",index:"01 / 08 — CHEMISTRY",title:"Chemistry",statement:"COMPOSITION / BONDS / TRANSFORMATION",description:"Before a living cell, there is a world of elements in relation. Chemistry describes the material grammar from which living systems are built.",depth:"CHEMISTRY / MATTER & MOLECULES"},
+    {key:"physics",index:"02 / 08 — PHYSICS",title:"Physics",statement:"ENERGY / FORCE / FIELD / FLOW",description:"Matter moves, exchanges energy and responds to fields. Physics describes the conditions under which change becomes possible.",depth:"PHYSICS / ENERGY & ENVIRONMENT"},
+    {key:"biology",index:"03 / 08 — BIOLOGY",title:"Biology",statement:"CELL / METABOLISM / ADAPTATION",description:"At a certain complexity, chemistry becomes a process that can sustain itself. Biology reveals living organisation from cell to ecosystem.",depth:"BIOLOGY / LIVING SYSTEMS"},
+    {key:"mathematics",index:"04 / 08 — MATHEMATICS",title:"Mathematics",statement:"PATTERN / QUANTITY / MODEL / PROOF",description:"Mathematics gives relationships a language. Models help us measure, predict and test without confusing representation with reality.",depth:"MATHEMATICS / STRUCTURE & MODELS"},
+    {key:"cybernetics",index:"05 / 08 — CYBERNETICS",title:"Cybernetics",statement:"SENSING / STATE / FEEDBACK / RESPONSE",description:"A system endures by sensing, comparing, responding and learning from feedback. Control must remain observable, bounded and safe.",depth:"CYBERNETICS / CONTROL & FEEDBACK"},
+    {key:"technology",index:"06 / 08 — TECHNOLOGY",title:"Technology",statement:"HARDWARE / FIRMWARE / EDGE / INTEGRATION",description:"Technology gives ideas physical interfaces: electronics, embedded systems, firmware, Linux, networks, OT/IT, data and intelligent tools.",depth:"TECHNOLOGY / CYBER-PHYSICAL INTEGRATION"},
+    {key:"metaphysics",index:"07 / 08 — METAPHYSICS",title:"Metaphysics",statement:"BEING / IDENTITY / CAUSALITY / MEANING",description:"Before drawing a boundary around a system, we ask what makes it one. Metaphysics examines being, knowledge, relations and the whole.",depth:"METAPHYSICS / FOUNDATIONS & MEANING"},
+    {key:"cosmos",index:"08 / 08 — COSMOS",title:"Cosmos",statement:"LIFE / SYSTEMS / SCALE / FUTURE",description:"A cell belongs to a plant, a plant to an ecosystem, and every engineered environment to wider flows of energy, water, knowledge and people.",depth:"COSMOS / NESTED SYSTEMS"}
   ];
 
-  function setZone(progress) {
+  function setZone  function setZone(progress) {
     const index = Math.round(clamp(progress, 0, 1) * (ZONES.length - 1));
     const next = ZONES[index];
     if (document.body.dataset.zone === next.key) return;
