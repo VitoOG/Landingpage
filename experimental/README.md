@@ -1,5 +1,7 @@
 # BIO-DIGITAL: 16 Spatial Stations
 
+Design language: **BIO-DIGITAL ORGANIC FUTURISM**. The spatial narrative follows the repository's biomimetic systems-engineering direction, translating natural principles into an explicit engineering composition.
+
 BIO-DIGITAL is a single continuous WebGL2 tunnel containing sixteen knowledge and engineering stations. The typography is not rendered as cards or fixed editorial panels. Each text fragment is projected as a separate spatial object around the tunnel axis.
 
 ## Station sequence
