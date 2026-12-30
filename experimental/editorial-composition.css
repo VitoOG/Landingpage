@@ -45,10 +45,7 @@ html{
   transform-origin:50% 50%;
   transition:opacity .62s cubic-bezier(.2,.72,.24,1),transform .88s cubic-bezier(.2,.72,.24,1);
 }
-.world-panel.is-focused .world-panel__frame{
-  opacity:1;
-  transform:translate3d(0,0,0) scale(1);
-}
+
 .world-panel__frame::before{
   content:"";
   display:block;
@@ -63,7 +60,7 @@ html{
   transform-origin:left center;
   transition:transform .9s cubic-bezier(.2,.72,.24,1) .18s,opacity .45s ease .18s;
 }
-.world-panel.is-focused .world-panel__frame::before{opacity:.9;transform:scaleX(1)}
+
 
 /* Editorial masthead: quiet metadata and a single fine directional rule. */
 .editorial-head{
@@ -362,7 +359,13 @@ html{
   transform:translate3d(0,calc((1 - var(--assembly-progress,0))*24px),0)
     scale(calc(.975 + var(--assembly-progress,0)*.025));
   transform-origin:center top;
+  transition:none;
   will-change:transform;
+}
+.world-panel__frame::before{
+  opacity:var(--assembly-progress,0);
+  transform:scaleX(var(--assembly-progress,0));
+  transition:none;
 }
 
 .editorial-head,
