@@ -172,3 +172,6 @@ body.spatial-enhanced .scene-stage,body.spatial-enhanced .scene-plane,body.spati
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.seed-light-core,.seed-particle,.system-core-halo{animation:none!important}.scroll-hint{transition:none}
 }
+
+.hud-depth{color:rgba(231,225,212,.42);font-size:6px;letter-spacing:.13em;white-space:nowrap}
+@media(max-width:500px){.hud-depth{display:none}}
