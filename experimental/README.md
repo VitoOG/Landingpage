@@ -9,8 +9,8 @@ Camera control: scroll target with time-based camera damping; deterministic, rev
 
 Camera distance invariant: `cameraZ(p) = D * p`, with `D = 1360` and `p` representing the interpolated camera progress. Scroll establishes the target progress; the render loop approaches it smoothly, and the camera returns to the same world coordinate when settled.
 World content: seven perspective-projected editorial compositions anchored at fixed world-space stations
-Scroll navigation: seven mandatory native scroll-snap chapter stops, one viewport per domain
-Text reveal: staggered sentence and topic fragments enter with camera depth focus; reduced-motion removes reveal transitions
+Scroll navigation: seven full-height chapter intervals with native proximity alignment
+Composition: the frame, masthead, title, copy, vector diagram, metadata, timeline and footer assemble in ordered layers; reduced-motion removes their transitions
 
 ## Narrative
 
@@ -47,11 +47,11 @@ The narrative revisits the earlier company philosophy:
 
 The tunnel remains one continuous WebGL 2 world. Its original procedural SDF geometry, camera path, material response, atmospheric scattering, dust and world-space reinforcement structure remain the foundation.
 
-The world now uses semantic zoom rather than palette-only chapter changes. Each domain interpolates its own tunnel radius, signed-distance surface relief and detail frequency along world-space Z. Molecular nodes and bonds, wavefronts, vascular fibres, mathematical grids, circuit traces, moire lattices and orbital bands alter the actual raymarched shell. Adjacent domain profiles blend continuously, and every shape is derived from world Z so forward and reverse travel are deterministic. A persistent golden filament links the seven visual domains. Text is composed as open typography, not as bordered cards. The large chapter index and title establish hierarchy; short prose fragments, topic terms, the vector figure and the final chronology occupy one unboxed editorial field. Each sentence is a separate reveal fragment. As the world-space anchor enters the focal band, the fragments rise into view with a short stagger, while the SVG diagram gains opacity and draws into place.
+The world now uses semantic zoom rather than palette-only chapter changes. Each domain interpolates its own tunnel radius, signed-distance surface relief and detail frequency along world-space Z. Molecular nodes and bonds, wavefronts, vascular fibres, mathematical grids, circuit traces, moire lattices and orbital bands alter the actual raymarched shell. Adjacent domain profiles blend continuously, and every shape is derived from world Z so forward and reverse travel are deterministic. A persistent golden filament links the seven visual domains. Text is composed as open typography, not as bordered cards. The large chapter index and title establish hierarchy; short prose fragments, topic terms, the vector figure and the final chronology occupy one unboxed editorial field. Each sentence is a separate reveal fragment. As the world-space anchor enters the focal band, the chapter frame resolves first, then its masthead, title, copy and diagram, followed by metadata and closing details. SVG geometry draws from measured path lengths. The result is a composition assembled from its constituent layers, not a prebuilt card fading into view.
 
-Scrolling is block-wise. The document track is seven viewport-heights tall and contains seven equal snap stops, one per domain. The camera traverses the same continuous world path from Z=0 to Z=1360 across those seven stops. Each panel anchor is aligned to the focal plane at its corresponding stop, including COSMOS at the end of the journey.
+The document track is seven viewport-heights tall, with seven equal chapter intervals. Scroll alignment uses native proximity snapping rather than mandatory stops, so normal wheel, touch and trackpad input remains continuous instead of being forced into abrupt jumps. The camera traverses the same continuous world path from Z=0 to Z=1360 across those intervals. Each panel anchor is aligned to the focal plane at its corresponding chapter position, including COSMOS at the end of the journey.
 
-Scroll input updates a target progress. The camera follows it with time-based exponential damping. The same smoothed progress drives the chapter state, travel telemetry and world-panel projection. Reverse scrolling retraces the same path. Reduced-motion mode removes interpolation and freezes ambient shader time while preserving manual navigation.
+Scroll input updates a target progress. The camera follows it with time-based exponential damping. The same smoothed progress drives the chapter state and travel telemetry. Camera interpolation and world-panel projection update on each display refresh; only the expensive fragment-shader draw is throttled to the device's render budget. Reverse scrolling retraces the same path. Reduced-motion mode removes interpolation and freezes ambient shader time while preserving manual navigation.
 
 ## Reliability and limitations
 
@@ -59,8 +59,8 @@ Scroll input updates a target progress. The camera follows it with time-based ex
 - WebGL 2 compile/link and context loss handling remain explicit.
 - Renderer frame cadence is adaptive: 24 FPS / 16 raymarch steps / 180k pixels for software or automated rendering, 45 FPS / 42 steps / 1.1M pixels for integrated GPUs, and 60 FPS / 64 steps / 1.8M pixels for discrete or unknown hardware.
 - Chapter content remains DOM-based and accessible, projected from world coordinates rather than fixed as conventional page cards.
-- Root scrolling uses seven mandatory snap stops, one for each chapter; keyboard, touch and wheel scrolling use the browser's native scroll behavior.
-- Sentence fragments and subject terms reveal in sequence when their panel enters the camera focus envelope. Reduced-motion mode suppresses the text and SVG reveal transitions.
+- Root scrolling uses seven proximity-aligned chapter intervals. Keyboard, touch, wheel and trackpad input retain continuous native scroll behavior.
+- Each chapter assembles in sequence when its world-space anchor enters the camera focus envelope. Reduced-motion mode keeps the content readable while removing the animated transitions.
 - The shader is procedural and is not a physical scan or path-traced material simulation.
 - The local Chromium/SwiftShader audit verifies render pipeline and camera mechanics; it does not certify performance on every physical GPU.
 - Final human visual acceptance should include the target desktop browser and a real mobile device.
@@ -78,10 +78,10 @@ git diff --check
 
 The sequence is continuous but intentionally finite: seven semantic stations are connected by one world-space camera path. "Infinite scale" describes the nested-scale concept, not an unbounded navigation range. The tunnel cross-section opens and contracts between stations while its SDF relief and motif frequency change from molecular structures through wave, cell, geometric and semiconductor patterns to abstract lattices and orbital forms. The golden ratio guides the editorial panel composition only; it is not asserted as a universal natural law.
 
-The panel focus model uses camera-to-anchor depth. Panels are legible near the focal band, softened outside it, and hidden outside the forward visibility envelope. The panel state is reversible because its position, scale, opacity and blur are pure functions of the current camera and fixed world anchor.
+The panel focus model uses camera-to-anchor depth. Panels are legible near the focal band and fade outside it, then hide beyond the forward visibility envelope. The panel state is reversible because its position, scale, opacity and focus state are pure functions of the current camera and fixed world anchor.
 
 ## Editorial interaction
 
 Each world-space panel is intentionally unboxed. The hierarchy is typographic: a small chapter index, a large title, a short thesis, progressive sentence fragments, an open vector figure and a compact subject index. Text fragments are separate DOM paragraphs so they can be animated independently without splitting words into expensive per-character nodes.
 
-The focus state is a deterministic function of camera-to-anchor depth. Entering focus activates a staggered upward reveal with opacity and blur transitions. Leaving focus reverses the presentation and removes the panel from the accessibility tree until it is readable again. Native root scroll snapping provides seven chapter stops and one end-of-journey focus stop. The renderer still receives the continuous scroll target, so the 3D camera does not jump between scenes.
+The focus state is a deterministic function of camera-to-anchor depth. Entering focus activates a layered assembly: a fine frame line draws in, structural regions settle into place, text fragments resolve, and the vector diagram traces its geometry. Leaving focus reverses the presentation and removes the panel from the accessibility tree until it is readable again. Native proximity alignment provides seven chapter intervals without locking the user to each stop. The renderer still receives the continuous scroll target, so the 3D camera does not jump between scenes.
