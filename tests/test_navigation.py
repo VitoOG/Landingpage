@@ -49,7 +49,7 @@ EXPERTISE_PAGES = {}
 EXPERTISE_SLUGS = ("", "ai-ml-dl-systems", "cea-agtech", "cyber-physical-systems", "embedded-linux-edge")
 for language in LANGS:
     for slug in EXPERTISE_SLUGS:
-        root = "../" * (3 if slug else 2)
+        root = "../" * ((2 if slug else 1) + (language != "en"))
         topic = f"{slug}/" if slug else ""
         language_root = root + ("" if language == "en" else f"{language}/")
         prefix = "" if language == "en" else f"{language}/"
