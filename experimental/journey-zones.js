@@ -13,6 +13,7 @@
 
   const DISTANCE = 1360;
   const SPACING = DISTANCE / (total - 1);
+  const TRANSITION_CLEARANCE = 1.08;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const smoothstep = (edge0, edge1, value) => {
     const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
@@ -89,8 +90,10 @@
       stage.style.setProperty("--stage-scale", "1");
       stage.style.setProperty("--stage-rotate", "0deg");
     } else {
-      const directionScale = window.innerWidth < 760 ? 0.018 : 0.065;
-      const x = -phase * window.innerWidth * directionScale;
+      // Adjacent chapters occupy separate horizontal lanes during the crossfade.
+      // Their stage bounds remain apart instead of drawing two text columns on top
+      // of one another, including on narrow mobile screens.
+      const x = -phase * window.innerWidth * TRANSITION_CLEARANCE;
       const y = magnitude * (phase < 0 ? 8 : -8);
       const z = -magnitude * 112;
       const scale = 1 - magnitude * 0.035;
@@ -155,6 +158,7 @@
       accessibilityStationCount: 1,
       visibleContentCount: states[activeIndex]?.renderedFragments || 0,
       spacing: SPACING,
+      transitionClearanceRatio: TRANSITION_CLEARANCE,
       cameraZ: camera.position[2],
       states,
       stageMode: "scroll-driven-spatial-composition",
