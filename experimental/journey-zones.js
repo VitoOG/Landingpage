@@ -26,8 +26,8 @@
     opening:   {enter:[-0.56,-0.24], exit:[0.38,0.60], from:[-10,10,-88],  out:[-8,-12,-82],  rotateY:-2, exitRotateY:2,  scaleDelta:0.035, exitScaleDelta:0.025},
     copy:      {enter:[-0.48,-0.16], exit:[0.34,0.58], from:[0,12,-104],   out:[0,-14,-92],   rotateY:0,  exitRotateY:0,  scaleDelta:0.025, exitScaleDelta:0.020},
     field:     {enter:[-0.68,-0.18], exit:[0.52,0.70], from:[44,3,-150],   out:[64,6,-180],   rotateY:8,  exitRotateY:12, scaleDelta:0.105, exitScaleDelta:0.060},
-    terms:     {enter:[-0.36,-0.04], exit:[0.28,0.54], from:[12,8,-82],     out:[26,8,-100],   rotateY:2,  exitRotateY:5,  scaleDelta:0.035, exitScaleDelta:0.025},
-    footer:    {enter:[-0.24,-0.04], exit:[0.22,0.50], from:[0,8,-44],      out:[0,12,-64],    rotateY:0,  exitRotateY:0,  scaleDelta:0.020, exitScaleDelta:0.015}
+    terms:     {enter:[-0.36,-0.08], exit:[0.28,0.54], from:[12,8,-82],     out:[26,8,-100],   rotateY:2,  exitRotateY:5,  scaleDelta:0.035, exitScaleDelta:0.025},
+    footer:    {enter:[-0.24,-0.08], exit:[0.22,0.50], from:[0,8,-44],      out:[0,12,-64],    rotateY:0,  exitRotateY:0,  scaleDelta:0.020, exitScaleDelta:0.015}
   });
 
   const stageLayers = stages.map(stage => Array.from(stage.querySelectorAll("[data-assembly-layer]")));
