@@ -656,10 +656,10 @@
       gl.uniform3fv(uniforms.uCameraForward, cameraForward);
       window.dispatchEvent(new CustomEvent("bio:camera", {detail:{
         progress,
-        position:[...cameraPosition],
-        right:[...cameraRight],
-        up:[...cameraUp],
-        forward:[...cameraForward]
+        position:cameraPosition,
+        right:cameraRight,
+        up:cameraUp,
+        forward:cameraForward
       }}));
     }
 
