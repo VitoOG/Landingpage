@@ -11,13 +11,6 @@
     return;
   }
 
-  const stageLayers = stages.map(stage => Array.from(stage.querySelectorAll("[data-assembly-layer]")));
-  const expectedLayerCount = Object.keys(ASSEMBLY_PROFILES).length;
-  if (stageLayers.some(layers => layers.length !== expectedLayerCount)) {
-    console.error("BIO-DIGITAL hierarchical assembly requires", expectedLayerCount, "layers per stage");
-    return;
-  }
-
   const DISTANCE = 1360;
   const SPACING = DISTANCE / (total - 1);
   const TRANSITION_CLEARANCE = 1.08;
@@ -36,6 +29,14 @@
     terms:     {enter:[-0.36,-0.04], exit:[0.28,0.54], from:[12,8,-82],     out:[26,8,-100],   rotateY:2,  exitRotateY:5,  scaleDelta:0.035, exitScaleDelta:0.025},
     footer:    {enter:[-0.24,-0.04], exit:[0.22,0.50], from:[0,8,-44],      out:[0,12,-64],    rotateY:0,  exitRotateY:0,  scaleDelta:0.020, exitScaleDelta:0.015}
   });
+
+  const stageLayers = stages.map(stage => Array.from(stage.querySelectorAll("[data-assembly-layer]")));
+  const expectedLayerCount = Object.keys(ASSEMBLY_PROFILES).length;
+  if (stageLayers.some(layers => layers.length !== expectedLayerCount)) {
+    console.error("BIO-DIGITAL hierarchical assembly requires", expectedLayerCount, "layers per stage");
+    return;
+  }
+
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let latestCamera = null;
   let activeIndex = -1;
