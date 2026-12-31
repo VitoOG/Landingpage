@@ -41,6 +41,8 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("transform-style: preserve-3d", CSS)
         self.assertIn("perspective: 1180px", CSS)
         self.assertIn("fragmentOpacity(phase, order) * stageOpacity", ZONES)
+        self.assertIn("const TRANSITION_CLEARANCE = 1.08", ZONES)
+        self.assertIn("transitionClearanceRatio: TRANSITION_CLEARANCE", ZONES)
         self.assertNotIn("single-active-editorial-frame", ZONES)
 
     def test_transition_has_continuous_phases_and_a_bounded_two_chapter_overlap(self):
@@ -52,6 +54,10 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("visibleStationCount: visibleStates.length", ZONES)
         self.assertIn(".world-stage.is-present", CSS)
         self.assertIn("transition leaves the spatial crossfade", AUDIT)
+        self.assertIn("audit_transition_clearance", AUDIT)
+        self.assertIn("copyGroup", AUDIT)
+        self.assertIn("horizontalGap", AUDIT)
+        self.assertIn("collisionCount", AUDIT)
 
     def test_discipline_specific_notation_and_symbol_field_exist(self):
         for token in (
