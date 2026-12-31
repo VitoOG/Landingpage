@@ -189,5 +189,19 @@ class RepositoryIntegrityTests(unittest.TestCase):
         )
 
 
+
+    def test_sep_card_exposes_website_and_source_as_distinct_destinations(self):
+        website = "https://vitoog.github.io/sovereign-engineering-platform/"
+        source = "https://github.com/VitoOG/sovereign-engineering-platform"
+        routes = ("index.html", "ru/index.html", "es/index.html", "fr/index.html", "lv/index.html", "pl/index.html")
+        for route in routes:
+            html = (ROOT / route).read_text(encoding="utf-8")
+            with self.subTest(route=route):
+                self.assertEqual(html.count(f'href="{website}"'), 1)
+                self.assertEqual(html.count(f'href="{source}"'), 1)
+                self.assertIn('class="work-actions"', html)
+                self.assertIn('class="work-link"', html)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -233,3 +233,7 @@
 .support-card .button > span[aria-hidden="true"] {
   flex: 0 0 auto;
 }
+
+/* Keep multiple external destinations grouped at the foot of a work card. */
+.work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: auto; padding-top: 22px; }
+.work-actions .work-link { margin-top: 0; padding-top: 0; }
