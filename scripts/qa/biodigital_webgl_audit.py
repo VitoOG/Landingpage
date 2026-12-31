@@ -233,7 +233,7 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
     samples = []
     clearances = []
     phases = (-0.62, -0.44, -0.26, -0.04)
-    expected_layers = ("head", "title", "statement", "opening", "copy", "field", "terms", "footer")
+    expected_layers = ("head", "title", "statement", "opening", "copy", "terms", "field", "footer")
     screenshot_names = []
 
     for sample_index, phase in enumerate(phases):
