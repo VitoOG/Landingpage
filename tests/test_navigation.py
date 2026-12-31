@@ -9,7 +9,7 @@ LABELS = {
     "ru": ["Профиль", "Области работы", "Услуги", "Experimental", "Проекты", "Метод", "Контакт"],
     "es": ["Perfil", "Áreas de trabajo", "Servicios", "Experimental", "Proyectos seleccionados", "Método", "Contacto"],
     "fr": ["Profil", "Domaines d’intervention", "Services", "Experimental", "Projets sélectionnés", "Méthode", "Contact"],
-    "lv": ["Profils", "Darbības jomas", "Pakalpojumi", "Eksperimentālā ekspozīcija (EN/RU)", "Izvēlētie darbi", "Metode", "Kontakti"],
+    "lv": ["Profils", "Darbības jomas", "Pakalpojumi", "Eksperimentālais tunelis", "Izvēlētie darbi", "Metode", "Kontakti"],
     "pl": ["Profil", "Zakres", "Usługi", "Wystawa eksperymentalna (EN/RU)", "Wybrane projekty", "Metoda", "Kontakt"],
 }
 EXPERTISE_LABELS = {

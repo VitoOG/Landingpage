@@ -1,0 +1,47 @@
+name: Site navigation integrity audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "css/**"
+      - "js/main.js"
+      - "tests/test_site_navigation_integrity.py"
+      - "scripts/qa/site_navigation_audit.py"
+      - ".github/workflows/site-navigation-integrity.yml"
+
+concurrency:
+  group: site-navigation-integrity-\${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  navigation-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: python -m pip install --disable-pip-version-check playwright
+      - name: Install Chromium with system dependencies
+        run: python -m playwright install --with-deps chromium
+      - name: Run static navigation and link integrity tests
+        run: python -m unittest tests.test_site_navigation_integrity -v
+      - name: Run every-route desktop and mobile navigation audit
+        run: python3 scripts/qa/site_navigation_audit.py
+      - name: Upload navigation audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-navigation-integrity
+          path: artifacts/site-navigation/
+          if-no-files-found: warn
+          retention-days: 14
