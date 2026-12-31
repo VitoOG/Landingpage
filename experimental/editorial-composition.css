@@ -1,4 +1,4 @@
-/* BIO-DIGITAL: one deliberate editorial composition per knowledge station. */
+/* BIO-DIGITAL: continuous scroll-driven spatial typography. */
 html {
   scroll-snap-type: none !important;
   scroll-padding: 0;
@@ -42,7 +42,6 @@ html {
   opacity: 1;
   visibility: hidden;
   pointer-events: none;
-  transform-style: preserve-3d;
   transform: translate3d(var(--stage-x, 0px), var(--stage-y, 0px), var(--stage-z, 0px))
     rotateY(var(--stage-rotate, 0deg)) scale(var(--stage-scale, 1));
   transform-style: preserve-3d;
@@ -217,7 +216,7 @@ html {
   overflow: visible;
 }
 
- .field-rain {
+.field-rain {
   position: absolute;
   z-index: 0;
   inset: 0;
