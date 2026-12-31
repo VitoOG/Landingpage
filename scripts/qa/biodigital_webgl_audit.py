@@ -107,11 +107,13 @@ def audit_editorial_layout(page, width: int, height: int, mobile: bool) -> dict:
       const title = stage.querySelector(".spatial-title");
       const statement = stage.querySelector(".spatial-statement");
       const opening = stage.querySelector(".spatial-opening");
-      const copy = stage.querySelector(".spatial-copy");
+      const copyGroup = stage.querySelector(".spatial-copy-group");
+      const copy = copyGroup?.querySelector(".spatial-copy");
+      const copyLines = [...(copyGroup?.querySelectorAll(".spatial-copy") || [])];
       const terms = stage.querySelector(".spatial-terms");
       const field = stage.querySelector(".editorial-field");
       const foot = stage.querySelector(".editorial-foot");
-      const blocks = [title, statement, opening, copy, terms];
+      const blocks = [title, statement, opening, copyGroup, terms];
       const overlapPairs = [];
       for (let i=0;i<blocks.length;i++) {
         for (let j=i+1;j<blocks.length;j++) {
@@ -130,7 +132,8 @@ def audit_editorial_layout(page, width: int, height: int, mobile: bool) -> dict:
         copyFont:style(".spatial-copy"),
         termFont:style(".spatial-term"),
         title:rect(title), statement:rect(statement), opening:rect(opening),
-        copy:rect(copy), terms:rect(terms), head:rect(head), field:rect(field), foot:rect(foot),
+        copy:rect(copy), copyGroup:rect(copyGroup), copyLines:copyLines.map(rect),
+        terms:rect(terms), head:rect(head), field:rect(field), foot:rect(foot),
         frame:{top:frame.top,bottom:frame.bottom},
         overlapPairs,
         rainColumns:stage.querySelectorAll(".field-rain-lane").length,
@@ -140,6 +143,9 @@ def audit_editorial_layout(page, width: int, height: int, mobile: bool) -> dict:
     }""")
     require("error" not in result, f"editorial layout missing on {width}px viewport: {result}")
     require(not result["overlapPairs"], f"editorial text blocks overlap at {width}px: {result['overlapPairs']}")
+    for first, second in zip(result["copyLines"], result["copyLines"][1:]):
+        require(first["bottom"] <= second["top"] + 1,
+                f"sentence fragments overlap at {width}px: {result['copyLines']}")
     require(result["title"]["top"] >= result["head"]["bottom"] - 2, f"title collides with chapter heading at {width}px: {result}")
     require(result["terms"]["bottom"] <= result["foot"]["top"] + 3, f"chapter content collides with footer or is clipped at {width}px: {result}")
     require(result["field"]["right"] <= width + 1, f"discipline notation overflows viewport at {width}px: {result}")
@@ -163,6 +169,56 @@ def audit_editorial_layout(page, width: int, height: int, mobile: bool) -> dict:
         "notationChars":len(result["notation"]),
         "rainColumns":result["rainColumns"]
     }
+
+def audit_transition_clearance(page, width: int, name: str, position: str) -> dict:
+    result = page.evaluate("""() => {
+      const stages = [...document.querySelectorAll(".world-stage.is-present")];
+      const rect = node => {
+        const r = node.getBoundingClientRect();
+        return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+      };
+      const boxes = stages.map(stage => ({
+        chapter:stage.dataset.stage,
+        active:stage.classList.contains("is-active"),
+        rect:rect(stage),
+        fragments:[...stage.querySelectorAll(".spatial-fragment")]
+          .filter(node => Number.parseFloat(getComputedStyle(node).opacity) > 0.08)
+          .map(node => ({text:node.textContent,rect:rect(node)}))
+      }));
+      const collisions = [];
+      if (boxes.length === 2) {
+        for (const a of boxes[0].fragments) {
+          for (const b of boxes[1].fragments) {
+            const overlapWidth = Math.min(a.rect.right,b.rect.right) - Math.max(a.rect.left,b.rect.left);
+            const overlapHeight = Math.min(a.rect.bottom,b.rect.bottom) - Math.max(a.rect.top,b.rect.top);
+            if (overlapWidth > 2 && overlapHeight > 2) {
+              collisions.push({
+                a:a.text,b:b.text,
+                overlapWidth:Number(overlapWidth.toFixed(2)),
+                overlapHeight:Number(overlapHeight.toFixed(2))
+              });
+            }
+          }
+        }
+      }
+      return {
+        activeIndex:window.bioSpatialSnapshot().activeIndex,
+        stageCount:boxes.length,
+        boxes:boxes.map(x=>({chapter:x.chapter,active:x.active,rect:x.rect,fragmentCount:x.fragments.length})),
+        horizontalGap:boxes.length===2 ? boxes[1].rect.left-boxes[0].rect.right : null,
+        collisions:collisions.slice(0,20),
+        collisionCount:collisions.length
+      };
+    }""")
+    require(result["stageCount"] == 2,
+            f"{name} {position}: expected exactly two transition stages: {result}")
+    require(result["boxes"][0]["active"] != result["boxes"][1]["active"],
+            f"{name} {position}: transition must have one semantic active chapter: {result}")
+    require(result["horizontalGap"] >= width * 0.025,
+            f"{name} {position}: adjacent chapter lanes collide horizontally: {result}")
+    require(result["collisionCount"] == 0,
+            f"{name} {position}: visible text fragments overlap across chapters: {result}")
+    return result
 
 def run_viewport(browser, base_url: str, name: str, width: int, height: int, mobile: bool) -> dict:
     context = browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=mobile,has_touch=mobile,reduced_motion="no-preference")
@@ -216,6 +272,9 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(before["accessibilityStationCount"]==1,f"{name}: more than one chapter is exposed to assistive technology {before}")
     require(page.locator(".world-stage.is-present").count()==2,f"{name}: transition should render exactly two adjacent compositions")
     require(before["transitionModel"]=="per-fragment-enter-form-hold-transform-exit",f"{name}: fragment timeline is not active {before}")
+    before_clearance = audit_transition_clearance(page,width,name,"outgoing")
+    before_screenshot=OUTPUT/f"{name}-transition-outgoing.png"
+    page.screenshot(path=str(before_screenshot),full_page=False)
     after_progress=0.54/(STATION_COUNT-1)
     page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",after_progress)
     wait_for_camera_progress(page,after_progress,f"{name} after chapter boundary",timeout=20000)
@@ -236,6 +295,9 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
       }));
     }""")
     require(all(item["fragments"]>=10 and item["animated"]>=5 for item in fragment_motion),f"{name}: text fragments are not individually transforming {fragment_motion}")
+    after_clearance = audit_transition_clearance(page,width,name,"incoming")
+    after_screenshot=OUTPUT/f"{name}-transition-incoming.png"
+    page.screenshot(path=str(after_screenshot),full_page=False)
 
     # A full forward and reverse trip must restore the initial camera position.
     page.evaluate("document.scrollingElement.scrollTop=document.documentElement.scrollHeight-innerHeight")
@@ -252,7 +314,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(not console_errors,f"{name}: console errors {console_errors}")
     wheel_scroll = audit_wheel_smoothing(page) if not mobile else None
     context.close()
-    return {"viewport":{"name":name,"width":width,"height":height},"layout":layout,"wheelScroll":wheel_scroll,"stations":records,"editorialTransition":transition,"reverseCamera":reverse["cameraPosition"]}
+    return {"viewport":{"name":name,"width":width,"height":height},"layout":layout,"wheelScroll":wheel_scroll,"stations":records,"editorialTransition":transition,"transitionClearance":{"outgoing":before_clearance,"incoming":after_clearance},"reverseCamera":reverse["cameraPosition"]}
 
 def run_no_webgl(browser,base_url:str)->dict:
     context=browser.new_context(viewport={"width":390,"height":844})

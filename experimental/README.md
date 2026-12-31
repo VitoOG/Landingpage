@@ -35,7 +35,7 @@ Every chapter has a local phase and each fragment follows the sequence:
 
 ENTER → FORM → HOLD → TRANSFORM → EXIT
 
-The outgoing and incoming chapters can overlap visually only during a bounded transition window. They move in opposing directions and dissolve at different depths. The nearest chapter remains the single semantic and keyboard-operable chapter; adjacent transition content is visual-only and inert. This allows a spatial crossfade without duplicating interactive or assistive-technology content.
+The outgoing and incoming chapters are visible only during a bounded transition window. They travel in opposite horizontal lanes with a viewport-relative clearance, while individual fragments dissolve at different depths. The reading columns do not share the same screen area during the handoff. The nearest chapter remains the single semantic and keyboard-operable chapter; adjacent transition content is visual-only and inert. This allows a spatial crossfade without duplicating interactive or assistive-technology content.
 
 At a chapter centre, the complete composition reaches its readable hold state. During travel, individual words, sentences, topics and equations enter and leave at different offsets. The chapter moves slightly in X/Y/Z, scale and rotation with camera progress. The motion is reversible because every transform is a deterministic function of camera progress, not a one-shot animation timer.
 
@@ -93,4 +93,4 @@ Run from the repository root:
     python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
     git diff --check
 
-The Chromium audit checks desktop, tablet and mobile viewports; all sixteen chapter centres; responsive typography; text-block overlap; content clipping; discipline notation; per-fragment transforms; bounded two-chapter crossfades; wheel easing; camera reversibility; reduced motion; and the no-WebGL fallback.
+The Chromium audit checks desktop, tablet and mobile viewports; all sixteen chapter centres; responsive typography; text-block overlap; content clipping; discipline notation; per-fragment transforms; bounded two-chapter handoffs; cross-chapter text collision checks; transition screenshots; wheel easing; camera reversibility; reduced motion; and the no-WebGL fallback.
