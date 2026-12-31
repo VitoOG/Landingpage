@@ -55,7 +55,7 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn('sample["partialCopyWordCount"] >= 4', AUDIT)
         self.assertIn("(112 + Math.abs(fan) * 170", ZONES)
         self.assertIn("(420 + lane * 90)", ZONES)
-        self.assertIn("start + 0.56", ZONES)
+        self.assertIn("start + 0.28", ZONES)
         self.assertIn("const TRANSITION_CLEARANCE = 1.08", ZONES)
         self.assertIn("transitionClearanceRatio: TRANSITION_CLEARANCE", ZONES)
         self.assertNotIn("single-active-editorial-frame", ZONES)
