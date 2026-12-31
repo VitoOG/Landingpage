@@ -19,8 +19,13 @@ A static multilingual engineering and R&D website for the Golden Greens Crop bra
 | `/lv/services/` | Latvian Services | `lv/services/index.html` |
 | `/pl/services/` | Polish Services | `pl/services/index.html` |
 | `/experimental/` | Immersive WebGL 2 tunnel study | `experimental/index.html` |
+| `/expertise/` | Engineering expertise overview (English) | `expertise/index.html` |
+| `/expertise/cyber-physical-systems/` | Cyber-Physical Systems expertise (English) | `expertise/cyber-physical-systems/index.html` |
+| `/expertise/cea-agtech/` | CEA / AgTech expertise (English) | `expertise/cea-agtech/index.html` |
+| `/expertise/embedded-linux-edge/` | Embedded Linux / Edge expertise (English) | `expertise/embedded-linux-edge/index.html` |
+| `/expertise/ai-ml-dl-systems/` | AI / ML / DL expertise (English) | `expertise/ai-ml-dl-systems/index.html` |
 
-The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The `/experimental/` route is a separate, unlocalized WebGL 2 experience. It renders a continuous procedural 3D tunnel and maps native document scrolling directly to a world-space camera journey.
+The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The `/expertise/` section contains five English-language pages; localized site menus link to the canonical English section, while the language selector returns to the corresponding localized homepage. The `/experimental/` route is a separate, unlocalized WebGL 2 experience. It renders a continuous procedural 3D tunnel and maps native document scrolling directly to a world-space camera journey.
 
 ## Identity and content boundaries
 
@@ -32,7 +37,7 @@ The supplied SVG in `assets/brand/` is the canonical Golden Greens Crop brand ma
 
 ## Architecture
 
-- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, plus a separate immersive WebGL 2 tunnel experience.
+- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, five English-language Expertise pages, plus a separate immersive WebGL 2 tunnel experience.
 - **CSS:** shared design tokens, base styles, layout, components, responsive rules, and page-scoped commercial Services styling.
 - **JavaScript:** vanilla JavaScript for navigation, language switching, diagrams and interaction. The `/experimental/` route uses a self-contained WebGL 2 raymarcher to render a world-space tunnel with procedural surface geometry, reinforcement hoops, longitudinal ribs, emissive lighting and volumetric depth cues. Native scroll progress drives the camera position deterministically; the renderer has explicit shader, WebGL and context-loss handling. No external 3D runtime or model is required. The commercial Services pages use static HTML and prefilled mailto templates.
 - **Legacy catalogue data:** `data/catalog.en.json`, `data/catalog.ru.json`, `data/catalog.es.json` and `data/catalog.fr.json` retain the historical 33-offer dataset. These files are not loaded by the current commercial Services pages.
