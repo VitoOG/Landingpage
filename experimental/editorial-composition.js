@@ -11,9 +11,11 @@
     return node;
   }
 
-  function fragment(node, order) {
+  function fragment(node, order, sequenceIndex = 0, sequenceCount = 1) {
     node.classList.add("spatial-fragment");
     node.dataset.motionOrder = String(order);
+    node.dataset.motionIndex = String(sequenceIndex);
+    node.dataset.motionCount = String(Math.max(1, sequenceCount));
     return node;
   }
 
@@ -24,6 +26,7 @@
 
   function appendWords(parent, text, baseOrder, wordClass) {
     const parts = String(text).split(/(\s+)/u);
+    const wordCount = parts.filter(part => part && !/^\s+$/u.test(part)).length;
     let wordIndex = 0;
     parts.forEach(part => {
       if (!part) return;
@@ -31,7 +34,12 @@
         parent.appendChild(document.createTextNode(part));
         return;
       }
-      const word = fragment(element("span", wordClass, part), baseOrder + wordIndex * 0.045);
+      const word = fragment(
+        element("span", wordClass, part),
+        baseOrder + wordIndex * 0.045,
+        wordIndex,
+        wordCount
+      );
       word.dataset.motionPart = "word";
       parent.appendChild(word);
       wordIndex += 1;
@@ -70,8 +78,8 @@
 
     const frame = element("div", "editorial-frame");
     const head = assemblyLayer(element("header", "editorial-head"), "head");
-    head.appendChild(fragment(element("span", "spatial-index", String(index + 1).padStart(2, "0") + " / 16"), 0.2));
-    head.appendChild(fragment(element("span", "spatial-eyebrow", chapter.eyebrow), 0.45));
+    head.appendChild(fragment(element("span", "spatial-index", String(index + 1).padStart(2, "0") + " / 16"), 0.2, 0, 2));
+    head.appendChild(fragment(element("span", "spatial-eyebrow", chapter.eyebrow), 0.45, 1, 2));
     frame.appendChild(head);
 
     const main = element("div", "editorial-main");
@@ -92,17 +100,25 @@
     copy.appendChild(opening);
 
     const copyLines = assemblyLayer(element("div", "spatial-copy-group"), "copy");
-    splitSentences(chapter.copy).forEach((sentence, lineIndex) => {
+    const copySentences = splitSentences(chapter.copy);
+    copySentences.forEach((sentence, lineIndex) => {
       copyLines.appendChild(fragment(
         element("p", "spatial-copy", sentence),
-        4.0 + lineIndex * 0.52
+        4.0 + lineIndex * 0.52,
+        lineIndex,
+        copySentences.length
       ));
     });
     copy.appendChild(copyLines);
 
     const terms = assemblyLayer(element("ul", "spatial-terms"), "terms");
     chapter.terms.forEach((term, termIndex) => {
-      terms.appendChild(fragment(element("li", "spatial-term", term), 6.4 + termIndex * 0.34));
+      terms.appendChild(fragment(
+        element("li", "spatial-term", term),
+        6.4 + termIndex * 0.34,
+        termIndex,
+        chapter.terms.length
+      ));
     });
     copy.appendChild(terms);
     main.appendChild(copy);
@@ -110,14 +126,17 @@
     const field = assemblyLayer(element("aside", "editorial-field"), "field");
     field.setAttribute("aria-hidden", "true");
     field.appendChild(buildRain(chapter, index));
-    field.appendChild(fragment(element("span", "field-label", chapter.fieldLabel), 2.7));
-    field.appendChild(fragment(element("span", "spatial-mark", chapter.glyph), 3.8));
+    field.appendChild(fragment(element("span", "field-label", chapter.fieldLabel), 2.7, 0, 3));
+    field.appendChild(fragment(element("span", "spatial-mark", chapter.glyph), 3.8, 1, 3));
 
     const notation = element("div", "field-notation");
-    chapter.notation.split("\n").filter(Boolean).forEach((line, lineIndex) => {
+    const notationLines = chapter.notation.split("\n").filter(Boolean);
+    notationLines.forEach((line, lineIndex) => {
       notation.appendChild(fragment(
         element("span", "field-equation", line),
-        5.2 + lineIndex * 0.36
+        5.2 + lineIndex * 0.36,
+        lineIndex,
+        notationLines.length
       ));
     });
     field.appendChild(notation);
@@ -125,10 +144,11 @@
     frame.appendChild(main);
 
     const footer = assemblyLayer(element("footer", "editorial-foot"), "footer");
-    footer.appendChild(fragment(element("span", "editorial-foot-label", "BIO-DIGITAL / SYSTEM LAYERS"), 9.2));
-    footer.appendChild(fragment(element("span", "editorial-foot-number", String(index + 1).padStart(2, "0") + " — 16"), 9.4));
+    const footerCount = chapter.key === "cea-applications" ? 3 : 2;
+    footer.appendChild(fragment(element("span", "editorial-foot-label", "BIO-DIGITAL / SYSTEM LAYERS"), 9.2, 0, footerCount));
+    footer.appendChild(fragment(element("span", "editorial-foot-number", String(index + 1).padStart(2, "0") + " — 16"), 9.4, 1, footerCount));
     if (chapter.key === "cea-applications") {
-      const action = fragment(element("a", "spatial-action", "EXPLORE ENGINEERING SERVICES ↗"), 9.6);
+      const action = fragment(element("a", "spatial-action", "EXPLORE ENGINEERING SERVICES ↗"), 9.6, 2, footerCount);
       action.href = "../services/";
       footer.appendChild(action);
     }

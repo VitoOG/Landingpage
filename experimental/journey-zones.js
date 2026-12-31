@@ -37,6 +37,21 @@
     return;
   }
 
+  // Resolve each text fragment's owning assembly layer once, not every animation frame.
+  const fragmentParents = new WeakMap();
+  let orphanedFragments = 0;
+  stages.forEach(stage => {
+    stage.querySelectorAll(".spatial-fragment").forEach(node => {
+      const parent = node.closest("[data-assembly-layer]");
+      if (parent) fragmentParents.set(node, parent);
+      else orphanedFragments += 1;
+    });
+  });
+  if (orphanedFragments > 0) {
+    console.error("BIO-DIGITAL text fragments must belong to an assembly layer:", orphanedFragments);
+    return;
+  }
+
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let latestCamera = null;
   let activeIndex = -1;
@@ -61,11 +76,12 @@
     });
   }
 
-  function fragmentOpacity(phase, order) {
-    const stagger = Math.min(Math.max(order, 0), 12) * 0.018;
-    const enter = smoothstep(-0.84 + stagger, -0.40 + stagger, phase);
-    const exit = 1 - smoothstep(0.36 + stagger * 0.35, 0.84 + stagger * 0.35, phase);
-    return clamp(enter * exit, 0, 1);
+  function fragmentProgress(parentProgress, sequenceIndex, sequenceCount) {
+    const position = sequenceCount > 1
+      ? clamp(sequenceIndex / (sequenceCount - 1), 0, 1)
+      : 0;
+    const start = 0.06 + position * 0.46;
+    return smoothstep(start, Math.min(0.94, start + 0.36), parentProgress);
   }
 
   function updateAssemblyLayer(node, phase, reduced, current, stageOpacity) {
@@ -105,18 +121,31 @@
       node.style.opacity = current ? "1" : "0";
       node.style.transform = "none";
       node.style.filter = "none";
+      node.style.setProperty("--fragment-progress", current ? "1" : "0");
       return 1;
     }
-    const order = Number(node.dataset.motionOrder) || 0;
-    const opacity = fragmentOpacity(phase, order) * stageOpacity;
+
+    const parent = fragmentParents.get(node);
+    const rawParentProgress = parent
+      ? Number.parseFloat(parent.style.getPropertyValue("--assembly-progress"))
+      : 0;
+    const parentProgress = clamp(Number.isFinite(rawParentProgress) ? rawParentProgress : 0, 0, 1);
+    const sequenceIndex = Math.max(0, Number(node.dataset.motionIndex) || 0);
+    const sequenceCount = Math.max(1, Number(node.dataset.motionCount) || 1);
+    const progress = fragmentProgress(parentProgress, sequenceIndex, sequenceCount);
+    const opacity = progress * stageOpacity;
     const direction = phase < 0 ? 1 : -1;
-    const distance = 10 + Math.min(order, 12) * 1.25;
-    const x = direction * (1 - opacity) * distance;
-    const y = (phase < 0 ? 1 : -1) * (1 - opacity) * (10 + (order % 3) * 3);
-    const z = -(1 - opacity) * 66;
-    const scale = 0.965 + opacity * 0.035;
-    const blur = (1 - opacity) * 2.4;
+    const mobile = window.innerWidth < 760;
+    const horizontalScale = mobile ? 0.62 : 1;
+    const verticalScale = mobile ? 0.72 : 1;
+    const fan = sequenceCount > 1 ? sequenceIndex / (sequenceCount - 1) - 0.5 : 0;
+    const x = direction * (1 - progress) * (36 + Math.abs(fan) * 44) * horizontalScale;
+    const y = (sequenceIndex % 2 === 0 ? 1 : -1) * (1 - progress) * (22 + (sequenceIndex % 3) * 10) * verticalScale;
+    const z = -(1 - progress) * (180 + (sequenceIndex % 4) * 26);
+    const scale = 0.78 + progress * 0.22;
+    const blur = (1 - progress) * 5.8;
     node.style.opacity = opacity.toFixed(4);
+    node.style.setProperty("--fragment-progress", progress.toFixed(4));
     node.style.transform = "translate3d(" + x.toFixed(2) + "px, " + y.toFixed(2) + "px, " + z.toFixed(2) + "px) scale(" + scale.toFixed(4) + ")";
     node.style.filter = "blur(" + blur.toFixed(2) + "px)";
     return opacity;

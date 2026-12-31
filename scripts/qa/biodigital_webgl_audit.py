@@ -247,11 +247,19 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
           const stage = document.querySelector('.world-stage[data-stage="physics"]');
           if (!stage) return {error:"incoming physics stage missing"};
           const nodes = [...stage.querySelectorAll("[data-assembly-layer]")];
+          const fragments = nodes.flatMap(layer => [...layer.querySelectorAll(".spatial-fragment")]);
+          const fragmentProgress = fragments.map(node =>
+            Number.parseFloat(node.style.getPropertyValue("--fragment-progress")) || 0
+          );
           return {
             activeIndex:window.bioSpatialSnapshot().activeIndex,
             stageVisible:stage.classList.contains("is-present"),
             stageOpacity:Number(getComputedStyle(stage).opacity),
             layerCount:nodes.length,
+            fragmentCount:fragmentProgress.length,
+            partialFragmentCount:fragmentProgress.filter(value => value >= 0.08 && value <= 0.92).length,
+            fragmentProgressMin:fragmentProgress.length ? Math.min(...fragmentProgress) : 1,
+            fragmentProgressMax:fragmentProgress.length ? Math.max(...fragmentProgress) : 1,
             dualRoleLayers:nodes.filter(node => node.classList.contains("spatial-fragment"))
               .map(node => node.dataset.assemblyLayer),
             layers:Object.fromEntries(nodes.map(node => [
@@ -268,6 +276,16 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
         require(sample["stageVisible"], f"{name}: incoming chapter is not visible during assembly: {sample}")
         require(sample["layerCount"] == len(expected_layers), f"{name}: incomplete assembly structure: {sample}")
         require(not sample["dualRoleLayers"], f"{name}: assembly layers must not also be fragment targets: {sample}")
+        require(sample["fragmentCount"] > 0, f"{name}: text fragment animation targets are missing: {sample}")
+        if sample_index == 2:
+            require(
+                sample["partialFragmentCount"] >= 3,
+                f"{name}: text fragments do not fly within their parent layers: {sample}",
+            )
+            require(
+                sample["fragmentProgressMin"] < 0.5 < sample["fragmentProgressMax"],
+                f"{name}: text fragment sequence has no visible in-flight interval: {sample}",
+            )
         require(tuple(sample["layers"].keys()) == expected_layers, f"{name}: assembly layer order changed: {sample}")
         require(all(0 <= value <= 1 for value in sample["layers"].values()), f"{name}: invalid assembly progress: {sample}")
 
@@ -308,7 +326,17 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
     return {
         "layerOrder":list(expected_layers),
         "samples":[
-            {"phase":sample["phase"],"activeIndex":sample["activeIndex"],"layers":sample["layers"]}
+            {
+                "phase":sample["phase"],
+                "activeIndex":sample["activeIndex"],
+                "layers":sample["layers"],
+                "fragmentMotion":{
+                    "count":sample["fragmentCount"],
+                    "partialCount":sample["partialFragmentCount"],
+                    "progressMin":sample["fragmentProgressMin"],
+                    "progressMax":sample["fragmentProgressMax"]
+                }
+            }
             for sample in samples
         ],
         "transitionClearance":clearances,
