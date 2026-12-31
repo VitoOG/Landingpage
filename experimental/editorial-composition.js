@@ -24,9 +24,14 @@
     return node;
   }
 
-  function appendWords(parent, text, baseOrder, wordClass) {
+  function countWords(value) {
+    return String(value).trim().match(/\S+/gu)?.length || 0;
+  }
+
+  function appendWords(parent, text, baseOrder, wordClass, sequenceOffset = 0, sequenceTotal = null) {
     const parts = String(text).split(/(\s+)/u);
-    const wordCount = parts.filter(part => part && !/^\s+$/u.test(part)).length;
+    const wordCount = countWords(text);
+    const motionCount = Math.max(1, Number(sequenceTotal) || wordCount);
     let wordIndex = 0;
     parts.forEach(part => {
       if (!part) return;
@@ -37,8 +42,8 @@
       const word = fragment(
         element("span", wordClass, part),
         baseOrder + wordIndex * 0.045,
-        wordIndex,
-        wordCount
+        sequenceOffset + wordIndex,
+        motionCount
       );
       word.dataset.motionPart = "word";
       parent.appendChild(word);
@@ -96,29 +101,47 @@
     copy.appendChild(statement);
 
     const opening = assemblyLayer(element("div", "spatial-opening-layer"), "opening");
-    opening.appendChild(fragment(element("p", "spatial-opening", chapter.opening), 3.0));
+    const openingText = element("p", "spatial-opening");
+    appendWords(openingText, chapter.opening, 3.0, "spatial-inline-word");
+    opening.appendChild(openingText);
     copy.appendChild(opening);
 
     const copyLines = assemblyLayer(element("div", "spatial-copy-group"), "copy");
     const copySentences = splitSentences(chapter.copy);
+    const copyWordCount = copySentences.reduce((count, sentence) => count + countWords(sentence), 0);
+    let copyWordOffset = 0;
     copySentences.forEach((sentence, lineIndex) => {
-      copyLines.appendChild(fragment(
-        element("p", "spatial-copy", sentence),
+      const paragraph = element("p", "spatial-copy");
+      const sentenceWordCount = countWords(sentence);
+      appendWords(
+        paragraph,
+        sentence,
         4.0 + lineIndex * 0.52,
-        lineIndex,
-        copySentences.length
-      ));
+        "spatial-inline-word",
+        copyWordOffset,
+        copyWordCount
+      );
+      copyLines.appendChild(paragraph);
+      copyWordOffset += sentenceWordCount;
     });
     copy.appendChild(copyLines);
 
     const terms = assemblyLayer(element("ul", "spatial-terms"), "terms");
+    const termWordCount = chapter.terms.reduce((count, term) => count + countWords(term), 0);
+    let termWordOffset = 0;
     chapter.terms.forEach((term, termIndex) => {
-      terms.appendChild(fragment(
-        element("li", "spatial-term", term),
+      const item = element("li", "spatial-term");
+      const itemWordCount = countWords(term);
+      appendWords(
+        item,
+        term,
         6.4 + termIndex * 0.34,
-        termIndex,
-        chapter.terms.length
-      ));
+        "spatial-inline-word",
+        termWordOffset,
+        termWordCount
+      );
+      terms.appendChild(item);
+      termWordOffset += itemWordCount;
     });
     copy.appendChild(terms);
     main.appendChild(copy);

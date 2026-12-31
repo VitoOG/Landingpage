@@ -80,8 +80,8 @@
     const position = sequenceCount > 1
       ? clamp(sequenceIndex / (sequenceCount - 1), 0, 1)
       : 0;
-    const start = 0.06 + position * 0.46;
-    return smoothstep(start, Math.min(0.94, start + 0.36), parentProgress);
+    const start = 0.02 + position * 0.70;
+    return smoothstep(start, start + 0.28, parentProgress);
   }
 
   function updateAssemblyLayer(node, phase, reduced, current, stageOpacity) {
@@ -136,14 +136,17 @@
     const opacity = progress * stageOpacity;
     const direction = phase < 0 ? 1 : -1;
     const mobile = window.innerWidth < 760;
-    const horizontalScale = mobile ? 0.62 : 1;
-    const verticalScale = mobile ? 0.72 : 1;
+    const horizontalScale = mobile ? 0.52 : 1;
+    const verticalScale = mobile ? 0.68 : 1;
     const fan = sequenceCount > 1 ? sequenceIndex / (sequenceCount - 1) - 0.5 : 0;
-    const x = direction * (1 - progress) * (36 + Math.abs(fan) * 44) * horizontalScale;
-    const y = (sequenceIndex % 2 === 0 ? 1 : -1) * (1 - progress) * (22 + (sequenceIndex % 3) * 10) * verticalScale;
-    const z = -(1 - progress) * (180 + (sequenceIndex % 4) * 26);
-    const scale = 0.78 + progress * 0.22;
-    const blur = (1 - progress) * 5.8;
+    const lane = sequenceIndex % 4;
+    const horizontalDirection = sequenceIndex % 2 === 0 ? -1 : 1;
+    const verticalDirection = lane < 2 ? -1 : 1;
+    const x = direction * horizontalDirection * (1 - progress) * (112 + Math.abs(fan) * 170 + (lane % 2) * 18) * horizontalScale;
+    const y = verticalDirection * (1 - progress) * (62 + (lane % 3) * 22) * verticalScale;
+    const z = -(1 - progress) * (420 + lane * 90);
+    const scale = 0.58 + progress * 0.42;
+    const blur = (1 - progress) * 8.5;
     node.style.opacity = opacity.toFixed(4);
     node.style.setProperty("--fragment-progress", progress.toFixed(4));
     node.style.transform = "translate3d(" + x.toFixed(2) + "px, " + y.toFixed(2) + "px, " + z.toFixed(2) + "px) scale(" + scale.toFixed(4) + ")";
