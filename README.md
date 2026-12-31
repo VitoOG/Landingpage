@@ -19,13 +19,15 @@ A static multilingual engineering and R&D website for the Golden Greens Crop bra
 | `/lv/services/` | Latvian Services | `lv/services/index.html` |
 | `/pl/services/` | Polish Services | `pl/services/index.html` |
 | `/experimental/` | Immersive WebGL 2 tunnel study | `experimental/index.html` |
-| `/expertise/` | Engineering expertise overview (English) | `expertise/index.html` |
-| `/expertise/cyber-physical-systems/` | Cyber-Physical Systems expertise (English) | `expertise/cyber-physical-systems/index.html` |
-| `/expertise/cea-agtech/` | CEA / AgTech expertise (English) | `expertise/cea-agtech/index.html` |
-| `/expertise/embedded-linux-edge/` | Embedded Linux / Edge expertise (English) | `expertise/embedded-linux-edge/index.html` |
-| `/expertise/ai-ml-dl-systems/` | AI / ML / DL expertise (English) | `expertise/ai-ml-dl-systems/index.html` |
+| `/{lang}/expertise/` | Expertise overview in EN, RU, ES, FR, LV and PL | `{lang}/expertise/index.html` |
+| `/{lang}/expertise/cyber-physical-systems/` | Cyber-Physical Systems (CPS / CPBS), six languages | `{lang}/expertise/cyber-physical-systems/index.html` |
+| `/{lang}/expertise/cea-agtech/` | CEA, hydroponics and AgTech, six languages | `{lang}/expertise/cea-agtech/index.html` |
+| `/{lang}/expertise/embedded-linux-edge/` | Embedded Linux and Edge, six languages | `{lang}/expertise/embedded-linux-edge/index.html` |
+| `/{lang}/expertise/ai-ml-dl-systems/` | AI / ML / DL systems, six languages | `{lang}/expertise/ai-ml-dl-systems/index.html` |
 
-The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The `/expertise/` section contains five English-language pages; localized site menus link to the canonical English section, while the language selector returns to the corresponding localized homepage. The `/experimental/` route is a separate, unlocalized WebGL 2 experience. It renders a continuous procedural 3D tunnel and maps native document scrolling directly to a world-space camera journey.
+Here `{lang}` is the route prefix: no prefix for English, or `ru`, `es`, `fr`, `lv` or `pl`. The Expertise section contains five topic groups in all six languages (30 pages). Language switching preserves the current topic and route.
+
+The six profile routes and six matching Services routes are maintained as static HTML pages with localized navigation, language switching, SEO metadata and reciprocal `hreflang` relationships. The Expertise section contains five topic groups, each translated into EN, RU, ES, FR, LV and PL. Its localized navigation and language selector preserve the current topic. The `/experimental/` route is a separate, unlocalized WebGL 2 experience. It renders a continuous procedural 3D tunnel and maps native document scrolling directly to a world-space camera journey.
 
 ## Identity and content boundaries
 
@@ -37,7 +39,7 @@ The supplied SVG in `assets/brand/` is the canonical Golden Greens Crop brand ma
 
 ## Architecture
 
-- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, five English-language Expertise pages, plus a separate immersive WebGL 2 tunnel experience.
+- **HTML:** twelve localized profile and Services pages across EN, RU, ES, FR, LV and PL, thirty Expertise pages across the same six languages, plus a separate immersive WebGL 2 tunnel experience.
 - **CSS:** shared design tokens, base styles, layout, components, responsive rules, and page-scoped commercial Services styling.
 - **JavaScript:** vanilla JavaScript for navigation, language switching, diagrams and interaction. The `/experimental/` route uses a self-contained WebGL 2 raymarcher to render a world-space tunnel with procedural surface geometry, reinforcement hoops, longitudinal ribs, emissive lighting and volumetric depth cues. Native scroll progress drives the camera position deterministically; the renderer has explicit shader, WebGL and context-loss handling. No external 3D runtime or model is required. The commercial Services pages use static HTML and prefilled mailto templates.
 - **Legacy catalogue data:** `data/catalog.en.json`, `data/catalog.ru.json`, `data/catalog.es.json` and `data/catalog.fr.json` retain the historical 33-offer dataset. These files are not loaded by the current commercial Services pages.
@@ -60,7 +62,7 @@ The legacy 33-offer catalogue under `data/catalog.*.json` is retained as histori
 
 ## SEO and discovery
 
-`seo/site-config.json` defines twelve localized profile and Services routes, canonical URLs, language groups, titles, descriptions and entity information. The managed HTML blocks contain canonical metadata, reciprocal `hreflang`, localized Open Graph metadata and JSON-LD. The schema distinguishes the Person, Organization, WebSite and page entities.
+`seo/site-config.json` defines 42 localized profile, Services and Expertise routes, canonical URLs, six-language translation groups, titles, descriptions and entity information. The managed HTML blocks contain canonical metadata, reciprocal `hreflang`, localized Open Graph metadata and JSON-LD. The schema distinguishes the Person, Organization, WebSite and page entities.
 
 - `scripts/apply_seo.py` generates managed metadata and the sitemap from the configuration. It is designed to be deterministic and idempotent; by default it makes a `.pre-seo-*.bak` backup before changing an existing file.
 - `scripts/verify_seo.py` checks route metadata, language alternates, JSON-LD, robots directives and sitemap consistency.
