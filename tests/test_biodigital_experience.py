@@ -62,6 +62,8 @@ class BioDigitalSpatialTypographyTests(unittest.TestCase):
         self.assertIn('addEventListener("wheel", handleWheel, { passive: false })', TUNNEL)
         self.assertIn("advanceWheelScroll(dt)", TUNNEL)
         self.assertIn("const omega = 10.5", TUNNEL)
+        self.assertIn("integratedGpu ? 34 : 64", TUNNEL)
+        self.assertIn("integratedGpu ? 720000 : 1800000", TUNNEL)
         self.assertIn("if (reducedMotion.matches || event.defaultPrevented", TUNNEL)
         self.assertIn("cancelWheelSmoothing", TUNNEL)
         self.assertIn("page.mouse.wheel(0, 720)", AUDIT)
