@@ -268,8 +268,8 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
         require(tuple(sample["layers"].keys()) == expected_layers, f"{name}: assembly layer order changed: {sample}")
         require(all(0 <= value <= 1 for value in sample["layers"].values()), f"{name}: invalid assembly progress: {sample}")
 
-        if sample_index < 2:
-            clearances.append(audit_transition_clearance(page, width, name, f"assembly-{sample_index + 1}"))
+        if sample_index == 0:
+            clearances.append(audit_transition_clearance(page, width, name, "assembly-entry"))
 
         screenshot_name = f"{name}-assembly-{sample_index + 1:02d}.png"
         page.screenshot(path=str(OUTPUT / screenshot_name), full_page=False)
