@@ -102,6 +102,8 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         require(active["visible"] and active["visibleFragments"]>=5,f"{name}: active composition is not visible at station {index+1}: {active}")
         require(active["incoming"]>0.98 and active["outgoing"]<0.02,f"{name}: station does not resolve at its focus point: {active}")
         require(state["spacing"]>90 and state["spacing"]<91,f"{name}: station spacing is not 1360/15")
+        require(state["projectedFragments"] < layout["fragments"],f"{name}: offscreen fragments are still projected at station {index+1}")
+        require(state["skippedStages"] >= STATION_COUNT-3,f"{name}: too many distant stages remain active at station {index+1}")
         require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),f"{name}: horizontal overflow at station {index+1}")
         screenshot=OUTPUT/f"{name}-station-{index+1:02d}.png"
         page.screenshot(path=str(screenshot),full_page=False)
