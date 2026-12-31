@@ -251,6 +251,10 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
           const fragmentProgress = fragments.map(node =>
             Number.parseFloat(node.style.getPropertyValue("--fragment-progress")) || 0
           );
+          const copyWords = [...stage.querySelectorAll(".spatial-copy-group [data-motion-part='word']")];
+          const copyWordProgress = copyWords.map(node =>
+            Number.parseFloat(node.style.getPropertyValue("--fragment-progress")) || 0
+          );
           return {
             activeIndex:window.bioSpatialSnapshot().activeIndex,
             stageVisible:stage.classList.contains("is-present"),
@@ -260,6 +264,10 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
             partialFragmentCount:fragmentProgress.filter(value => value >= 0.08 && value <= 0.92).length,
             fragmentProgressMin:fragmentProgress.length ? Math.min(...fragmentProgress) : 1,
             fragmentProgressMax:fragmentProgress.length ? Math.max(...fragmentProgress) : 1,
+            copyWordCount:copyWordProgress.length,
+            partialCopyWordCount:copyWordProgress.filter(value => value >= 0.08 && value <= 0.92).length,
+            copyWordProgressMin:copyWordProgress.length ? Math.min(...copyWordProgress) : 1,
+            copyWordProgressMax:copyWordProgress.length ? Math.max(...copyWordProgress) : 1,
             dualRoleLayers:nodes.filter(node => node.classList.contains("spatial-fragment"))
               .map(node => node.dataset.assemblyLayer),
             layers:Object.fromEntries(nodes.map(node => [
@@ -285,6 +293,18 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
             require(
                 sample["fragmentProgressMin"] < 0.5 < sample["fragmentProgressMax"],
                 f"{name}: text fragment sequence has no visible in-flight interval: {sample}",
+            )
+            require(
+                sample["copyWordCount"] >= 20,
+                f"{name}: editorial copy is not split into independently moving words: {sample}",
+            )
+            require(
+                sample["partialCopyWordCount"] >= 4,
+                f"{name}: copy words are not visibly assembling in sequence: {sample}",
+            )
+            require(
+                sample["copyWordProgressMin"] < 0.5 < sample["copyWordProgressMax"],
+                f"{name}: copy-word sequence has no visible in-flight interval: {sample}",
             )
         require(tuple(sample["layers"].keys()) == expected_layers, f"{name}: assembly layer order changed: {sample}")
         require(all(0 <= value <= 1 for value in sample["layers"].values()), f"{name}: invalid assembly progress: {sample}")
@@ -334,7 +354,11 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
                     "count":sample["fragmentCount"],
                     "partialCount":sample["partialFragmentCount"],
                     "progressMin":sample["fragmentProgressMin"],
-                    "progressMax":sample["fragmentProgressMax"]
+                    "progressMax":sample["fragmentProgressMax"],
+                    "copyWordCount":sample["copyWordCount"],
+                    "partialCopyWordCount":sample["partialCopyWordCount"],
+                    "copyWordProgressMin":sample["copyWordProgressMin"],
+                    "copyWordProgressMax":sample["copyWordProgressMax"]
                 }
             }
             for sample in samples
