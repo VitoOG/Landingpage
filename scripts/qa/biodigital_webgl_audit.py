@@ -37,15 +37,19 @@ def audit_wheel_smoothing(page) -> dict:
     page.mouse.wheel(0, 720)
     result = page.evaluate("""async () => {
       const values = [];
+      const startTime = performance.now();
       await new Promise(resolve => {
         const start = performance.now();
+        const deadline = start + 10000;
         function sample(now) {
           values.push(window.scrollY);
-          if (now - start < 1200) requestAnimationFrame(sample);
+          const state = window.bioTunnelSnapshot();
+          if (state?.wheelSmoothingActive && now < deadline) requestAnimationFrame(sample);
           else resolve();
         }
         requestAnimationFrame(sample);
       });
+      const elapsedMs = performance.now() - startTime;
       const steps = values.slice(1).map((value, index) => value - values[index]);
       return {
         firstFrame: values[0] ?? 0,
@@ -53,11 +57,12 @@ def audit_wheel_smoothing(page) -> dict:
         maxFrameStep: Math.max(0, ...steps),
         monotonic: steps.every(step => step >= -0.25),
         sampleCount: values.length,
+        elapsedMs,
         state: window.bioTunnelSnapshot()
       };
     }""")
     require(result["firstFrame"] < 400, f"wheel scroll jumps instead of easing: {result}")
-    require(result["finalPosition"] >= 718, f"wheel scroll did not reach its target: {result}")
+    require(result["finalPosition"] >= 718, f"wheel scroll did not reach its target before the 10s deadline: {result}")
     require(result["maxFrameStep"] < 220, f"wheel scroll has a large per-frame jump: {result}")
     require(result["monotonic"], f"wheel scroll reverses while settling: {result}")
     require(result["state"]["wheelDamping"] == "critically-damped-spring/10.5", f"wheel damping is not active: {result}")
@@ -65,7 +70,8 @@ def audit_wheel_smoothing(page) -> dict:
     return {key: value for key, value in result.items() if key != "state"} | {
         "wheelDamping": result["state"]["wheelDamping"],
         "frameIntervalMs": result["state"]["frameIntervalMs"],
-        "targetPixels": result["state"]["targetPixels"]
+        "targetPixels": result["state"]["targetPixels"],
+        "elapsedMs": round(result["elapsedMs"], 1)
     }
 
 def run_viewport(browser, base_url: str, name: str, width: int, height: int, mobile: bool) -> dict:
