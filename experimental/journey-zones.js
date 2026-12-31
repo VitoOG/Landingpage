@@ -49,7 +49,7 @@
     return clamp(enter * exit, 0, 1);
   }
 
-  function updateFragment(node, phase, reduced, current) {
+  function updateFragment(node, phase, reduced, current, stageOpacity) {
     if (reduced) {
       node.style.opacity = current ? "1" : "0";
       node.style.transform = "none";
@@ -57,7 +57,7 @@
       return 1;
     }
     const order = Number(node.dataset.motionOrder) || 0;
-    const opacity = fragmentOpacity(phase, order);
+    const opacity = fragmentOpacity(phase, order) * stageOpacity;
     const direction = phase < 0 ? 1 : -1;
     const distance = 10 + Math.min(order, 12) * 1.25;
     const x = direction * (1 - opacity) * distance;
@@ -106,7 +106,7 @@
     const fragments = stage.querySelectorAll(".spatial-fragment");
     if (present || current) {
       fragments.forEach(node => {
-        const value = updateFragment(node, phase, reduced, current);
+        const value = updateFragment(node, phase, reduced, current, opacity);
         if (value > 0.08) renderedFragments += 1;
       });
       stage.querySelectorAll(".field-rain-lane").forEach(lane => {
@@ -116,7 +116,7 @@
           lane.style.opacity = "0.35";
         } else {
           lane.style.transform = "translate3d(0, " + (-phase * 92 + laneIndex * 6).toFixed(2) + "px, 0)";
-          lane.style.opacity = String((0.28 + (1 - Math.min(magnitude, 1)) * 0.18).toFixed(3));
+          lane.style.opacity = String(((0.28 + (1 - Math.min(magnitude, 1)) * 0.18) * opacity).toFixed(3));
         }
       });
     }
