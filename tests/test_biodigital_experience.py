@@ -34,8 +34,8 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         ):
             with self.subTest(token=token):
                 self.assertIn(token, COMPOSITION)
-        self.assertIn("motionOrder", ZONES)
-        self.assertIn("fragmentOpacity", ZONES)
+        self.assertIn("motionOrder", COMPOSITION)
+        self.assertIn("fragmentProgress", ZONES)
         self.assertIn("updateFragment", ZONES)
         self.assertIn("translate3d", ZONES)
         self.assertIn("transform-style: preserve-3d", CSS)
