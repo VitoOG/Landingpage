@@ -29,12 +29,12 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
 
     def test_chapters_are_split_into_independently_moving_fragments(self):
         for token in (
-            "spatial-fragment", "data-motion-order", "spatial-title-word",
+            "spatial-fragment", "motionOrder", "spatial-title-word",
             "spatial-inline-word", "spatial-copy-group", "field-equation"
         ):
             with self.subTest(token=token):
                 self.assertIn(token, COMPOSITION)
-        self.assertIn("data-motion-order", ZONES)
+        self.assertIn("motionOrder", ZONES)
         self.assertIn("fragmentOpacity", ZONES)
         self.assertIn("updateFragment", ZONES)
         self.assertIn("translate3d", ZONES)
