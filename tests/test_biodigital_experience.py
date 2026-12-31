@@ -45,6 +45,21 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("transitionClearanceRatio: TRANSITION_CLEARANCE", ZONES)
         self.assertNotIn("single-active-editorial-frame", ZONES)
 
+    def test_chapter_composition_assembles_as_eight_depth_driven_layers(self):
+        for layer in ("head", "title", "statement", "opening", "copy", "field", "terms", "footer"):
+            with self.subTest(layer=layer):
+                self.assertIn(f'), "{layer}")', COMPOSITION)
+        self.assertIn("ASSEMBLY_PROFILES", ZONES)
+        self.assertLess(ZONES.index("const ASSEMBLY_PROFILES"), ZONES.index("const stageLayers"))
+        self.assertIn('expected_layers = ("head", "title", "statement", "opening", "copy", "terms", "field", "footer")', AUDIT)
+        self.assertIn("updateAssemblyLayer", ZONES)
+        self.assertIn("assemblyProgress", ZONES)
+        self.assertIn('assemblyModel: reduce.matches', ZONES)
+        self.assertIn("hierarchical-world-depth-assembly", ZONES)
+        self.assertIn("audit_hierarchical_assembly", AUDIT)
+        self.assertIn("completeAtHold", AUDIT)
+        self.assertIn("effectiveOpacity", AUDIT)
+
     def test_transition_has_continuous_phases_and_a_bounded_two_chapter_overlap(self):
         for phase in ("ENTER", "FORM", "HOLD", "TRANSFORM", "EXIT"):
             with self.subTest(phase=phase):

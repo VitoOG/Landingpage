@@ -17,6 +17,11 @@
     return node;
   }
 
+  function assemblyLayer(node, key) {
+    node.dataset.assemblyLayer = key;
+    return node;
+  }
+
   function appendWords(parent, text, baseOrder, wordClass) {
     const parts = String(text).split(/(\s+)/u);
     let wordIndex = 0;
@@ -64,7 +69,7 @@
     stage.style.setProperty("--stage-accent", chapter.accent);
 
     const frame = element("div", "editorial-frame");
-    const head = element("header", "editorial-head");
+    const head = assemblyLayer(element("header", "editorial-head"), "head");
     head.appendChild(fragment(element("span", "spatial-index", String(index + 1).padStart(2, "0") + " / 16"), 0.2));
     head.appendChild(fragment(element("span", "spatial-eyebrow", chapter.eyebrow), 0.45));
     frame.appendChild(head);
@@ -72,19 +77,20 @@
     const main = element("div", "editorial-main");
     const copy = element("div", "editorial-copy");
 
-    const title = element("h2", "spatial-title");
+    const title = assemblyLayer(element("h2", "spatial-title"), "title");
     title.setAttribute("aria-label", chapter.title);
     if (chapter.title.length > 22) title.dataset.long = "true";
     appendWords(title, chapter.title, 0.9, "spatial-title-word");
     copy.appendChild(title);
 
-    const statement = element("p", "spatial-statement");
+    const statement = assemblyLayer(element("p", "spatial-statement"), "statement");
     appendWords(statement, chapter.statement, 2.0, "spatial-inline-word");
     copy.appendChild(statement);
 
-    copy.appendChild(fragment(element("p", "spatial-opening", chapter.opening), 3.0));
+    const opening = assemblyLayer(fragment(element("p", "spatial-opening", chapter.opening), 3.0), "opening");
+    copy.appendChild(opening);
 
-    const copyLines = element("div", "spatial-copy-group");
+    const copyLines = assemblyLayer(element("div", "spatial-copy-group"), "copy");
     splitSentences(chapter.copy).forEach((sentence, lineIndex) => {
       copyLines.appendChild(fragment(
         element("p", "spatial-copy", sentence),
@@ -93,14 +99,14 @@
     });
     copy.appendChild(copyLines);
 
-    const terms = element("ul", "spatial-terms");
+    const terms = assemblyLayer(element("ul", "spatial-terms"), "terms");
     chapter.terms.forEach((term, termIndex) => {
       terms.appendChild(fragment(element("li", "spatial-term", term), 6.4 + termIndex * 0.34));
     });
     copy.appendChild(terms);
     main.appendChild(copy);
 
-    const field = element("aside", "editorial-field");
+    const field = assemblyLayer(element("aside", "editorial-field"), "field");
     field.setAttribute("aria-hidden", "true");
     field.appendChild(buildRain(chapter, index));
     field.appendChild(fragment(element("span", "field-label", chapter.fieldLabel), 2.7));
@@ -117,7 +123,7 @@
     main.appendChild(field);
     frame.appendChild(main);
 
-    const footer = element("footer", "editorial-foot");
+    const footer = assemblyLayer(element("footer", "editorial-foot"), "footer");
     footer.appendChild(fragment(element("span", "editorial-foot-label", "BIO-DIGITAL / SYSTEM LAYERS"), 9.2));
     footer.appendChild(fragment(element("span", "editorial-foot-number", String(index + 1).padStart(2, "0") + " — 16"), 9.4));
     if (chapter.key === "cea-applications") {

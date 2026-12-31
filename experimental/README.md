@@ -29,11 +29,15 @@ The reading layer is built from semantic HTML fragments: title words, subject st
 
 The camera progress is projected onto a continuous chapter timeline:
 
-CAMERA PROGRESS → CHAPTER PHASE → FRAGMENT PHASE → SPATIAL TRANSFORM → COMPOSITION
+CAMERA PROGRESS → CHAPTER PHASE → ASSEMBLY LAYERS → FRAGMENT PHASE → SPATIAL TRANSFORM → COMPOSITION
 
 Every chapter has a local phase and each fragment follows the sequence:
 
 ENTER → FORM → HOLD → TRANSFORM → EXIT
+
+The composition is assembled hierarchically through eight independent layers: chapter metadata, title, subject statement, opening line, explanatory copy, discipline field, taxonomy and footer. Each layer has its own world-depth entry and exit gates, spatial offset, scale and rotation. The title and notation fragments continue their finer-grained motion inside those parent layers. This creates a readable sequence of formation rather than revealing the entire chapter as one simultaneous text cloud.
+
+Assembly is driven only by camera phase. There are no one-shot timers: reverse scrolling unwinds every layer through the exact inverse progress model. The outgoing chapter disassembles in a staggered order while the incoming chapter forms, with both compositions remaining in their separate horizontal transition lanes.
 
 The outgoing and incoming chapters are visible only during a bounded transition window. They travel in opposite horizontal lanes with a viewport-relative clearance, while individual fragments dissolve at different depths. The reading columns do not share the same screen area during the handoff. The nearest chapter remains the single semantic and keyboard-operable chapter; adjacent transition content is visual-only and inert. This allows a spatial crossfade without duplicating interactive or assistive-technology content.
 
@@ -93,4 +97,4 @@ Run from the repository root:
     python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
     git diff --check
 
-The Chromium audit checks desktop, tablet and mobile viewports; all sixteen chapter centres; responsive typography; text-block overlap; content clipping; discipline notation; per-fragment transforms; bounded two-chapter handoffs; cross-chapter text collision checks; transition screenshots; wheel easing; camera reversibility; reduced motion; and the no-WebGL fallback.
+The Chromium audit checks desktop, tablet and mobile viewports; all sixteen chapter centres; responsive typography; text-block overlap; content clipping; discipline notation; all eight hierarchical assembly layers; monotonic layer formation and reverse-travel state; per-fragment transforms; bounded two-chapter handoffs; cross-chapter text collision checks; assembly and transition screenshots; wheel easing; camera reversibility; reduced motion; and the no-WebGL fallback.
