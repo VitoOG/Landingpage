@@ -87,7 +87,8 @@
     appendWords(statement, chapter.statement, 2.0, "spatial-inline-word");
     copy.appendChild(statement);
 
-    const opening = assemblyLayer(fragment(element("p", "spatial-opening", chapter.opening), 3.0), "opening");
+    const opening = assemblyLayer(element("div", "spatial-opening-layer"), "opening");
+    opening.appendChild(fragment(element("p", "spatial-opening", chapter.opening), 3.0));
     copy.appendChild(opening);
 
     const copyLines = assemblyLayer(element("div", "spatial-copy-group"), "copy");
