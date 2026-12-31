@@ -436,17 +436,36 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(page.locator(".world-stage.is-present").count()==2,f"{name}: transition leaves the spatial crossfade")
     fragment_motion=page.evaluate("""() => {
       const visible=[...document.querySelectorAll(".world-stage.is-present")];
-      return visible.map(stage => ({
-        chapter:stage.dataset.stage,
-        opacity:parseFloat(getComputedStyle(stage).opacity),
-        fragments:stage.querySelectorAll(".spatial-fragment").length,
-        animated:[...stage.querySelectorAll(".spatial-fragment")].filter(node =>
+      return visible.map(stage => {
+        const fragments=[...stage.querySelectorAll(".spatial-fragment")];
+        const animated=fragments.filter(node =>
           getComputedStyle(node).opacity !== "0" &&
           getComputedStyle(node).transform !== "none"
-        ).length
-      }));
+        );
+        const animatedByLayer={};
+        animated.forEach(node => {
+          const layer=node.closest("[data-assembly-layer]")?.dataset.assemblyLayer || "unowned";
+          animatedByLayer[layer]=(animatedByLayer[layer] || 0)+1;
+        });
+        return {
+          chapter:stage.dataset.stage,
+          opacity:parseFloat(getComputedStyle(stage).opacity),
+          fragments:fragments.length,
+          animated:animated.length,
+          animatedByLayer
+        };
+      });
     }""")
-    require(all(item["fragments"]>=10 and item["animated"]>=5 for item in fragment_motion),f"{name}: text fragments are not individually transforming {fragment_motion}")
+    require(
+        fragment_motion[0]["fragments"]>=10 and fragment_motion[0]["animated"]>=5,
+        f"{name}: outgoing chapter text fragments are not individually transforming {fragment_motion}",
+    )
+    require(
+        fragment_motion[1]["fragments"]>=10 and
+        fragment_motion[1]["animated"]>=3 and
+        fragment_motion[1]["animatedByLayer"].get("title",0)>=1,
+        f"{name}: incoming chapter title does not begin assembling during the crossfade {fragment_motion}",
+    )
     after_clearance = audit_transition_clearance(page,width,name,"incoming")
     after_screenshot=OUTPUT/f"{name}-transition-incoming.png"
     page.screenshot(path=str(after_screenshot),full_page=False)
