@@ -47,7 +47,7 @@ html {
     rotateY(var(--stage-rotate, 0deg)) scale(var(--stage-scale, 1));
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
-  will-change: opacity, transform;
+  will-change: transform;
 }
 
 .world-stage.is-present {
@@ -214,7 +214,7 @@ html {
   margin-left: auto;
   padding: clamp(20px, 3vw, 38px) 0 clamp(20px, 3vw, 38px) clamp(24px, 3vw, 46px);
   border-left: 1px solid color-mix(in srgb, var(--stage-accent) 40%, transparent);
-  overflow: hidden;
+  overflow: visible;
 }
 
  .field-rain {
