@@ -70,14 +70,14 @@
           });
           stage.dataset.spatialOffscreen = "true";
         }
-        stage.setAttribute("aria-hidden", "true");
-        stage.inert = true;
+        if (stage.getAttribute("aria-hidden") !== "true") stage.setAttribute("aria-hidden", "true");
+        if (!stage.inert) stage.inert = true;
         states.push({index,phase,incoming,outgoing,radial,opacity:stageFade,visible:false,visibleFragments:0});
         skippedStages += 1;
         return;
       }
 
-      stage.dataset.spatialOffscreen = "false";
+      if (stage.dataset.spatialOffscreen === "true") stage.dataset.spatialOffscreen = "false";
       fragments.forEach(node => {
         projectedFragments += 1;
         const bx = Number(node.dataset.x)||0, by = Number(node.dataset.y)||0;
@@ -112,15 +112,21 @@
         const rz = reduced ? 0 : baseRz*(1-incoming*0.72) + outgoing*polarity*12;
         node.style.transform = `translate3d(${px.toFixed(2)}px,${py.toFixed(2)}px,0) translate(-50%,-50%) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         node.style.opacity = alpha.toFixed(4);
-        node.style.visibility = alpha > 0.008 ? "visible" : "hidden";
+        const visibility = alpha > 0.008 ? "visible" : "hidden";
+        if (node.style.visibility !== visibility) node.style.visibility = visibility;
         node.style.zIndex = String(Math.max(1,Math.round(1000-projectedDepth)));
-        if (node.classList.contains("spatial-action")) node.style.pointerEvents = alpha > 0.78 ? "auto" : "none";
+        if (node.classList.contains("spatial-action")) {
+          const pointerEvents = alpha > 0.78 ? "auto" : "none";
+          if (node.style.pointerEvents !== pointerEvents) node.style.pointerEvents = pointerEvents;
+        }
         if (alpha > 0.035) { localVisible += 1; visibleFragments += 1; }
       });
 
       const visible = stageFade > 0.015;
-      stage.setAttribute("aria-hidden", String(!visible));
-      stage.inert = index !== activeIndex;
+      const ariaHidden = String(!visible);
+      const inert = index !== activeIndex;
+      if (stage.getAttribute("aria-hidden") !== ariaHidden) stage.setAttribute("aria-hidden", ariaHidden);
+      if (stage.inert !== inert) stage.inert = inert;
       states.push({index,phase,incoming,outgoing,radial,opacity:stageFade,visible,visibleFragments:localVisible});
     });
 
