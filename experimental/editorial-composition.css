@@ -41,13 +41,20 @@ html {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transform: translate3d(var(--stage-x, 0px), var(--stage-y, 0px), var(--stage-z, 0px))
+    rotateY(var(--stage-rotate, 0deg)) scale(var(--stage-scale, 1));
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: opacity, transform;
+}
+
+.world-stage.is-present {
+  opacity: var(--stage-opacity, 0);
+  visibility: visible;
 }
 
 .world-stage.is-active {
-  opacity: 1;
-  visibility: visible;
   pointer-events: auto;
-  animation: editorial-stage-enter 520ms cubic-bezier(.2,.72,.24,1) both;
 }
 
 .editorial-frame {
@@ -221,13 +228,10 @@ html {
   letter-spacing: .18em;
   white-space: pre;
   text-align: center;
-  opacity: .52;
-  animation: symbol-rain 24s linear infinite;
-  animation-delay: calc(var(--lane-index) * -7s);
+  opacity: .4;
+  transform: translate3d(0, var(--rain-offset, 0px), 0);
+  will-change: transform, opacity;
 }
-
-.field-rain-lane:nth-child(2) { animation-duration: 31s; }
-.field-rain-lane:nth-child(3) { animation-duration: 27s; }
 
 .field-label {
   position: relative;
@@ -252,14 +256,23 @@ html {
 .field-notation {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: .42em;
   max-width: 100%;
   margin: 0;
   color: rgba(239, 238, 224, .84);
-  font: 400 clamp(11px, .95vw, 13px)/1.95 var(--mono);
+  font: 400 clamp(11px, .95vw, 13px)/1.5 var(--mono);
   letter-spacing: .015em;
-  white-space: pre-wrap;
+  white-space: normal;
   overflow-wrap: anywhere;
   text-shadow: 0 2px 16px rgba(0, 0, 0, .74);
+}
+
+.field-equation {
+  display: block;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .editorial-foot {
@@ -288,16 +301,6 @@ html {
 .spatial-action:focus-visible {
   color: #fff;
   outline: none;
-}
-
-@keyframes editorial-stage-enter {
-  from { opacity: 0; transform: translate3d(0, 14px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes symbol-rain {
-  from { transform: translate3d(0, -14%, 0); }
-  to { transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 1000px) and (min-width: 761px) {
@@ -454,4 +457,61 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .world-stage.is-active { animation: none !important; }
   .field-rain-lane { animation: none !important; }
+}
+
+
+/* Scroll-driven spatial typography: each semantic fragment follows the camera timeline. */
+.spatial-fragment {
+  opacity: var(--fragment-opacity, 1);
+  transform: translate3d(var(--fragment-x, 0px), var(--fragment-y, 0px), var(--fragment-z, 0px))
+    scale(var(--fragment-scale, 1));
+  transform-origin: left center;
+  filter: blur(var(--fragment-blur, 0px));
+  backface-visibility: hidden;
+  will-change: opacity, transform, filter;
+}
+
+.spatial-title-word,
+.spatial-inline-word {
+  display: inline-block;
+  transform-origin: left center;
+}
+
+.spatial-copy-group {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.spatial-copy {
+  margin-bottom: 0;
+}
+
+.world-stage[data-motif="lattice"] .editorial-field {
+  background-image: linear-gradient(color-mix(in srgb, var(--stage-accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--stage-accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: 0 0;
+}
+
+.world-stage[data-motif="molecule"] .editorial-field {
+  background-image: radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--stage-accent) 22%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 68%, color-mix(in srgb, var(--stage-accent) 15%, transparent) 0 2px, transparent 3px);
+  background-size: 54px 54px, 72px 72px;
+}
+
+.world-stage[data-motif="wave"] .editorial-field {
+  background-image: repeating-linear-gradient(165deg, transparent 0 17px,
+    color-mix(in srgb, var(--stage-accent) 8%, transparent) 18px 19px, transparent 20px 36px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-stage,
+  .spatial-fragment,
+  .field-rain-lane {
+    will-change: auto;
+    filter: none !important;
+  }
+  .world-stage { transform: none !important; }
+  .spatial-fragment { transform: none !important; }
 }
