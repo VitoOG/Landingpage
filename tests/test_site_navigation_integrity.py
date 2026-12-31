@@ -130,6 +130,31 @@ class SiteNavigationIntegrityTests(unittest.TestCase):
                 self.assertNotEqual(attrs.get("aria-hidden"), "true")
                 self.assertTrue(toggles[0]["text"] or attrs.get("aria-label"))
 
+    def test_experimental_chapter_links_have_working_progress_handlers(self):
+        html = (ROOT / "experimental/index.html").read_text(encoding="utf-8")
+        import re
+        progress = [float(value) for value in re.findall(
+            r'<a href="#journey" data-progress="([0-9.]+)">', html
+        )]
+        expected = [round(index / 15, 6) for index in range(16)]
+        self.assertEqual(progress, expected)
+        zones = (ROOT / "experimental/journey-zones.js").read_text(encoding="utf-8")
+        self.assertIn('nav[aria-label="Journey chapters"] a[data-progress]', zones)
+        self.assertIn("event.preventDefault()", zones)
+        self.assertIn("window.scrollTo({top: max * target", zones)
+
+    def test_localized_expertise_navigation_accessible_names_are_defined(self):
+        main = (ROOT / "js/main.js").read_text(encoding="utf-8")
+        for label in (
+            "Основная навигация", "Открыть навигацию",
+            "Navegación principal", "Abrir navegación",
+            "Navigation principale", "Ouvrir la navigation",
+            "Galvenā navigācija", "Atvērt navigāciju",
+            "Nawigacja główna", "Otwórz nawigację",
+        ):
+            with self.subTest(label=label):
+                self.assertIn(label, main)
+
     def test_buttons_have_explicit_types_and_external_new_tabs_are_safe(self):
         for route, document in self.documents.items():
             html = route.read_text(encoding="utf-8")

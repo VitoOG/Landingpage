@@ -84,6 +84,20 @@ def main() -> None:
                           f"{route}: desktop navigation visibility failed: {desktop}", failures)
                     check(desktop["document"] <= desktop["viewport"] + 1,
                           f"{route}: desktop horizontal overflow: {desktop}", failures)
+                    locale = next((code for code in ("ru", "es", "fr", "lv", "pl") if route.startswith(f"/{code}/")), "en")
+                    accessible_labels = {
+                        "en": ("Primary navigation", "Toggle navigation"),
+                        "ru": ("Основная навигация", "Открыть навигацию"),
+                        "es": ("Navegación principal", "Abrir navegación"),
+                        "fr": ("Navigation principale", "Ouvrir la navigation"),
+                        "lv": ("Galvenā navigācija", "Atvērt navigāciju"),
+                        "pl": ("Nawigacja główna", "Otwórz nawigację"),
+                    }
+                    expected_nav_label, expected_toggle_label = accessible_labels[locale]
+                    check(nav.get_attribute("aria-label") == expected_nav_label,
+                          f"{route}: navigation accessible name is not localized", failures)
+                    check(toggle.locator(".visually-hidden").inner_text().strip() == expected_toggle_label,
+                          f"{route}: mobile toggle accessible name is not localized", failures)
 
                     language_links = nav.locator(".language-switch a[lang]")
                     check(language_links.count() == 6,
@@ -136,8 +150,45 @@ def main() -> None:
                 elif route == "/experimental/":
                     check(page.locator("#journey").count() == 1,
                           "Experimental: journey target is missing", failures)
-                    check(page.locator('a[href="#journey"]').count() == 16,
-                          "Experimental: not all 16 station links target the journey", failures)
+                    chapter_links = page.locator('nav[aria-label="Journey chapters"] a[data-progress]')
+                    check(chapter_links.count() == 16,
+                          f"Experimental: expected 16 chapter links, got {chapter_links.count()}", failures)
+                    if chapter_links.count() == 16:
+                        page.wait_for_function(
+                            "window.bioTunnelReady === true && window.bioSpatialReady === true",
+                            timeout=20000,
+                        )
+                        page.wait_for_function(
+                            "window.bioSpatialSnapshot && window.bioSpatialSnapshot().stationCount === 16",
+                            timeout=10000,
+                        )
+                        for chapter_index in (0, 5, 10, 15):
+                            chapter = chapter_links.nth(chapter_index)
+                            target = float(chapter.get_attribute("data-progress"))
+                            chapter.focus()
+                            page.keyboard.press("Enter")
+                            page.wait_for_function(
+                                "p => Math.abs(window.bioTunnelTargetProgress - p) < 0.002",
+                                arg=target,
+                                timeout=10000,
+                            )
+                            page.wait_for_function(
+                                "p => Math.abs(window.bioTunnelProgress - p) < 0.003",
+                                arg=target,
+                                timeout=30000,
+                            )
+                            snapshot = page.evaluate("window.bioSpatialSnapshot()")
+                            expected_index = round(target * 15)
+                            check(
+                                snapshot["activeIndex"] == expected_index,
+                                f"Experimental: chapter {chapter_index + 1} activated station {snapshot['activeIndex']}, expected {expected_index}",
+                                failures,
+                            )
+                        check(
+                            urlsplit(page.url).path == "/experimental/",
+                            "Experimental: chapter navigation unexpectedly left the tunnel route",
+                            failures,
+                        )
 
                 route_report.append({
                     "route": route,
