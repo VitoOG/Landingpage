@@ -3,6 +3,7 @@
   const root = document.getElementById("world-typography");
   if (!root) return;
   const stages = Array.from(root.querySelectorAll(".world-stage"));
+  const stageFragments = stages.map(stage => Array.from(stage.querySelectorAll("[data-spatial-fragment]")));
   const total = stages.length;
   if (total !== 16) {
     console.error("BIO-DIGITAL spatial scene requires 16 stages; found", total);
@@ -47,6 +48,8 @@
     const activeIndex = Math.round(stationProgress);
     const states = [];
     let visibleFragments = 0;
+    let projectedFragments = 0;
+    let skippedStages = 0;
 
     stages.forEach((stage,index) => {
       const phase = stationProgress-index;
@@ -55,9 +58,28 @@
       const radial = (1.72-0.72*incoming) * (1-0.94*outgoing);
       const depthBase = 116 + Math.max(0,-phase)*SPACING*0.78 + outgoing*SPACING*2.25;
       const stageFade = incoming*(1-outgoing);
+      const fragments = stageFragments[index];
       let localVisible = 0;
 
-      stage.querySelectorAll("[data-spatial-fragment]").forEach(node => {
+      if (phase <= -1.12 || phase >= 1.04) {
+        if (stage.dataset.spatialOffscreen !== "true") {
+          fragments.forEach(node => {
+            node.style.opacity = "0";
+            node.style.visibility = "hidden";
+            if (node.classList.contains("spatial-action")) node.style.pointerEvents = "none";
+          });
+          stage.dataset.spatialOffscreen = "true";
+        }
+        stage.setAttribute("aria-hidden", "true");
+        stage.inert = true;
+        states.push({index,phase,incoming,outgoing,radial,opacity:stageFade,visible:false,visibleFragments:0});
+        skippedStages += 1;
+        return;
+      }
+
+      stage.dataset.spatialOffscreen = "false";
+      fragments.forEach(node => {
+        projectedFragments += 1;
         const bx = Number(node.dataset.x)||0, by = Number(node.dataset.y)||0;
         const entryX = Number(node.dataset.entryX)||0, entryY = Number(node.dataset.entryY)||0;
         const localZ = Number(node.dataset.localZ)||0;
@@ -105,7 +127,7 @@
     snapshot = {
       stationCount:total, activeIndex, activeKey:stages[activeIndex]?.dataset.stage||null,
       stationProgress, visibleStationCount:states.filter(s=>s.visible).length,
-      visibleFragments, spacing:SPACING, cameraZ, states,
+      visibleFragments, projectedFragments, skippedStages, spacing:SPACING, cameraZ, states,
       motionModel:"world-axis-perspective-cone", transitionModel:"edge-entry-to-vanishing-axis",
       reverseTravel:true
     };
