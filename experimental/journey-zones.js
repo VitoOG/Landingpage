@@ -80,8 +80,8 @@
     const position = sequenceCount > 1
       ? clamp(sequenceIndex / (sequenceCount - 1), 0, 1)
       : 0;
-    const start = 0.02 + position * 0.40;
-    return smoothstep(start, start + 0.56, parentProgress);
+    const start = 0.02 + position * 0.70;
+    return smoothstep(start, start + 0.28, parentProgress);
   }
 
   function updateAssemblyLayer(node, phase, reduced, current, stageOpacity) {
