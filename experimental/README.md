@@ -1,5 +1,7 @@
 # BIO-DIGITAL: 16 Scroll-Driven Spatial Chapters
 
+**Design language: BIO-DIGITAL ORGANIC FUTURISM.**
+
 BIO-DIGITAL is a continuous WebGL2 journey through sixteen scientific and engineering disciplines. Its tunnel is the visual spine; the typography is a second, coordinated spatial layer rather than a static overlay or a stack of editorial cards.
 
 ## Station sequence
