@@ -11,6 +11,13 @@
     return;
   }
 
+  const stageLayers = stages.map(stage => Array.from(stage.querySelectorAll("[data-assembly-layer]")));
+  const expectedLayerCount = Object.keys(ASSEMBLY_PROFILES).length;
+  if (stageLayers.some(layers => layers.length !== expectedLayerCount)) {
+    console.error("BIO-DIGITAL hierarchical assembly requires", expectedLayerCount, "layers per stage");
+    return;
+  }
+
   const DISTANCE = 1360;
   const SPACING = DISTANCE / (total - 1);
   const TRANSITION_CLEARANCE = 1.08;
@@ -19,6 +26,16 @@
     const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
     return t * t * (3 - 2 * t);
   };
+  const ASSEMBLY_PROFILES = Object.freeze({
+    head:      {enter:[-0.82,-0.62], exit:[0.56,0.70], from:[-18,-10,-48],  out:[-8,-8,-72],   rotateY:4,  exitRotateY:-2, scaleDelta:0.035, exitScaleDelta:0.020},
+    title:     {enter:[-0.74,-0.38], exit:[0.46,0.64], from:[-28,8,-132],   out:[-18,-10,-96], rotateY:-5, exitRotateY:3,  scaleDelta:0.075, exitScaleDelta:0.035},
+    statement: {enter:[-0.64,-0.32], exit:[0.42,0.62], from:[14,6,-76],     out:[20,-8,-72],   rotateY:2,  exitRotateY:-3, scaleDelta:0.035, exitScaleDelta:0.025},
+    opening:   {enter:[-0.56,-0.24], exit:[0.38,0.60], from:[-10,10,-88],  out:[-8,-12,-82],  rotateY:-2, exitRotateY:2,  scaleDelta:0.035, exitScaleDelta:0.025},
+    copy:      {enter:[-0.48,-0.16], exit:[0.34,0.58], from:[0,12,-104],   out:[0,-14,-92],   rotateY:0,  exitRotateY:0,  scaleDelta:0.025, exitScaleDelta:0.020},
+    field:     {enter:[-0.68,-0.18], exit:[0.52,0.70], from:[44,3,-150],   out:[64,6,-180],   rotateY:8,  exitRotateY:12, scaleDelta:0.105, exitScaleDelta:0.060},
+    terms:     {enter:[-0.36,-0.04], exit:[0.28,0.54], from:[12,8,-82],     out:[26,8,-100],   rotateY:2,  exitRotateY:5,  scaleDelta:0.035, exitScaleDelta:0.025},
+    footer:    {enter:[-0.24,-0.02], exit:[0.22,0.50], from:[0,8,-44],      out:[0,12,-64],    rotateY:0,  exitRotateY:0,  scaleDelta:0.020, exitScaleDelta:0.015}
+  });
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let latestCamera = null;
   let activeIndex = -1;
@@ -48,6 +65,38 @@
     const enter = smoothstep(-0.84 + stagger, -0.40 + stagger, phase);
     const exit = 1 - smoothstep(0.36 + stagger * 0.35, 0.84 + stagger * 0.35, phase);
     return clamp(enter * exit, 0, 1);
+  }
+
+  function updateAssemblyLayer(node, phase, reduced, current, stageOpacity) {
+    if (reduced) {
+      node.style.opacity = current ? "1" : "0";
+      node.style.transform = "none";
+      node.style.setProperty("--assembly-progress", current ? "1" : "0");
+      node.style.willChange = "auto";
+      return current ? 1 : 0;
+    }
+
+    const profile = ASSEMBLY_PROFILES[node.dataset.assemblyLayer];
+    if (!profile) return 0;
+
+    const progress = smoothstep(profile.enter[0], profile.enter[1], phase);
+    const exit = smoothstep(profile.exit[0], profile.exit[1], phase);
+    const visibility = progress * (1 - exit);
+    const entering = 1 - progress;
+    const mobile = window.innerWidth < 760;
+    const horizontalScale = mobile ? 0.48 : 1;
+    const verticalScale = mobile ? 0.72 : 1;
+    const x = (profile.from[0] * entering + profile.out[0] * exit) * horizontalScale;
+    const y = (profile.from[1] * entering + profile.out[1] * exit) * verticalScale;
+    const z = profile.from[2] * entering + profile.out[2] * exit;
+    const rotateY = profile.rotateY * entering + profile.exitRotateY * exit;
+    const scale = 1 - profile.scaleDelta * entering - profile.exitScaleDelta * exit;
+
+    node.style.opacity = visibility.toFixed(4);
+    node.style.transform = "translate3d(" + x.toFixed(2) + "px, " + y.toFixed(2) + "px, " + z.toFixed(2) + "px) rotateY(" + rotateY.toFixed(3) + "deg) scale(" + scale.toFixed(4) + ")";
+    node.style.setProperty("--assembly-progress", progress.toFixed(4));
+    node.style.willChange = stageOpacity > 0.015 ? "transform, opacity" : "auto";
+    return visibility;
   }
 
   function updateFragment(node, phase, reduced, current, stageOpacity) {
@@ -105,6 +154,17 @@
       stage.style.setProperty("--stage-rotate", rotate.toFixed(3) + "deg");
     }
 
+    let assemblyProgressTotal = 0;
+    let assembledLayerCount = 0;
+    const assemblyLayers = {};
+    stageLayers[index].forEach(node => {
+      const visibility = updateAssemblyLayer(node, phase, reduced, current, opacity);
+      const progress = Number.parseFloat(node.style.getPropertyValue("--assembly-progress")) || 0;
+      assemblyLayers[node.dataset.assemblyLayer] = Number(progress.toFixed(4));
+      assemblyProgressTotal += progress;
+      if (progress >= 0.98 && visibility >= 0.98) assembledLayerCount += 1;
+    });
+
     let renderedFragments = 0;
     const fragments = stage.querySelectorAll(".spatial-fragment");
     if (present || current) {
@@ -132,6 +192,10 @@
       opacity: Number(opacity.toFixed(4)),
       visibleFragments: fragments.length,
       renderedFragments,
+      assemblyLayerCount: stageLayers[index].length,
+      assembledLayerCount,
+      assemblyProgress: Number((assemblyProgressTotal / expectedLayerCount).toFixed(4)),
+      assemblyLayers,
       motif: stage.dataset.motif || null
     };
   }
@@ -165,6 +229,10 @@
       transitionModel: reduce.matches
         ? "reduced-motion-static-focus"
         : "per-fragment-enter-form-hold-transform-exit",
+      assemblyModel: reduce.matches
+        ? "reduced-motion-complete-static-layers"
+        : "hierarchical-world-depth-assembly",
+      assemblyLayerCount: expectedLayerCount,
       reverseTravel: true
     };
     window.bioSpatialSnapshot = () => snapshot;
