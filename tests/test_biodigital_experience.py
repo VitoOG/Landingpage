@@ -51,6 +51,7 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
                 self.assertIn(f'), "{layer}")', COMPOSITION)
         self.assertIn("ASSEMBLY_PROFILES", ZONES)
         self.assertLess(ZONES.index("const ASSEMBLY_PROFILES"), ZONES.index("const stageLayers"))
+        self.assertIn('expected_layers = ("head", "title", "statement", "opening", "copy", "terms", "field", "footer")', AUDIT)
         self.assertIn("updateAssemblyLayer", ZONES)
         self.assertIn("assemblyProgress", ZONES)
         self.assertIn('assemblyModel: reduce.matches', ZONES)
