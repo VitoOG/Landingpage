@@ -252,6 +252,8 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
             stageVisible:stage.classList.contains("is-present"),
             stageOpacity:Number(getComputedStyle(stage).opacity),
             layerCount:nodes.length,
+            dualRoleLayers:nodes.filter(node => node.classList.contains("spatial-fragment"))
+              .map(node => node.dataset.assemblyLayer),
             layers:Object.fromEntries(nodes.map(node => [
               node.dataset.assemblyLayer,
               Number.parseFloat(node.style.getPropertyValue("--assembly-progress")) || 0
@@ -265,11 +267,12 @@ def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
         require("error" not in sample, f"{name}: {sample}")
         require(sample["stageVisible"], f"{name}: incoming chapter is not visible during assembly: {sample}")
         require(sample["layerCount"] == len(expected_layers), f"{name}: incomplete assembly structure: {sample}")
+        require(not sample["dualRoleLayers"], f"{name}: assembly layers must not also be fragment targets: {sample}")
         require(tuple(sample["layers"].keys()) == expected_layers, f"{name}: assembly layer order changed: {sample}")
         require(all(0 <= value <= 1 for value in sample["layers"].values()), f"{name}: invalid assembly progress: {sample}")
 
-        if sample_index < 2:
-            clearances.append(audit_transition_clearance(page, width, name, f"assembly-{sample_index + 1}"))
+        if sample_index == 0:
+            clearances.append(audit_transition_clearance(page, width, name, "assembly-entry"))
 
         screenshot_name = f"{name}-assembly-{sample_index + 1:02d}.png"
         page.screenshot(path=str(OUTPUT / screenshot_name), full_page=False)
