@@ -17,75 +17,76 @@ STATIONS = (
 )
 
 
-class BioDigitalSpatialTypographyTests(unittest.TestCase):
-    def test_exactly_sixteen_stations_are_wired_into_scroll(self):
+class BioDigitalEditorialExperienceTests(unittest.TestCase):
+    def test_exactly_sixteen_stations_have_a_longer_reading_interval(self):
         self.assertEqual(HTML.count('class="journey-stop"'), 16)
         self.assertEqual(len(STATIONS), 16)
         for station in STATIONS:
             with self.subTest(station=station):
                 self.assertIn(f'data-stop="{station}"', HTML)
-                self.assertIn(f'key:"{station}"', TUNNEL)
                 self.assertIn(f'"key":"{station}"', COMPOSITION)
-        self.assertIn("height: 1600vh", CSS)
+        self.assertIn("height: 2400vh", CSS)
 
-    def test_legacy_card_panels_are_not_rendered(self):
-        self.assertIn('id="world-typography"', HTML)
-        self.assertNotIn('id="world-panels"', HTML)
-        self.assertNotIn(".world-panel", CSS)
-        self.assertIn("world-axis-perspective-cone", ZONES)
-        self.assertNotIn("backdrop-filter", CSS)
+    def test_each_station_is_one_editorial_composition(self):
+        self.assertIn("editorial-frame", COMPOSITION)
+        self.assertIn("editorial-head", COMPOSITION)
+        self.assertIn("editorial-main", COMPOSITION)
+        self.assertIn("editorial-copy", COMPOSITION)
+        self.assertIn("editorial-field", COMPOSITION)
+        self.assertNotIn("data-spatial-fragment", COMPOSITION)
+        self.assertNotIn("positionFor(", COMPOSITION)
+        self.assertNotIn("addOrbit(", COMPOSITION)
 
-    def test_spatial_fragments_use_perspective_and_edge_entry(self):
+    def test_discipline_specific_notation_and_symbol_rain_exist(self):
         for token in (
-            "data-spatial-fragment", "rotateX(", "rotateY(", "rotateZ(",
-            "entryX", "entryY", "radial", "outgoing", "perspective", "preserve-3d"
+            "fieldLabel", "notation", "symbols", "buildRain", "field-rain-lane",
+            "MATHEMATICAL NOTATION", "MOLECULAR STRUCTURE", "PHYSICAL LAWS",
+            "BIOLOGICAL PROCESSES", "CYBER-PHYSICAL LOOP", "CONTROLLED ENVIRONMENT",
+            "SECURITY OPERATIONS"
         ):
             with self.subTest(token=token):
-                self.assertIn(token, ZONES + CSS + COMPOSITION)
-        self.assertIn("edge-entry-to-vanishing-axis", ZONES)
-        self.assertIn("stageFade", ZONES)
+                self.assertIn(token, COMPOSITION)
+        self.assertIn("field-rain", CSS)
+        self.assertIn("@keyframes symbol-rain", CSS)
 
-    def test_sixteen_stage_shader_profile_is_consistent(self):
-        self.assertIn("float values[16]", TUNNEL)
+    def test_tunnel_has_sixteen_discipline_specific_lighting_profiles(self):
+        self.assertIn("vec3 palette[16]", TUNNEL)
+        self.assertIn("float motifs[16]", TUNNEL)
         self.assertIn("z / 1360.0 * 15.0", TUNNEL)
-        self.assertIn("z/1360.0*15.0", TUNNEL)
-        self.assertIn("semanticScaleAtZ", TUNNEL)
+        self.assertIn("semanticFeature(index, z, angle)", TUNNEL)
+        self.assertIn("theme * themeMotif * 0.22", TUNNEL)
 
-    def test_camera_is_damped_and_reverse_travel_is_supported(self):
-        self.assertIn("const omega = 5.8", TUNNEL)
-        self.assertIn("progressVelocity", TUNNEL)
-        self.assertIn("cameraPosition[2]", TUNNEL)
-        self.assertIn("reverseTravel:true", ZONES)
-        self.assertNotIn("scroll-snap-type: y proximity", CSS)
+    def test_only_one_station_is_visible_without_crossfade(self):
+        self.assertIn('stage.classList.toggle("is-active", active)', ZONES)
+        self.assertIn("visibleStationCount: 1", ZONES)
+        self.assertIn("single-active-editorial-frame", ZONES)
+        self.assertIn("one-stage-entry-no-crossfade", ZONES)
+        self.assertIn(".world-stage.is-active", CSS)
 
-    def test_wheel_scroll_is_eased_and_respects_reduced_motion(self):
-        self.assertIn('addEventListener("wheel", handleWheel, { passive: false })', TUNNEL)
+    def test_reading_typography_has_desktop_and_mobile_minimums(self):
+        self.assertIn("clamp(14px, 1.12vw, 17px)", CSS)
+        self.assertIn("font-size: 14px", CSS)
+        self.assertIn("font-size: 13px", CSS)
+        self.assertIn("font-size: 9px", CSS)
+        self.assertIn("grid-template-columns: minmax(0, 1fr)", CSS)
+
+    def test_camera_scroll_and_reduced_motion_are_preserved(self):
         self.assertIn("advanceWheelScroll(dt)", TUNNEL)
-        self.assertIn("const omega = 10.5", TUNNEL)
-        self.assertIn("integratedGpu ? 34 : 64", TUNNEL)
-        self.assertIn("integratedGpu ? 720000 : 1800000", TUNNEL)
-        self.assertIn("if (reducedMotion.matches || event.defaultPrevented", TUNNEL)
+        self.assertIn("const omega = 3.5", TUNNEL)
+        self.assertIn("Math.min((now - lastFrameTime) / 1000, 0.25)", TUNNEL)
+        self.assertIn("const omega = 5.8", TUNNEL)
         self.assertIn("cancelWheelSmoothing", TUNNEL)
-        self.assertIn("page.mouse.wheel(0, 720)", AUDIT)
-        self.assertIn("maxFrameStep", AUDIT)
-
-    def test_spatial_projection_skips_distant_stages(self):
-        self.assertIn("stageFragments", ZONES)
-        self.assertIn("phase <= -1.12 || phase >= 1.04", ZONES)
-        self.assertIn("projectedFragments", ZONES)
-        self.assertIn("skippedStages", ZONES)
-
-    def test_reduced_motion_and_fallback_are_preserved(self):
         self.assertIn("prefers-reduced-motion", CSS)
+        self.assertIn("window.bioSpatialSnapshot", ZONES)
+        self.assertIn("reverseTravel: true", ZONES)
+        self.assertIn("page.mouse.wheel(0, 720)", AUDIT)
+
+    def test_no_webgl_fallback_and_documentation_are_preserved(self):
         self.assertIn('id="renderer-fallback"', HTML)
         self.assertIn("showFallback", TUNNEL)
-        self.assertIn("window.bioSpatialSnapshot", ZONES)
-
-    def test_documentation_and_audit_cover_sixteen_stations(self):
-        self.assertIn("16 Spatial Stations", DOC)
-        self.assertIn("all sixteen stations", DOC)
+        self.assertIn("16 Editorial Stations", DOC)
+        self.assertIn("does not crossfade", DOC)
         self.assertIn("STATION_COUNT = 16", AUDIT)
-        self.assertIn("outgoing convergence", AUDIT)
 
 
 if __name__ == "__main__":

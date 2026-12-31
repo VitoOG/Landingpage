@@ -191,36 +191,56 @@
   }
 
   vec3 chapterTint(float z) {
-    vec3 palette[8];
-    palette[0] = vec3(1.00, 0.72, 0.25);
-    palette[1] = vec3(0.38, 0.70, 0.94);
-    palette[2] = vec3(0.38, 0.78, 0.43);
-    palette[3] = vec3(0.64, 0.55, 0.91);
-    palette[4] = vec3(0.72, 0.82, 0.42);
-    palette[5] = vec3(0.24, 0.72, 0.65);
-    palette[6] = vec3(0.85, 0.55, 0.70);
-    palette[7] = vec3(0.62, 0.70, 0.95);
-    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
-    int index = int(min(floor(phase), 6.0));
-    float blend = smoothstep(0.12, 0.88, fract(phase));
+    vec3 palette[16];
+    palette[0] = vec3(0.82, 0.68, 0.36); // Mathematics: mineral gold
+    palette[1] = vec3(0.27, 0.57, 0.88); // Physics: field blue
+    palette[2] = vec3(0.86, 0.48, 0.24); // Chemistry: copper amber
+    palette[3] = vec3(0.30, 0.70, 0.39); // Biology: chlorophyll
+    palette[4] = vec3(0.66, 0.43, 0.69); // Metaphysics: orchid
+    palette[5] = vec3(0.70, 0.79, 0.35); // Cybernetics: signal lime
+    palette[6] = vec3(0.43, 0.57, 0.91); // Computer Science: logic blue
+    palette[7] = vec3(0.28, 0.66, 0.65); // IT: network teal
+    palette[8] = vec3(0.58, 0.43, 0.84); // Cryptography: cipher violet
+    palette[9] = vec3(0.54, 0.47, 0.91); // AI/ML: inference indigo
+    palette[10] = vec3(0.43, 0.62, 0.72); // Runtime: telemetry cyan
+    palette[11] = vec3(0.78, 0.54, 0.31); // Embedded/OT: signal copper
+    palette[12] = vec3(0.30, 0.69, 0.60); // IoT: connected aqua
+    palette[13] = vec3(0.74, 0.79, 0.39); // CPS: coupled lime
+    palette[14] = vec3(0.38, 0.73, 0.31); // CEA: living green
+    palette[15] = vec3(0.78, 0.40, 0.36); // AppSec/SecOps: alert coral
+    float phase = clamp(z / 1360.0 * 15.0, 0.0, 14.999);
+    int index = int(min(floor(phase), 14.0));
+    float blend = smoothstep(0.18, 0.82, fract(phase));
     return mix(palette[index], palette[index + 1], blend);
   }
 
   float chapterMotif(float z, float angle, float radial, float vascular, float seam) {
-    float phase = clamp(z / 1360.0 * 7.0, 0.0, 6.999);
+    float phase = clamp(z / 1360.0 * 15.0, 0.0, 14.999);
     float local = fract(phase);
-    int index = int(min(floor(phase), 6.0));
+    int index = int(min(floor(phase), 14.0));
     float scale = semanticScale(z);
-    float motifs[8];
-    motifs[0] = smoothBand(sin(angle * 3.0 * scale + z * 0.045 * scale), 0.055);
-    motifs[1] = smoothBand(sin(z * 0.082 * scale + radial * 0.58 * scale), 0.07);
-    motifs[2] = vascular;
-    motifs[3] = smoothBand(sin(angle * 15.0 * scale + z * 0.065 * scale), 0.035);
-    motifs[4] = max(seam, smoothBand(sin(angle * 11.0 * scale + z * 0.12 * scale), 0.04));
-    motifs[5] = max(seam, smoothBand(sin(angle * 7.0 * scale + z * 0.12 * scale), 0.04));
-    motifs[6] = smoothBand(sin(angle * 5.0 * scale + sin(z * 0.02 * scale) * 2.2), 0.045);
-    motifs[7] = smoothstep(0.975, 0.998, noise3(vec3(angle * 5.0 * scale, z * 0.17 * scale, radial * 0.8)));
-    return mix(motifs[index], motifs[index + 1], smoothstep(0.18, 0.82, local));
+    float motifs[16];
+    motifs[0] = max(smoothBand(sin(angle * 16.0 * scale), 0.045), smoothBand(sin(z * 0.105 * scale), 0.045));
+    motifs[1] = smoothBand(sin(z * 0.078 * scale + radial * 0.62 * scale) * cos(angle * 3.0), 0.065);
+    motifs[2] = max(seam, smoothBand(sin(angle * 8.0 * scale + z * 0.038 * scale), 0.052));
+    motifs[3] = max(vascular, smoothBand(sin(angle * 5.0 * scale + z * 0.042 * scale), 0.05));
+    motifs[4] = max(smoothBand(sin(angle * 2.8 * scale + sin(z * 0.018) * 1.8), 0.055), 0.35 * noise3(vec3(angle * 3.0, z * 0.04, radial)));
+    motifs[5] = smoothBand(sin(angle * 7.0 * scale + z * 0.06 + sin(z * 0.02)), 0.05);
+    motifs[6] = smoothBand(sin(angle * 14.0 * scale) * sin(z * 0.09 * scale), 0.035);
+    motifs[7] = max(seam, smoothBand(sin(angle * 10.0 * scale + z * 0.09), 0.04));
+    motifs[8] = smoothstep(0.965, 0.998, noise3(vec3(angle * 5.0 * scale, z * 0.17 * scale, radial * 0.8)));
+    motifs[9] = max(vascular * 0.78, smoothBand(sin(angle * 6.0 * scale + z * 0.028), 0.045));
+    motifs[10] = smoothBand(sin(z * 0.16 * scale + sin(angle * 3.0)), 0.06);
+    motifs[11] = max(seam, smoothBand(sin(angle * 18.0 * scale + floor(z / 12.0) * 0.07), 0.04));
+    motifs[12] = smoothBand(sin(angle * 6.0 * scale + z * 0.04) * sin(angle * 3.0 - z * 0.02), 0.055);
+    motifs[13] = max(seam, vascular * (0.48 + 0.52 * sin(z * 0.04)));
+    motifs[14] = max(vascular, smoothBand(sin(angle * 4.0 * scale + z * 0.028), 0.065));
+    motifs[15] = max(seam, smoothstep(0.975, 0.999, noise3(vec3(angle * 8.0 * scale, z * 0.13, radial))));
+    float semantic = semanticFeature(index, z, angle);
+    float nextSemantic = semanticFeature(index + 1, z, angle);
+    float blend = smoothstep(0.18, 0.82, local);
+    float subjectPattern = mix(motifs[index], motifs[index + 1], blend);
+    return mix(subjectPattern, mix(semantic, nextSemantic, blend), 0.28);
   }
 
   vec3 shadeTunnel(vec3 p, vec3 rd, float travel) {
@@ -276,8 +296,8 @@
 
     vec3 theme = chapterTint(p.z);
     float themeMotif = chapterMotif(p.z, angle, radial, vascularFiber, max(longitudinalSeam, transverseSeam));
-    color = mix(color, color * 0.62 + theme * 0.38, 0.24);
-    color += theme * themeMotif * 0.16;
+    color = mix(color, color * 0.58 + theme * 0.42, 0.30);
+    color += theme * themeMotif * 0.22;
     float goldenThread = smoothBand(sin(angle * 2.0 + p.z * 0.022 + sin(p.z * 0.003) * 0.8), 0.045);
     color += vec3(1.00, 0.59, 0.19) * goldenThread * 0.62;
 
@@ -600,7 +620,7 @@
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       wheelScroll.target = clamp(wheelScroll.target, 0, maxScroll);
       const error = wheelScroll.position - wheelScroll.target;
-      const omega = 10.5;
+      const omega = 3.5;
       const coupled = wheelScroll.velocity + omega * error;
       const decay = Math.exp(-omega * dt);
       const nextError = (error + coupled * dt) * decay;
@@ -666,7 +686,7 @@
     function render(now) {
       if (!running) return;
 
-      const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
+      const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.25) : 1 / 60;
       lastFrameTime = now;
       const wheelDriven = advanceWheelScroll(dt);
       if (reducedMotion.matches || wheelDriven) {
@@ -760,7 +780,7 @@
       targetProgress,
       progressVelocity,
       cameraDamping: "critically-damped-spring/5.8",
-      wheelDamping: "critically-damped-spring/10.5",
+      wheelDamping: "critically-damped-spring/3.5",
       wheelSmoothingActive: wheelScroll.active,
       targetPixels,
       frameIntervalMs: frameInterval,
