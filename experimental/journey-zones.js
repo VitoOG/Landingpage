@@ -157,13 +157,15 @@
     let assemblyProgressTotal = 0;
     let assembledLayerCount = 0;
     const assemblyLayers = {};
-    stageLayers[index].forEach(node => {
-      const visibility = updateAssemblyLayer(node, phase, reduced, current, opacity);
-      const progress = Number.parseFloat(node.style.getPropertyValue("--assembly-progress")) || 0;
-      assemblyLayers[node.dataset.assemblyLayer] = Number(progress.toFixed(4));
-      assemblyProgressTotal += progress;
-      if (progress >= 0.98 && visibility >= 0.98) assembledLayerCount += 1;
-    });
+    if (present || current) {
+      stageLayers[index].forEach(node => {
+        const visibility = updateAssemblyLayer(node, phase, reduced, current, opacity);
+        const progress = Number.parseFloat(node.style.getPropertyValue("--assembly-progress")) || 0;
+        assemblyLayers[node.dataset.assemblyLayer] = Number(progress.toFixed(4));
+        assemblyProgressTotal += progress;
+        if (progress >= 0.98 && visibility >= 0.98) assembledLayerCount += 1;
+      });
+    }
 
     let renderedFragments = 0;
     const fragments = stage.querySelectorAll(".spatial-fragment");
