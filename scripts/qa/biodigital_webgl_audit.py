@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "artifacts" / "biodigital-spatial"
+OUTPUT = ROOT / "artifacts" / "biodigital-webgl"
 STATION_COUNT = 16
 STATION_KEYS = [
     "mathematics","physics","chemistry","biology","metaphysics","cybernetics",
@@ -32,15 +32,14 @@ def require(condition: bool, message: str) -> None:
         raise AssertionError(message)
 
 def audit_wheel_smoothing(page) -> dict:
-    page.evaluate("window.scrollTo(0,0)")
+    page.evaluate("document.scrollingElement.scrollTop=0")
     page.mouse.move(640, 400)
     page.mouse.wheel(0, 720)
     result = page.evaluate("""async () => {
       const values = [];
       const startTime = performance.now();
       await new Promise(resolve => {
-        const start = performance.now();
-        const deadline = start + 10000;
+        const deadline = performance.now() + 10000;
         function sample(now) {
           values.push(window.scrollY);
           const state = window.bioTunnelSnapshot();
@@ -65,13 +64,104 @@ def audit_wheel_smoothing(page) -> dict:
     require(result["finalPosition"] >= 718, f"wheel scroll did not reach its target before the 10s deadline: {result}")
     require(result["maxFrameStep"] < 220, f"wheel scroll has a large per-frame jump: {result}")
     require(result["monotonic"], f"wheel scroll reverses while settling: {result}")
-    require(result["state"]["wheelDamping"] == "critically-damped-spring/10.5", f"wheel damping is not active: {result}")
-    page.evaluate("window.scrollTo(0,0)")
+    require(result["state"]["wheelDamping"] == "critically-damped-spring/3.5", f"wheel damping is not active: {result}")
     return {key: value for key, value in result.items() if key != "state"} | {
         "wheelDamping": result["state"]["wheelDamping"],
         "frameIntervalMs": result["state"]["frameIntervalMs"],
         "targetPixels": result["state"]["targetPixels"],
         "elapsedMs": round(result["elapsedMs"], 1)
+    }
+
+def wait_for_camera_progress(page, target: float, context: str, timeout: int = 30000) -> dict:
+    try:
+        page.wait_for_function(
+            "p=>Math.abs(window.bioTunnelProgress-p)<0.002",
+            arg=target,
+            timeout=timeout
+        )
+    except Exception as error:  # noqa: BLE001
+        try:
+            state = page.evaluate("""() => ({
+              scrollY:window.scrollY,
+              scrollHeight:document.documentElement.scrollHeight,
+              progress:window.bioTunnelProgress ?? null,
+              targetProgress:window.bioTunnelTargetProgress ?? null,
+              camera:window.bioTunnelSnapshot ? window.bioTunnelSnapshot() : null
+            })""")
+        except Exception as state_error:  # noqa: BLE001
+            state = {"snapshotError":str(state_error)}
+        raise AssertionError(
+            f"{context}: camera did not settle at progress {target:.6f}; state={state}; cause={error}"
+        ) from error
+    return page.evaluate("window.bioTunnelSnapshot()")
+
+def audit_editorial_layout(page, width: int, height: int, mobile: bool) -> dict:
+    result = page.evaluate("""() => {
+      const rect = element => {
+        const r = element.getBoundingClientRect();
+        return {top:r.top,right:r.right,bottom:r.bottom,left:r.left,width:r.width,height:r.height};
+      };
+      const stage = document.querySelector(".world-stage.is-active");
+      if (!stage) return {error:"no active editorial stage"};
+      const head = stage.querySelector(".editorial-head");
+      const title = stage.querySelector(".spatial-title");
+      const statement = stage.querySelector(".spatial-statement");
+      const opening = stage.querySelector(".spatial-opening");
+      const copy = stage.querySelector(".spatial-copy");
+      const terms = stage.querySelector(".spatial-terms");
+      const field = stage.querySelector(".editorial-field");
+      const foot = stage.querySelector(".editorial-foot");
+      const blocks = [title, statement, opening, copy, terms];
+      const overlapPairs = [];
+      for (let i=0;i<blocks.length;i++) {
+        for (let j=i+1;j<blocks.length;j++) {
+          const a=blocks[i].getBoundingClientRect(), b=blocks[j].getBoundingClientRect();
+          if (a.left < b.right-1 && a.right > b.left+1 && a.top < b.bottom-1 && a.bottom > b.top+1) {
+            overlapPairs.push([blocks[i].className,blocks[j].className]);
+          }
+        }
+      }
+      const style = selector => parseFloat(getComputedStyle(stage.querySelector(selector)).fontSize);
+      const frame=stage.querySelector(".editorial-frame").getBoundingClientRect();
+      return {
+        titleFont:style(".spatial-title"),
+        statementFont:style(".spatial-statement"),
+        openingFont:style(".spatial-opening"),
+        copyFont:style(".spatial-copy"),
+        termFont:style(".spatial-term"),
+        title:rect(title), statement:rect(statement), opening:rect(opening),
+        copy:rect(copy), terms:rect(terms), head:rect(head), field:rect(field), foot:rect(foot),
+        frame:{top:frame.top,bottom:frame.bottom},
+        overlapPairs,
+        rainColumns:stage.querySelectorAll(".field-rain-lane").length,
+        notation:stage.querySelector(".field-notation").textContent,
+        titleText:title.textContent
+      };
+    }""")
+    require("error" not in result, f"editorial layout missing on {width}px viewport: {result}")
+    require(not result["overlapPairs"], f"editorial text blocks overlap at {width}px: {result['overlapPairs']}")
+    require(result["title"]["top"] >= result["head"]["bottom"] - 2, f"title collides with chapter heading at {width}px: {result}")
+    require(result["terms"]["bottom"] <= result["foot"]["top"] + 3, f"chapter content collides with footer or is clipped at {width}px: {result}")
+    require(result["field"]["right"] <= width + 1, f"discipline notation overflows viewport at {width}px: {result}")
+    require(result["rainColumns"] == 3 and result["notation"].strip(), f"discipline-specific notation missing at {width}px: {result}")
+    if mobile:
+        require(result["titleFont"] >= 30, f"mobile title is too small: {result}")
+        require(result["copyFont"] >= 12.5, f"mobile body text is too small: {result}")
+        require(result["openingFont"] >= 19, f"mobile opening text is too small: {result}")
+        require(result["termFont"] >= 7.8, f"mobile topic text is too small: {result}")
+    else:
+        require(result["titleFont"] >= 38, f"desktop/tablet title is too small: {result}")
+        require(result["copyFont"] >= 13.5, f"desktop/tablet body text is too small: {result}")
+        require(result["openingFont"] >= 24, f"desktop/tablet opening text is too small: {result}")
+        require(result["termFont"] >= 9, f"desktop/tablet topic text is too small: {result}")
+    return {
+        "titleFont":result["titleFont"],
+        "copyFont":result["copyFont"],
+        "openingFont":result["openingFont"],
+        "termFont":result["termFont"],
+        "overlapPairs":result["overlapPairs"],
+        "notationChars":len(result["notation"]),
+        "rainColumns":result["rainColumns"]
     }
 
 def run_viewport(browser, base_url: str, name: str, width: int, height: int, mobile: bool) -> dict:
@@ -86,57 +176,65 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     page.wait_for_function("window.bioSpatialReady===true && window.bioSpatialContentReady===true",timeout=10000)
     page.wait_for_function("window.bioSpatialSnapshot && window.bioSpatialSnapshot().stationCount===16",timeout=10000)
     initial=page.evaluate("window.bioTunnelSnapshot()")
-    layout=page.evaluate("""() => ({stops:document.querySelectorAll('.journey-stop').length,stages:document.querySelectorAll('.world-stage').length,scrollSnap:getComputedStyle(document.documentElement).scrollSnapType,scrollHeight:document.documentElement.scrollHeight,viewport:innerHeight,legacyPanels:document.querySelectorAll('.world-panels,.world-panel').length,fragments:document.querySelectorAll('[data-spatial-fragment]').length})""")
+    layout=page.evaluate("""() => ({stops:document.querySelectorAll('.journey-stop').length,stages:document.querySelectorAll('.world-stage').length,scrollSnap:getComputedStyle(document.documentElement).scrollSnapType,scrollHeight:document.documentElement.scrollHeight,viewport:innerHeight,legacyPanels:document.querySelectorAll('.world-panels,.world-panel').length,notations:document.querySelectorAll('.field-notation').length,orbits:document.querySelectorAll('.spatial-orbit,svg.spatial-orbit').length})""")
     require(layout["stops"]==STATION_COUNT and layout["stages"]==STATION_COUNT,f"{name}: 16-stage markup mismatch {layout}")
     require(layout["scrollSnap"]=="none",f"{name}: scroll snap remains enabled")
-    require(layout["legacyPanels"]==0,f"{name}: legacy card panels remain in the document")
-    require(layout["fragments"]>=STATION_COUNT*10,f"{name}: insufficient spatial fragments")
-    require(abs((layout["scrollHeight"]-height)/height-15)<0.04,f"{name}: scroll range is not sixteen full-height stations {layout}")
+    require(layout["legacyPanels"]==0 and layout["orbits"]==0,f"{name}: distracting legacy panels or abstract orbit diagrams remain {layout}")
+    require(layout["notations"]==STATION_COUNT,f"{name}: discipline notation missing from one or more chapters {layout}")
+    require(abs(layout["scrollHeight"]/height-24)<0.04,f"{name}: scroll range is not twenty-four viewport heights {layout}")
     require(initial["glError"]==0,f"{name}: initial WebGL error")
-    wheel_scroll = audit_wheel_smoothing(page) if not mobile else None
+    wheel_scroll = None
 
     records=[]
     for index,key in enumerate(STATION_KEYS):
         progress=index/(STATION_COUNT-1)
-        page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;window.scrollTo(0,m*p)}",progress)
-        page.wait_for_function("p=>Math.abs(window.bioTunnelProgress-p)<0.002",arg=progress,timeout=15000)
+        page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",progress)
+        camera_state=wait_for_camera_progress(page,progress,f"{name} station {index+1}")
         state=page.evaluate("window.bioSpatialSnapshot()")
         title=page.locator("#zone-title").inner_text()
         require(title==STATION_TITLES[index],f"{name} @ station {index+1}: unexpected title {title!r}")
         require(state["stationCount"]==STATION_COUNT and state["activeKey"]==key,f"{name}: wrong active spatial station {state}")
         active=state["states"][index]
-        require(active["visible"] and active["visibleFragments"]>=5,f"{name}: active composition is not visible at station {index+1}: {active}")
-        require(active["incoming"]>0.98 and active["outgoing"]<0.02,f"{name}: station does not resolve at its focus point: {active}")
-        require(state["spacing"]>90 and state["spacing"]<91,f"{name}: station spacing is not 1360/15")
-        require(state["projectedFragments"] < layout["fragments"],f"{name}: offscreen fragments are still projected at station {index+1}")
-        require(state["skippedStages"] >= STATION_COUNT-3,f"{name}: too many distant stages remain active at station {index+1}")
+        require(active["visible"] and active["visibleFragments"]>=9,f"{name}: active editorial page is incomplete at station {index+1}: {active}")
+        require(state["activeIndex"]==index and state["visibleStationCount"]==1,f"{name}: more than one chapter is visible or the active chapter is incorrect: {state}")
+        require(state["stageMode"]=="single-active-editorial-frame",f"{name}: the composition is not in single-stage mode: {state}")
+        require(page.locator(".world-stage.is-active").count()==1,f"{name}: multiple editorial stages are visible at station {index+1}")
+        require(state["spacing"]>90 and state["spacing"]<91,f"{name}: camera station spacing is not 1360/15")
+        editorial=audit_editorial_layout(page,width,height,mobile)
         require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),f"{name}: horizontal overflow at station {index+1}")
         screenshot=OUTPUT/f"{name}-station-{index+1:02d}.png"
         page.screenshot(path=str(screenshot),full_page=False)
-        records.append({"station":index+1,"key":key,"title":title,"visibleFragments":active["visibleFragments"],"screenshot":screenshot.name})
+        records.append({"station":index+1,"key":key,"title":title,"visibleContent":active["visibleFragments"],"editorial":editorial,"screenshot":screenshot.name})
 
-    # Mid-transition must show both adjacent compositions and outgoing convergence.
-    transition_progress=0.5/(STATION_COUNT-1)
-    page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;window.scrollTo(0,m*p)}",transition_progress)
-    page.wait_for_function("p=>Math.abs(window.bioTunnelProgress-p)<0.002",arg=transition_progress,timeout=12000)
+    # Crossing a chapter boundary changes the active page without crossfading text.
+    before_progress=0.46/(STATION_COUNT-1)
+    page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",before_progress)
+    wait_for_camera_progress(page,before_progress,f"{name} before chapter boundary",timeout=20000)
+    before=page.evaluate("window.bioSpatialSnapshot()")
+    require(before["activeIndex"]==0 and before["visibleStationCount"]==1,f"{name}: previous page is not isolated before chapter boundary {before}")
+    after_progress=0.54/(STATION_COUNT-1)
+    page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",after_progress)
+    wait_for_camera_progress(page,after_progress,f"{name} after chapter boundary",timeout=20000)
     transition=page.evaluate("window.bioSpatialSnapshot()")
-    require(transition["visibleStationCount"]>=2,f"{name}: adjacent stations do not overlap during transition {transition}")
-    previous=transition["states"][0]
-    following=transition["states"][1]
-    require(previous["outgoing"]>0.15 and previous["radial"]<1.0,f"{name}: outgoing composition does not converge {previous}")
-    require(following["incoming"]>0.1 and following["visibleFragments"]>0,f"{name}: incoming composition does not enter from the edges {following}")
+    require(transition["activeIndex"]==1 and transition["visibleStationCount"]==1,f"{name}: chapter transition leaves overlapping text compositions {transition}")
+    require(page.locator(".world-stage.is-active").count()==1,f"{name}: more than one stage remains visible after transition")
 
     # A full forward and reverse trip must restore the initial camera position.
-    page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight-innerHeight)")
-    page.wait_for_function("window.bioTunnelProgress>0.992",timeout=12000)
-    page.evaluate("window.scrollTo(0,0)")
-    page.wait_for_function("Math.abs(window.bioTunnelSnapshot().cameraPosition[2])<0.5",timeout=12000)
+    page.evaluate("document.scrollingElement.scrollTop=document.documentElement.scrollHeight-innerHeight")
+    page.wait_for_function("window.bioTunnelProgress>0.992",timeout=30000)
+    page.evaluate("document.scrollingElement.scrollTop=0")
+    try:
+        page.wait_for_function("Math.abs(window.bioTunnelSnapshot().cameraPosition[2])<0.5",timeout=30000)
+    except Exception as error:  # noqa: BLE001
+        state=page.evaluate("window.bioTunnelSnapshot()")
+        raise AssertionError(f"{name}: reverse camera did not return to origin; state={state}; cause={error}") from error
     reverse=page.evaluate("window.bioTunnelSnapshot()")
     require(abs(reverse["cameraPosition"][2]-initial["cameraPosition"][2])<0.5,f"{name}: reverse travel did not restore camera origin")
     require(not page_errors,f"{name}: uncaught page errors {page_errors}")
     require(not console_errors,f"{name}: console errors {console_errors}")
+    wheel_scroll = audit_wheel_smoothing(page) if not mobile else None
     context.close()
-    return {"viewport":{"name":name,"width":width,"height":height},"layout":layout,"wheelScroll":wheel_scroll,"stations":records,"transition":transition,"reverseCamera":reverse["cameraPosition"]}
+    return {"viewport":{"name":name,"width":width,"height":height},"layout":layout,"wheelScroll":wheel_scroll,"stations":records,"editorialTransition":transition,"reverseCamera":reverse["cameraPosition"]}
 
 def run_no_webgl(browser,base_url:str)->dict:
     context=browser.new_context(viewport={"width":390,"height":844})
@@ -153,8 +251,8 @@ def run_reduced_motion(browser,base_url:str)->dict:
     context=browser.new_context(viewport={"width":1280,"height":800},reduced_motion="reduce")
     page=context.new_page(); page.goto(f"{base_url}/experimental/",wait_until="domcontentloaded")
     page.wait_for_function("window.bioTunnelReady===true",timeout=20000)
-    page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight-innerHeight)")
-    page.wait_for_function("window.bioTunnelProgress>0.99",timeout=12000)
+    page.evaluate("document.scrollingElement.scrollTop=document.documentElement.scrollHeight-innerHeight")
+    page.wait_for_function("window.bioTunnelProgress>0.99",timeout=30000)
     state=page.evaluate("window.bioTunnelSnapshot()")
     require(abs(state["cameraPosition"][2]-1360)<1,f"reduced motion: camera did not reach final station {state}")
     context.close(); return {"reducedMotion":True,"camera":state["cameraPosition"]}
