@@ -232,7 +232,7 @@ def audit_transition_clearance(page, width: int, name: str, position: str) -> di
 def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
     samples = []
     clearances = []
-    phases = (-0.62, -0.44, -0.26, -0.04)
+    phases = (-0.52, -0.26, -0.16, -0.04)
     expected_layers = ("head", "title", "statement", "opening", "copy", "terms", "field", "footer")
     screenshot_names = []
 
