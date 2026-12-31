@@ -20,8 +20,8 @@ PAGES = {}
 for lang in LANGS:
     home = "index.html" if lang == "en" else f"{lang}/index.html"
     service = "services/index.html" if lang == "en" else f"{lang}/services/index.html"
-    home_expertise = "expertise/" if lang == "en" else "../expertise/"
-    service_expertise = "../expertise/" if lang == "en" else "../../expertise/"
+    home_expertise = "expertise/"
+    service_expertise = "../expertise/"
     home_experimental = "experimental/" if lang == "en" else "../experimental/"
     service_root = "../" if lang == "en" else f"../../{lang}/"
     service_experimental = "../experimental/" if lang == "en" else "../../experimental/"
@@ -45,13 +45,29 @@ for lang in LANGS:
         "is_services": True,
     }
 
-EXPERTISE_PAGES = {
-    "expertise/index.html": {"root": "../", "expertise": "./"},
-    "expertise/ai-ml-dl-systems/index.html": {"root": "../../", "expertise": "../"},
-    "expertise/cea-agtech/index.html": {"root": "../../", "expertise": "../"},
-    "expertise/cyber-physical-systems/index.html": {"root": "../../", "expertise": "../"},
-    "expertise/embedded-linux-edge/index.html": {"root": "../../", "expertise": "../"},
-}
+EXPERTISE_PAGES = {}
+EXPERTISE_SLUGS = ("", "ai-ml-dl-systems", "cea-agtech", "cyber-physical-systems", "embedded-linux-edge")
+for language in LANGS:
+    for slug in EXPERTISE_SLUGS:
+        root = "../" * ((2 if slug else 1) + (language != "en"))
+        topic = f"{slug}/" if slug else ""
+        language_root = root + ("" if language == "en" else f"{language}/")
+        prefix = "" if language == "en" else f"{language}/"
+        route = f"{prefix}expertise/{topic}index.html"
+        EXPERTISE_PAGES[route] = {
+            "language": language, "root": root,
+            "language_hrefs": {
+                target: ("./" if target == language else
+                    root + ("" if target == "en" else f"{target}/") + "expertise/" + topic)
+                for target in LANGS
+            },
+            "nav_hrefs": [
+                language_root + "#profile", language_root + "#scope",
+                "./" if not slug else "../", language_root + "services/",
+                root + "experimental/", language_root + "#work",
+                language_root + "#method", language_root + "#contact",
+            ],
+        }
 
 
 class HeaderParser(HTMLParser):
@@ -122,29 +138,25 @@ class NavigationContractTests(unittest.TestCase):
                     self.assertEqual(item["attrs"].get("aria-current") == "page", lang == expected["language"])
 
     def test_expertise_routes_use_the_same_global_navigation_and_language_switch(self):
-        expected_labels = ["Profile", "Scope", "Expertise", "Services", "Experimental", "Selected work", "Method", "Contact"]
         for route, config in EXPERTISE_PAGES.items():
             with self.subTest(route=route):
                 html = (ROOT / route).read_text(encoding="utf-8")
                 parser = HeaderParser()
                 parser.feed(html)
-                root = config["root"]
-                self.assertEqual(parser.html_language, "en")
+                language = config["language"]
+                self.assertEqual(parser.html_language, language)
                 menu = [item for item in parser.links if not item["attrs"].get("lang")]
                 labels = [" ".join(" ".join(item["parts"]).replace("↗", "").split()) for item in menu]
-                self.assertEqual(labels, expected_labels)
-                self.assertEqual(
-                    [item["attrs"].get("href") for item in menu],
-                    [root + "#profile", root + "#scope", config["expertise"], root + "services/",
-                     root + "experimental/", root + "#work", root + "#method", root + "#contact"],
-                )
+                self.assertEqual(labels, LABELS[language][:2] + [EXPERTISE_LABELS[language]] + LABELS[language][2:])
+                self.assertEqual([item["attrs"].get("href") for item in menu], config["nav_hrefs"])
                 self.assertEqual(menu[2]["attrs"].get("aria-current"), "page")
                 language_links = {item["attrs"].get("lang"): item for item in parser.links if item["attrs"].get("lang")}
                 self.assertEqual(set(language_links), set(LANGS))
-                expected_switch = {"en": "./", **{lang: root + lang + "/" for lang in LANGS if lang != "en"}}
-                self.assertEqual({lang: item["attrs"].get("href") for lang, item in language_links.items()}, expected_switch)
+                self.assertEqual({lang: item["attrs"].get("href") for lang, item in language_links.items()}, config["language_hrefs"])
+                for lang, item in language_links.items():
+                    self.assertEqual(item["attrs"].get("aria-current") == "page", lang == language)
                 self.assertIn('class="nav-toggle" type="button"', html)
-                self.assertIn(f'<script src="{root}js/main.js" defer></script>', html)
+                self.assertIn(f'<script src="{config["root"]}js/main.js" defer></script>', html)
 
 
 if __name__ == "__main__":

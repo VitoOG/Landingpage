@@ -27,6 +27,10 @@ ROUTES = {
     "expertise/embedded-linux-edge/index.html": "en",
     "expertise/ai-ml-dl-systems/index.html": "en",
 }
+for language in ("ru", "es", "fr", "lv", "pl"):
+    for slug in ("", "cyber-physical-systems", "cea-agtech", "embedded-linux-edge", "ai-ml-dl-systems"):
+        suffix = f"{slug}/index.html" if slug else "index.html"
+        ROUTES[f"{language}/expertise/{suffix}"] = language
 EXPECTED_FIELDS = {
     "id", "category", "name", "price", "billing",
     "buyer", "problem", "deliverables", "scope", "recurring",
@@ -169,8 +173,13 @@ class RepositoryIntegrityTests(unittest.TestCase):
     def test_six_language_seo_groups_cover_home_and_services(self):
         config = json.loads((ROOT / "seo/site-config.json").read_text(encoding="utf-8"))
         pages = config["site"]["pages"]
-        self.assertEqual(len(pages), 17)
+        self.assertEqual(len(pages), 42)
         for group in ("home", "services"):
+            with self.subTest(group=group):
+                members = [page for page in pages if page["translation_group"] == group]
+                self.assertEqual({page["language"] for page in members}, {"en", "ru", "es", "fr", "lv", "pl"})
+                self.assertEqual(len({page["canonical_url"] for page in members}), 6)
+        for group in ("expertise", "cps", "cea", "linux", "ai"):
             with self.subTest(group=group):
                 members = [page for page in pages if page["translation_group"] == group]
                 self.assertEqual({page["language"] for page in members}, {"en", "ru", "es", "fr", "lv", "pl"})

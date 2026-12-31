@@ -172,6 +172,256 @@
         "schema_type": "WebPage",
         "title": "AI, Machine Learning & Deep Learning Systems Research | Viktors Simonenko",
         "description": "Systems integration and research across artificial intelligence, machine learning and deep learning, with emphasis on local-first infrastructure, evaluation, reproducibility and safe separation from physical control."
+      },
+      {
+        "path": "ru/expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/ru/expertise/",
+        "language": "ru",
+        "locale": "ru_RU",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Системная архитектура на стыке физических и цифровых процессов. | Viktors Simonenko",
+        "description": "Викторс Симоненко — независимый системный архитектор и инженер интеграции. Работает с киберфизическими системами, сельским хозяйством в контролируемой среде, Embedded Linux, edge-инфраструктурой и исследованиями AI/ML/DL."
+      },
+      {
+        "path": "ru/expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/ru/expertise/cyber-physical-systems/",
+        "language": "ru",
+        "locale": "ru_RU",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Инженерия киберфизических систем | Viktors Simonenko",
+        "description": "Киберфизические системы (CPS) объединяют вычисления, коммуникации и физические процессы. Киберфизические биологические системы (CPBS) распространяют эту интеграцию на биологические процессы и управляемую среду их протекания."
+      },
+      {
+        "path": "ru/expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/ru/expertise/cea-agtech/",
+        "language": "ru",
+        "locale": "ru_RU",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "Сельское хозяйство в контролируемой среде, гидропоника и AgTech | Viktors Simonenko",
+        "description": "Golden Greens Crop связывает контролируемые процессы выращивания с измерительными системами, встроенным управлением, edge-инфраструктурой и инженерной валидацией. Техническая область включает CEA, гидропонику и киберфизические биологические системы."
+      },
+      {
+        "path": "ru/expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/ru/expertise/embedded-linux-edge/",
+        "language": "ru",
+        "locale": "ru_RU",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Интеграция Embedded Linux и edge-систем | Viktors Simonenko",
+        "description": "Инженерная работа на стыке встроенных устройств, Linux-инфраструктуры, сетей, edge-вычислений и операционных технологий. Основное внимание уделяется предсказуемой работе, наблюдаемости, границам безопасности и сопровождаемой интеграции."
+      },
+      {
+        "path": "ru/expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/ru/expertise/ai-ml-dl-systems/",
+        "language": "ru",
+        "locale": "ru_RU",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "Системы искусственного интеллекта, машинного и глубокого обучения | Viktors Simonenko",
+        "description": "Работа с AI рассматривается как инженерная и исследовательская дисциплина: происхождение данных, интеграция моделей и runtime, оценка, воспроизводимость, ограничения развертывания и контролируемые интерфейсы с окружающей системой."
+      },
+      {
+        "path": "es/expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/es/expertise/",
+        "language": "es",
+        "locale": "es_ES",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Arquitectura de sistemas en la intersección de los dominios físico y digital. | Viktors Simonenko",
+        "description": "Viktors Simonenko es arquitecto de sistemas e ingeniero de integración independiente. Trabaja con sistemas ciberfísicos, agricultura en ambiente controlado, Embedded Linux, infraestructura edge e investigación de sistemas AI/ML/DL."
+      },
+      {
+        "path": "es/expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/es/expertise/cyber-physical-systems/",
+        "language": "es",
+        "locale": "es_ES",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Ingeniería de sistemas ciberfísicos | Viktors Simonenko",
+        "description": "Los sistemas ciberfísicos (CPS) integran computación, comunicación y procesos físicos. Los sistemas ciberfísico-biológicos (CPBS) amplían esta integración a los procesos biológicos y a sus entornos controlados."
+      },
+      {
+        "path": "es/expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/es/expertise/cea-agtech/",
+        "language": "es",
+        "locale": "es_ES",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "Agricultura en ambiente controlado, hidroponía y AgTech | Viktors Simonenko",
+        "description": "Golden Greens Crop conecta los procesos de cultivo controlado con instrumentación, control embebido, infraestructura edge y validación de ingeniería. El ámbito técnico incluye CEA, hidroponía y sistemas ciberfísico-biológicos."
+      },
+      {
+        "path": "es/expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/es/expertise/embedded-linux-edge/",
+        "language": "es",
+        "locale": "es_ES",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Integración de Embedded Linux y sistemas Edge | Viktors Simonenko",
+        "description": "Ingeniería entre dispositivos embebidos, infraestructura Linux, redes, computación edge y tecnología operativa. El enfoque está en el funcionamiento predecible, la observabilidad, los límites de seguridad y una integración mantenible."
+      },
+      {
+        "path": "es/expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/es/expertise/ai-ml-dl-systems/",
+        "language": "es",
+        "locale": "es_ES",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "Sistemas de inteligencia artificial, aprendizaje automático y profundo | Viktors Simonenko",
+        "description": "El trabajo con IA se aborda como una disciplina de ingeniería e investigación: procedencia de datos, integración de modelos y runtime, evaluación, reproducibilidad, restricciones de despliegue e interfaces controladas con el sistema circundante."
+      },
+      {
+        "path": "fr/expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/fr/expertise/",
+        "language": "fr",
+        "locale": "fr_FR",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Architecture des systèmes à l’interface des domaines physiques et numériques. | Viktors Simonenko",
+        "description": "Viktors Simonenko est architecte systèmes et ingénieur intégration indépendant. Son travail couvre les systèmes cyberphysiques, l’agriculture en environnement contrôlé, Embedded Linux, l’infrastructure edge et la recherche sur les systèmes d’IA/ML/DL."
+      },
+      {
+        "path": "fr/expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/fr/expertise/cyber-physical-systems/",
+        "language": "fr",
+        "locale": "fr_FR",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Ingénierie des systèmes cyberphysiques | Viktors Simonenko",
+        "description": "Les systèmes cyberphysiques (CPS) associent calcul, communication et processus physiques. Les systèmes cyberphysiques biologiques (CPBS) étendent cette intégration aux processus biologiques et à leurs environnements contrôlés."
+      },
+      {
+        "path": "fr/expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/fr/expertise/cea-agtech/",
+        "language": "fr",
+        "locale": "fr_FR",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "Agriculture en environnement contrôlé, hydroponie et AgTech | Viktors Simonenko",
+        "description": "Golden Greens Crop relie les processus de culture contrôlée à l’instrumentation, au contrôle embarqué, à l’infrastructure edge et à la validation d’ingénierie. Le domaine technique comprend la CEA, l’hydroponie et les systèmes cyberphysiques biologiques."
+      },
+      {
+        "path": "fr/expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/fr/expertise/embedded-linux-edge/",
+        "language": "fr",
+        "locale": "fr_FR",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Intégration d’Embedded Linux et de systèmes Edge | Viktors Simonenko",
+        "description": "Ingénierie à l’interface des appareils embarqués, de l’infrastructure Linux, des réseaux, du calcul edge et des technologies opérationnelles. L’accent porte sur le fonctionnement prévisible, l’observabilité, les frontières de sécurité et une intégration maintenable."
+      },
+      {
+        "path": "fr/expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/fr/expertise/ai-ml-dl-systems/",
+        "language": "fr",
+        "locale": "fr_FR",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "Systèmes d’intelligence artificielle, d’apprentissage automatique et profond | Viktors Simonenko",
+        "description": "Le travail sur l’IA est abordé comme une discipline d’ingénierie et de recherche : provenance des données, intégration des modèles et du runtime, évaluation, reproductibilité, contraintes de déploiement et interfaces contrôlées avec le système environnant."
+      },
+      {
+        "path": "lv/expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/expertise/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Sistēmu arhitektūra fizisko un digitālo procesu mijiedarbībā. | Viktors Simonenko",
+        "description": "Viktors Simonenko ir neatkarīgs sistēmu arhitekts un integrācijas inženieris. Darbs aptver kiberfizikālās sistēmas, lauksaimniecību kontrolētā vidē, Embedded Linux, edge infrastruktūru un AI/ML/DL sistēmu pētniecību."
+      },
+      {
+        "path": "lv/expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/expertise/cyber-physical-systems/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Kiberfizikālo sistēmu inženierija | Viktors Simonenko",
+        "description": "Kiberfizikālās sistēmas (CPS) apvieno skaitļošanu, komunikāciju un fiziskos procesus. Kiberfizikāli bioloģiskās sistēmas (CPBS) šo integrāciju paplašina uz bioloģiskajiem procesiem un to kontrolēto vidi."
+      },
+      {
+        "path": "lv/expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/expertise/cea-agtech/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "Lauksaimniecība kontrolētā vidē, hidroponika un AgTech | Viktors Simonenko",
+        "description": "Golden Greens Crop sasaista kontrolētus audzēšanas procesus ar mērinstrumentiem, iegulto vadību, edge infrastruktūru un inženiertehnisko validāciju. Tehniskā joma ietver CEA, hidroponiku un kiberfizikāli bioloģiskās sistēmas."
+      },
+      {
+        "path": "lv/expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/expertise/embedded-linux-edge/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Embedded Linux un Edge sistēmu integrācija | Viktors Simonenko",
+        "description": "Inženierija iegulto ierīču, Linux infrastruktūras, tīklu, edge skaitļošanas un operacionālo tehnoloģiju saskares punktā. Uzsvars ir uz paredzamu darbību, novērojamību, drošības robežām un uzturamu integrāciju."
+      },
+      {
+        "path": "lv/expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/lv/expertise/ai-ml-dl-systems/",
+        "language": "lv",
+        "locale": "lv_LV",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "Mākslīgā intelekta, mašīnmācīšanās un dziļās mācīšanās sistēmas | Viktors Simonenko",
+        "description": "Darbs ar MI tiek aplūkots kā inženierijas un pētniecības disciplīna: datu izcelsme, modeļu un runtime integrācija, novērtēšana, reproducējamība, izvietošanas ierobežojumi un kontrolētas saskarnes ar apkārtējo sistēmu."
+      },
+      {
+        "path": "pl/expertise/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/expertise/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "expertise",
+        "schema_type": "WebPage",
+        "title": "Architektura systemów na styku domen fizycznych i cyfrowych. | Viktors Simonenko",
+        "description": "Viktors Simonenko jest niezależnym architektem systemów i inżynierem integracji. Pracuje z systemami cyberfizycznymi, rolnictwem w środowisku kontrolowanym, Embedded Linux, infrastrukturą edge oraz badaniami nad systemami AI/ML/DL."
+      },
+      {
+        "path": "pl/expertise/cyber-physical-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/expertise/cyber-physical-systems/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "cps",
+        "schema_type": "WebPage",
+        "title": "Inżynieria systemów cyberfizycznych | Viktors Simonenko",
+        "description": "Systemy cyberfizyczne (CPS) łączą obliczenia, komunikację i procesy fizyczne. Cyberfizyczne systemy biologiczne (CPBS) rozszerzają tę integrację na procesy biologiczne i ich kontrolowane środowiska."
+      },
+      {
+        "path": "pl/expertise/cea-agtech/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/expertise/cea-agtech/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "cea",
+        "schema_type": "WebPage",
+        "title": "Rolnictwo w środowisku kontrolowanym, hydroponika i AgTech | Viktors Simonenko",
+        "description": "Golden Greens Crop łączy kontrolowane procesy uprawy z oprzyrządowaniem, sterowaniem wbudowanym, infrastrukturą edge i walidacją inżynierską. Obszar techniczny obejmuje CEA, hydroponikę i cyberfizyczne systemy biologiczne."
+      },
+      {
+        "path": "pl/expertise/embedded-linux-edge/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/expertise/embedded-linux-edge/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "linux",
+        "schema_type": "WebPage",
+        "title": "Integracja Embedded Linux i systemów Edge | Viktors Simonenko",
+        "description": "Inżynieria na styku urządzeń wbudowanych, infrastruktury Linux, sieci, obliczeń edge i technologii operacyjnej. Nacisk położony jest na przewidywalne działanie, obserwowalność, granice bezpieczeństwa i łatwą w utrzymaniu integrację."
+      },
+      {
+        "path": "pl/expertise/ai-ml-dl-systems/index.html",
+        "canonical_url": "https://vitoog.github.io/Landingpage/pl/expertise/ai-ml-dl-systems/",
+        "language": "pl",
+        "locale": "pl_PL",
+        "translation_group": "ai",
+        "schema_type": "WebPage",
+        "title": "Systemy sztucznej inteligencji, uczenia maszynowego i głębokiego | Viktors Simonenko",
+        "description": "Praca z AI jest traktowana jako dziedzina inżynierii i badań: pochodzenie danych, integracja modeli i runtime, ewaluacja, odtwarzalność, ograniczenia wdrożeniowe oraz kontrolowane interfejsy z otaczającym systemem."
       }
     ]
   },
