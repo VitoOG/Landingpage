@@ -56,6 +56,8 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("from:[-72,18,-260]", ZONES)
         self.assertIn("from:[148,8,-290]", ZONES)
         self.assertIn("phases = (-0.52, -0.26, -0.16, -0.04)", AUDIT)
+        self.assertIn('if sample_index == 0:', AUDIT)
+        self.assertIn('"assembly-entry"', AUDIT)
         self.assertIn('expected_layers = ("head", "title", "statement", "opening", "copy", "terms", "field", "footer")', AUDIT)
         self.assertIn("updateAssemblyLayer", ZONES)
         self.assertIn("assemblyProgress", ZONES)
