@@ -39,6 +39,8 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("updateFragment", ZONES)
         self.assertIn("translate3d", ZONES)
         self.assertIn("transform-style: preserve-3d", CSS)
+        self.assertIn("perspective: 1180px", CSS)
+        self.assertIn("fragmentOpacity(phase, order) * stageOpacity", ZONES)
         self.assertNotIn("single-active-editorial-frame", ZONES)
 
     def test_transition_has_continuous_phases_and_a_bounded_two_chapter_overlap(self):
