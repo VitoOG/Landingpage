@@ -481,6 +481,24 @@ html {
   will-change: opacity, transform, filter;
 }
 
+.world-stage [data-assembly-layer] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform-origin: center center;
+  transition: none;
+}
+
+.world-stage .editorial-head[data-assembly-layer],
+.world-stage .spatial-title[data-assembly-layer],
+.world-stage .spatial-copy-group[data-assembly-layer],
+.world-stage .spatial-terms[data-assembly-layer] {
+  transform-origin: left center;
+}
+
+.world-stage .editorial-field[data-assembly-layer] {
+  transform-origin: center center;
+}
+
 .spatial-title-word,
 .spatial-inline-word {
   display: inline-block;
