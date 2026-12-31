@@ -27,10 +27,11 @@ html {
   position: absolute;
   z-index: 9;
   inset: 0;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
-  isolation: isolate;
-  contain: paint;
+  perspective: 1180px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
 }
 
 .world-stage {
@@ -38,9 +39,10 @@ html {
   inset: 0;
   display: grid;
   align-items: stretch;
-  opacity: 0;
+  opacity: 1;
   visibility: hidden;
   pointer-events: none;
+  transform-style: preserve-3d;
   transform: translate3d(var(--stage-x, 0px), var(--stage-y, 0px), var(--stage-z, 0px))
     rotateY(var(--stage-rotate, 0deg)) scale(var(--stage-scale, 1));
   transform-style: preserve-3d;
@@ -49,7 +51,6 @@ html {
 }
 
 .world-stage.is-present {
-  opacity: var(--stage-opacity, 0);
   visibility: visible;
 }
 
@@ -59,7 +60,8 @@ html {
 
 .editorial-frame {
   position: relative;
-  isolation: isolate;
+  isolation: auto;
+  transform-style: preserve-3d;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: clamp(24px, 4.5vh, 52px);
@@ -71,7 +73,7 @@ html {
 
 .editorial-frame::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0 auto 0 0;
   width: min(82%, 1180px);
   background: linear-gradient(90deg,
@@ -79,11 +81,14 @@ html {
     rgba(2, 7, 5, .84) 38%,
     rgba(2, 7, 5, .62) 72%,
     rgba(2, 7, 5, 0) 100%);
+  opacity: var(--stage-opacity, 1);
   content: "";
   pointer-events: none;
 }
 
 .editorial-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -106,6 +111,9 @@ html {
 }
 
 .editorial-main {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
   display: grid;
   grid-template-columns: minmax(0, 1.34fr) minmax(265px, .66fr);
   align-items: center;
@@ -195,7 +203,8 @@ html {
 
 .editorial-field {
   position: relative;
-  isolation: isolate;
+  isolation: auto;
+  transform-style: preserve-3d;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -208,15 +217,15 @@ html {
   overflow: hidden;
 }
 
-.field-rain {
+ .field-rain {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   overflow: hidden;
-  opacity: .16;
+  opacity: calc(.16 * var(--stage-opacity, 1));
   mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
   pointer-events: none;
 }
@@ -276,6 +285,8 @@ html {
 }
 
 .editorial-foot {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 18px;
