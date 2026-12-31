@@ -197,7 +197,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         active=state["states"][index]
         require(active["visible"] and active["visibleFragments"]>=9,f"{name}: active editorial page is incomplete at station {index+1}: {active}")
         require(state["activeIndex"]==index and state["visibleStationCount"]==1,f"{name}: more than one chapter is visible or the active chapter is incorrect: {state}")
-        require(state["stageMode"]=="single-active-editorial-frame",f"{name}: the composition is not in single-stage mode: {state}")
+        require(state["stageMode"]=="scroll-driven-spatial-composition",f"{name}: the composition is not scroll-driven: {state}")
         require(page.locator(".world-stage.is-active").count()==1,f"{name}: multiple editorial stages are visible at station {index+1}")
         require(state["spacing"]>90 and state["spacing"]<91,f"{name}: camera station spacing is not 1360/15")
         editorial=audit_editorial_layout(page,width,height,mobile)
@@ -206,18 +206,36 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         page.screenshot(path=str(screenshot),full_page=False)
         records.append({"station":index+1,"key":key,"title":title,"visibleContent":active["visibleFragments"],"editorial":editorial,"screenshot":screenshot.name})
 
-    # Crossing a chapter boundary changes the active page without crossfading text.
+    # The chapter boundary is a bounded spatial crossfade; only the nearest chapter
+    # remains exposed to assistive technology while both visual compositions transform.
     before_progress=0.46/(STATION_COUNT-1)
     page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",before_progress)
     wait_for_camera_progress(page,before_progress,f"{name} before chapter boundary",timeout=20000)
     before=page.evaluate("window.bioSpatialSnapshot()")
-    require(before["activeIndex"]==0 and before["visibleStationCount"]==1,f"{name}: previous page is not isolated before chapter boundary {before}")
+    require(before["activeIndex"]==0 and before["visibleStationCount"]==2,f"{name}: outgoing and incoming compositions do not overlap during transition {before}")
+    require(before["accessibilityStationCount"]==1,f"{name}: more than one chapter is exposed to assistive technology {before}")
+    require(page.locator(".world-stage.is-present").count()==2,f"{name}: transition should render exactly two adjacent compositions")
+    require(before["transitionModel"]=="per-fragment-enter-form-hold-transform-exit",f"{name}: fragment timeline is not active {before}")
     after_progress=0.54/(STATION_COUNT-1)
     page.evaluate("p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",after_progress)
     wait_for_camera_progress(page,after_progress,f"{name} after chapter boundary",timeout=20000)
     transition=page.evaluate("window.bioSpatialSnapshot()")
-    require(transition["activeIndex"]==1 and transition["visibleStationCount"]==1,f"{name}: chapter transition leaves overlapping text compositions {transition}")
-    require(page.locator(".world-stage.is-active").count()==1,f"{name}: more than one stage remains visible after transition")
+    require(transition["activeIndex"]==1 and transition["visibleStationCount"]==2,f"{name}: spatial crossfade did not move to the next chapter {transition}")
+    require(page.locator(".world-stage.is-active").count()==1,f"{name}: semantic active chapter is not unique")
+    require(page.locator(".world-stage.is-present").count()==2,f"{name}: transition leaves the spatial crossfade")
+    fragment_motion=page.evaluate("""() => {
+      const visible=[...document.querySelectorAll(".world-stage.is-present")];
+      return visible.map(stage => ({
+        chapter:stage.dataset.stage,
+        opacity:parseFloat(getComputedStyle(stage).opacity),
+        fragments:stage.querySelectorAll(".spatial-fragment").length,
+        animated:[...stage.querySelectorAll(".spatial-fragment")].filter(node =>
+          getComputedStyle(node).opacity !== "0" &&
+          getComputedStyle(node).transform !== "none"
+        ).length
+      }));
+    }""")
+    require(all(item["fragments"]>=10 and item["animated"]>=5 for item in fragment_motion),f"{name}: text fragments are not individually transforming {fragment_motion}")
 
     # A full forward and reverse trip must restore the initial camera position.
     page.evaluate("document.scrollingElement.scrollTop=document.documentElement.scrollHeight-innerHeight")

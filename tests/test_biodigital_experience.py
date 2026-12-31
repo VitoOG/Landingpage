@@ -27,17 +27,33 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
                 self.assertIn(f'"key":"{station}"', COMPOSITION)
         self.assertIn("height: 2400vh", CSS)
 
-    def test_each_station_is_one_editorial_composition(self):
-        self.assertIn("editorial-frame", COMPOSITION)
-        self.assertIn("editorial-head", COMPOSITION)
-        self.assertIn("editorial-main", COMPOSITION)
-        self.assertIn("editorial-copy", COMPOSITION)
-        self.assertIn("editorial-field", COMPOSITION)
-        self.assertNotIn("data-spatial-fragment", COMPOSITION)
-        self.assertNotIn("positionFor(", COMPOSITION)
-        self.assertNotIn("addOrbit(", COMPOSITION)
+    def test_chapters_are_split_into_independently_moving_fragments(self):
+        for token in (
+            "spatial-fragment", "motionOrder", "spatial-title-word",
+            "spatial-inline-word", "spatial-copy-group", "field-equation"
+        ):
+            with self.subTest(token=token):
+                self.assertIn(token, COMPOSITION)
+        self.assertIn("motionOrder", ZONES)
+        self.assertIn("fragmentOpacity", ZONES)
+        self.assertIn("updateFragment", ZONES)
+        self.assertIn("translate3d", ZONES)
+        self.assertIn("transform-style: preserve-3d", CSS)
+        self.assertIn("perspective: 1180px", CSS)
+        self.assertIn("fragmentOpacity(phase, order) * stageOpacity", ZONES)
+        self.assertNotIn("single-active-editorial-frame", ZONES)
 
-    def test_discipline_specific_notation_and_symbol_rain_exist(self):
+    def test_transition_has_continuous_phases_and_a_bounded_two_chapter_overlap(self):
+        for phase in ("ENTER", "FORM", "HOLD", "TRANSFORM", "EXIT"):
+            with self.subTest(phase=phase):
+                self.assertIn(f'"{phase}"', ZONES)
+        self.assertIn("per-fragment-enter-form-hold-transform-exit", ZONES)
+        self.assertIn('stage.classList.toggle("is-present", present)', ZONES)
+        self.assertIn("visibleStationCount: visibleStates.length", ZONES)
+        self.assertIn(".world-stage.is-present", CSS)
+        self.assertIn("transition leaves the spatial crossfade", AUDIT)
+
+    def test_discipline_specific_notation_and_symbol_field_exist(self):
         for token in (
             "fieldLabel", "notation", "symbols", "buildRain", "field-rain-lane",
             "MATHEMATICAL NOTATION", "MOLECULAR STRUCTURE", "PHYSICAL LAWS",
@@ -47,7 +63,8 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, COMPOSITION)
         self.assertIn("field-rain", CSS)
-        self.assertIn("@keyframes symbol-rain", CSS)
+        self.assertIn("field-equation", CSS)
+        self.assertNotIn("@keyframes symbol-rain", CSS)
 
     def test_tunnel_has_sixteen_discipline_specific_lighting_profiles(self):
         self.assertIn("vec3 palette[16]", TUNNEL)
@@ -56,13 +73,6 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("semanticFeature(index, z, angle)", TUNNEL)
         self.assertIn("theme * themeMotif * 0.22", TUNNEL)
 
-    def test_only_one_station_is_visible_without_crossfade(self):
-        self.assertIn('stage.classList.toggle("is-active", active)', ZONES)
-        self.assertIn("visibleStationCount: 1", ZONES)
-        self.assertIn("single-active-editorial-frame", ZONES)
-        self.assertIn("one-stage-entry-no-crossfade", ZONES)
-        self.assertIn(".world-stage.is-active", CSS)
-
     def test_reading_typography_has_desktop_and_mobile_minimums(self):
         self.assertIn("clamp(14px, 1.12vw, 17px)", CSS)
         self.assertIn("font-size: 14px", CSS)
@@ -70,13 +80,14 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
         self.assertIn("font-size: 9px", CSS)
         self.assertIn("grid-template-columns: minmax(0, 1fr)", CSS)
 
-    def test_camera_scroll_and_reduced_motion_are_preserved(self):
+    def test_camera_scroll_accessibility_and_reduced_motion_are_preserved(self):
         self.assertIn("advanceWheelScroll(dt)", TUNNEL)
         self.assertIn("const omega = 3.5", TUNNEL)
         self.assertIn("Math.min((now - lastFrameTime) / 1000, 0.25)", TUNNEL)
         self.assertIn("const omega = 5.8", TUNNEL)
         self.assertIn("cancelWheelSmoothing", TUNNEL)
         self.assertIn("prefers-reduced-motion", CSS)
+        self.assertIn("accessibilityStationCount: 1", ZONES)
         self.assertIn("window.bioSpatialSnapshot", ZONES)
         self.assertIn("reverseTravel: true", ZONES)
         self.assertIn("page.mouse.wheel(0, 720)", AUDIT)
@@ -84,8 +95,8 @@ class BioDigitalEditorialExperienceTests(unittest.TestCase):
     def test_no_webgl_fallback_and_documentation_are_preserved(self):
         self.assertIn('id="renderer-fallback"', HTML)
         self.assertIn("showFallback", TUNNEL)
-        self.assertIn("16 Editorial Stations", DOC)
-        self.assertIn("does not crossfade", DOC)
+        self.assertIn("16 Scroll-Driven Spatial Chapters", DOC)
+        self.assertIn("per-fragment", DOC)
         self.assertIn("STATION_COUNT = 16", AUDIT)
 
 

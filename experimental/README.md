@@ -1,8 +1,8 @@
-# BIO-DIGITAL: 16 Editorial Stations
+# BIO-DIGITAL: 16 Scroll-Driven Spatial Chapters
 
-Design language: **BIO-DIGITAL ORGANIC FUTURISM**. The spatial narrative follows the repository's biomimetic systems-engineering direction, translating natural principles into an explicit engineering composition.
+**Design language: BIO-DIGITAL ORGANIC FUTURISM.**
 
-BIO-DIGITAL is a single continuous WebGL2 tunnel containing sixteen knowledge and engineering stations. The tunnel remains spatial and continuous; the reading layer is deliberately stable. Each chapter is presented as one editorial composition rather than a cloud of independently moving text fragments.
+BIO-DIGITAL is a continuous WebGL2 journey through sixteen scientific and engineering disciplines. Its tunnel is the visual spine; the typography is a second, coordinated spatial layer rather than a static overlay or a stack of editorial cards.
 
 ## Station sequence
 
@@ -23,24 +23,25 @@ BIO-DIGITAL is a single continuous WebGL2 tunnel containing sixteen knowledge an
 15. CEA Applications
 16. AppSec / SecOps
 
-## Editorial composition
+## Spatial typography model
 
-Each station uses the same reading hierarchy and screen coordinates:
+The reading layer is built from semantic HTML fragments: title words, subject statement words, opening sentence, explanatory sentences, topic terms, discipline glyph and individual equations. Each fragment has its own motion order. The browser does not animate one large chapter card as a single object.
 
-- chapter index and discipline descriptor;
-- large subject title and short domain statement;
-- one editorial opening sentence;
-- a readable explanatory paragraph;
-- a compact list of the relevant subdomains;
-- a separate discipline field containing a large subject glyph, notation and a restrained symbol-rain texture.
+The camera progress is projected onto a continuous chapter timeline:
 
-Text is left-aligned in one stable reading column. Subject notation occupies a separate right-hand field on desktop and a compact lower strip on mobile. Font sizes, line lengths and spacing are responsive, with explicit mobile minimums.
+CAMERA PROGRESS → CHAPTER PHASE → FRAGMENT PHASE → SPATIAL TRANSFORM → COMPOSITION
 
-Only one chapter composition is visible at a time. Crossing a station boundary replaces the previous page; the text does not crossfade or scatter across adjacent stations. The 2400vh journey track provides a longer reading interval for each of the sixteen stations. The WebGL tunnel continues moving behind the editorial layer.
+Every chapter has a local phase and each fragment follows the sequence:
+
+ENTER → FORM → HOLD → TRANSFORM → EXIT
+
+The outgoing and incoming chapters can overlap visually only during a bounded transition window. They move in opposing directions and dissolve at different depths. The nearest chapter remains the single semantic and keyboard-operable chapter; adjacent transition content is visual-only and inert. This allows a spatial crossfade without duplicating interactive or assistive-technology content.
+
+At a chapter centre, the complete composition reaches its readable hold state. During travel, individual words, sentences, topics and equations enter and leave at different offsets. The chapter moves slightly in X/Y/Z, scale and rotation with camera progress. The motion is reversible because every transform is a deterministic function of camera progress, not a one-shot animation timer.
 
 ## Discipline-specific visual language
 
-The notation field uses symbols and formulas that belong to the subject rather than generic orbit diagrams:
+The notation and symbol field uses subject-specific material:
 
 - Mathematics: sums, integrals, gradients, sets and limits.
 - Physics: force, energy, field and thermodynamic notation.
@@ -59,33 +60,37 @@ The notation field uses symbols and formulas that belong to the subject rather t
 - CEA: PPFD, DLI, VPD, pH, EC and nutrient delivery.
 - AppSec/SecOps: threat, IOC, TTP, CVE, SBOM and incident response.
 
-The symbol rain is a low-contrast environmental texture inside the discipline field. It does not cover the title or explanatory text and is removed from the mobile reading surface.
+The symbol field is tied to the same chapter phase. Its columns travel with the composition instead of running as an unrelated decorative animation. The 3D tunnel shader retains its sixteen discipline-specific lighting and surface-motif profiles.
 
-The tunnel shader also uses sixteen discipline-specific lighting and surface-motif profiles. Mathematics receives a lattice-like structure, physics wave interference, chemistry molecular bonding patterns, biology vascular forms, and later stations use distinct feedback, algorithmic, network, cryptographic, runtime, embedded, connected-device, CPS, CEA and security motifs. Palette and motif changes blend continuously across each station boundary.
+## Responsive and accessibility behaviour
+
+- Desktop/tablet use a wide text composition with a separate discipline field.
+- Mobile uses one reading column with a compact notation strip; symbol rain is removed from the reading surface.
+- Text remains selectable and DOM-based. Equations and topic labels remain real text.
+- Only the nearest chapter is exposed to assistive technology and receives interactive focus.
+- Reverse scrolling reconstructs the exact prior fragment positions from camera progress.
+- Reduced-motion mode presents one static, complete chapter and removes spatial transforms.
+- The no-WebGL fallback remains explicit.
 
 ## Camera and interaction
 
-The camera follows the same reversible world-space path from Z=0 to Z=1360. Sixteen stations share that path at equal intervals of 1360/15 world units. The scroll input remains smoothed with a critically damped integrator. Each station is selected at its nearest chapter position; reverse scrolling restores the previous chapters in order.
+The camera follows the existing reversible world-space path from Z=0 to Z=1360. Sixteen chapters share that path at equal intervals of 1360/15 world units. Scroll smoothing, camera integration, renderer quality selection and the WebGL2 shader are unchanged by the typography layer.
 
-Reduced-motion mode avoids entry animation and keeps the chapter selection deterministic. The renderer remains WebGL2 with an explicit no-WebGL fallback.
+## Reliability boundaries
 
-## Reliability and safety boundaries
-
-- Editorial typography is DOM-based for selectable, accessible and responsive text.
+- Editorial typography is DOM-based for clear, selectable and responsive text.
 - The 3D tunnel remains an independent WebGL2 rendering layer.
-- Only one editorial page is exposed to assistive technology at a time.
+- Only the nearest editorial chapter is semantically active.
 - AI/ML is presented as analysis and inference. CPS and CEA layers retain deterministic control and independent safety boundaries.
-- Cryptography/Web3/Digital Twin and AppSec/SecOps are topic stations, not claims of certified or production deployments.
+- Cryptography/Web3/Digital Twin and AppSec/SecOps are topic chapters, not claims of certified or production deployments.
 
 ## Verification
 
 Run from the repository root:
 
-```bash
-python3 scripts/qa/biodigital_webgl_audit.py
-python3 -m unittest discover -s tests -v
-python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
-git diff --check
-```
+    python3 scripts/qa/biodigital_webgl_audit.py
+    python3 -m unittest discover -s tests -v
+    python3 scripts/verify_seo.py --site-root . --config seo/site-config.json
+    git diff --check
 
-The Chromium audit checks desktop, tablet and mobile viewports; all sixteen chapter titles; one active stage per frame; typography sizes; text-block overlap; content clipping; discipline notation; wheel easing; camera reversibility; reduced motion; and the no-WebGL fallback.
+The Chromium audit checks desktop, tablet and mobile viewports; all sixteen chapter centres; responsive typography; text-block overlap; content clipping; discipline notation; per-fragment transforms; bounded two-chapter crossfades; wheel easing; camera reversibility; reduced motion; and the no-WebGL fallback.
