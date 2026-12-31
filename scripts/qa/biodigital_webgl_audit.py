@@ -177,12 +177,21 @@ def audit_transition_clearance(page, width: int, name: str, position: str) -> di
         const r = node.getBoundingClientRect();
         return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
       };
+      const effectiveOpacity = node => {
+        let opacity = 1;
+        for (let current=node;current && current!==document.documentElement;current=current.parentElement) {
+          const value = Number.parseFloat(getComputedStyle(current).opacity);
+          opacity *= Number.isFinite(value) ? value : 1;
+          if (current.classList.contains("world-stage")) break;
+        }
+        return opacity;
+      };
       const boxes = stages.map(stage => ({
         chapter:stage.dataset.stage,
         active:stage.classList.contains("is-active"),
         rect:rect(stage),
         fragments:[...stage.querySelectorAll(".spatial-fragment")]
-          .filter(node => Number.parseFloat(getComputedStyle(node).opacity) > 0.08)
+          .filter(node => effectiveOpacity(node) > 0.08)
           .map(node => ({text:node.textContent,rect:rect(node)}))
       }));
       const collisions = [];
@@ -219,6 +228,92 @@ def audit_transition_clearance(page, width: int, name: str, position: str) -> di
     require(result["collisionCount"] == 0,
             f"{name} {position}: visible text fragments overlap across chapters: {result}")
     return result
+
+def audit_hierarchical_assembly(page, width: int, name: str) -> dict:
+    samples = []
+    clearances = []
+    phases = (-0.62, -0.44, -0.26, -0.04)
+    expected_layers = ("head", "title", "statement", "opening", "copy", "field", "terms", "footer")
+    screenshot_names = []
+
+    for sample_index, phase in enumerate(phases):
+        target = (1.0 + phase) / (STATION_COUNT - 1)
+        page.evaluate(
+            "p=>{const m=document.documentElement.scrollHeight-innerHeight;document.scrollingElement.scrollTop=m*p}",
+            target,
+        )
+        wait_for_camera_progress(page, target, f"{name} hierarchical assembly phase {phase:+.2f}")
+        sample = page.evaluate("""() => {
+          const stage = document.querySelector('.world-stage[data-stage="physics"]');
+          if (!stage) return {error:"incoming physics stage missing"};
+          const nodes = [...stage.querySelectorAll("[data-assembly-layer]")];
+          return {
+            activeIndex:window.bioSpatialSnapshot().activeIndex,
+            stageVisible:stage.classList.contains("is-present"),
+            stageOpacity:Number(getComputedStyle(stage).opacity),
+            layerCount:nodes.length,
+            layers:Object.fromEntries(nodes.map(node => [
+              node.dataset.assemblyLayer,
+              Number.parseFloat(node.style.getPropertyValue("--assembly-progress")) || 0
+            ])),
+            layerOpacity:Object.fromEntries(nodes.map(node => [
+              node.dataset.assemblyLayer,
+              Number.parseFloat(node.style.opacity) || 0
+            ]))
+          };
+        }""")
+        require("error" not in sample, f"{name}: {sample}")
+        require(sample["stageVisible"], f"{name}: incoming chapter is not visible during assembly: {sample}")
+        require(sample["layerCount"] == len(expected_layers), f"{name}: incomplete assembly structure: {sample}")
+        require(tuple(sample["layers"].keys()) == expected_layers, f"{name}: assembly layer order changed: {sample}")
+        require(all(0 <= value <= 1 for value in sample["layers"].values()), f"{name}: invalid assembly progress: {sample}")
+
+        if sample_index < 2:
+            clearances.append(audit_transition_clearance(page, width, name, f"assembly-{sample_index + 1}"))
+
+        screenshot_name = f"{name}-assembly-{sample_index + 1:02d}.png"
+        page.screenshot(path=str(OUTPUT / screenshot_name), full_page=False)
+        screenshot_names.append(screenshot_name)
+        samples.append({"phase":phase, **sample})
+
+    for layer in expected_layers:
+        values = [sample["layers"][layer] for sample in samples]
+        require(
+            all(current >= previous for previous, current in zip(values, values[1:])),
+            f"{name}: {layer} assembly progress is not monotonic: {values}",
+        )
+
+    early = samples[0]["layers"]
+    middle = samples[1]["layers"]
+    late = samples[-1]["layers"]
+    require(
+        early["head"] > early["title"] > early["copy"],
+        f"{name}: the composition does not form in the intended hierarchy: {early}",
+    )
+    require(
+        middle["title"] > middle["statement"] > middle["opening"] > middle["copy"],
+        f"{name}: narrative layers did not assemble progressively: {middle}",
+    )
+    require(
+        all(value >= 0.98 for value in late.values()),
+        f"{name}: the incoming chapter is not fully assembled before its readable hold: {late}",
+    )
+    require(
+        samples[-1]["activeIndex"] == 1,
+        f"{name}: the completed incoming chapter is not the semantic active chapter: {samples[-1]}",
+    )
+    return {
+        "layerOrder":list(expected_layers),
+        "samples":[
+            {"phase":sample["phase"],"activeIndex":sample["activeIndex"],"layers":sample["layers"]}
+            for sample in samples
+        ],
+        "transitionClearance":clearances,
+        "screenshots":screenshot_names,
+        "monotonic":True,
+        "completeAtHold":True
+    }
+
 
 def run_viewport(browser, base_url: str, name: str, width: int, height: int, mobile: bool) -> dict:
     context = browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=mobile,has_touch=mobile,reduced_motion="no-preference")
@@ -261,6 +356,8 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
         screenshot=OUTPUT/f"{name}-station-{index+1:02d}.png"
         page.screenshot(path=str(screenshot),full_page=False)
         records.append({"station":index+1,"key":key,"title":title,"visibleContent":active["visibleFragments"],"editorial":editorial,"screenshot":screenshot.name})
+
+    assembly_audit = audit_hierarchical_assembly(page, width, name)
 
     # The chapter boundary is a bounded spatial crossfade; only the nearest chapter
     # remains exposed to assistive technology while both visual compositions transform.
@@ -314,7 +411,7 @@ def run_viewport(browser, base_url: str, name: str, width: int, height: int, mob
     require(not console_errors,f"{name}: console errors {console_errors}")
     wheel_scroll = audit_wheel_smoothing(page) if not mobile else None
     context.close()
-    return {"viewport":{"name":name,"width":width,"height":height},"layout":layout,"wheelScroll":wheel_scroll,"stations":records,"editorialTransition":transition,"transitionClearance":{"outgoing":before_clearance,"incoming":after_clearance},"reverseCamera":reverse["cameraPosition"]}
+    return {"viewport":{"name":name,"width":width,"height":height},"layout":layout,"wheelScroll":wheel_scroll,"stations":records,"hierarchicalAssembly":assembly_audit,"editorialTransition":transition,"transitionClearance":{"outgoing":before_clearance,"incoming":after_clearance},"reverseCamera":reverse["cameraPosition"]}
 
 def run_no_webgl(browser,base_url:str)->dict:
     context=browser.new_context(viewport={"width":390,"height":844})
