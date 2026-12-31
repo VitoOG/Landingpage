@@ -517,7 +517,7 @@
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
     const integratedGpu = /intel|uhd graphics|mali|powervr|adreno/i.test(String(rendererName));
 
-    const stepBudget = automatedRenderer ? 10 : softwareRenderer ? 16 : integratedGpu ? 42 : 64;
+    const stepBudget = automatedRenderer ? 10 : softwareRenderer ? 16 : integratedGpu ? 34 : 64;
     gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
