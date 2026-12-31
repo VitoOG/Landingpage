@@ -517,7 +517,7 @@
     const reducedQualityRenderer = softwareRenderer || automatedRenderer;
     const integratedGpu = /intel|uhd graphics|mali|powervr|adreno/i.test(String(rendererName));
 
-    const stepBudget = automatedRenderer ? 10 : softwareRenderer ? 16 : integratedGpu ? 42 : 64;
+    const stepBudget = automatedRenderer ? 10 : softwareRenderer ? 16 : integratedGpu ? 34 : 64;
     gl.uniform1i(uniforms.uMaxSteps, stepBudget);
 
     const cameraPosition = [0, 0, 0];
@@ -532,7 +532,9 @@
     let lastTelemetry = -1;
     let lastFrameTime = 0;
     let lastRenderTime = 0;
-    const frameInterval = 1000 / (automatedRenderer ? 20 : softwareRenderer ? 24 : integratedGpu ? 45 : 60);
+    const targetPixels = automatedRenderer ? 112000 : softwareRenderer ? 180000 : integratedGpu ? 720000 : 1800000;
+    const frameInterval = 1000 / (automatedRenderer ? 20 : softwareRenderer ? 24 : 60);
+    const wheelScroll = {active:false,position:0,target:0,velocity:0};
     let running = true;
 
     function resize() {
@@ -541,7 +543,6 @@
       const height = Math.max(1, Math.round(rect.height));
       const mobile = window.innerWidth < 760;
       pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.25);
-      const targetPixels = automatedRenderer ? 112000 : softwareRenderer ? 180000 : integratedGpu ? 1100000 : 1800000;
       const requestedPixels = width * height * pixelRatio * pixelRatio;
       if (requestedPixels > targetPixels) {
         pixelRatio *= Math.sqrt(targetPixels / requestedPixels);
@@ -560,6 +561,62 @@
       const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       targetProgress = clamp(window.scrollY / scrollRange, 0, 1);
       window.bioTunnelTargetProgress = targetProgress;
+    }
+
+    function cancelWheelSmoothing() {
+      wheelScroll.active = false;
+      wheelScroll.position = window.scrollY;
+      wheelScroll.target = window.scrollY;
+      wheelScroll.velocity = 0;
+    }
+
+    function handleWheel(event) {
+      if (reducedMotion.matches || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable='true'], [data-native-scroll]")) return;
+
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const delta = event.deltaY * unit;
+      if (!Number.isFinite(delta) || Math.abs(delta) < 0.01) return;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const wasActive = wheelScroll.active;
+      const baseTarget = wasActive ? wheelScroll.target : window.scrollY;
+      const nextTarget = clamp(baseTarget + delta, 0, maxScroll);
+      if (nextTarget === baseTarget && !wasActive) return;
+
+      event.preventDefault();
+      if (!wasActive) {
+        wheelScroll.position = window.scrollY;
+        wheelScroll.velocity = 0;
+      }
+      wheelScroll.target = nextTarget;
+      wheelScroll.active = true;
+    }
+
+    function advanceWheelScroll(dt) {
+      if (!wheelScroll.active) return false;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      wheelScroll.target = clamp(wheelScroll.target, 0, maxScroll);
+      const error = wheelScroll.position - wheelScroll.target;
+      const omega = 10.5;
+      const coupled = wheelScroll.velocity + omega * error;
+      const decay = Math.exp(-omega * dt);
+      const nextError = (error + coupled * dt) * decay;
+      wheelScroll.velocity = (wheelScroll.velocity - omega * coupled * dt) * decay;
+      wheelScroll.position = wheelScroll.target + nextError;
+
+      const settled = Math.abs(nextError) < 0.35 && Math.abs(wheelScroll.velocity) < 4;
+      if (settled) {
+        wheelScroll.position = wheelScroll.target;
+        wheelScroll.velocity = 0;
+      }
+
+      window.scrollTo(0, wheelScroll.position);
+      updateProgress();
+      if (settled) wheelScroll.active = false;
+      return true;
     }
 
     function updateTelemetry() {
@@ -599,10 +656,10 @@
       gl.uniform3fv(uniforms.uCameraForward, cameraForward);
       window.dispatchEvent(new CustomEvent("bio:camera", {detail:{
         progress,
-        position:[...cameraPosition],
-        right:[...cameraRight],
-        up:[...cameraUp],
-        forward:[...cameraForward]
+        position:cameraPosition,
+        right:cameraRight,
+        up:cameraUp,
+        forward:cameraForward
       }}));
     }
 
@@ -611,7 +668,8 @@
 
       const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
       lastFrameTime = now;
-      if (reducedMotion.matches) {
+      const wheelDriven = advanceWheelScroll(dt);
+      if (reducedMotion.matches || wheelDriven) {
         progress = targetProgress;
         progressVelocity = 0;
       } else {
@@ -649,9 +707,20 @@
     }
 
     canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("pointerdown", cancelWheelSmoothing, { passive: true });
+    window.addEventListener("touchstart", cancelWheelSmoothing, { passive: true });
+    window.addEventListener("keydown", event => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+        cancelWheelSmoothing();
+      }
+    }, { passive: true });
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pageshow", updateProgress);
+    window.addEventListener("pageshow", () => {
+      cancelWheelSmoothing();
+      updateProgress();
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         running = false;
@@ -664,7 +733,12 @@
       }
     });
     reducedMotion.addEventListener?.("change", () => {
-      if (reducedMotion.matches) gl.uniform1f(uniforms.uTime, 0);
+      if (reducedMotion.matches) {
+        cancelWheelSmoothing();
+        progress = targetProgress;
+        progressVelocity = 0;
+        gl.uniform1f(uniforms.uTime, 0);
+      }
     });
 
     gl.disable(gl.DEPTH_TEST);
@@ -686,6 +760,10 @@
       targetProgress,
       progressVelocity,
       cameraDamping: "critically-damped-spring/5.8",
+      wheelDamping: "critically-damped-spring/10.5",
+      wheelSmoothingActive: wheelScroll.active,
+      targetPixels,
+      frameIntervalMs: frameInterval,
       travelDistance: TRAVEL_DISTANCE,
       canvasWidth: canvas.width,
       canvasHeight: canvas.height,

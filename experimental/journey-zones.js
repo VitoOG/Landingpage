@@ -3,6 +3,7 @@
   const root = document.getElementById("world-typography");
   if (!root) return;
   const stages = Array.from(root.querySelectorAll(".world-stage"));
+  const stageFragments = stages.map(stage => Array.from(stage.querySelectorAll("[data-spatial-fragment]")));
   const total = stages.length;
   if (total !== 16) {
     console.error("BIO-DIGITAL spatial scene requires 16 stages; found", total);
@@ -47,6 +48,8 @@
     const activeIndex = Math.round(stationProgress);
     const states = [];
     let visibleFragments = 0;
+    let projectedFragments = 0;
+    let skippedStages = 0;
 
     stages.forEach((stage,index) => {
       const phase = stationProgress-index;
@@ -55,9 +58,28 @@
       const radial = (1.72-0.72*incoming) * (1-0.94*outgoing);
       const depthBase = 116 + Math.max(0,-phase)*SPACING*0.78 + outgoing*SPACING*2.25;
       const stageFade = incoming*(1-outgoing);
+      const fragments = stageFragments[index];
       let localVisible = 0;
 
-      stage.querySelectorAll("[data-spatial-fragment]").forEach(node => {
+      if (phase <= -1.12 || phase >= 1.04) {
+        if (stage.dataset.spatialOffscreen !== "true") {
+          fragments.forEach(node => {
+            node.style.opacity = "0";
+            node.style.visibility = "hidden";
+            if (node.classList.contains("spatial-action")) node.style.pointerEvents = "none";
+          });
+          stage.dataset.spatialOffscreen = "true";
+        }
+        if (stage.getAttribute("aria-hidden") !== "true") stage.setAttribute("aria-hidden", "true");
+        if (!stage.inert) stage.inert = true;
+        states.push({index,phase,incoming,outgoing,radial,opacity:stageFade,visible:false,visibleFragments:0});
+        skippedStages += 1;
+        return;
+      }
+
+      if (stage.dataset.spatialOffscreen === "true") stage.dataset.spatialOffscreen = "false";
+      fragments.forEach(node => {
+        projectedFragments += 1;
         const bx = Number(node.dataset.x)||0, by = Number(node.dataset.y)||0;
         const entryX = Number(node.dataset.entryX)||0, entryY = Number(node.dataset.entryY)||0;
         const localZ = Number(node.dataset.localZ)||0;
@@ -90,22 +112,28 @@
         const rz = reduced ? 0 : baseRz*(1-incoming*0.72) + outgoing*polarity*12;
         node.style.transform = `translate3d(${px.toFixed(2)}px,${py.toFixed(2)}px,0) translate(-50%,-50%) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         node.style.opacity = alpha.toFixed(4);
-        node.style.visibility = alpha > 0.008 ? "visible" : "hidden";
+        const visibility = alpha > 0.008 ? "visible" : "hidden";
+        if (node.style.visibility !== visibility) node.style.visibility = visibility;
         node.style.zIndex = String(Math.max(1,Math.round(1000-projectedDepth)));
-        if (node.classList.contains("spatial-action")) node.style.pointerEvents = alpha > 0.78 ? "auto" : "none";
+        if (node.classList.contains("spatial-action")) {
+          const pointerEvents = alpha > 0.78 ? "auto" : "none";
+          if (node.style.pointerEvents !== pointerEvents) node.style.pointerEvents = pointerEvents;
+        }
         if (alpha > 0.035) { localVisible += 1; visibleFragments += 1; }
       });
 
       const visible = stageFade > 0.015;
-      stage.setAttribute("aria-hidden", String(!visible));
-      stage.inert = index !== activeIndex;
+      const ariaHidden = String(!visible);
+      const inert = index !== activeIndex;
+      if (stage.getAttribute("aria-hidden") !== ariaHidden) stage.setAttribute("aria-hidden", ariaHidden);
+      if (stage.inert !== inert) stage.inert = inert;
       states.push({index,phase,incoming,outgoing,radial,opacity:stageFade,visible,visibleFragments:localVisible});
     });
 
     snapshot = {
       stationCount:total, activeIndex, activeKey:stages[activeIndex]?.dataset.stage||null,
       stationProgress, visibleStationCount:states.filter(s=>s.visible).length,
-      visibleFragments, spacing:SPACING, cameraZ, states,
+      visibleFragments, projectedFragments, skippedStages, spacing:SPACING, cameraZ, states,
       motionModel:"world-axis-perspective-cone", transitionModel:"edge-entry-to-vanishing-axis",
       reverseTravel:true
     };

@@ -58,6 +58,23 @@ class BioDigitalSpatialTypographyTests(unittest.TestCase):
         self.assertIn("reverseTravel:true", ZONES)
         self.assertNotIn("scroll-snap-type: y proximity", CSS)
 
+    def test_wheel_scroll_is_eased_and_respects_reduced_motion(self):
+        self.assertIn('addEventListener("wheel", handleWheel, { passive: false })', TUNNEL)
+        self.assertIn("advanceWheelScroll(dt)", TUNNEL)
+        self.assertIn("const omega = 10.5", TUNNEL)
+        self.assertIn("integratedGpu ? 34 : 64", TUNNEL)
+        self.assertIn("integratedGpu ? 720000 : 1800000", TUNNEL)
+        self.assertIn("if (reducedMotion.matches || event.defaultPrevented", TUNNEL)
+        self.assertIn("cancelWheelSmoothing", TUNNEL)
+        self.assertIn("page.mouse.wheel(0, 720)", AUDIT)
+        self.assertIn("maxFrameStep", AUDIT)
+
+    def test_spatial_projection_skips_distant_stages(self):
+        self.assertIn("stageFragments", ZONES)
+        self.assertIn("phase <= -1.12 || phase >= 1.04", ZONES)
+        self.assertIn("projectedFragments", ZONES)
+        self.assertIn("skippedStages", ZONES)
+
     def test_reduced_motion_and_fallback_are_preserved(self):
         self.assertIn("prefers-reduced-motion", CSS)
         self.assertIn('id="renderer-fallback"', HTML)
